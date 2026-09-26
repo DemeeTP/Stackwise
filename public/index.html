@@ -8952,7 +8952,9 @@ function pyRunSource(source, globalsEnv, printFn){
         return {
           title: row.title || '', resource: row.resource || '', watched: !!row.watched,
           creator: row.creator || '', duration: row.duration || '', topic: normalizeBookmarkTopic(row.topic),
-          auto: (row.auto && typeof row.auto === 'object') ? row.auto : {}
+          auto: (row.auto && typeof row.auto === 'object') ? row.auto : {},
+          libKey: typeof row.libKey === 'string' ? row.libKey : '',
+          fileVals: (row.fileVals && typeof row.fileVals === 'object') ? row.fileVals : null
         };
       });
     } catch(e){}
@@ -9077,6 +9079,7 @@ function pyRunSource(source, globalsEnv, printFn){
   var ytStatusTimers = {}; // videoId -> timeout that clears an error note
   var YT_ERROR_CLEAR_MS = 60000;
 
+  var ytAvailable = false; // flips to true once the connector capability resolves
   function getYtMcp(){
     if(!ytMcpPromise){
       ytMcpPromise = (async function(){
@@ -9265,6 +9268,9 @@ function pyRunSource(source, globalsEnv, printFn){
       setYtStatus(id, cached.seconds > 0 ? 'bookmarks_yt_done' : 'bookmarks_yt_partial', false);
       return;
     }
+    // Outside Claude (the real site) there's no connector to ask, so stay quiet:
+    // links there get their info from bookmarks.json instead.
+    if(!(await getYtMcp())) return;
     if(ytInFlight[id]) return ytInFlight[id].then(function(info){ if(info) applyYtInfo(rowObj, info); });
     setYtStatus(id, 'bookmarks_yt_looking', true);
     ytInFlight[id] = (async function(){
@@ -9386,7 +9392,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var ytId = youTubeId(resourceValue);
     var ytState = ytId ? ytStatus[ytId] : null;
     var ytStatusHtml = '<span class="bookmark-yt-status' + (ytState && ytState.busy ? ' busy' : '') + (ytState && ytState.key === 'bookmarks_yt_done' ? ' ok' : '') + '" data-yt="' + (ytId || '') + '" data-row="' + i + '">' + (ytState && ytState.key ? escapeHtml(t(ytState.key)) : '') + '</span>';
-    var ytRetry = (EDIT_MODE && ytId)
+    var ytRetry = (EDIT_MODE && ytId && ytAvailable)
       ? '<button type="button" class="bookmark-yt-retry" data-yt="' + ytId + '" data-row="' + i + '" title="' + escapeAttr(t('bookmarks_yt_retry_title')) + '"' + (ytState && ytState.busy ? ' disabled' : '') + '>&#8635; ' + escapeHtml(t('bookmarks_yt_retry')) + '</button>'
       : '';
     var dragHandle = EDIT_MODE ? '<span class="bookmark-drag-handle" title="' + t('bookmarks_drag_title') + '">&#8942;&#8942;</span>' : '';
@@ -9507,6 +9513,8 @@ function pyRunSource(source, globalsEnv, printFn){
     bookmarksTable.querySelectorAll('.bookmark-remove-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         var row = parseInt(btn.getAttribute('data-row'), 10);
+        var removed = bookmarkRows[row];
+        if(removed && removed.libKey) dismissLibraryKey(removed.libKey);
         bookmarkRows.splice(row, 1);
         renderBookmarks();
         saveBookmarks();
@@ -9527,10 +9535,87 @@ function pyRunSource(source, globalsEnv, printFn){
     });
   }
 
+  // ---------- Bookmark library file (bookmarks.json) ----------
+  // The site ships with a bookmarks.json next to index.html: the list of links
+  // Claude looked up (title, channel, length, topic). On every load it's merged
+  // into this browser's list: new entries get added, and entries already here get
+  // any corrected info - except fields you changed yourself, which are left alone.
+  // Watched ticks, reordering and your own extra rows stay in this browser.
+  var BOOKMARKS_LIBRARY_URL = 'bookmarks.json';
+  var BOOKMARKS_DISMISSED_KEY = 'fn-bookmarks-dismissed';
+  var LIB_FIELDS = ['title', 'creator', 'duration', 'topic'];
+
+  function libraryKey(url){
+    var id = youTubeId(url);
+    if(id) return 'yt:' + id;
+    return String(url || '').trim().toLowerCase().replace(/\/+$/, '');
+  }
+  function loadDismissed(){
+    try { var d = JSON.parse(localStorage.getItem(BOOKMARKS_DISMISSED_KEY) || '[]'); return Array.isArray(d) ? d : []; } catch(e){ return []; }
+  }
+  function dismissLibraryKey(key){
+    var d = loadDismissed();
+    if(d.indexOf(key) === -1){ d.push(key); try { localStorage.setItem(BOOKMARKS_DISMISSED_KEY, JSON.stringify(d)); } catch(e){} }
+  }
+
+  function mergeBookmarkLibrary(data){
+    var items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+    var dismissed = loadDismissed();
+    var changed = false;
+    items.forEach(function(item){
+      if(!item || !item.url) return;
+      var key = libraryKey(item.url);
+      if(!key || dismissed.indexOf(key) > -1) return;
+      var fv = {
+        title: String(item.title || ''),
+        creator: String(item.creator || ''),
+        duration: String(item.duration || ''),
+        topic: normalizeBookmarkTopic(item.topic)
+      };
+      var row = null;
+      for(var i = 0; i < bookmarkRows.length; i++){
+        if(bookmarkRows[i].libKey === key){ row = bookmarkRows[i]; break; }
+      }
+      if(!row){
+        // A row you added by hand with the same link gets adopted instead of duplicated.
+        for(var j = 0; j < bookmarkRows.length; j++){
+          if(!bookmarkRows[j].libKey && libraryKey(bookmarkRows[j].resource) === key){ row = bookmarkRows[j]; break; }
+        }
+      }
+      if(row){
+        LIB_FIELDS.forEach(function(f){
+          var untouched = row.fileVals ? row[f] === row.fileVals[f] : !String(row[f] || '').trim();
+          if(untouched && fv[f] && row[f] !== fv[f]){ row[f] = fv[f]; changed = true; }
+        });
+        if(row.libKey !== key){ row.libKey = key; changed = true; }
+        if(JSON.stringify(row.fileVals) !== JSON.stringify(fv)){ row.fileVals = fv; changed = true; }
+      } else {
+        bookmarkRows.push({
+          title: fv.title, resource: String(item.url).trim(), watched: false,
+          creator: fv.creator, duration: fv.duration, topic: fv.topic,
+          auto: {}, libKey: key, fileVals: fv
+        });
+        changed = true;
+      }
+    });
+    if(changed){ renderBookmarks(); saveBookmarks(); }
+    return changed;
+  }
+
+  function loadBookmarkLibrary(){
+    if(typeof fetch !== 'function') return;
+    fetch(BOOKMARKS_LIBRARY_URL, {cache: 'no-cache'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){ if(data) mergeBookmarkLibrary(data); })
+      .catch(function(){ /* no library file here (e.g. opened as a plain file) - nothing to merge */ });
+  }
+
   if(bookmarksTable){
     renderBookmarkTopics();
     renderBookmarks();
     onLangChange(function(){ renderBookmarkTopics(); renderBookmarks(); });
+    loadBookmarkLibrary();
+    getYtMcp().then(function(m){ ytAvailable = !!m; if(m) renderBookmarks(); });
 
     if(bookmarkAddBtn) bookmarkAddBtn.addEventListener('click', function(){
       bookmarkRows.push({title: '', resource: '', watched: false, creator: '', duration: '', topic: bookmarksTopicState});
