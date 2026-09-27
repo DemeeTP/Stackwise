@@ -2185,8 +2185,21 @@
   // leave the calculator showing stale text with no working listeners at all).
   var reinitChmodCalc = null;
   function saveContentOverrides(){ try { localStorage.setItem(CONTENT_OVERRIDES_KEY, JSON.stringify(contentOverrides)); } catch(e){} }
+
+  // Site-wide edits: pen edits that were exported and merged into edits.json (published
+  // next to index.html), so they show in every browser and on every device. Edits made
+  // in this browser (contentOverrides) still win over them, then the built-in text.
+  var SITE_EDITS_URL = 'edits.json';
+  var siteEdits = {};
+  function hasOwn(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
+  function editValue(id){
+    if(hasOwn(contentOverrides, id)) return contentOverrides[id];
+    if(hasOwn(siteEdits, id)) return siteEdits[id];
+    return undefined;
+  }
   function overrideText(id, fallback){
-    return Object.prototype.hasOwnProperty.call(contentOverrides, id) ? contentOverrides[id] : fallback;
+    var v = editValue(id);
+    return v !== undefined ? v : fallback;
   }
 
   // ---------- One-step undo for edit mode. Each editable field pushes a single checkpoint ----------
@@ -2230,8 +2243,9 @@
   function wireEditable(el){
     var id = el.getAttribute('data-edit-id');
     if(!id) return;
-    if(Object.prototype.hasOwnProperty.call(contentOverrides, id)){
-      el.innerHTML = contentOverrides[id];
+    var editedHtml = editValue(id);
+    if(editedHtml !== undefined && document.activeElement !== el && el.innerHTML !== editedHtml){
+      el.innerHTML = editedHtml;
       // A stored override is a plain HTML snapshot, so any embedded chmod calculator just
       // lost its live listeners (and may show text that doesn't match its own checkboxes,
       // since checkbox .checked state never round-trips through innerHTML). Re-wire it.
@@ -2285,18 +2299,32 @@
         downloadsCap = await window.claude.use('downloads');
       }
     } catch(e){ downloadsCap = null; }
-    var exportBtn = document.getElementById('editModeExportBtn');
-    if(exportBtn) exportBtn.disabled = !downloadsCap;
   })();
   function exportContentOverrides(){
     var exportBtn = document.getElementById('editModeExportBtn');
+    // Everything this site shows as edited: the published edits.json plus this browser's own.
+    var all = {};
+    Object.keys(siteEdits).forEach(function(k){ all[k] = siteEdits[k]; });
+    Object.keys(contentOverrides).forEach(function(k){ all[k] = contentOverrides[k]; });
+    var json = JSON.stringify(all, null, 2);
     if(!downloadsCap || typeof downloadsCap.save !== 'function'){
-      if(exportBtn){ exportBtn.textContent = 'Not available here'; setTimeout(function(){ exportBtn.textContent = 'Export my edits'; }, 2200); }
+      // On the real site (not inside Claude) a normal browser download works.
+      try {
+        var blob = new Blob([json], {type: 'application/json'});
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'edits.json';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        if(exportBtn){ exportBtn.textContent = 'Saved to Downloads'; setTimeout(function(){ exportBtn.textContent = 'Export my edits'; }, 2200); }
+      } catch(e){
+        if(exportBtn){ exportBtn.textContent = 'Couldn\'t export'; setTimeout(function(){ exportBtn.textContent = 'Export my edits'; }, 2200); }
+      }
       return;
     }
-    var json = JSON.stringify(contentOverrides, null, 2);
     try {
-      downloadsCap.save({filename: 'devops-practice-site-edits.json', data: json})
+      downloadsCap.save({filename: 'edits.json', data: json})
         .then(function(){
           if(exportBtn){ exportBtn.textContent = 'Saved'; setTimeout(function(){ exportBtn.textContent = 'Export my edits'; }, 1800); }
         })
@@ -2352,6 +2380,21 @@
   }
   applyUIStrings();
   setEditMode(EDIT_MODE);
+  if(typeof fetch === 'function'){
+    fetch(SITE_EDITS_URL, {cache: 'no-cache'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if(!data || typeof data !== 'object' || Array.isArray(data)) return;
+        var clean = {};
+        Object.keys(data).forEach(function(k){ if(typeof data[k] === 'string') clean[k] = data[k]; });
+        if(!Object.keys(clean).length) return;
+        siteEdits = clean;
+        // Re-show everything with the published edits in place.
+        applyUIStrings();
+        langHandlers.forEach(function(fn){ try{ fn(); }catch(e){} });
+      })
+      .catch(function(){ /* no edits.json here (e.g. opened as a plain file) */ });
+  }
   var langToggleBtn = document.getElementById('langToggle');
   if(langToggleBtn){
     langToggleBtn.addEventListener('click', function(){
