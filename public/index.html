@@ -912,7 +912,7 @@
   .mega-explore:hover{text-decoration:underline;}
   @media (max-width:760px){
     .mega-menu{grid-template-columns:1fr; top:calc(100% + 4px); max-height:calc(100vh - 140px);}
-    .mega-side{flex-direction:row; padding:8px; gap:4px; overflow-x:auto;}
+    .mega-side{display:grid; grid-template-columns:1fr 1fr; padding:8px; gap:4px;}
     .mega-side-item{border-radius:8px; padding:9px 12px; font-size:0.88rem; white-space:nowrap; gap:8px;}
     .mega-side-icon{width:18px; height:18px;}
     .mega-side-chev{display:none;}
@@ -957,6 +957,25 @@
   @media (max-width:720px){
     .docs-sidebar{border-right:none; border-bottom:1px solid var(--line); padding:0 0 8px; margin-bottom:10px; position:static; max-height:none; overflow:visible;}
   }
+
+  /* Practice tools cards in the Resources menu (2 x 2, icon + title, dotted rule, description) */
+  .mega-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+  .mega-card{
+    display:flex; flex-direction:column; gap:0; padding:18px 20px 20px; text-align:left; cursor:pointer;
+    border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font-family:var(--sans);
+  }
+  .mega-card:hover, .mega-card:focus-visible{border-color:var(--accent); background:var(--accent-soft);}
+  .mega-card-head{display:flex; align-items:center; gap:12px; padding-bottom:12px; margin-bottom:12px; border-bottom:2px dotted var(--line);}
+  .mega-card-icon{width:32px; height:32px; border-radius:6px; background:var(--paper-raised); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;}
+  .mega-card:hover .mega-card-icon{background:var(--paper); color:var(--accent);}
+  .mega-card-icon svg{width:17px; height:17px;}
+  .mega-card-title{font-size:1.05rem; font-weight:700;}
+  .mega-card-desc{font-size:0.88rem; line-height:1.5; color:var(--ink-soft);}
+  @media (max-width:760px){
+    .mega-cards{grid-template-columns:1fr; gap:8px;}
+    .mega-card{padding:12px 14px;}
+    .mega-card-head{padding-bottom:8px; margin-bottom:8px;}
+  }
 </style>
 </head>
 <body>
@@ -984,6 +1003,7 @@
   <div class="mega-menu" id="resourcesMega" hidden>
     <div class="mega-side" role="tablist" aria-label="Resources">
       <button type="button" class="mega-side-item active" data-mega-tab="docs" role="tab" aria-selected="true"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg><span>Docs</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
+      <button type="button" class="mega-side-item" data-mega-tab="practice" role="tab" aria-selected="false"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Practice tools</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
       <button type="button" class="mega-side-item" data-mega-tab="cheatsheets" role="tab" aria-selected="false"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg><span>Cheat Sheets</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
       <button type="button" class="mega-side-item" data-mega-tab="sources" role="tab" aria-selected="false"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg><span>Sources</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
     </div>
@@ -992,6 +1012,28 @@
       <p class="mega-desc">Guides that explain how each tool works and runs, chapter by chapter.</p>
       <div class="mega-grid" id="megaGrid-docs"></div>
       <button type="button" class="mega-explore" id="megaExplore-docs" data-open-page="learn">Explore all Docs <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
+    </div>
+    <div class="mega-panel" id="megaPanel-practice" data-mega-panel="practice" role="tabpanel" hidden>
+      <h3 class="mega-title">Practice tools</h3>
+      <p class="mega-desc">Build confidence and lock in what you read in the Docs: drill questions, skim the one-liners, explain a topic in your own words, and sort the tools.</p>
+      <div class="mega-cards" id="megaCards-practice">
+        <button type="button" class="mega-card" data-open-page="practice">
+          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1.5 1-1.5 2.2"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg></span><span class="mega-card-title">Questions</span></span>
+          <span class="mega-card-desc">Drill 10 questions per topic. Get one wrong and try again right away, or recreate a fresh set.</span>
+        </button>
+        <button type="button" class="mega-card" data-open-page="cheatsheets">
+          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg></span><span class="mega-card-title">Cheat sheets</span></span>
+          <span class="mega-card-desc">Every command and term in one line. Search a topic or download it for later.</span>
+        </button>
+        <button type="button" class="mega-card" data-open-page="essay">
+          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="mega-card-title">Essay</span></span>
+          <span class="mega-card-desc">Write 200-250 words on a DevOps topic, get it graded, and compare with a sample answer.</span>
+        </button>
+        <button type="button" class="mega-card" data-open-page="tools">
+          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></span><span class="mega-card-title">Tools</span></span>
+          <span class="mega-card-desc">Sort real DevOps tools from everything else by dragging each one into the right circle.</span>
+        </button>
+      </div>
     </div>
     <div class="mega-panel" id="megaPanel-cheatsheets" data-mega-panel="cheatsheets" role="tabpanel" hidden>
       <h3 class="mega-title">Cheat Sheets</h3>
@@ -2821,13 +2863,12 @@
   if(resourcesMegaEl){
     resourcesMegaEl.querySelectorAll('.mega-side-item').forEach(function(btn){
       var tab = btn.getAttribute('data-mega-tab');
+      // Click only: hovering or tabbing past a tab never swaps the panel.
       btn.addEventListener('click', function(){ setMegaTab(tab); });
-      btn.addEventListener('mouseenter', function(){ if(window.matchMedia('(hover: hover)').matches) setMegaTab(tab); });
-      btn.addEventListener('focus', function(){ setMegaTab(tab); });
     });
     resourcesMegaEl.addEventListener('click', function(e){
       var tile = e.target.closest('.mega-tile');
-      var explore = e.target.closest('.mega-explore');
+      var explore = e.target.closest('.mega-explore, .mega-card');
       if(tile){
         var kind = tile.getAttribute('data-mega-open');
         var topic = tile.getAttribute('data-topic');
@@ -2835,8 +2876,10 @@
         closeAllNavDropdowns();
         if(opener) opener(topic);
       } else if(explore){
+        var pageTarget = explore.getAttribute('data-open-page');
         closeAllNavDropdowns();
-        goToPage(explore.getAttribute('data-open-page'));
+        goToPage(pageTarget);
+        if(pageTarget === 'practice') defaultPracticeFilterIfNoneActive();
       }
     });
   }
