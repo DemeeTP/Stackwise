@@ -1,0 +1,109 @@
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><span class="dot"></span><span id="heroEyebrow">Your DevOps study space</span></span>
+          <h1>Learn it. <span class="grad">Run it.</span><br>Ship it.</h1>
+          <p class="lead">Docs that explain how things really work, videos with a test under each one, and an exam that pulls fresh questions every time. Earn XP, keep your streak, and watch your progress stack up.</p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-grad btn-lg" id="heroContinueBtn">
+              <span id="heroContinueLabel">Start with the Docs</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+            </button>
+            <button type="button" class="btn btn-lg" data-go="exam">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
+              Take the exam
+            </button>
+          </div>
+          <div class="hero-mini" id="heroMini"></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="loop" viewBox="60 80 440 240">
+            <defs>
+              <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#6366F1"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#14B8A6"/>
+              </linearGradient>
+              <radialGradient id="packetGlow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path id="loopPath" class="loop-track" d="M280 200 C230 120 100 120 100 200 C100 280 230 280 280 200 C330 120 460 120 460 200 C460 280 330 280 280 200 Z"/>
+            <path class="loop-flow" d="M280 200 C230 120 100 120 100 200 C100 280 230 280 280 200 C330 120 460 120 460 200 C460 280 330 280 280 200 Z"/>
+            <g id="loopNodes">
+              <g class="loop-node" data-i="0" transform="translate(171 140)"><circle r="27"/><text y="4">Plan</text></g>
+              <g class="loop-node" data-i="1" transform="translate(100 200)"><circle r="27"/><text y="4">Code</text></g>
+              <g class="loop-node" data-i="2" transform="translate(171 260)"><circle r="27"/><text y="4">Build</text></g>
+              <g class="loop-node" data-i="3" transform="translate(231 245)"><circle r="24"/><text y="4">Test</text></g>
+              <g class="loop-node" data-i="4" transform="translate(329 155)"><circle r="27"/><text y="4" style="font-size:12px">Release</text></g>
+              <g class="loop-node" data-i="5" transform="translate(389 140)"><circle r="27"/><text y="4">Deploy</text></g>
+              <g class="loop-node" data-i="6" transform="translate(460 200)"><circle r="27"/><text y="4" style="font-size:12px">Operate</text></g>
+              <g class="loop-node" data-i="7" transform="translate(389 260)"><circle r="27"/><text y="4" style="font-size:12px">Monitor</text></g>
+            </g>
+            <circle r="14" fill="url(#packetGlow)" opacity=".8"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#loopPath"/></animateMotion></circle>
+            <circle r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion></circle>
+          </svg>
+          <div class="hero-term">
+            <div class="hero-term-bar"><i></i><i></i><i></i></div>
+            <div class="hero-term-body" id="heroTerm"></div>
+          </div>
+          <div class="hero-badge" id="heroBadge"></div>
+        </div>
+      </div>
+
+      <div class="home-stats" id="homeStats"></div>
+
+      <div class="home-block">
+        <div class="section-head">
+          <div>
+            <h2>Pick a topic</h2>
+            <p>Seven tracks, each with docs, a cheat sheet, videos and tests.</p>
+          </div>
+        </div>
+        <div class="slides" id="homeSlides" tabindex="0" aria-roledescription="carousel" aria-label="Topics">
+          <div class="slides-track" id="homeSlidesTrack"></div>
+          <div class="slides-nav" id="homeSlidesDots"></div>
+          <div class="slides-arrows">
+            <button type="button" id="homeSlidesPrev" aria-label="Previous topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" id="homeSlidesNext" aria-label="Next topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-block">
+        <div class="section-head">
+          <div>
+            <h2>How it works</h2>
+            <p>One loop, repeated until it sticks.</p>
+          </div>
+        </div>
+        <div class="path">
+          <button type="button" class="path-step" data-go="learn">
+            <span class="path-num">1</span>
+            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span>
+            <b>Read the Docs</b><span>Plain-English chapters on how each tool works, with diagrams and real commands.</span>
+          </button>
+          <button type="button" class="path-step" data-go="resources">
+            <span class="path-num">2</span>
+            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg></span>
+            <b>Watch the videos</b><span>Hand-picked courses in Sources, sorted by topic, with your watch time.</span>
+          </button>
+          <button type="button" class="path-step" data-go="resources">
+            <span class="path-num">3</span>
+            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <b>Take a test</b><span>Five questions from that exact video. Miss one and jump straight to the moment it was explained.</span>
+          </button>
+          <button type="button" class="path-step" data-go="exam">
+            <span class="path-num">4</span>
+            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></span>
+            <b>Pass the exam</b><span>30 fresh questions across every topic. Earn XP and watch your level climb.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-block">
+        <div class="section-head">
+          <div>
+            <h2>Jump back in</h2>
+            <p>Picked from where you left off.</p>
+          </div>
+        </div>
+        <div class="continue-grid" id="homeContinue"></div>
+      </div>
+    </section>

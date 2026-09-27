@@ -1,0 +1,1264 @@
+[
+ {
+  "id": "7aRjGIhwyQM-01",
+  "v": "7aRjGIhwyQM",
+  "t": 330,
+  "ch": "Generating SSH keys",
+  "cat": "Linux",
+  "q": "Which command generates a new SSH key pair?",
+  "a": "ssh-keygen",
+  "type": "text",
+  "answerGroups": [
+   [
+    "ssh-keygen"
+   ]
+  ],
+  "why": "ssh-keygen creates a private key and a matching public key (.pub), e.g. ssh-keygen -t ed25519."
+ },
+ {
+  "id": "7aRjGIhwyQM-02",
+  "v": "7aRjGIhwyQM",
+  "t": 330,
+  "ch": "Generating SSH keys",
+  "cat": "Linux",
+  "q": "Which part of an SSH key pair do you put on the server?",
+  "a": "The public key (the .pub file)",
+  "opts": [
+   "The private key",
+   "Both keys",
+   "A copy of the passphrase"
+  ],
+  "why": "The public key goes on the server; the private key never leaves your machine and proves your identity."
+ },
+ {
+  "id": "7aRjGIhwyQM-03",
+  "v": "7aRjGIhwyQM",
+  "t": 556,
+  "ch": "Connecting to the server",
+  "cat": "Linux",
+  "q": "Which port does SSH listen on by default?",
+  "a": "22",
+  "type": "text",
+  "answerGroups": [
+   [
+    "22"
+   ]
+  ],
+  "why": "SSH uses TCP port 22 by default (HTTP is 80, HTTPS is 443)."
+ },
+ {
+  "id": "7aRjGIhwyQM-04",
+  "v": "7aRjGIhwyQM",
+  "t": 618,
+  "ch": "Upgrade packages",
+  "cat": "Linux",
+  "q": "On Ubuntu, what does sudo apt update do?",
+  "a": "Refreshes the list of available package versions",
+  "opts": [
+   "Installs all available package upgrades",
+   "Upgrades Ubuntu to the next release",
+   "Removes unused packages"
+  ],
+  "why": "apt update only refreshes the package index; apt upgrade is what actually installs the newer versions."
+ },
+ {
+  "id": "7aRjGIhwyQM-05",
+  "v": "7aRjGIhwyQM",
+  "t": 681,
+  "ch": "Create a new user",
+  "cat": "Linux",
+  "q": "Which command gives an existing user sudo rights on Ubuntu?",
+  "a": "sudo usermod -aG sudo username",
+  "opts": [
+   "sudo useradd -s sudo username",
+   "sudo chmod sudo username",
+   "sudo passwd -sudo username"
+  ],
+  "why": "usermod -aG appends the user to the sudo group; without -a the user would be removed from their other groups."
+ },
+ {
+  "id": "7aRjGIhwyQM-06",
+  "v": "7aRjGIhwyQM",
+  "t": 752,
+  "ch": "Add public key for new user",
+  "cat": "Linux",
+  "q": "In which file must a user's allowed public keys be listed?",
+  "a": "~/.ssh/authorized_keys",
+  "opts": [
+   "~/.ssh/known_hosts",
+   "~/.ssh/id_rsa",
+   "/etc/ssh/ssh_config"
+  ],
+  "why": "sshd checks ~/.ssh/authorized_keys of the target user; known_hosts stores fingerprints of servers you've connected to."
+ },
+ {
+  "id": "7aRjGIhwyQM-07",
+  "v": "7aRjGIhwyQM",
+  "t": 882,
+  "ch": "Disable password login",
+  "cat": "Linux",
+  "q": "Which line in /etc/ssh/sshd_config disables SSH password logins?",
+  "a": "PasswordAuthentication no",
+  "opts": [
+   "PermitRootLogin no",
+   "PermitEmptyPasswords no",
+   "PubkeyAuthentication no"
+  ],
+  "why": "PasswordAuthentication no forces key-based login; PermitRootLogin only affects root and PermitEmptyPasswords only blocks empty passwords."
+ },
+ {
+  "id": "7aRjGIhwyQM-08",
+  "v": "7aRjGIhwyQM",
+  "t": 1187,
+  "ch": "Clone app on to the server",
+  "cat": "Linux",
+  "q": "Which command downloads a copy of a remote Git repository onto the server?",
+  "a": "git clone",
+  "type": "text",
+  "answerGroups": [
+   [
+    "git clone"
+   ]
+  ],
+  "why": "git clone <url> copies the whole repository, including its history, into a new folder."
+ },
+ {
+  "id": "7aRjGIhwyQM-09",
+  "v": "7aRjGIhwyQM",
+  "t": 1491,
+  "ch": "env setup",
+  "cat": "Linux",
+  "q": "Why should a .env file with secrets be listed in .gitignore?",
+  "a": "So the secrets never get committed to the repo",
+  "opts": [
+   "So Node.js loads it faster",
+   "So Git compresses it better",
+   "So the file becomes read-only"
+  ],
+  "why": ".gitignore keeps the file out of Git, so API keys and database passwords don't end up in the repository history."
+ },
+ {
+  "id": "7aRjGIhwyQM-10",
+  "v": "7aRjGIhwyQM",
+  "t": 1573,
+  "ch": "Install dependencies",
+  "cat": "Linux",
+  "q": "Which file does npm install read to know what to install?",
+  "a": "package.json",
+  "opts": [
+   "node_modules",
+   "index.js",
+   ".env"
+  ],
+  "why": "npm install installs the dependencies listed in package.json (pinned by package-lock.json) into node_modules."
+ },
+ {
+  "id": "7aRjGIhwyQM-11",
+  "v": "7aRjGIhwyQM",
+  "t": 1760,
+  "ch": "PM2 process manager",
+  "cat": "Linux",
+  "q": "What is PM2 used for?",
+  "a": "Keeping Node.js apps running and restarting them on crash",
+  "opts": [
+   "Managing MongoDB user accounts",
+   "Issuing SSL certificates",
+   "Opening ports in the firewall"
+  ],
+  "why": "PM2 runs Node apps in the background, restarts them if they crash and can start them again on boot."
+ },
+ {
+  "id": "7aRjGIhwyQM-12",
+  "v": "7aRjGIhwyQM",
+  "t": 1830,
+  "ch": "Firewall setup",
+  "cat": "Linux",
+  "q": "Before running ufw enable on a remote server, what must you allow?",
+  "a": "SSH (OpenSSH / port 22)",
+  "opts": [
+   "Port 3306 for MySQL",
+   "All outgoing ICMP traffic",
+   "Port 21 for FTP"
+  ],
+  "why": "Once ufw is enabled it blocks incoming traffic that isn't allowed, so forgetting SSH locks you out of your own server."
+ },
+ {
+  "id": "7aRjGIhwyQM-13",
+  "v": "7aRjGIhwyQM",
+  "t": 1906,
+  "ch": "Nginx install & configure",
+  "cat": "Linux",
+  "q": "What does Nginx do as a reverse proxy in front of a Node app?",
+  "a": "Forwards incoming web requests to the app's local port",
+  "opts": [
+   "Compiles the Node app into a binary",
+   "Stores the app's database records",
+   "Replaces the need for Node.js"
+  ],
+  "why": "Nginx accepts traffic on ports 80/443 and passes it to the app running on e.g. localhost:5000."
+ },
+ {
+  "id": "7aRjGIhwyQM-14",
+  "v": "7aRjGIhwyQM",
+  "t": 2136,
+  "ch": "Domain Name & SSL",
+  "cat": "Linux",
+  "q": "Which tool is commonly used to get free Let's Encrypt SSL certificates?",
+  "a": "Certbot",
+  "opts": [
+   "OpenVPN",
+   "PM2",
+   "Fail2ban"
+  ],
+  "why": "Certbot requests Let's Encrypt certificates and can configure Nginx for HTTPS automatically."
+ },
+ {
+  "id": "CLh2ACdXNbc-01",
+  "v": "CLh2ACdXNbc",
+  "t": 144,
+  "ch": "Command 1: uname",
+  "cat": "Linux",
+  "q": "What does uname -r print?",
+  "a": "The kernel release version",
+  "opts": [
+   "The current user's name",
+   "The system's IP address",
+   "The list of running processes"
+  ],
+  "why": "uname shows system info; -r prints the kernel release (e.g. 6.8.0-45-generic)."
+ },
+ {
+  "id": "CLh2ACdXNbc-02",
+  "v": "CLh2ACdXNbc",
+  "t": 233,
+  "ch": "Command 2: pwd",
+  "cat": "Linux",
+  "q": "What does the pwd command print?",
+  "a": "The full path of the current directory",
+  "opts": [
+   "The current user's password",
+   "The files in the current directory",
+   "The previous directory you were in"
+  ],
+  "why": "pwd = print working directory, e.g. /home/ubuntu/projects."
+ },
+ {
+  "id": "CLh2ACdXNbc-03",
+  "v": "CLh2ACdXNbc",
+  "t": 253,
+  "ch": "Command 3: cd",
+  "cat": "Linux",
+  "q": "What happens when you run cd with no arguments?",
+  "a": "You go to your home directory",
+  "opts": [
+   "You go to the root directory /",
+   "You go up one directory",
+   "Nothing, it prints an error"
+  ],
+  "why": "cd alone (like cd ~) takes you home; cd .. goes up one level and cd / goes to the root."
+ },
+ {
+  "id": "CLh2ACdXNbc-04",
+  "v": "CLh2ACdXNbc",
+  "t": 289,
+  "ch": "Command 4: ls",
+  "cat": "Linux",
+  "q": "Which ls option also shows hidden files (names starting with a dot)?",
+  "a": "-a",
+  "opts": [
+   "-h",
+   "-r",
+   "-t"
+  ],
+  "why": "ls -a lists all entries including dotfiles like .bashrc; -h is human-readable sizes, -r reverses, -t sorts by time."
+ },
+ {
+  "id": "CLh2ACdXNbc-05",
+  "v": "CLh2ACdXNbc",
+  "t": 348,
+  "ch": "Command 5: cat",
+  "cat": "Linux",
+  "q": "Which command prints the whole contents of a file to the terminal?",
+  "a": "cat",
+  "type": "text",
+  "answerGroups": [
+   [
+    "cat"
+   ]
+  ],
+  "why": "cat file.txt outputs the file's contents; it can also concatenate several files."
+ },
+ {
+  "id": "CLh2ACdXNbc-06",
+  "v": "CLh2ACdXNbc",
+  "t": 381,
+  "ch": "Command 6: grep",
+  "cat": "Linux",
+  "q": "Which grep option makes the search case-insensitive?",
+  "a": "-i",
+  "opts": [
+   "-v",
+   "-c",
+   "-n"
+  ],
+  "why": "grep -i matches regardless of case; -v inverts the match, -c counts matching lines, -n shows line numbers."
+ },
+ {
+  "id": "CLh2ACdXNbc-07",
+  "v": "CLh2ACdXNbc",
+  "t": 505,
+  "ch": "Command 7: cp",
+  "cat": "Linux",
+  "q": "Which option does cp need to copy a directory and everything inside it?",
+  "a": "-r",
+  "opts": [
+   "-f",
+   "-v",
+   "-i"
+  ],
+  "why": "cp -r (recursive) copies directories with their contents; without it cp skips directories."
+ },
+ {
+  "id": "CLh2ACdXNbc-08",
+  "v": "CLh2ACdXNbc",
+  "t": 611,
+  "ch": "Command 8: wc",
+  "cat": "Linux",
+  "q": "What does wc -l file.txt count?",
+  "a": "The number of lines",
+  "opts": [
+   "The number of words",
+   "The number of characters",
+   "The number of files"
+  ],
+  "why": "wc -l counts lines; -w counts words and -c counts bytes."
+ },
+ {
+  "id": "CLh2ACdXNbc-09",
+  "v": "CLh2ACdXNbc",
+  "t": 710,
+  "ch": "Command 9: find",
+  "cat": "Linux",
+  "q": "What does find /var/log -name \"*.log\" do?",
+  "a": "Searches /var/log and subfolders for names ending in .log",
+  "opts": [
+   "Searches only the top level of /var/log",
+   "Searches inside file contents for .log",
+   "Deletes all .log files in /var/log"
+  ],
+  "why": "find walks the directory tree recursively and -name matches file names; searching file contents is grep's job."
+ },
+ {
+  "id": "CLh2ACdXNbc-10",
+  "v": "CLh2ACdXNbc",
+  "t": 929,
+  "ch": "Command 10: diff",
+  "cat": "Linux",
+  "q": "What does diff file1 file2 show?",
+  "a": "The lines that differ between the two files",
+  "opts": [
+   "The size difference in bytes",
+   "Which file was modified most recently",
+   "The permissions of both files"
+  ],
+  "why": "diff compares files line by line and prints what would need to change to make them match."
+ },
+ {
+  "id": "CLh2ACdXNbc-11",
+  "v": "CLh2ACdXNbc",
+  "t": 1004,
+  "ch": "Command 11: curl",
+  "cat": "Linux",
+  "q": "By default, where does curl https://example.com send the response body?",
+  "a": "To the terminal (standard output)",
+  "opts": [
+   "To a file named index.html",
+   "To the clipboard",
+   "To the browser"
+  ],
+  "why": "curl prints to stdout unless you save it with -o filename or -O."
+ },
+ {
+  "id": "CLh2ACdXNbc-12",
+  "v": "CLh2ACdXNbc",
+  "t": 1093,
+  "ch": "Command 12: vim",
+  "cat": "Linux",
+  "q": "In vim, which command saves the file and quits?",
+  "a": ":wq",
+  "type": "text",
+  "answerGroups": [
+   [
+    ":wq",
+    ":wq!",
+    ":x",
+    "ZZ"
+   ]
+  ],
+  "why": ":wq writes and quits (:x and ZZ also work); :q! quits without saving."
+ },
+ {
+  "id": "CLh2ACdXNbc-13",
+  "v": "CLh2ACdXNbc",
+  "t": 1260,
+  "ch": "Command 13: chmod",
+  "cat": "Linux",
+  "q": "What permissions does chmod 644 give a file?",
+  "a": "Owner read+write; group and others read only",
+  "opts": [
+   "Everyone read+write",
+   "Owner read+write+execute; others none",
+   "Owner read only; others read+write"
+  ],
+  "why": "6 = 4 (read) + 2 (write) for the owner, and 4 = read only for group and others."
+ },
+ {
+  "id": "GzIFoJBVwh8-01",
+  "v": "GzIFoJBVwh8",
+  "t": 29,
+  "ch": "What is Linux?",
+  "cat": "Linux",
+  "q": "Who created the Linux kernel in 1991?",
+  "a": "Linus Torvalds",
+  "opts": [
+   "Richard Stallman",
+   "Dennis Ritchie",
+   "Bill Gates"
+  ],
+  "why": "Linus Torvalds released the first Linux kernel in 1991; Stallman started the GNU project and Ritchie co-created Unix and C."
+ },
+ {
+  "id": "GzIFoJBVwh8-02",
+  "v": "GzIFoJBVwh8",
+  "t": 98,
+  "ch": "Why is Linux preferred?",
+  "cat": "Linux",
+  "q": "Which is a main reason Linux is preferred for servers?",
+  "a": "It's open source, free and very stable",
+  "opts": [
+   "It needs a paid license per server",
+   "It only runs with a graphical desktop",
+   "It can't be controlled remotely"
+  ],
+  "why": "Linux is free, open source, stable and easy to automate/manage remotely, which is why most servers run it."
+ },
+ {
+  "id": "GzIFoJBVwh8-03",
+  "v": "GzIFoJBVwh8",
+  "t": 183,
+  "ch": "Linux Commands",
+  "cat": "Linux",
+  "q": "Which command creates the nested folders a/b/c in one go?",
+  "a": "mkdir -p a/b/c",
+  "opts": [
+   "mkdir -r a/b/c",
+   "touch -p a/b/c",
+   "mkdir a b c"
+  ],
+  "why": "-p creates any missing parent directories; mkdir a b c would create three separate folders side by side."
+ },
+ {
+  "id": "GzIFoJBVwh8-04",
+  "v": "GzIFoJBVwh8",
+  "t": 183,
+  "ch": "Linux Commands",
+  "cat": "Linux",
+  "q": "Which command follows a log file live as new lines are added?",
+  "a": "tail -f app.log",
+  "opts": [
+   "head -f app.log",
+   "cat -f app.log",
+   "less -n app.log"
+  ],
+  "why": "tail -f keeps the file open and prints new lines as they are written - handy for watching logs."
+ },
+ {
+  "id": "GzIFoJBVwh8-05",
+  "v": "GzIFoJBVwh8",
+  "t": 183,
+  "ch": "Linux Commands",
+  "cat": "Linux",
+  "q": "Which command changes the owner of a file?",
+  "a": "chown",
+  "type": "text",
+  "answerGroups": [
+   [
+    "chown"
+   ]
+  ],
+  "why": "chown user:group file changes ownership; chmod changes permissions."
+ },
+ {
+  "id": "GzIFoJBVwh8-06",
+  "v": "GzIFoJBVwh8",
+  "t": 183,
+  "ch": "Linux Commands",
+  "cat": "Linux",
+  "q": "What does ps aux show?",
+  "a": "All running processes on the system",
+  "opts": [
+   "All files owned by the current user",
+   "Disk usage of every mounted drive",
+   "All installed packages"
+  ],
+  "why": "ps lists processes; aux shows every user's processes with details like PID, CPU and memory."
+ },
+ {
+  "id": "GzIFoJBVwh8-07",
+  "v": "GzIFoJBVwh8",
+  "t": 183,
+  "ch": "Linux Commands",
+  "cat": "Linux",
+  "q": "What does kill 1234 do by default?",
+  "a": "Asks process 1234 to terminate (SIGTERM)",
+  "opts": [
+   "Deletes the file with inode 1234",
+   "Force-kills every process of the user",
+   "Pauses process 1234 until resumed"
+  ],
+  "why": "kill sends SIGTERM (15) by default, a polite stop request; kill -9 sends SIGKILL to force it."
+ },
+ {
+  "id": "GzIFoJBVwh8-08",
+  "v": "GzIFoJBVwh8",
+  "t": 183,
+  "ch": "Linux Commands",
+  "cat": "Linux",
+  "q": "Which command shows the first 10 lines of a file by default?",
+  "a": "head",
+  "opts": [
+   "tail",
+   "less",
+   "more"
+  ],
+  "why": "head prints the first 10 lines by default (change with -n); tail prints the last 10."
+ },
+ {
+  "id": "GzIFoJBVwh8-09",
+  "v": "GzIFoJBVwh8",
+  "t": 3772,
+  "ch": "Shell Scripting basics",
+  "cat": "Linux",
+  "q": "What is the purpose of the first line #!/bin/bash in a script?",
+  "a": "It tells the system which interpreter runs the script",
+  "opts": [
+   "It prints the path to bash when run",
+   "It imports the bash standard library",
+   "It makes the script executable"
+  ],
+  "why": "The shebang picks the interpreter; the file still needs execute permission (chmod +x) to run as ./script.sh."
+ },
+ {
+  "id": "GzIFoJBVwh8-10",
+  "v": "GzIFoJBVwh8",
+  "t": 3772,
+  "ch": "Shell Scripting basics",
+  "cat": "Linux",
+  "q": "Inside a bash script, what does $1 hold?",
+  "a": "The first argument passed to the script",
+  "opts": [
+   "The script's own file name",
+   "The number of arguments",
+   "The exit code of the last command"
+  ],
+  "why": "$1 is the first argument; $0 is the script name, $# the argument count and $? the last exit code."
+ },
+ {
+  "id": "GzIFoJBVwh8-11",
+  "v": "GzIFoJBVwh8",
+  "t": 3772,
+  "ch": "Shell Scripting basics",
+  "cat": "Linux",
+  "q": "Which line correctly sets a variable in bash?",
+  "a": "name=\"devops\"",
+  "opts": [
+   "name = \"devops\"",
+   "$name=\"devops\"",
+   "set name == \"devops\""
+  ],
+  "why": "Bash assignments need no spaces around =; with spaces bash tries to run a command called name."
+ },
+ {
+  "id": "GzIFoJBVwh8-12",
+  "v": "GzIFoJBVwh8",
+  "t": 4024,
+  "ch": "Git commands",
+  "cat": "Linux",
+  "q": "What does git add file.txt do?",
+  "a": "Stages the file's changes for the next commit",
+  "opts": [
+   "Commits the file to the repository",
+   "Pushes the file to GitHub",
+   "Creates a new branch called file.txt"
+  ],
+  "why": "git add moves changes to the staging area; git commit then records them and git push uploads them."
+ },
+ {
+  "id": "GzIFoJBVwh8-13",
+  "v": "GzIFoJBVwh8",
+  "t": 4024,
+  "ch": "Git commands",
+  "cat": "Linux",
+  "q": "Which command shows which files are modified, staged or untracked?",
+  "a": "git status",
+  "type": "text",
+  "answerGroups": [
+   [
+    "git status"
+   ]
+  ],
+  "why": "git status summarises the working tree and staging area."
+ },
+ {
+  "id": "GzIFoJBVwh8-14",
+  "v": "GzIFoJBVwh8",
+  "t": 4024,
+  "ch": "Git commands",
+  "cat": "Linux",
+  "q": "What does git pull do?",
+  "a": "Fetches remote changes and merges them into your branch",
+  "opts": [
+   "Uploads your local commits to the remote",
+   "Only downloads changes without merging",
+   "Deletes your local uncommitted changes"
+  ],
+  "why": "git pull = git fetch + git merge; git push uploads commits and git fetch alone doesn't touch your branch."
+ },
+ {
+  "id": "cBokz0LTizk-01",
+  "v": "cBokz0LTizk",
+  "t": 165,
+  "ch": "Terminal",
+  "cat": "Linux",
+  "q": "In the terminal, what does the ~ symbol stand for?",
+  "a": "Your home directory",
+  "opts": [
+   "The root directory /",
+   "The previous directory",
+   "The current directory"
+  ],
+  "why": "~ expands to your home folder, e.g. /home/username; / is the root and . is the current directory."
+ },
+ {
+  "id": "cBokz0LTizk-02",
+  "v": "cBokz0LTizk",
+  "t": 207,
+  "ch": "File Manager",
+  "cat": "Linux",
+  "q": "Which command creates a new empty file?",
+  "a": "touch",
+  "type": "text",
+  "answerGroups": [
+   [
+    "touch"
+   ]
+  ],
+  "why": "touch file.txt creates an empty file (or updates the timestamp of an existing one); mkdir creates folders."
+ },
+ {
+  "id": "cBokz0LTizk-03",
+  "v": "cBokz0LTizk",
+  "t": 207,
+  "ch": "File Manager",
+  "cat": "Linux",
+  "q": "Which command deletes a folder and everything in it?",
+  "a": "rm -r foldername",
+  "opts": [
+   "rmdir foldername",
+   "rm foldername",
+   "del foldername"
+  ],
+  "why": "rm -r removes recursively; rmdir only works on empty folders and plain rm refuses directories."
+ },
+ {
+  "id": "cBokz0LTizk-04",
+  "v": "cBokz0LTizk",
+  "t": 508,
+  "ch": "Text Editor",
+  "cat": "Linux",
+  "q": "Which of these is a text editor that runs inside the terminal?",
+  "a": "nano",
+  "opts": [
+   "grep",
+   "top",
+   "sudo"
+  ],
+  "why": "nano (like vim) edits files right in the terminal; grep searches text, top shows processes and sudo runs as root."
+ },
+ {
+  "id": "cBokz0LTizk-05",
+  "v": "cBokz0LTizk",
+  "t": 880,
+  "ch": "sudo",
+  "cat": "Linux",
+  "q": "What does putting sudo in front of a command do?",
+  "a": "Runs it with superuser (root) privileges",
+  "opts": [
+   "Runs it in the background",
+   "Runs it slower but safer",
+   "Runs it as a different shell"
+  ],
+  "why": "sudo = 'superuser do': it runs the command as root after checking you're allowed to."
+ },
+ {
+  "id": "cBokz0LTizk-06",
+  "v": "cBokz0LTizk",
+  "t": 917,
+  "ch": "ipconfig",
+  "cat": "Linux",
+  "q": "ipconfig is a Windows command. Which Linux command shows your IP addresses?",
+  "a": "ip addr",
+  "opts": [
+   "ls -ip",
+   "netip show",
+   "iptables -a"
+  ],
+  "why": "ip addr (or the older ifconfig) lists network interfaces and their IP addresses on Linux."
+ },
+ {
+  "id": "cBokz0LTizk-07",
+  "v": "cBokz0LTizk",
+  "t": 1027,
+  "ch": "Top",
+  "cat": "Linux",
+  "q": "What does the top command show?",
+  "a": "Live list of processes with CPU and memory usage",
+  "opts": [
+   "The largest files on the disk",
+   "The top-level folders of the system",
+   "The most used terminal commands"
+  ],
+  "why": "top is a real-time process monitor; press q to quit."
+ },
+ {
+  "id": "cBokz0LTizk-08",
+  "v": "cBokz0LTizk",
+  "t": 1060,
+  "ch": "Disk Space",
+  "cat": "Linux",
+  "q": "Which command shows free and used space on each filesystem in readable units?",
+  "a": "df -h",
+  "opts": [
+   "du -a",
+   "ls -h",
+   "free -h"
+  ],
+  "why": "df -h reports disk space per filesystem in K/M/G; du shows space used by files/folders and free shows RAM."
+ },
+ {
+  "id": "cBokz0LTizk-09",
+  "v": "cBokz0LTizk",
+  "t": 1090,
+  "ch": "Package Managers",
+  "cat": "Linux",
+  "q": "Which package manager is used on Debian and Ubuntu?",
+  "a": "apt",
+  "opts": [
+   "dnf",
+   "pacman",
+   "brew"
+  ],
+  "why": "Debian/Ubuntu use apt; Fedora/RHEL use dnf (or yum) and Arch uses pacman."
+ },
+ {
+  "id": "cBokz0LTizk-10",
+  "v": "cBokz0LTizk",
+  "t": 1115,
+  "ch": "FileZilla",
+  "cat": "Linux",
+  "q": "What is FileZilla used for?",
+  "a": "Transferring files to and from a server (FTP/SFTP)",
+  "opts": [
+   "Editing code with syntax highlighting",
+   "Monitoring server CPU usage",
+   "Managing firewall rules"
+  ],
+  "why": "FileZilla is a graphical FTP/SFTP client for uploading and downloading files."
+ },
+ {
+  "id": "aIH72Jag4Vc-01",
+  "v": "aIH72Jag4Vc",
+  "t": 40,
+  "ch": "Why is Linux so Popular",
+  "cat": "Linux",
+  "q": "Which operating system runs the majority of web servers and cloud VMs?",
+  "a": "Linux",
+  "opts": [
+   "Windows",
+   "macOS",
+   "ChromeOS"
+  ],
+  "why": "Most web servers and cloud instances run Linux because it's free, stable and easy to automate."
+ },
+ {
+  "id": "aIH72Jag4Vc-02",
+  "v": "aIH72Jag4Vc",
+  "t": 40,
+  "ch": "Why is Linux so Popular",
+  "cat": "Linux",
+  "q": "Why can companies run Linux on thousands of servers without license fees?",
+  "a": "It's open source and free to use",
+  "opts": [
+   "It's sold as a one-time license",
+   "Cloud providers pay for it",
+   "It only runs for a trial period"
+  ],
+  "why": "Linux is open source (GPL), so anyone can use, modify and run it without paying per-server license fees."
+ },
+ {
+  "id": "aIH72Jag4Vc-03",
+  "v": "aIH72Jag4Vc",
+  "t": 150,
+  "ch": "Linux use cases in Devops",
+  "cat": "Linux",
+  "q": "Docker containers rely on which Linux kernel features for isolation?",
+  "a": "Namespaces and cgroups",
+  "opts": [
+   "Registry keys and services",
+   "Drivers and firmware",
+   "Symlinks and hard links"
+  ],
+  "why": "Namespaces isolate what a container sees (processes, network, files) and cgroups limit its CPU and memory."
+ },
+ {
+  "id": "aIH72Jag4Vc-04",
+  "v": "aIH72Jag4Vc",
+  "t": 150,
+  "ch": "Linux use cases in Devops",
+  "cat": "Linux",
+  "q": "How do DevOps engineers usually manage remote Linux servers?",
+  "a": "Over SSH from a terminal",
+  "opts": [
+   "By plugging a monitor into each one",
+   "Through Remote Desktop only",
+   "By emailing commands to the server"
+  ],
+  "why": "SSH gives an encrypted shell on the remote machine; it's also how tools like Ansible connect."
+ },
+ {
+  "id": "aIH72Jag4Vc-05",
+  "v": "aIH72Jag4Vc",
+  "t": 150,
+  "ch": "Linux use cases in Devops",
+  "cat": "Linux",
+  "q": "Which Linux tool runs scripts automatically on a schedule?",
+  "a": "cron",
+  "type": "text",
+  "answerGroups": [
+   [
+    "cron",
+    "crontab",
+    "cron jobs"
+   ]
+  ],
+  "why": "cron runs jobs on a schedule defined in a crontab, e.g. nightly backups or cleanup scripts."
+ },
+ {
+  "id": "aIH72Jag4Vc-06",
+  "v": "aIH72Jag4Vc",
+  "t": 150,
+  "ch": "Linux use cases in Devops",
+  "cat": "Linux",
+  "q": "Where do most Linux system and service logs live?",
+  "a": "/var/log",
+  "opts": [
+   "/etc/log",
+   "/usr/bin",
+   "/home/logs"
+  ],
+  "why": "/var/log holds logs such as syslog and nginx logs; /etc holds config and /usr/bin holds programs."
+ },
+ {
+  "id": "lCq4mYQL0WY-01",
+  "v": "lCq4mYQL0WY",
+  "t": 56,
+  "ch": "List command (ls)",
+  "cat": "Linux",
+  "q": "Which command lists files with permissions, owner, size and date?",
+  "a": "ls -l",
+  "opts": [
+   "ls -1",
+   "ls -s",
+   "ls -d"
+  ],
+  "why": "ls -l gives the long listing format; -1 prints one name per line and -d lists the directory itself."
+ },
+ {
+  "id": "lCq4mYQL0WY-02",
+  "v": "lCq4mYQL0WY",
+  "t": 71,
+  "ch": "File creation and deletion commands",
+  "cat": "Linux",
+  "q": "Why does rmdir myfolder fail when the folder has files in it?",
+  "a": "rmdir only removes empty folders",
+  "opts": [
+   "rmdir only works for the root user",
+   "rmdir only removes files, not folders",
+   "The folder must be renamed first"
+  ],
+  "why": "rmdir refuses non-empty directories as a safety measure; use rm -r to delete a folder with its contents."
+ },
+ {
+  "id": "lCq4mYQL0WY-03",
+  "v": "lCq4mYQL0WY",
+  "t": 900,
+  "ch": "File copy, move and rename",
+  "cat": "Linux",
+  "q": "How do you rename old.txt to new.txt in Linux?",
+  "a": "mv old.txt new.txt",
+  "opts": [
+   "cp -n old.txt new.txt",
+   "rename -f new.txt",
+   "rn old.txt new.txt"
+  ],
+  "why": "mv moves a file to a new name in the same folder, which renames it; cp would leave the old file in place."
+ },
+ {
+  "id": "lCq4mYQL0WY-04",
+  "v": "lCq4mYQL0WY",
+  "t": 1380,
+  "ch": "Installing packages",
+  "cat": "Linux",
+  "q": "Which command installs the tree package on Ubuntu?",
+  "a": "sudo apt install tree",
+  "opts": [
+   "sudo apt get tree",
+   "sudo install tree",
+   "sudo apt add tree"
+  ],
+  "why": "apt install <package> installs it; sudo is needed because it changes system files."
+ },
+ {
+  "id": "lCq4mYQL0WY-05",
+  "v": "lCq4mYQL0WY",
+  "t": 2010,
+  "ch": "SSH / remote login",
+  "cat": "Linux",
+  "q": "In ssh -i mykey.pem ubuntu@1.2.3.4, what does -i specify?",
+  "a": "The private key file to authenticate with",
+  "opts": [
+   "The server's IP address",
+   "The interactive shell to use",
+   "The port to connect to"
+  ],
+  "why": "-i sets the identity (private key) file; the port is set with -p and the host comes after user@."
+ },
+ {
+  "id": "lCq4mYQL0WY-06",
+  "v": "lCq4mYQL0WY",
+  "t": 2010,
+  "ch": "SSH / remote login",
+  "cat": "Linux",
+  "q": "Why do you run chmod 400 on a .pem key before using it with ssh?",
+  "a": "ssh refuses private keys others can read",
+  "opts": [
+   "It encrypts the key file",
+   "It converts the key to .pub format",
+   "It uploads the key to the server"
+  ],
+  "why": "ssh rejects keys with open permissions ('UNPROTECTED PRIVATE KEY FILE'); 400 makes it readable only by you."
+ },
+ {
+  "id": "lCq4mYQL0WY-07",
+  "v": "lCq4mYQL0WY",
+  "t": 2520,
+  "ch": "history command",
+  "cat": "Linux",
+  "q": "What does the history command show?",
+  "a": "The commands you previously ran in the shell",
+  "opts": [
+   "The system's boot log",
+   "Recently modified files",
+   "Recently installed packages"
+  ],
+  "why": "history lists your earlier shell commands with numbers; !n re-runs command number n."
+ },
+ {
+  "id": "lCq4mYQL0WY-08",
+  "v": "lCq4mYQL0WY",
+  "t": 2580,
+  "ch": "Get the path (pwd)",
+  "cat": "Linux",
+  "q": "You are in /home/ubuntu/app and run pwd. What is printed?",
+  "a": "/home/ubuntu/app",
+  "opts": [
+   "app",
+   "~/",
+   "/home/ubuntu"
+  ],
+  "why": "pwd prints the full absolute path of the current directory, not just its name."
+ },
+ {
+  "id": "lCq4mYQL0WY-09",
+  "v": "lCq4mYQL0WY",
+  "t": 2710,
+  "ch": "Get the username",
+  "cat": "Linux",
+  "q": "Which command prints the name of the current user?",
+  "a": "whoami",
+  "type": "text",
+  "answerGroups": [
+   [
+    "whoami"
+   ]
+  ],
+  "why": "whoami prints the effective username; inside sudo it prints root."
+ },
+ {
+  "id": "lCq4mYQL0WY-10",
+  "v": "lCq4mYQL0WY",
+  "t": 2730,
+  "ch": "sudo / root user",
+  "cat": "Linux",
+  "q": "What is the user ID (UID) of the root user?",
+  "a": "0",
+  "type": "text",
+  "answerGroups": [
+   [
+    "0"
+   ]
+  ],
+  "why": "root always has UID 0, which is what gives it unrestricted privileges."
+ },
+ {
+  "id": "lCq4mYQL0WY-11",
+  "v": "lCq4mYQL0WY",
+  "t": 2770,
+  "ch": "Check the location of a file/package",
+  "cat": "Linux",
+  "q": "Which command shows the full path of the program run when you type python3?",
+  "a": "which python3",
+  "opts": [
+   "pwd python3",
+   "find python3",
+   "ls python3"
+  ],
+  "why": "which searches your PATH and prints where the executable is, e.g. /usr/bin/python3."
+ },
+ {
+  "id": "lCq4mYQL0WY-12",
+  "v": "lCq4mYQL0WY",
+  "t": 2850,
+  "ch": "date command",
+  "cat": "Linux",
+  "q": "What does date +%Y print?",
+  "a": "The current year, e.g. 2026",
+  "opts": [
+   "The current month",
+   "The day of the year",
+   "The year the system was installed"
+  ],
+  "why": "date formats its output with + specifiers; %Y is the four-digit year (%m is month, %j day of year)."
+ },
+ {
+  "id": "lCq4mYQL0WY-13",
+  "v": "lCq4mYQL0WY",
+  "t": 2880,
+  "ch": "Vim editor",
+  "cat": "Linux",
+  "q": "In vim, which key switches from normal mode to insert mode?",
+  "a": "i",
+  "opts": [
+   "x",
+   "v",
+   ":"
+  ],
+  "why": "i starts inserting text at the cursor; Esc returns to normal mode. v is visual mode and : opens the command line."
+ },
+ {
+  "id": "lCq4mYQL0WY-14",
+  "v": "lCq4mYQL0WY",
+  "t": 3060,
+  "ch": "Networking commands",
+  "cat": "Linux",
+  "q": "What does ping google.com check?",
+  "a": "Whether the host is reachable and the round-trip time",
+  "opts": [
+   "Which ports are open on the host",
+   "The host's SSL certificate",
+   "How fast your disk is"
+  ],
+  "why": "ping sends ICMP echo requests and reports replies and latency; it doesn't scan ports."
+ },
+ {
+  "id": "UB1O30fR-EE-01",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which heading element is the largest and most important by default?",
+  "a": "h1",
+  "opts": [
+   "h6",
+   "head",
+   "header"
+  ],
+  "why": "Headings go from h1 (most important) down to h6; head holds page metadata and header is a semantic section."
+ },
+ {
+  "id": "UB1O30fR-EE-02",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which attribute sets the destination URL of a link (the a element)?",
+  "a": "href",
+  "type": "text",
+  "answerGroups": [
+   [
+    "href"
+   ]
+  ],
+  "why": "href holds the link target, e.g. href=\"https://example.com\"."
+ },
+ {
+  "id": "UB1O30fR-EE-03",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which img attribute gives alternative text for screen readers?",
+  "a": "alt",
+  "opts": [
+   "title",
+   "src",
+   "name"
+  ],
+  "why": "alt describes the image for screen readers and shows if the image fails to load; src is the image path."
+ },
+ {
+  "id": "UB1O30fR-EE-04",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "What does the ul element create?",
+  "a": "A bulleted (unordered) list",
+  "opts": [
+   "A numbered list",
+   "An underlined paragraph",
+   "A table row"
+  ],
+  "why": "ul is an unordered (bulleted) list, ol is an ordered (numbered) list; both contain li items."
+ },
+ {
+  "id": "UB1O30fR-EE-05",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which element is used for each item inside a ul or ol list?",
+  "a": "li",
+  "opts": [
+   "it",
+   "item",
+   "dl"
+  ],
+  "why": "li = list item; dl is a description list."
+ },
+ {
+  "id": "UB1O30fR-EE-06",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which semantic element should wrap the main navigation links?",
+  "a": "nav",
+  "opts": [
+   "menu-bar",
+   "section",
+   "aside"
+  ],
+  "why": "nav marks a block of navigation links; aside is for side content and section is a generic thematic section."
+ },
+ {
+  "id": "UB1O30fR-EE-07",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Where does the title element's text appear?",
+  "a": "In the browser tab (and bookmarks)",
+  "opts": [
+   "As a big heading on the page",
+   "In the page footer",
+   "As a tooltip on every link"
+  ],
+  "why": "The title element lives in the head and sets the tab/bookmark text; visible headings use h1-h6."
+ },
+ {
+  "id": "UB1O30fR-EE-08",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which link attribute and value opens the link in a new tab?",
+  "a": "target=\"_blank\"",
+  "opts": [
+   "rel=\"new\"",
+   "href=\"_blank\"",
+   "open=\"tab\""
+  ],
+  "why": "target=\"_blank\" opens a new browsing context (tab); the href still holds the URL."
+ },
+ {
+  "id": "UB1O30fR-EE-09",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "Which element is a generic inline container with no meaning?",
+  "a": "span",
+  "opts": [
+   "div",
+   "section",
+   "article"
+  ],
+  "why": "span is inline and meaningless on its own; div is its block-level counterpart."
+ },
+ {
+  "id": "UB1O30fR-EE-10",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "What does strong mean compared to b?",
+  "a": "strong marks text as important; b is only visual bold",
+  "opts": [
+   "b marks text as important; strong is only bold",
+   "They are identical in every way",
+   "strong is deprecated in HTML5"
+  ],
+  "why": "Both display bold by default, but strong carries semantic importance (e.g. for screen readers) while b is purely stylistic."
+ },
+ {
+  "id": "UB1O30fR-EE-11",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "In a form, which input attribute names the value when the form is submitted?",
+  "a": "name",
+  "opts": [
+   "id",
+   "label",
+   "placeholder"
+  ],
+  "why": "Form data is sent as name=value pairs; placeholder is only hint text and id is used for CSS/labels."
+ },
+ {
+  "id": "UB1O30fR-EE-12",
+  "v": "UB1O30fR-EE",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "HTML",
+  "q": "What is the purpose of the DOCTYPE html line at the top of a page?",
+  "a": "Tells the browser to render in standard HTML5 mode",
+  "opts": [
+   "Links the page's CSS file",
+   "Declares the page's language",
+   "Loads the page's JavaScript"
+  ],
+  "why": "The HTML5 doctype stops the browser from using quirks mode; the language is set with the lang attribute."
+ }
+]

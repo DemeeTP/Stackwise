@@ -1,0 +1,52 @@
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <button type="button" class="brand" data-go="home" id="footerBrand"></button>
+        <p>Docs, videos, tests and an exam for Linux, Python, Networking, Git, Docker, Kubernetes and DevOps. Built to be studied a little every day.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <button type="button" data-go="learn">Docs</button>
+        <button type="button" data-go="cheatsheets">Cheat sheets</button>
+        <button type="button" data-go="resources">Sources</button>
+      </div>
+      <div class="footer-col">
+        <h4>Practice</h4>
+        <button type="button" data-go="exam">Exam</button>
+        <button type="button" data-go="essay">Essay</button>
+        <button type="button" data-go="tools">Command drills</button>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <button type="button" data-docs-topic="Linux">Linux</button>
+        <button type="button" data-docs-topic="Python">Python</button>
+        <button type="button" data-docs-topic="Networking">Networking</button>
+        <button type="button" data-docs-topic="Git">Git</button>
+        <button type="button" data-docs-topic="Docker">Docker</button>
+        <button type="button" data-docs-topic="Kubernetes">Kubernetes</button>
+        <button type="button" data-docs-topic="DevOps">DevOps</button>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <button type="button" data-go="profile">Profile</button>
+        <button type="button" data-go="settings">Settings</button>
+        <button type="button" data-action="logout">Log out</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <button type="button" data-go="privacy">Privacy Policy</button><span>|</span>
+        <button type="button" data-go="cookies">Cookie Policy</button><span>|</span>
+        <button type="button" data-go="terms">Terms of Use</button>
+      </div>
+      <div>© 2026 DevOps practice · study.demee.cc</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="appModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <button type="button" class="icon-btn modal-close" id="appModalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <div id="appModalBody"></div>
+    </div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>

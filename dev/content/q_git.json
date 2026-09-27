@@ -1,0 +1,1061 @@
+[
+ {
+  "id": "vA5TTz6BXhY-01",
+  "v": "vA5TTz6BXhY",
+  "t": 68,
+  "ch": "What Is Git? (Slides)",
+  "cat": "Git",
+  "q": "What kind of tool is Git?",
+  "a": "A distributed version control system",
+  "opts": [
+   "A cloud hosting service for code",
+   "A programming language for scripts",
+   "A centralized file backup server"
+  ],
+  "why": "Git tracks the history of your files, and every clone holds the full history, which makes it distributed. Hosting repos online is GitHub's job."
+ },
+ {
+  "id": "vA5TTz6BXhY-02",
+  "v": "vA5TTz6BXhY",
+  "t": 275,
+  "ch": "What Is GitHub?",
+  "cat": "Git",
+  "q": "What is GitHub?",
+  "a": "A website that hosts Git repositories online",
+  "opts": [
+   "The command-line tool that runs Git",
+   "A newer version of Git itself",
+   "A text editor built for Git"
+  ],
+  "why": "GitHub is a hosting and collaboration platform for Git repos. Git is the tool on your machine; GitHub is one place to store and share repos."
+ },
+ {
+  "id": "vA5TTz6BXhY-03",
+  "v": "vA5TTz6BXhY",
+  "t": 685,
+  "ch": "Installation & Config",
+  "cat": "Git",
+  "q": "Which command sets your commit author name for every repo on your machine?",
+  "a": "git config --global user.name \"Your Name\"",
+  "opts": [
+   "git config --local user.name \"Your Name\"",
+   "git init --name \"Your Name\"",
+   "git commit --author-name \"Your Name\""
+  ],
+  "why": "--global writes the setting to your user-level config, so it applies to all repos. --local would only set it for the current repo."
+ },
+ {
+  "id": "vA5TTz6BXhY-04",
+  "v": "vA5TTz6BXhY",
+  "t": 889,
+  "ch": "git init",
+  "cat": "Git",
+  "q": "What does git init create in the current folder?",
+  "a": "A hidden .git directory holding the repo data",
+  "opts": [
+   "A new repository on GitHub",
+   "A README.md and .gitignore file",
+   "A first commit with all files"
+  ],
+  "why": "git init only creates the .git directory where Git stores history and config. It makes no commit and doesn't touch GitHub."
+ },
+ {
+  "id": "vA5TTz6BXhY-05",
+  "v": "vA5TTz6BXhY",
+  "t": 990,
+  "ch": "git add",
+  "cat": "Git",
+  "q": "What does git add file.txt do?",
+  "a": "Stages file.txt's changes for the next commit",
+  "opts": [
+   "Commits file.txt to the local history",
+   "Uploads file.txt to GitHub",
+   "Creates a new empty file.txt"
+  ],
+  "why": "git add moves changes into the staging area (index). Nothing is saved to history until you run git commit."
+ },
+ {
+  "id": "vA5TTz6BXhY-06",
+  "v": "vA5TTz6BXhY",
+  "t": 1150,
+  "ch": "git log",
+  "cat": "Git",
+  "q": "Which git log option shows each commit on a single line?",
+  "a": "--oneline",
+  "type": "text",
+  "answerGroups": [
+   [
+    "--oneline",
+    "git log --oneline"
+   ]
+  ],
+  "why": "git log --oneline prints each commit as its short hash plus the commit message, one per line."
+ },
+ {
+  "id": "vA5TTz6BXhY-07",
+  "v": "vA5TTz6BXhY",
+  "t": 1310,
+  "ch": "git remote",
+  "cat": "Git",
+  "q": "What does git remote add origin URL do?",
+  "a": "Links the local repo to a remote named origin",
+  "opts": [
+   "Clones the repo at URL into a new folder",
+   "Pushes all commits to the URL",
+   "Creates a new branch named origin"
+  ],
+  "why": "It just saves the URL under the name origin so later push/pull commands know where to go. No data is transferred."
+ },
+ {
+  "id": "vA5TTz6BXhY-08",
+  "v": "vA5TTz6BXhY",
+  "t": 1368,
+  "ch": "git push",
+  "cat": "Git",
+  "q": "What does the -u flag in git push -u origin main do?",
+  "a": "Sets origin/main as the branch's upstream",
+  "opts": [
+   "Forces the push to overwrite the remote",
+   "Pushes only uncommitted changes",
+   "Updates Git to the latest version"
+  ],
+  "why": "-u (--set-upstream) remembers the tracking branch, so afterwards a plain git push or git pull knows to use origin/main."
+ },
+ {
+  "id": "vA5TTz6BXhY-09",
+  "v": "vA5TTz6BXhY",
+  "t": 1545,
+  "ch": "gitignore File",
+  "cat": "Git",
+  "q": "What is the purpose of a .gitignore file?",
+  "a": "Lists files and folders Git should not track",
+  "opts": [
+   "Lists files Git should delete on commit",
+   "Stores the repo's commit history",
+   "Hides the repo from other GitHub users"
+  ],
+  "why": "Patterns in .gitignore (e.g. node_modules/ or .env) keep those untracked files out of git status and git add."
+ },
+ {
+  "id": "vA5TTz6BXhY-10",
+  "v": "vA5TTz6BXhY",
+  "t": 1651,
+  "ch": "Commit Shortcuts",
+  "cat": "Git",
+  "q": "You run git commit -am \"msg\" with one modified tracked file and one new untracked file. What gets committed?",
+  "a": "Only the modified tracked file",
+  "opts": [
+   "Both files",
+   "Only the new untracked file",
+   "Nothing, -a and -m can't be combined"
+  ],
+  "why": "-a stages changes to files Git already tracks, then commits. New untracked files still need an explicit git add first."
+ },
+ {
+  "id": "vA5TTz6BXhY-11",
+  "v": "vA5TTz6BXhY",
+  "t": 2040,
+  "ch": "SSH Keys",
+  "cat": "Git",
+  "q": "When setting up SSH authentication with GitHub, which key do you paste into your GitHub account?",
+  "a": "The public key (the .pub file)",
+  "opts": [
+   "The private key",
+   "Both keys joined together",
+   "Your GitHub password hash"
+  ],
+  "why": "The public key is safe to share and goes on GitHub. The private key never leaves your machine; it proves you own the matching public key."
+ },
+ {
+  "id": "vA5TTz6BXhY-12",
+  "v": "vA5TTz6BXhY",
+  "t": 2340,
+  "ch": "Branching",
+  "cat": "Git",
+  "q": "Which command lists your local branches and marks the current one?",
+  "a": "git branch",
+  "opts": [
+   "git status --all",
+   "git log --branches",
+   "git remote -v"
+  ],
+  "why": "git branch with no arguments lists local branches and puts an asterisk next to the one you're on."
+ },
+ {
+  "id": "vA5TTz6BXhY-13",
+  "v": "vA5TTz6BXhY",
+  "t": 2534,
+  "ch": "Pull Requests",
+  "cat": "Git",
+  "q": "What is a pull request on GitHub?",
+  "a": "A request to review and merge a branch's changes",
+  "opts": [
+   "A command that downloads remote changes",
+   "A request to get access to a private repo",
+   "An automatic backup of the main branch"
+  ],
+  "why": "A PR proposes merging one branch into another so teammates can review, discuss and approve the changes first. Don't confuse it with git pull."
+ },
+ {
+  "id": "vA5TTz6BXhY-14",
+  "v": "vA5TTz6BXhY",
+  "t": 2772,
+  "ch": "CI/CD Pipeline With Vercel",
+  "cat": "Git",
+  "q": "With a Git-connected deploy service like Vercel, what usually triggers a new deployment?",
+  "a": "Pushing commits to the connected repo branch",
+  "opts": [
+   "Running git init in the project",
+   "Opening the project in an editor",
+   "Editing the local .gitignore file"
+  ],
+  "why": "The service watches the GitHub repo, so every push (or merged PR) to the linked branch automatically builds and deploys the app."
+ },
+ {
+  "id": "SWYqp7iY_Tc-01",
+  "v": "SWYqp7iY_Tc",
+  "t": 25,
+  "ch": "Git concepts",
+  "cat": "Git",
+  "q": "After git add but before git commit, where do your changes live?",
+  "a": "In the staging area (index)",
+  "opts": [
+   "In the remote repository",
+   "Only in the working directory",
+   "In the stash"
+  ],
+  "why": "git add copies changes into the staging area; git commit then takes a snapshot of what's staged."
+ },
+ {
+  "id": "SWYqp7iY_Tc-02",
+  "v": "SWYqp7iY_Tc",
+  "t": 141,
+  "ch": "Essential git commands",
+  "cat": "Git",
+  "q": "Which command uploads your local commits to a remote repository?",
+  "a": "git push",
+  "opts": [
+   "git pull",
+   "git commit",
+   "git fetch"
+  ],
+  "why": "git push sends commits to the remote. git pull and git fetch go the other way, and git commit only saves locally."
+ },
+ {
+  "id": "SWYqp7iY_Tc-03",
+  "v": "SWYqp7iY_Tc",
+  "t": 575,
+  "ch": "Project initialization",
+  "cat": "Git",
+  "q": "You create a new file in a repo and haven't run git add yet. How does git status describe it?",
+  "a": "Untracked",
+  "opts": [
+   "Staged",
+   "Modified",
+   "Committed"
+  ],
+  "why": "Git doesn't know about a brand-new file until you add it, so it's listed under untracked files."
+ },
+ {
+  "id": "SWYqp7iY_Tc-04",
+  "v": "SWYqp7iY_Tc",
+  "t": 1090,
+  "ch": "Using .gitignore",
+  "cat": "Git",
+  "q": "What does the line *.log in a .gitignore file do?",
+  "a": "Ignores all files ending in .log",
+  "opts": [
+   "Ignores only a file literally named *.log",
+   "Deletes all .log files from the repo",
+   "Tracks only files ending in .log"
+  ],
+  "why": "* is a wildcard, so *.log matches every file with the .log extension, e.g. error.log or debug.log."
+ },
+ {
+  "id": "SWYqp7iY_Tc-05",
+  "v": "SWYqp7iY_Tc",
+  "t": 1090,
+  "ch": "Using .gitignore",
+  "cat": "Git",
+  "q": "In .gitignore, what does a line starting with ! mean?",
+  "a": "It un-ignores files matching that pattern",
+  "opts": [
+   "It marks the line as a comment",
+   "It forces Git to delete those files",
+   "It ignores the pattern only on main"
+  ],
+  "why": "! negates a pattern, re-including files an earlier rule ignored (e.g. *.log then !keep.log). Comments start with #."
+ },
+ {
+  "id": "SWYqp7iY_Tc-06",
+  "v": "SWYqp7iY_Tc",
+  "t": 1307,
+  "ch": "Branching and merging",
+  "cat": "Git",
+  "q": "When does git merge do a fast-forward instead of creating a merge commit?",
+  "a": "When your branch has no new commits since they split",
+  "opts": [
+   "When the two branches edited the same lines",
+   "When the merged branch has only one commit",
+   "When you merge into a remote branch"
+  ],
+  "why": "If main hasn't moved since the feature branch was created, Git just moves the main pointer forward to the feature's latest commit."
+ },
+ {
+  "id": "SWYqp7iY_Tc-07",
+  "v": "SWYqp7iY_Tc",
+  "t": 1548,
+  "ch": "Remote repositories",
+  "cat": "Git",
+  "q": "What is \"origin\" in a Git repo?",
+  "a": "The default name for the main remote repository",
+  "opts": [
+   "The first commit in the repo",
+   "The default name of the main branch",
+   "A folder holding the original files"
+  ],
+  "why": "origin is just the conventional name for the remote (e.g. your GitHub repo). git clone sets it automatically; you can rename it."
+ },
+ {
+  "id": "SWYqp7iY_Tc-08",
+  "v": "SWYqp7iY_Tc",
+  "t": 1841,
+  "ch": "Cloning and pulling",
+  "cat": "Git",
+  "q": "What is the difference between git clone and git pull?",
+  "a": "clone copies a repo once; pull updates an existing one",
+  "opts": [
+   "clone updates a repo; pull copies it once",
+   "clone uploads changes; pull downloads them",
+   "They are two names for the same command"
+  ],
+  "why": "You clone to get a new local copy of a remote repo, then use pull inside that copy to fetch and merge new commits."
+ },
+ {
+  "id": "mAFoROnOfHs-01",
+  "v": "mAFoROnOfHs",
+  "t": 1420,
+  "ch": "git add Variations (., -A, specific files)",
+  "cat": "Git",
+  "q": "You're in a subfolder of a repo. Which command stages all changes in the entire repository?",
+  "a": "git add -A",
+  "opts": [
+   "git add .",
+   "git add *.txt",
+   "git add --dry-run"
+  ],
+  "why": "git add -A stages every change in the whole working tree. git add . only covers the current folder and below."
+ },
+ {
+  "id": "mAFoROnOfHs-02",
+  "v": "mAFoROnOfHs",
+  "t": 1470,
+  "ch": "git reset: Unstaging Files",
+  "cat": "Git",
+  "q": "Which command unstages file.txt but keeps your edits in the file?",
+  "a": "git reset file.txt",
+  "opts": [
+   "git rm file.txt",
+   "git checkout file.txt",
+   "git commit file.txt"
+  ],
+  "why": "git reset file.txt removes it from the staging area only (git restore --staged does the same). git checkout file.txt would throw your edits away."
+ },
+ {
+  "id": "mAFoROnOfHs-03",
+  "v": "mAFoROnOfHs",
+  "t": 2053,
+  "ch": "git reset HEAD: Undoing Last Commit",
+  "cat": "Git",
+  "q": "What does git reset HEAD~1 (default mixed mode) do?",
+  "a": "Removes the last commit, keeps changes unstaged",
+  "opts": [
+   "Removes the last commit, keeps changes staged",
+   "Removes the last commit and deletes its changes",
+   "Adds a new commit that undoes the last one"
+  ],
+  "why": "Mixed reset moves the branch back one commit and clears the index, so the changes stay in your files as unstaged. --soft keeps them staged, --hard deletes them."
+ },
+ {
+  "id": "mAFoROnOfHs-04",
+  "v": "mAFoROnOfHs",
+  "t": 2132,
+  "ch": "git rm: Deleting Files",
+  "cat": "Git",
+  "q": "What does git rm notes.txt do?",
+  "a": "Deletes the file and stages the deletion",
+  "opts": [
+   "Stops tracking it but keeps it on disk",
+   "Deletes it from GitHub only",
+   "Removes it from the last commit"
+  ],
+  "why": "git rm removes the file from your working directory and stages the removal, ready for the next commit."
+ },
+ {
+  "id": "mAFoROnOfHs-05",
+  "v": "mAFoROnOfHs",
+  "t": 2220,
+  "ch": "git rm --cached: Stop Tracking Files",
+  "cat": "Git",
+  "q": "You committed .env by mistake. Which command stops tracking it but keeps the file on your disk?",
+  "a": "git rm --cached .env",
+  "opts": [
+   "git rm .env",
+   "git reset --hard .env",
+   "git restore .env"
+  ],
+  "why": "--cached removes the file from the index only. Commit that, and add .env to .gitignore so it isn't added again. Plain git rm would delete the file too."
+ },
+ {
+  "id": "mAFoROnOfHs-06",
+  "v": "mAFoROnOfHs",
+  "t": 2633,
+  "ch": "git checkout: Switching Branches",
+  "cat": "Git",
+  "q": "What does git checkout -b feature do?",
+  "a": "Creates a branch named feature and switches to it",
+  "opts": [
+   "Deletes the branch named feature",
+   "Switches to feature only if it exists",
+   "Merges feature into the current branch"
+  ],
+  "why": "-b creates the branch and checks it out in one step. The newer equivalent is git switch -c feature."
+ },
+ {
+  "id": "mAFoROnOfHs-07",
+  "v": "mAFoROnOfHs",
+  "t": 2863,
+  "ch": "Resolving Merge Conflicts",
+  "cat": "Git",
+  "q": "You fixed the conflict markers in a file during a merge. What do you do next?",
+  "a": "git add the file, then git commit",
+  "opts": [
+   "Run git merge again",
+   "Run git push to finish the merge",
+   "Run git reset to apply the fix"
+  ],
+  "why": "Staging the file tells Git the conflict is resolved; committing then completes the merge."
+ },
+ {
+  "id": "mAFoROnOfHs-08",
+  "v": "mAFoROnOfHs",
+  "t": 3133,
+  "ch": "Checking Out Previous Commits (Time Travel)",
+  "cat": "Git",
+  "q": "What state are you in after running git checkout on an old commit hash?",
+  "a": "Detached HEAD",
+  "opts": [
+   "Merge conflict",
+   "Rebase in progress",
+   "Staged changes"
+  ],
+  "why": "HEAD points directly at a commit instead of a branch. You can look around, but new commits won't belong to any branch unless you create one."
+ },
+ {
+  "id": "mAFoROnOfHs-09",
+  "v": "mAFoROnOfHs",
+  "t": 3266,
+  "ch": "git diff: Comparing Commits",
+  "cat": "Git",
+  "q": "What does git diff show when run with no arguments?",
+  "a": "Unstaged changes compared to the staging area",
+  "opts": [
+   "Staged changes compared to the last commit",
+   "Differences between local and remote",
+   "Every change since the first commit"
+  ],
+  "why": "Plain git diff compares your working files with the index. Use git diff --staged to see what's already staged against the last commit."
+ },
+ {
+  "id": "mAFoROnOfHs-10",
+  "v": "mAFoROnOfHs",
+  "t": 3523,
+  "ch": "git fetch vs. git pull",
+  "cat": "Git",
+  "q": "What does git fetch do that git pull does not?",
+  "a": "Downloads remote changes without merging them",
+  "opts": [
+   "Uploads local commits to the remote",
+   "Merges remote changes into your branch",
+   "Deletes branches removed on the remote"
+  ],
+  "why": "git fetch only updates your remote-tracking branches (e.g. origin/main). git pull is fetch plus a merge (or rebase) into your current branch."
+ },
+ {
+  "id": "mAFoROnOfHs-11",
+  "v": "mAFoROnOfHs",
+  "t": 3624,
+  "ch": "git restore: Discarding Local Changes",
+  "cat": "Git",
+  "q": "What does git restore app.js do?",
+  "a": "Discards unstaged changes to app.js",
+  "opts": [
+   "Unstages app.js but keeps its changes",
+   "Brings back a deleted branch named app.js",
+   "Reverts the last commit that touched app.js"
+  ],
+  "why": "git restore app.js overwrites the file with the version in the staging area (normally the last commit), throwing away local edits. Use --staged to unstage instead."
+ },
+ {
+  "id": "mAFoROnOfHs-12",
+  "v": "mAFoROnOfHs",
+  "t": 3796,
+  "ch": "git stash: Saving Unfinished Work",
+  "cat": "Git",
+  "q": "Which command reapplies your latest stash AND removes it from the stash list?",
+  "a": "git stash pop",
+  "type": "text",
+  "answerGroups": [
+   [
+    "git stash pop",
+    "stash pop"
+   ]
+  ],
+  "why": "git stash pop applies the most recent stash and drops it. git stash apply applies it but keeps it in the list."
+ },
+ {
+  "id": "mAFoROnOfHs-13",
+  "v": "mAFoROnOfHs",
+  "t": 4187,
+  "ch": "git revert: Undoing Commits Safely",
+  "cat": "Git",
+  "q": "Why is git revert preferred over git reset for undoing a commit on a shared branch?",
+  "a": "It adds a new undo commit instead of rewriting history",
+  "opts": [
+   "It deletes the commit from the remote too",
+   "It works without needing a commit hash",
+   "It also removes the commit from teammates' clones"
+  ],
+  "why": "revert creates a new commit that reverses the changes, so history others already pulled stays intact. reset rewrites history and causes trouble after a push."
+ },
+ {
+  "id": "mAFoROnOfHs-14",
+  "v": "mAFoROnOfHs",
+  "t": 4338,
+  "ch": "git rebase: Cleaning Up History",
+  "cat": "Git",
+  "q": "On a feature branch, what does git rebase main do?",
+  "a": "Replays the feature commits on top of main",
+  "opts": [
+   "Merges feature into main with a merge commit",
+   "Deletes the feature branch after merging",
+   "Resets main to match the feature branch"
+  ],
+  "why": "Rebase moves your branch's commits so they start from main's latest commit, giving a linear history. Avoid rebasing commits others already use."
+ },
+ {
+  "id": "Ez8F0nW6S-w-01",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which command turns an existing folder into a new Git repository?",
+  "a": "git init",
+  "type": "text",
+  "answerGroups": [
+   [
+    "git init"
+   ]
+  ],
+  "why": "git init creates the hidden .git directory, making the folder a repository you can start committing in."
+ },
+ {
+  "id": "Ez8F0nW6S-w-02",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which command shows which files are modified, staged or untracked?",
+  "a": "git status",
+  "opts": [
+   "git log",
+   "git show",
+   "git config"
+  ],
+  "why": "git status summarizes the state of your working directory and staging area. git log shows commit history instead."
+ },
+ {
+  "id": "Ez8F0nW6S-w-03",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which sequence saves a change and sends it to GitHub?",
+  "a": "git add, then git commit, then git push",
+  "opts": [
+   "git commit, then git add, then git push",
+   "git push, then git add, then git commit",
+   "git add, then git push, then git commit"
+  ],
+  "why": "Stage with add, record the snapshot with commit, then upload the commit with push. You can't push what isn't committed."
+ },
+ {
+  "id": "Ez8F0nW6S-w-04",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which command downloads an existing GitHub repository to your computer for the first time?",
+  "a": "git clone",
+  "opts": [
+   "git pull",
+   "git fetch",
+   "git init"
+  ],
+  "why": "git clone creates a new local copy with full history and sets origin. pull and fetch only work in a repo you already have."
+ },
+ {
+  "id": "Ez8F0nW6S-w-05",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which command shows the commit history of the current branch?",
+  "a": "git log",
+  "opts": [
+   "git status",
+   "git history",
+   "git branch"
+  ],
+  "why": "git log lists past commits with their hash, author, date and message. There is no built-in git history command."
+ },
+ {
+  "id": "Ez8F0nW6S-w-06",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which command creates a branch named dev without switching to it?",
+  "a": "git branch dev",
+  "opts": [
+   "git checkout dev",
+   "git switch dev",
+   "git merge dev"
+  ],
+  "why": "git branch NAME only creates the branch; you stay where you are. checkout/switch move you to an existing branch."
+ },
+ {
+  "id": "Ez8F0nW6S-w-07",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "What does git branch -d dev do?",
+  "a": "Deletes the local branch dev if it's merged",
+  "opts": [
+   "Switches to the branch dev",
+   "Creates a branch dev from main",
+   "Shows the differences on dev"
+  ],
+  "why": "-d deletes a branch, but refuses if it has unmerged work. -D forces the delete."
+ },
+ {
+  "id": "Ez8F0nW6S-w-08",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "When does a merge conflict happen?",
+  "a": "Both branches changed the same lines differently",
+  "opts": [
+   "A branch has more than one commit",
+   "You merge a branch into itself",
+   "The remote repo is private"
+  ],
+  "why": "Git merges most changes automatically. It stops and asks you only when the same part of a file was changed in different ways on both sides."
+ },
+ {
+  "id": "Ez8F0nW6S-w-09",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Which command brings new commits from GitHub into your current local branch?",
+  "a": "git pull",
+  "opts": [
+   "git push",
+   "git commit",
+   "git clone"
+  ],
+  "why": "git pull fetches the remote branch's new commits and merges them into your current branch."
+ },
+ {
+  "id": "Ez8F0nW6S-w-10",
+  "v": "Ez8F0nW6S-w",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "Git",
+  "q": "Why open a pull request instead of pushing straight to main?",
+  "a": "So others can review changes before they're merged",
+  "opts": [
+   "Because git push can't target main",
+   "To make the repository private",
+   "To delete the feature branch automatically"
+  ],
+  "why": "A PR lets teammates review, comment and run checks on a branch before its changes land in main."
+ },
+ {
+  "id": "R8_veQiYBjI-01",
+  "v": "R8_veQiYBjI",
+  "t": 63,
+  "ch": "What is Github Actions?",
+  "cat": "Git",
+  "q": "What is GitHub Actions?",
+  "a": "GitHub's built-in automation and CI/CD platform",
+  "opts": [
+   "A GitHub feature for writing code reviews",
+   "A desktop app for pushing code",
+   "GitHub's container image registry"
+  ],
+  "why": "GitHub Actions runs automated workflows (build, test, deploy and more) right inside GitHub in response to repo events."
+ },
+ {
+  "id": "R8_veQiYBjI-02",
+  "v": "R8_veQiYBjI",
+  "t": 290,
+  "ch": "Basic Concepts: GitHub Events & Actions",
+  "cat": "Git",
+  "q": "What starts a GitHub Actions workflow?",
+  "a": "An event, such as a push or pull request",
+  "opts": [
+   "Only a manual click in the Actions tab",
+   "A cron job on your laptop",
+   "Merging the workflow file into Git"
+  ],
+  "why": "Workflows are event-driven: pushes, PRs, issues, schedules or manual dispatch can all trigger them, as defined in the workflow's on: section."
+ },
+ {
+  "id": "R8_veQiYBjI-03",
+  "v": "R8_veQiYBjI",
+  "t": 438,
+  "ch": "Why another CI/CD Tool - Benefits of Github Actions",
+  "cat": "Git",
+  "q": "Which is a main benefit of GitHub Actions over a separate CI server like Jenkins?",
+  "a": "No separate CI server to set up and maintain",
+  "opts": [
+   "It only supports one programming language",
+   "It runs builds on your own laptop",
+   "It removes the need for tests"
+  ],
+  "why": "Actions is integrated into GitHub and provides hosted runners, so you don't install, secure and maintain your own CI server."
+ },
+ {
+  "id": "R8_veQiYBjI-04",
+  "v": "R8_veQiYBjI",
+  "t": 590,
+  "ch": "DEMO - Create CI Workflow or Pipeline",
+  "cat": "Git",
+  "q": "In which folder must GitHub Actions workflow files be stored?",
+  "a": ".github/workflows/",
+  "opts": [
+   ".github/actions/",
+   "workflows/ in the repo root",
+   ".git/workflows/"
+  ],
+  "why": "GitHub only picks up YAML workflow files placed in .github/workflows at the root of the repository."
+ },
+ {
+  "id": "R8_veQiYBjI-05",
+  "v": "R8_veQiYBjI",
+  "t": 784,
+  "ch": "Syntax of Workflow File",
+  "cat": "Git",
+  "q": "In a workflow YAML file, which top-level key defines the events that trigger it?",
+  "a": "on",
+  "type": "text",
+  "answerGroups": [
+   [
+    "on",
+    "on:"
+   ]
+  ],
+  "why": "The on: key lists triggers, e.g. on: [push, pull_request]. jobs: then defines what runs."
+ },
+ {
+  "id": "R8_veQiYBjI-06",
+  "v": "R8_veQiYBjI",
+  "t": 784,
+  "ch": "Syntax of Workflow File",
+  "cat": "Git",
+  "q": "In a workflow step, what is the difference between uses and run?",
+  "a": "uses runs a prebuilt action; run runs shell commands",
+  "opts": [
+   "uses runs shell commands; run runs an action",
+   "uses sets env variables; run starts a job",
+   "They are interchangeable names"
+  ],
+  "why": "uses: pulls in a reusable action (e.g. actions/checkout@v4); run: executes commands in the runner's shell."
+ },
+ {
+  "id": "R8_veQiYBjI-07",
+  "v": "R8_veQiYBjI",
+  "t": 784,
+  "ch": "Syntax of Workflow File",
+  "cat": "Git",
+  "q": "Why do most jobs start with a step that uses actions/checkout?",
+  "a": "To copy the repo's code onto the runner",
+  "opts": [
+   "To lock the branch while the job runs",
+   "To check that the commit is signed",
+   "To log in to Docker Hub"
+  ],
+  "why": "A runner starts empty; actions/checkout clones your repository into it so later steps can build and test the code."
+ },
+ {
+  "id": "R8_veQiYBjI-08",
+  "v": "R8_veQiYBjI",
+  "t": 1240,
+  "ch": "Where does this Workflow Code run? GitHub Action Runner",
+  "cat": "Git",
+  "q": "What does runs-on: ubuntu-latest set for a job?",
+  "a": "The runner machine type the job executes on",
+  "opts": [
+   "The Docker base image for your app",
+   "The OS your app is deployed to",
+   "The version of the workflow syntax"
+  ],
+  "why": "runs-on picks the runner (here a GitHub-hosted Ubuntu VM) that executes the job's steps."
+ },
+ {
+  "id": "R8_veQiYBjI-09",
+  "v": "R8_veQiYBjI",
+  "t": 1240,
+  "ch": "Where does this Workflow Code run? GitHub Action Runner",
+  "cat": "Git",
+  "q": "By default, how do multiple jobs in one workflow run?",
+  "a": "In parallel, unless needs sets an order",
+  "opts": [
+   "One after another in file order",
+   "Only the first job runs",
+   "In random order, one at a time"
+  ],
+  "why": "Jobs run in parallel on separate runners by default. Add needs: to make a job wait for another one."
+ },
+ {
+  "id": "R8_veQiYBjI-10",
+  "v": "R8_veQiYBjI",
+  "t": 1475,
+  "ch": "Build Docker Image and push to private Docker Repo",
+  "cat": "Git",
+  "q": "How should a workflow get your Docker registry password?",
+  "a": "From an encrypted repository secret",
+  "opts": [
+   "Hard-coded in the workflow YAML",
+   "From a .env file committed to the repo",
+   "Typed in by hand during the run"
+  ],
+  "why": "Store credentials as GitHub secrets and reference them like ${{ secrets.DOCKER_PASSWORD }}; they're encrypted and masked in logs."
+ },
+ {
+  "id": "qP8kir2GUgo-01",
+  "v": "qP8kir2GUgo",
+  "t": 119,
+  "ch": "What is CI/CD in simple words",
+  "cat": "Git",
+  "q": "What does CI stand for in CI/CD?",
+  "a": "Continuous Integration",
+  "opts": [
+   "Code Inspection",
+   "Container Infrastructure",
+   "Continuous Installation"
+  ],
+  "why": "Continuous Integration means automatically building and testing every change merged into the shared codebase. CD is Continuous Delivery/Deployment."
+ },
+ {
+  "id": "qP8kir2GUgo-02",
+  "v": "qP8kir2GUgo",
+  "t": 268,
+  "ch": "GitLab Architecture - How GitLab works",
+  "cat": "Git",
+  "q": "In GitLab's architecture, what actually executes pipeline jobs?",
+  "a": "GitLab Runners",
+  "opts": [
+   "The GitLab web UI",
+   "The Git repository itself",
+   "The GitLab container registry"
+  ],
+  "why": "The GitLab server manages and schedules pipelines; runners (GitLab-managed or self-hosted) pick up the jobs and execute them."
+ },
+ {
+  "id": "qP8kir2GUgo-03",
+  "v": "qP8kir2GUgo",
+  "t": 268,
+  "ch": "GitLab Architecture - How GitLab works",
+  "cat": "Git",
+  "q": "Which GitLab Runner executor runs each job inside a fresh container?",
+  "a": "Docker executor",
+  "opts": [
+   "Shell executor",
+   "SSH executor",
+   "VirtualBox executor"
+  ],
+  "why": "The Docker executor starts a new container from the job's image for each job. The shell executor runs commands directly on the runner host."
+ },
+ {
+  "id": "qP8kir2GUgo-04",
+  "v": "qP8kir2GUgo",
+  "t": 767,
+  "ch": "Pipeline Configuration File (.gitlab-ci.yml)",
+  "cat": "Git",
+  "q": "What is the name of the file that defines a GitLab CI/CD pipeline?",
+  "a": ".gitlab-ci.yml",
+  "type": "text",
+  "answerGroups": [
+   [
+    ".gitlab-ci.yml",
+    ".gitlab-ci.yaml"
+   ]
+  ],
+  "why": "GitLab looks for .gitlab-ci.yml in the root of the repository and runs the pipeline it describes."
+ },
+ {
+  "id": "qP8kir2GUgo-05",
+  "v": "qP8kir2GUgo",
+  "t": 849,
+  "ch": "Run Tests",
+  "cat": "Git",
+  "q": "In .gitlab-ci.yml, which job keyword holds the shell commands the job runs?",
+  "a": "script",
+  "opts": [
+   "run",
+   "steps",
+   "commands"
+  ],
+  "why": "Every job needs a script: list of commands. (run: and steps: are GitHub Actions terms.)"
+ },
+ {
+  "id": "qP8kir2GUgo-06",
+  "v": "qP8kir2GUgo",
+  "t": 849,
+  "ch": "Run Tests",
+  "cat": "Git",
+  "q": "What does the image keyword in a GitLab job set?",
+  "a": "The Docker image the job runs inside",
+  "opts": [
+   "The image the job will build and push",
+   "The logo shown for the pipeline",
+   "The OS of the GitLab server"
+  ],
+  "why": "image: picks the container the job's script runs in (e.g. python:3.12), so the needed tools are available."
+ },
+ {
+  "id": "qP8kir2GUgo-07",
+  "v": "qP8kir2GUgo",
+  "t": 849,
+  "ch": "Run Tests",
+  "cat": "Git",
+  "q": "What happens if a test job's script exits with a non-zero code?",
+  "a": "The job fails and later stages don't run",
+  "opts": [
+   "GitLab ignores it and continues",
+   "The job is retried forever",
+   "Only a warning is printed in the log"
+  ],
+  "why": "A non-zero exit code marks the job failed, and by default the pipeline stops before later stages (unless allow_failure is set)."
+ },
+ {
+  "id": "qP8kir2GUgo-08",
+  "v": "qP8kir2GUgo",
+  "t": 1587,
+  "ch": "Build and Push Docker Image",
+  "cat": "Git",
+  "q": "Which command uploads a built image to a container registry?",
+  "a": "docker push",
+  "opts": [
+   "docker build",
+   "docker pull",
+   "docker commit"
+  ],
+  "why": "docker build creates the image locally; docker push sends it to the registry (after docker login)."
+ },
+ {
+  "id": "qP8kir2GUgo-09",
+  "v": "qP8kir2GUgo",
+  "t": 1663,
+  "ch": "Variables for Login Credentials",
+  "cat": "Git",
+  "q": "Where should registry login credentials for a GitLab pipeline be stored?",
+  "a": "As masked CI/CD variables in project settings",
+  "opts": [
+   "Hard-coded in .gitlab-ci.yml",
+   "In a committed credentials.txt file",
+   "In the project's README"
+  ],
+  "why": "CI/CD variables keep secrets out of the repo, are injected into jobs as environment variables and can be masked in job logs."
+ },
+ {
+  "id": "qP8kir2GUgo-10",
+  "v": "qP8kir2GUgo",
+  "t": 1663,
+  "ch": "Variables for Login Credentials",
+  "cat": "Git",
+  "q": "A CI/CD variable is named REGISTRY_PASS. How do you use it in a job's script?",
+  "a": "$REGISTRY_PASS",
+  "opts": [
+   "{{ REGISTRY_PASS }}",
+   "%REGISTRY_PASS%",
+   "@REGISTRY_PASS"
+  ],
+  "why": "GitLab exposes CI/CD variables as environment variables, so shell scripts read them like any env var: $REGISTRY_PASS."
+ },
+ {
+  "id": "qP8kir2GUgo-11",
+  "v": "qP8kir2GUgo",
+  "t": 2336,
+  "ch": "Docker in Docker",
+  "cat": "Git",
+  "q": "Why does a job that builds Docker images use the docker:dind service?",
+  "a": "It provides a Docker daemon inside the job",
+  "opts": [
+   "It makes the image smaller",
+   "It deploys the image to the server",
+   "It stores the registry password"
+  ],
+  "why": "The job container has the docker CLI but no daemon. Docker-in-Docker runs a daemon as a service so docker build and push work."
+ },
+ {
+  "id": "qP8kir2GUgo-12",
+  "v": "qP8kir2GUgo",
+  "t": 2660,
+  "ch": "Define Stages",
+  "cat": "Git",
+  "q": "How do jobs in the SAME stage run by default?",
+  "a": "In parallel",
+  "opts": [
+   "One after another in file order",
+   "Only the first job runs",
+   "In reverse alphabetical order"
+  ],
+  "why": "Jobs within a stage run in parallel (given free runners); the next stage starts only after all jobs in the current one succeed."
+ },
+ {
+  "id": "qP8kir2GUgo-13",
+  "v": "qP8kir2GUgo",
+  "t": 2660,
+  "ch": "Define Stages",
+  "cat": "Git",
+  "q": "If a job has no stage keyword, which stage does GitLab put it in?",
+  "a": "test",
+  "opts": [
+   "build",
+   "deploy",
+   "The last stage listed"
+  ],
+  "why": "When stage: is omitted the job defaults to the test stage."
+ },
+ {
+  "id": "qP8kir2GUgo-14",
+  "v": "qP8kir2GUgo",
+  "t": 3284,
+  "ch": "Deploy Application",
+  "cat": "Git",
+  "q": "A deploy job connects to a server over SSH. Where should the private key be kept?",
+  "a": "In a CI/CD variable (file type), not in the repo",
+  "opts": [
+   "Committed next to .gitlab-ci.yml",
+   "In the job's image tag",
+   "Pasted into the job script"
+  ],
+  "why": "Storing the key as a protected CI/CD variable keeps it out of Git history while letting the job use it to SSH into the server."
+ }
+]

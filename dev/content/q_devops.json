@@ -1,0 +1,1500 @@
+[
+ {
+  "id": "ZaA0kNm18pE-01",
+  "v": "ZaA0kNm18pE",
+  "t": 18,
+  "ch": "Scaling",
+  "cat": "DevOps",
+  "q": "Adding more servers to share the load (instead of upgrading one machine) is called what?",
+  "a": "Horizontal scaling (scaling out)",
+  "opts": [
+   "Vertical scaling (scaling up)",
+   "Diagonal scaling (scaling across)",
+   "Static provisioning (scaling fixed)"
+  ],
+  "why": "Horizontal scaling adds more machines; vertical scaling makes a single machine bigger (more CPU/RAM)."
+ },
+ {
+  "id": "ZaA0kNm18pE-02",
+  "v": "ZaA0kNm18pE",
+  "t": 18,
+  "ch": "Scaling",
+  "cat": "DevOps",
+  "q": "What is the main limitation of vertical scaling?",
+  "a": "One machine can only get so big (hardware ceiling)",
+  "opts": [
+   "It always requires a load balancer",
+   "It only works for stateless applications",
+   "It cannot add more memory to a server"
+  ],
+  "why": "Vertical scaling upgrades a single server, which hits a hard upper limit and remains a single point of failure."
+ },
+ {
+  "id": "ZaA0kNm18pE-03",
+  "v": "ZaA0kNm18pE",
+  "t": 325,
+  "ch": "Load Balancing",
+  "cat": "DevOps",
+  "q": "A server behind a load balancer starts failing its health checks. What does the load balancer typically do?",
+  "a": "Stops routing traffic to that server",
+  "opts": [
+   "Restarts the server's operating system",
+   "Sends it more traffic to test it",
+   "Shuts down every other server"
+  ],
+  "why": "Load balancers use health checks to route requests only to healthy targets, taking failing ones out of rotation."
+ },
+ {
+  "id": "ZaA0kNm18pE-04",
+  "v": "ZaA0kNm18pE",
+  "t": 505,
+  "ch": "Autoscaling",
+  "cat": "DevOps",
+  "q": "What usually triggers an autoscaling group to add or remove instances?",
+  "a": "Metrics like CPU usage crossing set thresholds",
+  "opts": [
+   "A developer manually editing the server count",
+   "The size of the application's source code",
+   "The number of commits pushed that day"
+  ],
+  "why": "Autoscaling policies watch metrics (CPU, request count, queue depth) and scale out or in when thresholds are crossed."
+ },
+ {
+  "id": "ZaA0kNm18pE-05",
+  "v": "ZaA0kNm18pE",
+  "t": 651,
+  "ch": "Serverless",
+  "cat": "DevOps",
+  "q": "Which statement about serverless functions (e.g. AWS Lambda) is true?",
+  "a": "You pay per execution and don't manage servers",
+  "opts": [
+   "You must patch the OS of the servers yourself",
+   "They run continuously and bill per month",
+   "They can only be written in Java"
+  ],
+  "why": "Serverless means the provider manages the servers; you are billed for invocations and execution time, not idle machines."
+ },
+ {
+  "id": "ZaA0kNm18pE-06",
+  "v": "ZaA0kNm18pE",
+  "t": 651,
+  "ch": "Serverless",
+  "cat": "DevOps",
+  "q": "What is a 'cold start' in serverless computing?",
+  "a": "Extra delay while a new function instance initializes",
+  "opts": [
+   "A function that runs on a schedule at night",
+   "Restarting a crashed database server",
+   "The first deploy of a new application"
+  ],
+  "why": "When no warm instance is available, the platform must spin up a new environment and load your code, adding latency to that request."
+ },
+ {
+  "id": "ZaA0kNm18pE-07",
+  "v": "ZaA0kNm18pE",
+  "t": 992,
+  "ch": "Event Driven Architecture",
+  "cat": "DevOps",
+  "q": "In an event-driven architecture, how do event producers relate to consumers?",
+  "a": "They're decoupled; producers don't know who consumes",
+  "opts": [
+   "Producers call each consumer directly and wait",
+   "Each producer can have only one consumer",
+   "Consumers must run on the same server as producers"
+  ],
+  "why": "Producers publish events to a broker/bus; any number of consumers can react independently, which decouples services."
+ },
+ {
+  "id": "ZaA0kNm18pE-08",
+  "v": "ZaA0kNm18pE",
+  "t": 1420,
+  "ch": "Container Orchestration",
+  "cat": "DevOps",
+  "q": "Which of these is a container orchestration platform?",
+  "a": "Kubernetes",
+  "opts": [
+   "Terraform",
+   "Jenkins",
+   "Prometheus"
+  ],
+  "why": "Kubernetes schedules, scales and heals containers across a cluster; Terraform is IaC, Jenkins is CI/CD and Prometheus is monitoring."
+ },
+ {
+  "id": "ZaA0kNm18pE-09",
+  "v": "ZaA0kNm18pE",
+  "t": 1631,
+  "ch": "Storage",
+  "cat": "DevOps",
+  "q": "Which type of cloud storage keeps files as objects in buckets, accessed over an HTTP API?",
+  "a": "Object storage (e.g. Amazon S3)",
+  "opts": [
+   "Block storage (e.g. Amazon EBS)",
+   "File storage (e.g. Amazon EFS)",
+   "In-memory cache (e.g. Redis)"
+  ],
+  "why": "Object storage stores whole objects with a key and metadata in buckets; block storage acts like a raw disk attached to one server."
+ },
+ {
+  "id": "ZaA0kNm18pE-10",
+  "v": "ZaA0kNm18pE",
+  "t": 1901,
+  "ch": "Availability",
+  "cat": "DevOps",
+  "q": "A service promises 99.99% availability. Roughly how much downtime per year does that allow?",
+  "a": "About 52 minutes",
+  "opts": [
+   "About 8.8 hours",
+   "About 5 minutes",
+   "About 3.6 days"
+  ],
+  "why": "0.01% of a year is about 52.6 minutes; 99.9% allows ~8.8 hours and 99.999% only ~5 minutes."
+ },
+ {
+  "id": "ZaA0kNm18pE-11",
+  "v": "ZaA0kNm18pE",
+  "t": 2080,
+  "ch": "Durability",
+  "cat": "DevOps",
+  "q": "What is the difference between durability and availability?",
+  "a": "Durability: data isn't lost. Availability: it's reachable",
+  "opts": [
+   "Durability: uptime. Availability: data isn't lost",
+   "They are two names for the same thing",
+   "Durability only applies to network traffic"
+  ],
+  "why": "Durability is about not losing stored data (e.g. S3's 11 nines); availability is about being able to access the system right now."
+ },
+ {
+  "id": "ZaA0kNm18pE-12",
+  "v": "ZaA0kNm18pE",
+  "t": 2167,
+  "ch": "Infrastructure as Code (IaC)",
+  "cat": "DevOps",
+  "q": "What is a key benefit of Infrastructure as Code?",
+  "a": "Infrastructure is versioned, reviewable and reproducible",
+  "opts": [
+   "Servers no longer need an operating system",
+   "It removes the need for any cloud provider",
+   "It makes applications run faster at runtime"
+  ],
+  "why": "Defining infrastructure in code files lets you keep it in Git, review changes and recreate identical environments on demand."
+ },
+ {
+  "id": "ZaA0kNm18pE-13",
+  "v": "ZaA0kNm18pE",
+  "t": 2167,
+  "ch": "Infrastructure as Code (IaC)",
+  "cat": "DevOps",
+  "q": "Which of these is an Infrastructure as Code tool?",
+  "a": "Terraform",
+  "opts": [
+   "Grafana",
+   "Nginx",
+   "Redis"
+  ],
+  "why": "Terraform provisions infrastructure from declarative config files; Grafana is dashboards, Nginx a web server and Redis a cache."
+ },
+ {
+  "id": "ZaA0kNm18pE-14",
+  "v": "ZaA0kNm18pE",
+  "t": 2480,
+  "ch": "Cloud Networks",
+  "cat": "DevOps",
+  "q": "What is a VPC (Virtual Private Cloud)?",
+  "a": "A logically isolated private network in the cloud",
+  "opts": [
+   "A physical server rented for your use only",
+   "A VPN app installed on your laptop",
+   "A backup copy of your cloud account"
+  ],
+  "why": "A VPC is your own isolated virtual network where you define IP ranges, subnets, route tables and gateways."
+ },
+ {
+  "id": "MIWH2CpVyXs-01",
+  "v": "MIWH2CpVyXs",
+  "t": 32,
+  "ch": "Why Tests are important and what are these tests",
+  "cat": "DevOps",
+  "q": "What is a unit test?",
+  "a": "A test of a single function or component in isolation",
+  "opts": [
+   "A test of the whole system through the UI",
+   "A load test with thousands of users",
+   "A manual check done by a QA team"
+  ],
+  "why": "Unit tests check small pieces of code on their own; integration and end-to-end tests cover how parts work together."
+ },
+ {
+  "id": "MIWH2CpVyXs-02",
+  "v": "MIWH2CpVyXs",
+  "t": 204,
+  "ch": "Run Tests on Merge Request - Gatekeeper",
+  "cat": "DevOps",
+  "q": "Why run automated tests on every merge (pull) request?",
+  "a": "To block broken changes from being merged into main",
+  "opts": [
+   "To automatically deploy every branch to production",
+   "To replace the need for code review",
+   "To speed up the git push command"
+  ],
+  "why": "Tests on merge requests act as a gatekeeper: if they fail, the change can't be merged, keeping the main branch healthy."
+ },
+ {
+  "id": "MIWH2CpVyXs-03",
+  "v": "MIWH2CpVyXs",
+  "t": 304,
+  "ch": "Why Run Tests in Feature Branches",
+  "cat": "DevOps",
+  "q": "What is the benefit of also running tests on feature branches?",
+  "a": "Developers get feedback early, before a merge request",
+  "opts": [
+   "It removes the need for tests on main",
+   "Feature branches then deploy themselves to prod",
+   "It lets tests be skipped on merge requests"
+  ],
+  "why": "Testing each push on a feature branch surfaces problems while the developer is still working on it, when they're cheapest to fix."
+ },
+ {
+  "id": "MIWH2CpVyXs-04",
+  "v": "MIWH2CpVyXs",
+  "t": 406,
+  "ch": "What is CI and CI Pipeline",
+  "cat": "DevOps",
+  "q": "What does Continuous Integration (CI) mean?",
+  "a": "Merging code often, with each change auto built and tested",
+  "opts": [
+   "Deploying to production once per quarter",
+   "Writing all tests after the release",
+   "Keeping each feature branch unmerged for months"
+  ],
+  "why": "CI means developers integrate small changes into a shared branch frequently, and a pipeline automatically builds and tests every change."
+ },
+ {
+  "id": "MIWH2CpVyXs-05",
+  "v": "MIWH2CpVyXs",
+  "t": 444,
+  "ch": "Shifting Testing Left",
+  "cat": "DevOps",
+  "q": "What does 'shifting testing left' mean?",
+  "a": "Testing earlier in the development lifecycle",
+  "opts": [
+   "Testing only after deploying to production",
+   "Moving tests to a separate team",
+   "Running tests less often to save time"
+  ],
+  "why": "'Left' is the start of the timeline: catching issues earlier (while coding or on branches) makes them cheaper and faster to fix."
+ },
+ {
+  "id": "MIWH2CpVyXs-06",
+  "v": "MIWH2CpVyXs",
+  "t": 586,
+  "ch": "What is Qodana and how it works",
+  "cat": "DevOps",
+  "q": "What kind of tool is JetBrains Qodana?",
+  "a": "A static code analysis (code quality) tool",
+  "opts": [
+   "A container orchestration platform",
+   "A cloud secrets manager",
+   "A load-testing tool"
+  ],
+  "why": "Qodana runs JetBrains inspections in CI to find bugs, code smells and quality issues without running the application."
+ },
+ {
+  "id": "MIWH2CpVyXs-07",
+  "v": "MIWH2CpVyXs",
+  "t": 586,
+  "ch": "What is Qodana and how it works",
+  "cat": "DevOps",
+  "q": "Static code analysis checks your code how?",
+  "a": "By inspecting the source without executing it",
+  "opts": [
+   "By running the app and clicking through the UI",
+   "By sending real traffic to production",
+   "By measuring server CPU usage over time"
+  ],
+  "why": "Static analysis reads the code itself to detect problems; dynamic testing requires actually running the program."
+ },
+ {
+  "id": "MIWH2CpVyXs-08",
+  "v": "MIWH2CpVyXs",
+  "t": 681,
+  "ch": "Demo Project: Build CI Pipeline with Code Quality Checks",
+  "cat": "DevOps",
+  "q": "Where must GitHub Actions workflow files be stored in a repository?",
+  "a": ".github/workflows/",
+  "opts": [
+   ".github/pipelines/",
+   "ci/workflows/",
+   ".git/hooks/"
+  ],
+  "why": "GitHub only picks up workflow YAML files placed in the .github/workflows directory of the repo."
+ },
+ {
+  "id": "MIWH2CpVyXs-09",
+  "v": "MIWH2CpVyXs",
+  "t": 681,
+  "ch": "Demo Project: Build CI Pipeline with Code Quality Checks",
+  "cat": "DevOps",
+  "q": "In a GitHub Actions workflow file, which top-level key defines the events that trigger it (e.g. push, pull_request)?",
+  "a": "on",
+  "type": "text",
+  "answerGroups": [
+   [
+    "on",
+    "on:"
+   ]
+  ],
+  "why": "The 'on' key lists triggering events, e.g. on: [push, pull_request]; 'jobs' defines what runs."
+ },
+ {
+  "id": "FhLu0ASUrzA-01",
+  "v": "FhLu0ASUrzA",
+  "t": 597,
+  "ch": "What is a CICD Pipeline?",
+  "cat": "DevOps",
+  "q": "What is the difference between continuous delivery and continuous deployment?",
+  "a": "Deployment auto-releases to prod; delivery needs an approval",
+  "opts": [
+   "Delivery auto-releases to prod; deployment needs approval",
+   "They mean exactly the same thing",
+   "Delivery skips testing; deployment runs tests"
+  ],
+  "why": "Both keep code always releasable; with continuous deployment every passing change goes to production automatically, while continuous delivery has a manual release step."
+ },
+ {
+  "id": "FhLu0ASUrzA-02",
+  "v": "FhLu0ASUrzA",
+  "t": 597,
+  "ch": "What is a CICD Pipeline?",
+  "cat": "DevOps",
+  "q": "What is the typical order of stages in a CI/CD pipeline?",
+  "a": "Source, build, test, deploy",
+  "opts": [
+   "Deploy, build, source, test",
+   "Test, source, deploy, build",
+   "Build, deploy, source, test"
+  ],
+  "why": "Code is pulled from source control, built, tested, and only then deployed."
+ },
+ {
+  "id": "FhLu0ASUrzA-03",
+  "v": "FhLu0ASUrzA",
+  "t": 667,
+  "ch": "AWS DevOps Components",
+  "cat": "DevOps",
+  "q": "Which AWS service is a managed Git repository hosting service?",
+  "a": "AWS CodeCommit",
+  "opts": [
+   "AWS CodeBuild",
+   "AWS CodeDeploy",
+   "Amazon CloudWatch"
+  ],
+  "why": "CodeCommit hosts private Git repos. (Note: AWS stopped offering it to new customers in 2024, but it's still part of this classic toolchain.)"
+ },
+ {
+  "id": "FhLu0ASUrzA-04",
+  "v": "FhLu0ASUrzA",
+  "t": 667,
+  "ch": "AWS DevOps Components",
+  "cat": "DevOps",
+  "q": "Which AWS service compiles source code, runs tests and produces build artifacts?",
+  "a": "AWS CodeBuild",
+  "opts": [
+   "AWS CodeCommit",
+   "AWS CodeDeploy",
+   "Amazon Route 53"
+  ],
+  "why": "CodeBuild is the managed build service; CodeCommit stores code and CodeDeploy deploys it."
+ },
+ {
+  "id": "FhLu0ASUrzA-05",
+  "v": "FhLu0ASUrzA",
+  "t": 667,
+  "ch": "AWS DevOps Components",
+  "cat": "DevOps",
+  "q": "What file does AWS CodeBuild read its build commands from by default?",
+  "a": "buildspec.yml",
+  "opts": [
+   "appspec.yml",
+   "Dockerfile",
+   "template.yaml"
+  ],
+  "why": "CodeBuild looks for buildspec.yml in the source root; appspec.yml is used by CodeDeploy."
+ },
+ {
+  "id": "FhLu0ASUrzA-06",
+  "v": "FhLu0ASUrzA",
+  "t": 667,
+  "ch": "AWS DevOps Components",
+  "cat": "DevOps",
+  "q": "Which AWS service automates deploying applications to EC2 instances, Lambda or on-premises servers?",
+  "a": "AWS CodeDeploy",
+  "opts": [
+   "AWS CodeBuild",
+   "AWS CodeCommit",
+   "Amazon S3"
+  ],
+  "why": "CodeDeploy handles rolling out new versions to compute targets, using an appspec file to define the deployment steps."
+ },
+ {
+  "id": "FhLu0ASUrzA-07",
+  "v": "FhLu0ASUrzA",
+  "t": 667,
+  "ch": "AWS DevOps Components",
+  "cat": "DevOps",
+  "q": "Which file tells AWS CodeDeploy what to install and which lifecycle hook scripts to run?",
+  "a": "appspec.yml",
+  "opts": [
+   "buildspec.yml",
+   "package.json",
+   "docker-compose.yml"
+  ],
+  "why": "CodeDeploy's appspec.yml maps files to destinations and defines hooks like BeforeInstall and AfterInstall."
+ },
+ {
+  "id": "FhLu0ASUrzA-08",
+  "v": "FhLu0ASUrzA",
+  "t": 1222,
+  "ch": "Building a CICD Pipeline on AWS",
+  "cat": "DevOps",
+  "q": "Which AWS service ties source, build and deploy stages together into an automated release workflow?",
+  "a": "AWS CodePipeline",
+  "opts": [
+   "AWS CodeCommit",
+   "Amazon EC2",
+   "AWS CloudTrail"
+  ],
+  "why": "CodePipeline orchestrates the pipeline and triggers CodeCommit/CodeBuild/CodeDeploy (or other tools) stage by stage."
+ },
+ {
+  "id": "OGYEXGy8ca4-01",
+  "v": "OGYEXGy8ca4",
+  "t": 33,
+  "ch": "DNS and web traffic",
+  "cat": "DevOps",
+  "q": "Which AWS service is the managed DNS service?",
+  "a": "Amazon Route 53",
+  "opts": [
+   "Amazon CloudFront",
+   "Amazon VPC",
+   "AWS Direct Connect"
+  ],
+  "why": "Route 53 is AWS's DNS service (named after DNS port 53); it resolves domain names and can route traffic."
+ },
+ {
+  "id": "OGYEXGy8ca4-02",
+  "v": "OGYEXGy8ca4",
+  "t": 223,
+  "ch": "Content delivery",
+  "cat": "DevOps",
+  "q": "What does Amazon CloudFront do?",
+  "a": "Caches content at edge locations close to users",
+  "opts": [
+   "Stores relational data in tables",
+   "Issues login tokens for users",
+   "Runs scheduled batch jobs"
+  ],
+  "why": "CloudFront is AWS's CDN: it serves cached copies from edge locations worldwide to cut latency."
+ },
+ {
+  "id": "OGYEXGy8ca4-03",
+  "v": "OGYEXGy8ca4",
+  "t": 410,
+  "ch": "API management",
+  "cat": "DevOps",
+  "q": "Which AWS service lets you create, publish and manage REST/HTTP APIs, often in front of Lambda functions?",
+  "a": "Amazon API Gateway",
+  "opts": [
+   "Amazon CloudFront",
+   "AWS Step Functions",
+   "Amazon SNS"
+  ],
+  "why": "API Gateway is the managed front door for APIs, handling routing, throttling and auth before invoking backends like Lambda."
+ },
+ {
+  "id": "OGYEXGy8ca4-04",
+  "v": "OGYEXGy8ca4",
+  "t": 957,
+  "ch": "Container services",
+  "cat": "DevOps",
+  "q": "What does AWS Fargate let you do?",
+  "a": "Run containers without managing the servers",
+  "opts": [
+   "Store container images privately",
+   "Write functions in any language",
+   "Cache database queries in memory"
+  ],
+  "why": "Fargate is serverless compute for ECS and EKS: AWS provisions the underlying capacity, so you don't manage EC2 instances."
+ },
+ {
+  "id": "OGYEXGy8ca4-05",
+  "v": "OGYEXGy8ca4",
+  "t": 1080,
+  "ch": "Serverless compute",
+  "cat": "DevOps",
+  "q": "What is the maximum run time of a single AWS Lambda invocation?",
+  "a": "15 minutes",
+  "opts": [
+   "5 minutes",
+   "1 hour",
+   "24 hours"
+  ],
+  "why": "Lambda functions can be configured with a timeout of up to 900 seconds (15 minutes); longer jobs need ECS/Fargate, Batch or Step Functions."
+ },
+ {
+  "id": "OGYEXGy8ca4-06",
+  "v": "OGYEXGy8ca4",
+  "t": 1223,
+  "ch": "Storage options",
+  "cat": "DevOps",
+  "q": "Which AWS storage service provides a shared file system that many EC2 instances can mount at once?",
+  "a": "Amazon EFS",
+  "opts": [
+   "Amazon EBS",
+   "Instance store",
+   "Amazon Glacier"
+  ],
+  "why": "EFS is a managed NFS file system shared across instances; EBS is a block volume normally attached to a single instance."
+ },
+ {
+  "id": "OGYEXGy8ca4-07",
+  "v": "OGYEXGy8ca4",
+  "t": 1303,
+  "ch": "Configuration and secrets",
+  "cat": "DevOps",
+  "q": "Which AWS service is designed for storing secrets such as DB passwords, with built-in automatic rotation?",
+  "a": "AWS Secrets Manager",
+  "opts": [
+   "SSM Parameter Store",
+   "Amazon S3",
+   "AWS CloudTrail"
+  ],
+  "why": "Secrets Manager supports native scheduled rotation; Parameter Store can hold encrypted values but has no built-in rotation."
+ },
+ {
+  "id": "OGYEXGy8ca4-08",
+  "v": "OGYEXGy8ca4",
+  "t": 1490,
+  "ch": "Database services",
+  "cat": "DevOps",
+  "q": "Which AWS database is a fully managed, serverless NoSQL key-value and document database?",
+  "a": "Amazon DynamoDB",
+  "opts": [
+   "Amazon RDS",
+   "Amazon Aurora",
+   "Amazon Redshift"
+  ],
+  "why": "DynamoDB is NoSQL; RDS and Aurora are relational (SQL) databases and Redshift is a data warehouse."
+ },
+ {
+  "id": "OGYEXGy8ca4-09",
+  "v": "OGYEXGy8ca4",
+  "t": 1861,
+  "ch": "Caching solutions",
+  "cat": "DevOps",
+  "q": "What is Amazon ElastiCache?",
+  "a": "Managed in-memory cache (Redis/Memcached)",
+  "opts": [
+   "A long-term archive storage class",
+   "A CDN for static website files",
+   "A managed relational SQL database"
+  ],
+  "why": "ElastiCache runs Redis/Valkey or Memcached for you, keeping hot data in memory to reduce database load and latency."
+ },
+ {
+  "id": "OGYEXGy8ca4-10",
+  "v": "OGYEXGy8ca4",
+  "t": 2202,
+  "ch": "Application coordination",
+  "cat": "DevOps",
+  "q": "What is the key difference between Amazon SQS and Amazon SNS?",
+  "a": "SQS is a queue consumers poll; SNS pushes to subscribers",
+  "opts": [
+   "SNS is a queue consumers poll; SQS pushes to subscribers",
+   "SQS stores files; SNS stores database rows",
+   "They are identical services with different prices"
+  ],
+  "why": "SQS holds messages until a consumer pulls them; SNS is pub/sub that fans a message out to all subscribers (email, Lambda, SQS...)."
+ },
+ {
+  "id": "OGYEXGy8ca4-11",
+  "v": "OGYEXGy8ca4",
+  "t": 2951,
+  "ch": "Monitoring and logging",
+  "cat": "DevOps",
+  "q": "Which AWS service collects metrics and logs and lets you set alarms on them?",
+  "a": "Amazon CloudWatch",
+  "opts": [
+   "AWS CloudFormation",
+   "Amazon Inspector",
+   "AWS Config"
+  ],
+  "why": "CloudWatch is AWS's monitoring service for metrics, logs and alarms; CloudFormation is infrastructure as code."
+ },
+ {
+  "id": "OGYEXGy8ca4-12",
+  "v": "OGYEXGy8ca4",
+  "t": 3179,
+  "ch": "CI/CD and infrastructure",
+  "cat": "DevOps",
+  "q": "What is AWS CloudFormation?",
+  "a": "IaC that provisions AWS resources from YAML/JSON templates",
+  "opts": [
+   "A service that monitors application logs",
+   "A CDN that caches content globally",
+   "A managed Git repository service"
+  ],
+  "why": "CloudFormation creates and updates stacks of AWS resources from templates; the CDK lets you write those in languages like TypeScript or Python."
+ },
+ {
+  "id": "OGYEXGy8ca4-13",
+  "v": "OGYEXGy8ca4",
+  "t": 3553,
+  "ch": "Identity management",
+  "cat": "DevOps",
+  "q": "What is the recommended way to let an application on an EC2 instance access S3?",
+  "a": "Attach an IAM role to the instance",
+  "opts": [
+   "Hard-code access keys in the application",
+   "Make the S3 bucket fully public",
+   "Use the root account's credentials"
+  ],
+  "why": "An IAM role gives the instance temporary, auto-rotated credentials scoped by policy, avoiding long-lived keys in code."
+ },
+ {
+  "id": "OGYEXGy8ca4-14",
+  "v": "OGYEXGy8ca4",
+  "t": 3753,
+  "ch": "Networking",
+  "cat": "DevOps",
+  "q": "What is a security group in an AWS VPC?",
+  "a": "A stateful virtual firewall for resources like EC2",
+  "opts": [
+   "A group of IAM users sharing a policy",
+   "A set of subnets in one availability zone",
+   "An encrypted backup of an instance"
+  ],
+  "why": "Security groups control inbound/outbound traffic to resources; being stateful, return traffic for allowed connections is automatically permitted."
+ },
+ {
+  "id": "H_a5DTKSEjY-01",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Why Kubernetes Exists?",
+  "cat": "DevOps",
+  "q": "What problem is Kubernetes mainly designed to solve?",
+  "a": "Running and managing containers across many machines",
+  "opts": [
+   "Writing application code faster",
+   "Replacing Git for version control",
+   "Building container images from source"
+  ],
+  "why": "Kubernetes orchestrates containers: scheduling, scaling, self-healing and networking them across a cluster of nodes."
+ },
+ {
+  "id": "H_a5DTKSEjY-02",
+  "v": "H_a5DTKSEjY",
+  "t": 209,
+  "ch": "Ways To Run Kubernetes",
+  "cat": "DevOps",
+  "q": "Which of these is a managed Kubernetes service from a cloud provider?",
+  "a": "Amazon EKS",
+  "opts": [
+   "Docker Compose",
+   "Amazon S3",
+   "HashiCorp Vault"
+  ],
+  "why": "EKS (like GKE and AKS) runs the Kubernetes control plane for you; Docker Compose runs multi-container apps on one host."
+ },
+ {
+  "id": "H_a5DTKSEjY-03",
+  "v": "H_a5DTKSEjY",
+  "t": 330,
+  "ch": "Kubernetes Architecture",
+  "cat": "DevOps",
+  "q": "Which control plane component stores all cluster state as key-value data?",
+  "a": "etcd",
+  "opts": [
+   "kubelet",
+   "kube-proxy",
+   "kube-scheduler"
+  ],
+  "why": "etcd is the cluster's consistent key-value store; the API server reads and writes all state there."
+ },
+ {
+  "id": "H_a5DTKSEjY-04",
+  "v": "H_a5DTKSEjY",
+  "t": 330,
+  "ch": "Kubernetes Architecture",
+  "cat": "DevOps",
+  "q": "Which control plane component decides which node a new pod should run on?",
+  "a": "kube-scheduler",
+  "opts": [
+   "etcd",
+   "kubelet",
+   "kube-proxy"
+  ],
+  "why": "The scheduler picks a node for unscheduled pods based on resources, constraints and affinity; the kubelet on that node then starts it."
+ },
+ {
+  "id": "H_a5DTKSEjY-05",
+  "v": "H_a5DTKSEjY",
+  "t": 495,
+  "ch": "Data Plane Objects",
+  "cat": "DevOps",
+  "q": "What is the smallest deployable unit you can create in Kubernetes?",
+  "a": "A Pod",
+  "opts": [
+   "A container",
+   "A node",
+   "A namespace"
+  ],
+  "why": "Kubernetes doesn't run bare containers; it runs Pods, which wrap one or more containers that share network and storage."
+ },
+ {
+  "id": "H_a5DTKSEjY-06",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "A Deployment is set to 3 replicas and one of its pods crashes and is deleted. What happens?",
+  "a": "A new pod is created to get back to 3",
+  "opts": [
+   "The Deployment scales down to 2 permanently",
+   "All remaining pods are restarted",
+   "Nothing until an admin redeploys"
+  ],
+  "why": "The Deployment's ReplicaSet continuously reconciles actual state to the desired replica count, replacing lost pods."
+ },
+ {
+  "id": "H_a5DTKSEjY-07",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Which Kubernetes object automatically adjusts a Deployment's replica count based on metrics like CPU?",
+  "a": "HorizontalPodAutoscaler",
+  "opts": [
+   "ReplicaSet",
+   "DaemonSet",
+   "PodDisruptionBudget"
+  ],
+  "why": "The HPA watches metrics and changes the replica count; a ReplicaSet only keeps a fixed number that it's given."
+ },
+ {
+  "id": "H_a5DTKSEjY-08",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Which Kubernetes object gives a group of pods a stable virtual IP and DNS name?",
+  "a": "Service",
+  "opts": [
+   "ConfigMap",
+   "Namespace",
+   "PersistentVolume"
+  ],
+  "why": "Pods come and go with changing IPs; a Service selects them by label and provides one stable address that load-balances across them."
+ },
+ {
+  "id": "H_a5DTKSEjY-09",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "How does a pod request persistent storage in Kubernetes?",
+  "a": "Through a PersistentVolumeClaim (PVC)",
+  "opts": [
+   "By writing to its container's filesystem",
+   "Through a ConfigMap",
+   "By adding more replicas"
+  ],
+  "why": "A PVC requests storage of a given size/class, which binds to a PersistentVolume that outlives the pod."
+ },
+ {
+  "id": "H_a5DTKSEjY-10",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "What does a taint on a node do?",
+  "a": "Repels pods that lack a matching toleration",
+  "opts": [
+   "Marks the node as infected by malware",
+   "Forces every pod to run on that node",
+   "Deletes the node from the cluster"
+  ],
+  "why": "Taints keep pods off a node unless the pod has a matching toleration, e.g. to reserve GPU nodes or control plane nodes."
+ },
+ {
+  "id": "H_a5DTKSEjY-11",
+  "v": "H_a5DTKSEjY",
+  "t": 108,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Which Kubernetes mechanism controls which users or service accounts may perform which actions on which resources?",
+  "a": "RBAC (Roles and RoleBindings)",
+  "opts": [
+   "NetworkPolicies",
+   "Resource quotas",
+   "Liveness probes"
+  ],
+  "why": "RBAC grants verbs (get, create, delete...) on resources via Roles/ClusterRoles bound to subjects; NetworkPolicies control pod traffic, not API permissions."
+ },
+ {
+  "id": "s_o8dwzRlu4-01",
+  "v": "s_o8dwzRlu4",
+  "t": 273,
+  "ch": "Kubernetes Architecture",
+  "cat": "DevOps",
+  "q": "Which control plane component is the entry point to the cluster that kubectl talks to?",
+  "a": "kube-apiserver",
+  "opts": [
+   "etcd",
+   "kube-scheduler",
+   "kube-proxy"
+  ],
+  "why": "All requests (from kubectl, UIs, other components) go through the API server, which validates them and updates etcd."
+ },
+ {
+  "id": "s_o8dwzRlu4-02",
+  "v": "s_o8dwzRlu4",
+  "t": 273,
+  "ch": "Kubernetes Architecture",
+  "cat": "DevOps",
+  "q": "Which three processes run on every Kubernetes worker node?",
+  "a": "Container runtime, kubelet, kube-proxy",
+  "opts": [
+   "etcd, kube-scheduler, kubelet",
+   "API server, etcd, controller manager",
+   "kubectl, minikube, Docker Hub"
+  ],
+  "why": "Worker nodes need a container runtime to run containers, the kubelet to manage pods, and kube-proxy for Service networking; etcd and the scheduler are control plane."
+ },
+ {
+  "id": "s_o8dwzRlu4-03",
+  "v": "s_o8dwzRlu4",
+  "t": 569,
+  "ch": "Node & Pod",
+  "cat": "DevOps",
+  "q": "Why shouldn't you connect to other pods using their pod IP addresses?",
+  "a": "Pods are ephemeral; a recreated pod gets a new IP",
+  "opts": [
+   "Pod IPs are only valid for one request",
+   "Pods have no IP address at all",
+   "Pod IPs are only reachable from outside"
+  ],
+  "why": "When a pod dies and is replaced it gets a new IP, so you use a Service, which provides a stable address in front of the pods."
+ },
+ {
+  "id": "s_o8dwzRlu4-04",
+  "v": "s_o8dwzRlu4",
+  "t": 739,
+  "ch": "Service & Ingress",
+  "cat": "DevOps",
+  "q": "What is an Ingress used for in Kubernetes?",
+  "a": "Routing external HTTP(S) traffic to Services by host/path",
+  "opts": [
+   "Storing configuration values for pods",
+   "Scheduling pods onto worker nodes",
+   "Persisting data across pod restarts"
+  ],
+  "why": "Ingress defines rules like 'my-app.com/api goes to service X', letting you expose apps via domain names instead of node IPs and ports."
+ },
+ {
+  "id": "s_o8dwzRlu4-05",
+  "v": "s_o8dwzRlu4",
+  "t": 739,
+  "ch": "Service & Ingress",
+  "cat": "DevOps",
+  "q": "What is the default Service type, reachable only from inside the cluster?",
+  "a": "ClusterIP",
+  "opts": [
+   "NodePort",
+   "LoadBalancer",
+   "ExternalName"
+  ],
+  "why": "If no type is set, a Service is ClusterIP: an internal virtual IP. NodePort and LoadBalancer expose it externally."
+ },
+ {
+  "id": "s_o8dwzRlu4-06",
+  "v": "s_o8dwzRlu4",
+  "t": 871,
+  "ch": "ConfigMap & Secret",
+  "cat": "DevOps",
+  "q": "How are values in a Kubernetes Secret stored by default?",
+  "a": "Base64-encoded, not encrypted",
+  "opts": [
+   "Encrypted with AES-256 by default",
+   "Hashed so they can't be read back",
+   "As plain text in a ConfigMap"
+  ],
+  "why": "Base64 is just an encoding anyone can decode; you need encryption at rest or an external secrets tool for real protection."
+ },
+ {
+  "id": "s_o8dwzRlu4-07",
+  "v": "s_o8dwzRlu4",
+  "t": 871,
+  "ch": "ConfigMap & Secret",
+  "cat": "DevOps",
+  "q": "Where should you put a non-sensitive setting like a database URL for your pods?",
+  "a": "In a ConfigMap",
+  "opts": [
+   "In a Secret",
+   "In the container image's layers",
+   "In a PersistentVolumeClaim"
+  ],
+  "why": "ConfigMaps hold external, non-secret configuration so you can change it without rebuilding the image; Secrets are for credentials."
+ },
+ {
+  "id": "s_o8dwzRlu4-08",
+  "v": "s_o8dwzRlu4",
+  "t": 1072,
+  "ch": "Volume",
+  "cat": "DevOps",
+  "q": "A database pod without a volume is restarted. What happens to the data it wrote?",
+  "a": "It is lost",
+  "opts": [
+   "It is kept in etcd",
+   "It is moved to another node",
+   "It is saved to a ConfigMap"
+  ],
+  "why": "A container's filesystem is ephemeral; to keep data across restarts you attach a volume backed by persistent storage."
+ },
+ {
+  "id": "s_o8dwzRlu4-09",
+  "v": "s_o8dwzRlu4",
+  "t": 1186,
+  "ch": "Deployment & StatefulSet",
+  "cat": "DevOps",
+  "q": "Which workload object is designed for stateful apps like databases (stable names and storage per replica)?",
+  "a": "StatefulSet",
+  "opts": [
+   "Deployment",
+   "ReplicaSet",
+   "Job"
+  ],
+  "why": "StatefulSets give each replica a stable identity and its own persistent volume; Deployments are for stateless apps with interchangeable pods."
+ },
+ {
+  "id": "s_o8dwzRlu4-10",
+  "v": "s_o8dwzRlu4",
+  "t": 1588,
+  "ch": "Kubernetes Configuration",
+  "cat": "DevOps",
+  "q": "In a Kubernetes object, which section is filled in and updated by Kubernetes itself rather than written by you?",
+  "a": "status",
+  "opts": [
+   "spec",
+   "metadata",
+   "kind"
+  ],
+  "why": "You write metadata and spec (desired state); Kubernetes records the actual state in status and keeps reconciling the two."
+ },
+ {
+  "id": "s_o8dwzRlu4-11",
+  "v": "s_o8dwzRlu4",
+  "t": 1588,
+  "ch": "Kubernetes Configuration",
+  "cat": "DevOps",
+  "q": "How does a Deployment know which pods it manages?",
+  "a": "Its selector matches the labels on the pod template",
+  "opts": [
+   "By the pods' IP addresses",
+   "By the order the pods were created",
+   "By the node the pods run on"
+  ],
+  "why": "spec.selector.matchLabels must match the labels in the pod template, linking the Deployment to its pods."
+ },
+ {
+  "id": "s_o8dwzRlu4-12",
+  "v": "s_o8dwzRlu4",
+  "t": 1959,
+  "ch": "Minikube and Kubectl - Setup K8s cluster locally",
+  "cat": "DevOps",
+  "q": "What is minikube?",
+  "a": "A tool that runs a local Kubernetes cluster for testing",
+  "opts": [
+   "A lightweight container runtime",
+   "A managed Kubernetes cloud service",
+   "A GUI for writing YAML files"
+  ],
+  "why": "Minikube starts a small Kubernetes cluster on your own machine (in a VM or container) so you can practice with kubectl."
+ },
+ {
+  "id": "s_o8dwzRlu4-13",
+  "v": "s_o8dwzRlu4",
+  "t": 3940,
+  "ch": "Interacting with Kubernetes Cluster",
+  "cat": "DevOps",
+  "q": "Which kubectl command lists the pods in the current namespace?",
+  "a": "kubectl get pods",
+  "type": "text",
+  "answerGroups": [
+   [
+    "kubectl get pods",
+    "kubectl get pod",
+    "kubectl get po"
+   ]
+  ],
+  "why": "kubectl get <resource> lists resources; 'kubectl get pods' (or 'po') shows pods with their status."
+ },
+ {
+  "id": "s_o8dwzRlu4-14",
+  "v": "s_o8dwzRlu4",
+  "t": 3940,
+  "ch": "Interacting with Kubernetes Cluster",
+  "cat": "DevOps",
+  "q": "A pod is stuck in Pending. Which command shows its events and details to find out why?",
+  "a": "kubectl describe pod POD_NAME",
+  "opts": [
+   "kubectl logs POD_NAME",
+   "kubectl apply -f POD_NAME",
+   "kubectl get nodes"
+  ],
+  "why": "describe shows the pod's events (e.g. scheduling failures); logs only works once a container has actually started."
+ },
+ {
+  "id": "pg19Z8LL06w-01",
+  "v": "pg19Z8LL06w",
+  "t": 231,
+  "ch": "What problems Docker solves in development and deployment process",
+  "cat": "DevOps",
+  "q": "Which common problem does Docker solve for development teams?",
+  "a": "'Works on my machine' environment differences",
+  "opts": [
+   "Slow internet connections",
+   "Writing unit tests automatically",
+   "Merge conflicts in Git"
+  ],
+  "why": "Everyone runs the same image with the same versions of dependencies, so dev, test and prod environments behave consistently."
+ },
+ {
+  "id": "pg19Z8LL06w-02",
+  "v": "pg19Z8LL06w",
+  "t": 698,
+  "ch": "Virtual Machine vs Docker",
+  "cat": "DevOps",
+  "q": "What do Docker containers share that virtual machines do not?",
+  "a": "The host operating system's kernel",
+  "opts": [
+   "A single shared filesystem for all apps",
+   "The same process ID for every app",
+   "One network port for all services"
+  ],
+  "why": "VMs virtualize a full OS including their own kernel; containers only virtualize the application layer and use the host kernel, making them lighter and faster to start."
+ },
+ {
+  "id": "pg19Z8LL06w-03",
+  "v": "pg19Z8LL06w",
+  "t": 1296,
+  "ch": "Docker Images vs Containers",
+  "cat": "DevOps",
+  "q": "What is the relationship between a Docker image and a container?",
+  "a": "A container is a running instance of an image",
+  "opts": [
+   "An image is a running instance of a container",
+   "They are two names for the same thing",
+   "A container is a compressed image file"
+  ],
+  "why": "The image is the read-only template (like a class); running it creates a container (like an object). Many containers can come from one image."
+ },
+ {
+  "id": "pg19Z8LL06w-04",
+  "v": "pg19Z8LL06w",
+  "t": 1778,
+  "ch": "Docker Image Versions",
+  "cat": "DevOps",
+  "q": "If you run docker pull nginx without specifying a tag, which tag is pulled?",
+  "a": "latest",
+  "type": "text",
+  "answerGroups": [
+   [
+    "latest",
+    ":latest"
+   ]
+  ],
+  "why": "Without a tag Docker assumes :latest. It's just a tag name, so pin specific versions in production."
+ },
+ {
+  "id": "pg19Z8LL06w-05",
+  "v": "pg19Z8LL06w",
+  "t": 1922,
+  "ch": "Main Docker Commands - Pull and Run Docker containers",
+  "cat": "DevOps",
+  "q": "What does the -d flag do in docker run -d nginx?",
+  "a": "Runs the container in the background (detached)",
+  "opts": [
+   "Deletes the container when it stops",
+   "Downloads the image without running it",
+   "Enables debug logging"
+  ],
+  "why": "-d detaches the container so your terminal isn't attached to its output; --rm is the flag that removes it when it stops."
+ },
+ {
+  "id": "pg19Z8LL06w-06",
+  "v": "pg19Z8LL06w",
+  "t": 1922,
+  "ch": "Main Docker Commands - Pull and Run Docker containers",
+  "cat": "DevOps",
+  "q": "You run docker run redis but the redis image isn't on your machine. What happens?",
+  "a": "Docker pulls it from the registry, then runs it",
+  "opts": [
+   "The command fails with 'image not found'",
+   "Docker builds the image from a Dockerfile",
+   "Docker runs an empty container instead"
+  ],
+  "why": "docker run pulls a missing image from the configured registry (Docker Hub by default) before creating and starting the container."
+ },
+ {
+  "id": "pg19Z8LL06w-07",
+  "v": "pg19Z8LL06w",
+  "t": 2346,
+  "ch": "Port Binding",
+  "cat": "DevOps",
+  "q": "With docker run -p 8080:80 nginx, which port do you open in your browser on the host?",
+  "a": "8080",
+  "opts": [
+   "80",
+   "8000",
+   "443"
+  ],
+  "why": "The -p format is HOST:CONTAINER, so host port 8080 is forwarded to port 80 inside the container."
+ },
+ {
+  "id": "pg19Z8LL06w-08",
+  "v": "pg19Z8LL06w",
+  "t": 2570,
+  "ch": "Start and Stop containers",
+  "cat": "DevOps",
+  "q": "Which command lists all containers, including stopped ones?",
+  "a": "docker ps -a",
+  "type": "text",
+  "answerGroups": [
+   [
+    "docker ps -a",
+    "docker ps --all",
+    "docker container ls -a",
+    "docker container ls --all"
+   ]
+  ],
+  "why": "docker ps shows only running containers; -a (--all) includes stopped ones too."
+ },
+ {
+  "id": "pg19Z8LL06w-09",
+  "v": "pg19Z8LL06w",
+  "t": 2570,
+  "ch": "Start and Stop containers",
+  "cat": "DevOps",
+  "q": "What is the difference between docker run and docker start?",
+  "a": "run creates a new container; start restarts an existing one",
+  "opts": [
+   "start creates a new container; run restarts an existing one",
+   "run only pulls images; start runs them",
+   "There is no difference between them"
+  ],
+  "why": "docker run always creates a new container from an image; docker start boots an existing stopped container with its previous settings."
+ },
+ {
+  "id": "pg19Z8LL06w-10",
+  "v": "pg19Z8LL06w",
+  "t": 2814,
+  "ch": "Private Docker Registries",
+  "cat": "DevOps",
+  "q": "Which of these is a private Docker registry service?",
+  "a": "Amazon ECR",
+  "opts": [
+   "Amazon EC2",
+   "Amazon Route 53",
+   "AWS Lambda"
+  ],
+  "why": "Amazon Elastic Container Registry stores private images; EC2 is compute, Route 53 is DNS and Lambda is serverless functions."
+ },
+ {
+  "id": "pg19Z8LL06w-11",
+  "v": "pg19Z8LL06w",
+  "t": 2891,
+  "ch": "Registry vs Repository",
+  "cat": "DevOps",
+  "q": "What is the difference between a Docker registry and a repository?",
+  "a": "A registry hosts many repos; a repo holds one image's tags",
+  "opts": [
+   "A repository hosts many registries",
+   "A registry holds only one image version",
+   "They are exactly the same thing"
+  ],
+  "why": "A registry (e.g. Docker Hub, ECR) is the service; inside it, each repository (e.g. nginx) holds the tagged versions of one image."
+ },
+ {
+  "id": "pg19Z8LL06w-12",
+  "v": "pg19Z8LL06w",
+  "t": 2949,
+  "ch": "Dockerfile - Dockerize Node.js app",
+  "cat": "DevOps",
+  "q": "Which Dockerfile instruction sets the base image to build on?",
+  "a": "FROM",
+  "opts": [
+   "BASE",
+   "IMPORT",
+   "RUN"
+  ],
+  "why": "Every Dockerfile starts with FROM (e.g. FROM node:20-alpine), and later instructions build layers on top of it."
+ },
+ {
+  "id": "pg19Z8LL06w-13",
+  "v": "pg19Z8LL06w",
+  "t": 2949,
+  "ch": "Dockerfile - Dockerize Node.js app",
+  "cat": "DevOps",
+  "q": "What is the difference between RUN and CMD in a Dockerfile?",
+  "a": "RUN executes at build time; CMD is the default start command",
+  "opts": [
+   "CMD executes at build time; RUN is the start command",
+   "RUN and CMD both run only at build time",
+   "RUN is for Linux images, CMD for Windows"
+  ],
+  "why": "RUN commands (e.g. npm install) create image layers during the build; CMD defines what runs when a container starts."
+ },
+ {
+  "id": "pg19Z8LL06w-14",
+  "v": "pg19Z8LL06w",
+  "t": 3510,
+  "ch": "Build Image",
+  "cat": "DevOps",
+  "q": "In docker build -t my-app:1.0 . what does the final dot mean?",
+  "a": "Use the current directory as the build context",
+  "opts": [
+   "Build every image on the machine",
+   "Tag the image as the latest version",
+   "Push the image after building it"
+  ],
+  "why": "The last argument is the build context: the files sent to the builder, where the Dockerfile is looked for by default."
+ },
+ {
+  "id": "H8Lyj2D_cWo-01",
+  "v": "H8Lyj2D_cWo",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "What is Docker?",
+  "a": "A platform to build, ship and run apps in containers",
+  "opts": [
+   "A programming language for web apps",
+   "A cloud provider like AWS",
+   "A version control system like Git"
+  ],
+  "why": "Docker packages applications and their dependencies into containers that run the same on any machine with Docker."
+ },
+ {
+  "id": "H8Lyj2D_cWo-02",
+  "v": "H8Lyj2D_cWo",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Why are containers considered lighter than virtual machines?",
+  "a": "They use the host's kernel instead of a full guest OS",
+  "opts": [
+   "They run without using any CPU",
+   "They store no files at all",
+   "They only run on cloud servers"
+  ],
+  "why": "A VM boots an entire operating system; a container is just an isolated process on the host kernel, so it's smaller and starts in seconds."
+ },
+ {
+  "id": "H8Lyj2D_cWo-03",
+  "v": "H8Lyj2D_cWo",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Which file contains the step-by-step instructions to build a Docker image?",
+  "a": "Dockerfile",
+  "opts": [
+   "docker.json",
+   "requirements.txt",
+   ".gitignore"
+  ],
+  "why": "A Dockerfile lists instructions (FROM, COPY, RUN, CMD...) that docker build executes to produce an image."
+ },
+ {
+  "id": "H8Lyj2D_cWo-04",
+  "v": "H8Lyj2D_cWo",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "A Docker image is best described as what?",
+  "a": "A read-only template used to create containers",
+  "opts": [
+   "A running process on the host",
+   "A screenshot of the app's UI",
+   "A backup of the host machine"
+  ],
+  "why": "An image is the packaged, read-only blueprint; running it produces a container."
+ },
+ {
+  "id": "H8Lyj2D_cWo-05",
+  "v": "H8Lyj2D_cWo",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Why does a Docker container behave the same on a laptop and on a server?",
+  "a": "It carries its app's dependencies and config with it",
+  "opts": [
+   "It always runs in the cloud, not locally",
+   "It rewrites the app's code for each machine",
+   "It disables the host's operating system"
+  ],
+  "why": "The image bundles the runtime, libraries and settings the app needs, so any machine with Docker runs it identically."
+ },
+ {
+  "id": "H8Lyj2D_cWo-06",
+  "v": "H8Lyj2D_cWo",
+  "t": 0,
+  "ch": "Whole video",
+  "cat": "DevOps",
+  "q": "Where do you usually download ready-made images like nginx or mysql from?",
+  "a": "A registry such as Docker Hub",
+  "opts": [
+   "The Docker desktop settings page",
+   "The host's /etc folder",
+   "A GitHub Actions workflow"
+  ],
+  "why": "Registries like Docker Hub store and distribute images; docker pull downloads them to your machine."
+ },
+ {
+  "id": "DQdB7wFEygo-01",
+  "v": "DQdB7wFEygo",
+  "t": 63,
+  "ch": "Understanding containers",
+  "cat": "DevOps",
+  "q": "How does a container isolate an application?",
+  "a": "It runs as an isolated process sharing the host kernel",
+  "opts": [
+   "It emulates its own hardware and kernel",
+   "It runs on a separate physical machine",
+   "It compiles the app into a new OS"
+  ],
+  "why": "Containers use kernel features (namespaces, cgroups) to isolate processes, rather than virtualizing hardware like a VM."
+ },
+ {
+  "id": "DQdB7wFEygo-02",
+  "v": "DQdB7wFEygo",
+  "t": 93,
+  "ch": "Images and containers",
+  "cat": "DevOps",
+  "q": "Can you run several containers from the same image at the same time?",
+  "a": "Yes, each is an independent instance",
+  "opts": [
+   "No, one image allows only one container",
+   "Only if you rebuild the image each time",
+   "Only on different host machines"
+  ],
+  "why": "An image is a reusable template; each container started from it gets its own writable layer and runs independently."
+ },
+ {
+  "id": "DQdB7wFEygo-03",
+  "v": "DQdB7wFEygo",
+  "t": 172,
+  "ch": "Creating a Dockerfile",
+  "cat": "DevOps",
+  "q": "Which Dockerfile instruction copies files from your project into the image?",
+  "a": "COPY",
+  "opts": [
+   "FROM",
+   "EXPOSE",
+   "CMD"
+  ],
+  "why": "COPY <src> <dest> adds files from the build context into the image; FROM sets the base image and CMD the default command."
+ },
+ {
+  "id": "DQdB7wFEygo-04",
+  "v": "DQdB7wFEygo",
+  "t": 172,
+  "ch": "Creating a Dockerfile",
+  "cat": "DevOps",
+  "q": "What does WORKDIR do in a Dockerfile?",
+  "a": "Sets the working directory for later instructions",
+  "opts": [
+   "Copies the whole project into the image",
+   "Opens a port on the container",
+   "Deletes files from the build context"
+  ],
+  "why": "WORKDIR /app makes /app the current directory for subsequent RUN, COPY, CMD etc., creating it if needed."
+ },
+ {
+  "id": "DQdB7wFEygo-05",
+  "v": "DQdB7wFEygo",
+  "t": 385,
+  "ch": "Building and running images",
+  "cat": "DevOps",
+  "q": "Which docker build flag gives the image a name and tag (e.g. my-app:1.0)?",
+  "a": "-t",
+  "type": "text",
+  "answerGroups": [
+   [
+    "-t",
+    "--tag"
+   ]
+  ],
+  "why": "-t (or --tag) names the image as name:tag, e.g. docker build -t my-app:1.0 ."
+ },
+ {
+  "id": "DQdB7wFEygo-06",
+  "v": "DQdB7wFEygo",
+  "t": 437,
+  "ch": "Debugging and security",
+  "cat": "DevOps",
+  "q": "Which command opens an interactive shell inside a running container?",
+  "a": "docker exec -it CONTAINER sh",
+  "opts": [
+   "docker run -it CONTAINER sh",
+   "docker attach -d CONTAINER",
+   "docker logs -f CONTAINER"
+  ],
+  "why": "docker exec runs a new command in an existing container; docker run would create a new container instead."
+ },
+ {
+  "id": "DQdB7wFEygo-07",
+  "v": "DQdB7wFEygo",
+  "t": 437,
+  "ch": "Debugging and security",
+  "cat": "DevOps",
+  "q": "Why is it good practice to set a non-root USER in your Dockerfile?",
+  "a": "It limits damage if the container is compromised",
+  "opts": [
+   "It makes the image build faster",
+   "It lets the container use more RAM",
+   "It is required for port binding"
+  ],
+  "why": "Containers run as root by default; running as an unprivileged user reduces what an attacker can do after breaking in."
+ },
+ {
+  "id": "DQdB7wFEygo-08",
+  "v": "DQdB7wFEygo",
+  "t": 501,
+  "ch": "Multicontainer apps",
+  "cat": "DevOps",
+  "q": "Which tool defines and runs multi-container apps (e.g. app + database) from one YAML file?",
+  "a": "Docker Compose",
+  "opts": [
+   "Docker Hub",
+   "Dockerfile",
+   "Docker Scout"
+  ],
+  "why": "Compose uses compose.yaml (docker-compose.yml) to define services, networks and volumes, started together with docker compose up."
+ },
+ {
+  "id": "DQdB7wFEygo-09",
+  "v": "DQdB7wFEygo",
+  "t": 654,
+  "ch": "Faster builds",
+  "cat": "DevOps",
+  "q": "Why copy package.json and install dependencies before copying the rest of your source code?",
+  "a": "The dependency layer stays cached when only code changes",
+  "opts": [
+   "It makes the final image contain no dependencies",
+   "Docker requires package.json to be copied first",
+   "It lets the container run without a base image"
+  ],
+  "why": "Docker reuses cached layers until an instruction's inputs change; editing source then doesn't invalidate the slow npm install layer."
+ }
+]

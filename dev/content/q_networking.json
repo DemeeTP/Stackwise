@@ -1,0 +1,1132 @@
+[
+ {
+  "id": "iYM2zFP3Zn0-01",
+  "v": "iYM2zFP3Zn0",
+  "t": 85,
+  "ch": "HTTP basics and statelessness",
+  "cat": "Networking",
+  "q": "What does it mean that HTTP is stateless?",
+  "a": "Each request is independent of previous ones",
+  "opts": [
+   "Connections can never be encrypted",
+   "Only GET requests are allowed",
+   "The server must store every session"
+  ],
+  "why": "The server does not remember earlier requests on its own; state like logins is carried with each request (cookies, tokens)."
+ },
+ {
+  "id": "iYM2zFP3Zn0-02",
+  "v": "iYM2zFP3Zn0",
+  "t": 161,
+  "ch": "Understanding HTTPS",
+  "cat": "Networking",
+  "q": "What does HTTPS add on top of plain HTTP?",
+  "a": "Encryption of the traffic using TLS/SSL",
+  "opts": [
+   "Faster compression of images",
+   "Support for POST requests",
+   "A different set of status codes"
+  ],
+  "why": "HTTPS is HTTP sent over a TLS-encrypted connection, so data can't be read or tampered with in transit."
+ },
+ {
+  "id": "iYM2zFP3Zn0-03",
+  "v": "iYM2zFP3Zn0",
+  "t": 161,
+  "ch": "Understanding HTTPS",
+  "cat": "Networking",
+  "q": "Which port does HTTPS use by default?",
+  "a": "443",
+  "type": "text",
+  "answerGroups": [
+   [
+    "443"
+   ]
+  ],
+  "why": "HTTPS defaults to port 443; plain HTTP defaults to port 80."
+ },
+ {
+  "id": "iYM2zFP3Zn0-04",
+  "v": "iYM2zFP3Zn0",
+  "t": 218,
+  "ch": "HTTP request methods",
+  "cat": "Networking",
+  "q": "Which HTTP method is used to retrieve data without changing anything on the server?",
+  "a": "GET",
+  "opts": [
+   "POST",
+   "PUT",
+   "DELETE"
+  ],
+  "why": "GET is for reading resources; POST, PUT and DELETE create, update or remove data."
+ },
+ {
+  "id": "iYM2zFP3Zn0-05",
+  "v": "iYM2zFP3Zn0",
+  "t": 312,
+  "ch": "HTTP headers",
+  "cat": "Networking",
+  "q": "Which request header tells the server what format the request body is in (e.g. JSON)?",
+  "a": "Content-Type",
+  "opts": [
+   "User-Agent",
+   "Host",
+   "Cache-Control"
+  ],
+  "why": "Content-Type (e.g. application/json) describes the body's format; User-Agent identifies the client, Host names the target site."
+ },
+ {
+  "id": "iYM2zFP3Zn0-06",
+  "v": "iYM2zFP3Zn0",
+  "t": 556,
+  "ch": "HTTP status codes",
+  "cat": "Networking",
+  "q": "What does the HTTP status code 404 mean?",
+  "a": "Not Found",
+  "opts": [
+   "Internal Server Error",
+   "Unauthorized",
+   "Moved Permanently"
+  ],
+  "why": "404 means the requested resource doesn't exist; 500 is a server error, 401 is unauthorized, 301 is a permanent redirect."
+ },
+ {
+  "id": "iYM2zFP3Zn0-07",
+  "v": "iYM2zFP3Zn0",
+  "t": 696,
+  "ch": "HTTP/2 and performance",
+  "cat": "Networking",
+  "q": "Which HTTP/2 feature lets many requests and responses share one connection at the same time?",
+  "a": "Multiplexing",
+  "opts": [
+   "Content negotiation",
+   "CORS preflight",
+   "Basic authentication"
+  ],
+  "why": "HTTP/2 multiplexes multiple streams over a single TCP connection, avoiding one-request-at-a-time blocking of HTTP/1.1."
+ },
+ {
+  "id": "iYM2zFP3Zn0-08",
+  "v": "iYM2zFP3Zn0",
+  "t": 766,
+  "ch": "Network tab and Postman",
+  "cat": "Networking",
+  "q": "What is Postman mainly used for?",
+  "a": "Sending and testing HTTP requests to APIs",
+  "opts": [
+   "Hosting static websites",
+   "Monitoring server CPU usage",
+   "Managing DNS records"
+  ],
+  "why": "Postman is an API client: you build requests (method, headers, body), send them and inspect the responses."
+ },
+ {
+  "id": "iYM2zFP3Zn0-09",
+  "v": "iYM2zFP3Zn0",
+  "t": 1209,
+  "ch": "Working with body and headers",
+  "cat": "Networking",
+  "q": "In Express, which middleware parses JSON request bodies so they appear in req.body?",
+  "a": "express.json()",
+  "opts": [
+   "express.static()",
+   "express.Router()",
+   "res.json()"
+  ],
+  "why": "app.use(express.json()) parses JSON bodies into req.body; res.json() sends a JSON response, it doesn't parse requests."
+ },
+ {
+  "id": "iYM2zFP3Zn0-10",
+  "v": "iYM2zFP3Zn0",
+  "t": 1334,
+  "ch": "Handling POST requests",
+  "cat": "Networking",
+  "q": "Which HTTP method is conventionally used to submit data that creates a new resource?",
+  "a": "POST",
+  "opts": [
+   "GET",
+   "HEAD",
+   "OPTIONS"
+  ],
+  "why": "POST sends data in the request body to create a resource; GET and HEAD only read, OPTIONS asks what is allowed."
+ },
+ {
+  "id": "iYM2zFP3Zn0-11",
+  "v": "iYM2zFP3Zn0",
+  "t": 1554,
+  "ch": "Sending status codes",
+  "cat": "Networking",
+  "q": "Which status code is conventionally returned after successfully creating a new resource?",
+  "a": "201 Created",
+  "opts": [
+   "200 OK",
+   "204 No Content",
+   "302 Found"
+  ],
+  "why": "201 Created signals a new resource was made; 200 is a generic success and 204 means success with no body."
+ },
+ {
+  "id": "iYM2zFP3Zn0-12",
+  "v": "iYM2zFP3Zn0",
+  "t": 1691,
+  "ch": "Authentication via headers",
+  "cat": "Networking",
+  "q": "Which request header is conventionally used to send credentials such as a Bearer token?",
+  "a": "Authorization",
+  "opts": [
+   "Accept",
+   "Referer",
+   "Content-Length"
+  ],
+  "why": "Clients send credentials as 'Authorization: Bearer <token>' (or Basic ...); missing/invalid credentials usually get a 401."
+ },
+ {
+  "id": "iYM2zFP3Zn0-13",
+  "v": "iYM2zFP3Zn0",
+  "t": 1900,
+  "ch": "Handling PUT and DELETE",
+  "cat": "Networking",
+  "q": "In a REST API, which method is typically used to update an existing resource by replacing it?",
+  "a": "PUT",
+  "opts": [
+   "GET",
+   "HEAD",
+   "DELETE"
+  ],
+  "why": "PUT sends the new version of a resource to replace the existing one; DELETE removes it."
+ },
+ {
+  "id": "iYM2zFP3Zn0-14",
+  "v": "iYM2zFP3Zn0",
+  "t": 2095,
+  "ch": "Serving static files",
+  "cat": "Networking",
+  "q": "Which built-in Express middleware serves static files (HTML, CSS, images) from a folder?",
+  "a": "express.static()",
+  "opts": [
+   "express.json()",
+   "express.Router()",
+   "express.urlencoded()"
+  ],
+  "why": "app.use(express.static('public')) serves files from that folder; express.json() and express.urlencoded() parse request bodies."
+ },
+ {
+  "id": "xj_GjnD4uyI-01",
+  "v": "xj_GjnD4uyI",
+  "t": 46,
+  "ch": "Single Server (IP, DNS)",
+  "cat": "Networking",
+  "q": "What does DNS do?",
+  "a": "Translates domain names into IP addresses",
+  "opts": [
+   "Assigns IP addresses to devices automatically",
+   "Encrypts traffic between browser and server",
+   "Blocks traffic based on firewall rules"
+  ],
+  "why": "DNS resolves names like example.com to IP addresses; automatic IP assignment is DHCP's job."
+ },
+ {
+  "id": "xj_GjnD4uyI-02",
+  "v": "xj_GjnD4uyI",
+  "t": 46,
+  "ch": "Single Server (IP, DNS)",
+  "cat": "Networking",
+  "q": "How many bits long is an IPv4 address?",
+  "a": "32 bits",
+  "opts": [
+   "16 bits",
+   "64 bits",
+   "128 bits"
+  ],
+  "why": "IPv4 addresses are 32 bits (four 8-bit octets like 192.168.1.10); IPv6 addresses are 128 bits."
+ },
+ {
+  "id": "xj_GjnD4uyI-03",
+  "v": "xj_GjnD4uyI",
+  "t": 149,
+  "ch": "Multiple Apps (Ports)",
+  "cat": "Networking",
+  "q": "Why do several apps on the same server listen on different ports?",
+  "a": "The port tells the OS which app gets the traffic",
+  "opts": [
+   "Each port gives the app its own IP address",
+   "Ports encrypt traffic between apps",
+   "Ports limit each app's bandwidth"
+  ],
+  "why": "All apps share the server's IP; the destination port number decides which listening process receives a connection."
+ },
+ {
+  "id": "xj_GjnD4uyI-04",
+  "v": "xj_GjnD4uyI",
+  "t": 149,
+  "ch": "Multiple Apps (Ports)",
+  "cat": "Networking",
+  "q": "Which port does SSH listen on by default?",
+  "a": "22",
+  "type": "text",
+  "answerGroups": [
+   [
+    "22"
+   ]
+  ],
+  "why": "SSH uses TCP port 22 by default (HTTP is 80, HTTPS is 443)."
+ },
+ {
+  "id": "xj_GjnD4uyI-05",
+  "v": "xj_GjnD4uyI",
+  "t": 248,
+  "ch": "Security and Segmentation (Subnets, Routing, Firewall)",
+  "cat": "Networking",
+  "q": "What is the main job of a firewall?",
+  "a": "Allow or block traffic based on rules",
+  "opts": [
+   "Translate domain names into IPs",
+   "Assign IP addresses to devices",
+   "Cache web pages to speed them up"
+  ],
+  "why": "A firewall filters traffic by rules such as source, destination, port and protocol."
+ },
+ {
+  "id": "xj_GjnD4uyI-06",
+  "v": "xj_GjnD4uyI",
+  "t": 248,
+  "ch": "Security and Segmentation (Subnets, Routing, Firewall)",
+  "cat": "Networking",
+  "q": "How many IP addresses does a /24 subnet contain in total?",
+  "a": "256",
+  "opts": [
+   "24",
+   "128",
+   "512"
+  ],
+  "why": "/24 leaves 32 - 24 = 8 host bits, and 2^8 = 256 addresses (254 usable for hosts)."
+ },
+ {
+  "id": "xj_GjnD4uyI-07",
+  "v": "xj_GjnD4uyI",
+  "t": 450,
+  "ch": "NAT",
+  "cat": "Networking",
+  "q": "What does NAT (Network Address Translation) typically allow?",
+  "a": "Many private IPs to share one public IP",
+  "opts": [
+   "Encrypting traffic between two networks",
+   "Resolving hostnames to private IPs",
+   "Assigning MAC addresses to devices"
+  ],
+  "why": "NAT rewrites private source addresses to a public one, so a whole private network can reach the internet through one public IP."
+ },
+ {
+  "id": "xj_GjnD4uyI-08",
+  "v": "xj_GjnD4uyI",
+  "t": 611,
+  "ch": "Cloud Networking (VPC, Subnets, Gateways)",
+  "cat": "Networking",
+  "q": "What is a VPC in the cloud?",
+  "a": "A logically isolated private network",
+  "opts": [
+   "A managed DNS service",
+   "A type of virtual machine",
+   "A content delivery network"
+  ],
+  "why": "A Virtual Private Cloud is your own isolated network in the provider, with its own IP range, subnets and routing."
+ },
+ {
+  "id": "xj_GjnD4uyI-09",
+  "v": "xj_GjnD4uyI",
+  "t": 611,
+  "ch": "Cloud Networking (VPC, Subnets, Gateways)",
+  "cat": "Networking",
+  "q": "What makes a subnet in an AWS VPC a 'public' subnet?",
+  "a": "Its route table routes to an internet gateway",
+  "opts": [
+   "It uses a public range like 8.8.0.0/16",
+   "It has no security groups attached",
+   "It has more IPs than private subnets"
+  ],
+  "why": "A subnet is public when its route table sends 0.0.0.0/0 to an internet gateway; the IP range itself is still private."
+ },
+ {
+  "id": "xj_GjnD4uyI-10",
+  "v": "xj_GjnD4uyI",
+  "t": 850,
+  "ch": "Container Networking",
+  "cat": "Networking",
+  "q": "What does docker run -p 8080:80 do?",
+  "a": "Maps host port 8080 to container port 80",
+  "opts": [
+   "Maps host port 80 to container port 8080",
+   "Exposes every port from 80 to 8080",
+   "Limits the container to 80 connections"
+  ],
+  "why": "The format is -p HOST:CONTAINER, so traffic to port 8080 on the host goes to port 80 inside the container."
+ },
+ {
+  "id": "xj_GjnD4uyI-11",
+  "v": "xj_GjnD4uyI",
+  "t": 1050,
+  "ch": "Kubernetes Networking",
+  "cat": "Networking",
+  "q": "Which Kubernetes object gives a stable IP and DNS name to a changing set of pods?",
+  "a": "Service",
+  "opts": [
+   "Deployment",
+   "ConfigMap",
+   "Namespace"
+  ],
+  "why": "Pods come and go with new IPs; a Service selects them by label and provides one stable virtual IP and DNS name."
+ },
+ {
+  "id": "gyXfooY7MqU-01",
+  "v": "gyXfooY7MqU",
+  "t": 35,
+  "ch": "OSI Model",
+  "cat": "Networking",
+  "q": "At which OSI layer does IP (Internet Protocol) operate?",
+  "a": "Layer 3 (Network)",
+  "opts": [
+   "Layer 2 (Data Link)",
+   "Layer 4 (Transport)",
+   "Layer 7 (Application)"
+  ],
+  "why": "IP handles addressing and routing between networks, which is Layer 3; TCP/UDP are Layer 4 and Ethernet/MAC is Layer 2."
+ },
+ {
+  "id": "gyXfooY7MqU-02",
+  "v": "gyXfooY7MqU",
+  "t": 91,
+  "ch": "IP addresses and subnet masks",
+  "cat": "Networking",
+  "q": "Which CIDR prefix is the same as the subnet mask 255.255.255.0?",
+  "a": "/24",
+  "opts": [
+   "/8",
+   "/16",
+   "/32"
+  ],
+  "why": "255.255.255.0 has three full octets of 1s = 24 network bits, i.e. /24."
+ },
+ {
+  "id": "gyXfooY7MqU-03",
+  "v": "gyXfooY7MqU",
+  "t": 145,
+  "ch": "RFC-1918 addresses",
+  "cat": "Networking",
+  "q": "Which of these is a private (RFC 1918) IP address?",
+  "a": "192.168.1.10",
+  "opts": [
+   "8.8.8.8",
+   "172.32.0.5",
+   "11.0.0.1"
+  ],
+  "why": "RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16-172.31) and 192.168.0.0/16; 172.32.x.x is outside the 172 block."
+ },
+ {
+  "id": "gyXfooY7MqU-04",
+  "v": "gyXfooY7MqU",
+  "t": 181,
+  "ch": "Linux networking",
+  "cat": "Networking",
+  "q": "Which command shows the IP addresses assigned to a Linux machine's interfaces?",
+  "a": "ip addr",
+  "opts": [
+   "ip route",
+   "dig",
+   "ping"
+  ],
+  "why": "ip addr (or ip a) lists interfaces and their addresses; ip route shows the routing table, dig queries DNS."
+ },
+ {
+  "id": "gyXfooY7MqU-05",
+  "v": "gyXfooY7MqU",
+  "t": 181,
+  "ch": "Linux networking",
+  "cat": "Networking",
+  "q": "Which file lists the DNS nameservers a Linux system uses for lookups?",
+  "a": "/etc/resolv.conf",
+  "opts": [
+   "/etc/hosts",
+   "/etc/hostname",
+   "/etc/fstab"
+  ],
+  "why": "/etc/resolv.conf holds 'nameserver' lines; /etc/hosts is a static name-to-IP list checked without asking DNS."
+ },
+ {
+  "id": "gyXfooY7MqU-06",
+  "v": "gyXfooY7MqU",
+  "t": 362,
+  "ch": "Networking in Cloud providers",
+  "cat": "Networking",
+  "q": "In AWS, what acts as a virtual firewall controlling traffic to an EC2 instance?",
+  "a": "A security group",
+  "opts": [
+   "An internet gateway",
+   "A Route 53 hosted zone",
+   "An Elastic IP"
+  ],
+  "why": "Security groups hold allow rules for inbound/outbound traffic on an instance; an internet gateway just connects a VPC to the internet."
+ },
+ {
+  "id": "gyXfooY7MqU-07",
+  "v": "gyXfooY7MqU",
+  "t": 362,
+  "ch": "Networking in Cloud providers",
+  "cat": "Networking",
+  "q": "An instance in a private subnet needs outbound internet access for updates. What is typically used?",
+  "a": "A NAT gateway",
+  "opts": [
+   "A security group",
+   "A Route 53 hosted zone",
+   "A second private subnet"
+  ],
+  "why": "A NAT gateway lets private instances start outbound connections to the internet while staying unreachable from outside."
+ },
+ {
+  "id": "gyXfooY7MqU-08",
+  "v": "gyXfooY7MqU",
+  "t": 534,
+  "ch": "SSL",
+  "cat": "Networking",
+  "q": "What does a website's SSL/TLS certificate prove to the client?",
+  "a": "The server's identity, vouched for by a trusted CA",
+  "opts": [
+   "That the server has no open ports",
+   "That the site uses HTTP/2",
+   "That the user's password is correct"
+  ],
+  "why": "The certificate binds the domain to a public key and is signed by a certificate authority the client trusts, so the client knows it is talking to the real server."
+ },
+ {
+  "id": "bEFAFHIahXk-01",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "How many usable host addresses does a /26 IPv4 subnet have?",
+  "a": "62",
+  "opts": [
+   "64",
+   "30",
+   "126"
+  ],
+  "why": "/26 leaves 6 host bits: 2^6 = 64 addresses, minus the network and broadcast addresses = 62 usable."
+ },
+ {
+  "id": "bEFAFHIahXk-02",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "Which transport protocol is connection-oriented and guarantees ordered, reliable delivery?",
+  "a": "TCP",
+  "opts": [
+   "UDP",
+   "ICMP",
+   "ARP"
+  ],
+  "why": "TCP sets up a connection and retransmits lost data in order; UDP just sends datagrams with no guarantees."
+ },
+ {
+  "id": "bEFAFHIahXk-03",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "At which OSI layer does HTTP operate?",
+  "a": "Layer 7 (Application)",
+  "opts": [
+   "Layer 3 (Network)",
+   "Layer 4 (Transport)",
+   "Layer 2 (Data Link)"
+  ],
+  "why": "HTTP is an application-layer protocol; it runs on top of TCP (Layer 4), which runs on top of IP (Layer 3)."
+ },
+ {
+  "id": "bEFAFHIahXk-04",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "Which port do DNS queries use by default?",
+  "a": "53",
+  "type": "text",
+  "answerGroups": [
+   [
+    "53"
+   ]
+  ],
+  "why": "DNS uses port 53 (UDP for most queries, TCP for large responses and zone transfers)."
+ },
+ {
+  "id": "bEFAFHIahXk-05",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "What does a load balancer do?",
+  "a": "Spreads incoming traffic across multiple servers",
+  "opts": [
+   "Translates domain names into IP addresses",
+   "Encrypts data stored on disk",
+   "Assigns IP addresses to new servers"
+  ],
+  "why": "A load balancer distributes requests across healthy backends, improving capacity and availability."
+ },
+ {
+  "id": "bEFAFHIahXk-06",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "What is the main purpose of a CDN?",
+  "a": "Serve content from servers close to users",
+  "opts": [
+   "Assign private IPs inside a VPC",
+   "Translate private IPs to a public IP",
+   "Run containers across many hosts"
+  ],
+  "why": "A Content Delivery Network caches content at edge locations worldwide, cutting latency and load on the origin."
+ },
+ {
+  "id": "bEFAFHIahXk-07",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "What is Docker's default network driver for containers on a single host?",
+  "a": "bridge",
+  "opts": [
+   "host",
+   "overlay",
+   "macvlan"
+  ],
+  "why": "Unless told otherwise, containers attach to the default bridge network; overlay is for spanning multiple hosts."
+ },
+ {
+  "id": "bEFAFHIahXk-08",
+  "v": "bEFAFHIahXk",
+  "t": 86,
+  "ch": "Whole video",
+  "cat": "Networking",
+  "q": "What is a service mesh (e.g. Istio, Linkerd) mainly used for?",
+  "a": "Managing traffic between microservices",
+  "opts": [
+   "Storing container images",
+   "Scheduling pods onto nodes",
+   "Provisioning cloud VMs"
+  ],
+  "why": "A service mesh adds a proxy layer for service-to-service traffic: mTLS, retries, routing and observability."
+ },
+ {
+  "id": "w0SQGCt-6Ro-01",
+  "v": "w0SQGCt-6Ro",
+  "t": 58,
+  "ch": "Phase 1: The Physical Server Era (IP, DNS, ports, eth0)",
+  "cat": "Networking",
+  "q": "On a Linux server, what is eth0 traditionally?",
+  "a": "The first Ethernet network interface",
+  "opts": [
+   "The primary DNS server",
+   "The default firewall rule set",
+   "A routing protocol"
+  ],
+  "why": "eth0 is the conventional name of the first Ethernet interface; ip addr shows its IP address."
+ },
+ {
+  "id": "w0SQGCt-6Ro-02",
+  "v": "w0SQGCt-6Ro",
+  "t": 58,
+  "ch": "Phase 1: The Physical Server Era (IP, DNS, ports, eth0)",
+  "cat": "Networking",
+  "q": "An app listens on 127.0.0.1:8080. Who can connect to it?",
+  "a": "Only processes on the same machine",
+  "opts": [
+   "Any machine on the local network",
+   "Any machine on the internet",
+   "Only machines in the same subnet"
+  ],
+  "why": "127.0.0.1 is the loopback address, reachable only from the host itself; binding to 0.0.0.0 would accept connections on all interfaces."
+ },
+ {
+  "id": "w0SQGCt-6Ro-03",
+  "v": "w0SQGCt-6Ro",
+  "t": 58,
+  "ch": "Phase 1: The Physical Server Era (IP, DNS, ports, eth0)",
+  "cat": "Networking",
+  "q": "Which port does plain HTTP use by default?",
+  "a": "80",
+  "type": "text",
+  "answerGroups": [
+   [
+    "80"
+   ]
+  ],
+  "why": "HTTP defaults to port 80; HTTPS defaults to 443."
+ },
+ {
+  "id": "w0SQGCt-6Ro-04",
+  "v": "w0SQGCt-6Ro",
+  "t": 630,
+  "ch": "Phase 2: Virtual Machines & Hypervisors",
+  "cat": "Networking",
+  "q": "What does a hypervisor do?",
+  "a": "Runs and manages multiple VMs on one host",
+  "opts": [
+   "Routes traffic between VPCs",
+   "Assigns DNS names to containers",
+   "Balances load across web servers"
+  ],
+  "why": "A hypervisor (e.g. KVM, ESXi, Hyper-V) shares one physical machine's CPU, memory and network among several virtual machines."
+ },
+ {
+  "id": "w0SQGCt-6Ro-05",
+  "v": "w0SQGCt-6Ro",
+  "t": 630,
+  "ch": "Phase 2: Virtual Machines & Hypervisors",
+  "cat": "Networking",
+  "q": "What is a Type 1 hypervisor?",
+  "a": "One that runs directly on the hardware",
+  "opts": [
+   "One that runs as an app on a host OS",
+   "One that only runs containers",
+   "One that only works in the cloud"
+  ],
+  "why": "Type 1 (bare-metal) hypervisors like ESXi run on the hardware itself; Type 2 like VirtualBox run on top of a normal OS."
+ },
+ {
+  "id": "w0SQGCt-6Ro-06",
+  "v": "w0SQGCt-6Ro",
+  "t": 1090,
+  "ch": "Phase 3: Cloud Networking (AWS VPC, subnets, security groups, NAT Gateway)",
+  "cat": "Networking",
+  "q": "AWS security groups are stateful. What does that mean?",
+  "a": "Return traffic for allowed requests is auto-allowed",
+  "opts": [
+   "Rules are evaluated in numbered order",
+   "They can only contain deny rules",
+   "They apply to whole subnets only"
+  ],
+  "why": "Security groups track connections, so replies are allowed automatically; network ACLs are the stateless, ordered, subnet-level ones."
+ },
+ {
+  "id": "w0SQGCt-6Ro-07",
+  "v": "w0SQGCt-6Ro",
+  "t": 1090,
+  "ch": "Phase 3: Cloud Networking (AWS VPC, subnets, security groups, NAT Gateway)",
+  "cat": "Networking",
+  "q": "In which kind of subnet do you place an AWS NAT gateway?",
+  "a": "A public subnet",
+  "opts": [
+   "A private subnet",
+   "An isolated subnet with no routes",
+   "Inside the internet gateway"
+  ],
+  "why": "The NAT gateway needs a route to the internet gateway, so it lives in a public subnet; private subnets then route 0.0.0.0/0 to it."
+ },
+ {
+  "id": "w0SQGCt-6Ro-08",
+  "v": "w0SQGCt-6Ro",
+  "t": 1353,
+  "ch": "Phase 4: Docker Networking (bridge, overlay, port mapping)",
+  "cat": "Networking",
+  "q": "Which Docker network driver connects containers running on different hosts?",
+  "a": "overlay",
+  "opts": [
+   "bridge",
+   "host",
+   "none"
+  ],
+  "why": "Overlay networks span multiple Docker hosts (e.g. in Swarm); bridge networks are local to one host."
+ },
+ {
+  "id": "w0SQGCt-6Ro-09",
+  "v": "w0SQGCt-6Ro",
+  "t": 1353,
+  "ch": "Phase 4: Docker Networking (bridge, overlay, port mapping)",
+  "cat": "Networking",
+  "q": "A container's app listens on port 3000. Which flag makes it reachable at localhost:8080 on the host?",
+  "a": "-p 8080:3000",
+  "opts": [
+   "-p 3000:8080",
+   "--expose 8080",
+   "-e PORT=8080"
+  ],
+  "why": "Port mapping is -p HOST:CONTAINER, so 8080 on the host forwards to 3000 in the container."
+ },
+ {
+  "id": "w0SQGCt-6Ro-10",
+  "v": "w0SQGCt-6Ro",
+  "t": 1696,
+  "ch": "Phase 5: Kubernetes Networking (pods, CNI, services, Ingress, network policies)",
+  "cat": "Networking",
+  "q": "What is a CNI plugin (e.g. Calico, Flannel) responsible for in Kubernetes?",
+  "a": "Setting up pod networking and pod IPs",
+  "opts": [
+   "Storing the cluster's state",
+   "Scheduling pods onto nodes",
+   "Building container images"
+  ],
+  "why": "The Container Network Interface plugin wires each pod into the network and gives it an IP; etcd stores state and the scheduler places pods."
+ },
+ {
+  "id": "w0SQGCt-6Ro-11",
+  "v": "w0SQGCt-6Ro",
+  "t": 1696,
+  "ch": "Phase 5: Kubernetes Networking (pods, CNI, services, Ingress, network policies)",
+  "cat": "Networking",
+  "q": "What does a Kubernetes Ingress typically do?",
+  "a": "Routes external HTTP(S) traffic to Services",
+  "opts": [
+   "Assigns IP addresses to pods",
+   "Stores secrets for applications",
+   "Limits the CPU a pod can use"
+  ],
+  "why": "An Ingress defines host/path rules (enforced by an ingress controller) that send outside HTTP(S) requests to the right Services."
+ },
+ {
+  "id": "w0SQGCt-6Ro-12",
+  "v": "w0SQGCt-6Ro",
+  "t": 1696,
+  "ch": "Phase 5: Kubernetes Networking (pods, CNI, services, Ingress, network policies)",
+  "cat": "Networking",
+  "q": "With no NetworkPolicy applied, which pods can talk to each other in a Kubernetes cluster?",
+  "a": "All pods can reach all other pods",
+  "opts": [
+   "Only pods in the same namespace",
+   "Only pods on the same node",
+   "No pods until a policy allows it"
+  ],
+  "why": "Kubernetes networking is flat and allow-all by default; NetworkPolicies are how you restrict pod-to-pod traffic."
+ },
+ {
+  "id": "w0SQGCt-6Ro-13",
+  "v": "w0SQGCt-6Ro",
+  "t": 1696,
+  "ch": "Phase 5: Kubernetes Networking (pods, CNI, services, Ingress, network policies)",
+  "cat": "Networking",
+  "q": "Which Kubernetes Service type exposes a service on a static port on every node's IP?",
+  "a": "NodePort",
+  "opts": [
+   "ClusterIP",
+   "ExternalName",
+   "Headless"
+  ],
+  "why": "NodePort opens the same port (30000-32767 by default) on every node; ClusterIP is internal-only and is the default."
+ },
+ {
+  "id": "bdeV_TjNfFA-01",
+  "v": "bdeV_TjNfFA",
+  "t": 56,
+  "ch": "MAC Address",
+  "cat": "Networking",
+  "q": "How long is a standard MAC address?",
+  "a": "48 bits",
+  "opts": [
+   "32 bits",
+   "64 bits",
+   "128 bits"
+  ],
+  "why": "A MAC address is 48 bits, written as six hex pairs like 00:1A:2B:3C:4D:5E; 32 bits is an IPv4 address."
+ },
+ {
+  "id": "bdeV_TjNfFA-02",
+  "v": "bdeV_TjNfFA",
+  "t": 75,
+  "ch": "Switch",
+  "cat": "Networking",
+  "q": "What does a network switch use to forward frames inside a LAN?",
+  "a": "MAC addresses",
+  "opts": [
+   "IP addresses",
+   "Port numbers",
+   "Domain names"
+  ],
+  "why": "A switch learns which MAC address is on which of its ports and forwards frames accordingly; routers work with IP addresses."
+ },
+ {
+  "id": "bdeV_TjNfFA-03",
+  "v": "bdeV_TjNfFA",
+  "t": 117,
+  "ch": "DHCP",
+  "cat": "Networking",
+  "q": "What does DHCP do?",
+  "a": "Automatically assigns IP addresses to devices",
+  "opts": [
+   "Translates domain names into IPs",
+   "Encrypts traffic on the network",
+   "Blocks unwanted connections"
+  ],
+  "why": "A DHCP server hands out IP addresses (plus gateway and DNS settings) to devices as they join the network."
+ },
+ {
+  "id": "bdeV_TjNfFA-04",
+  "v": "bdeV_TjNfFA",
+  "t": 168,
+  "ch": "Default Gateway",
+  "cat": "Networking",
+  "q": "When does a device send traffic to its default gateway?",
+  "a": "When the destination is outside its subnet",
+  "opts": [
+   "When the destination is on the same switch",
+   "Only when sending DNS queries",
+   "Only when the firewall blocks it"
+  ],
+  "why": "Hosts deliver local-subnet traffic directly; anything for another network goes to the default gateway (usually the router)."
+ },
+ {
+  "id": "bdeV_TjNfFA-05",
+  "v": "bdeV_TjNfFA",
+  "t": 218,
+  "ch": "BGP",
+  "cat": "Networking",
+  "q": "Which routing protocol exchanges routes between autonomous systems across the internet?",
+  "a": "BGP",
+  "opts": [
+   "OSPF",
+   "RIP",
+   "STP"
+  ],
+  "why": "BGP is the internet's inter-domain routing protocol; OSPF and RIP route inside a single organisation, STP prevents switch loops."
+ },
+ {
+  "id": "bdeV_TjNfFA-06",
+  "v": "bdeV_TjNfFA",
+  "t": 263,
+  "ch": "ICMP",
+  "cat": "Networking",
+  "q": "Which protocol does the ping command use?",
+  "a": "ICMP",
+  "opts": [
+   "TCP",
+   "UDP",
+   "ARP"
+  ],
+  "why": "ping sends ICMP Echo Request messages and waits for Echo Replies; it doesn't use TCP or UDP ports."
+ },
+ {
+  "id": "bdeV_TjNfFA-07",
+  "v": "bdeV_TjNfFA",
+  "t": 295,
+  "ch": "UDP",
+  "cat": "Networking",
+  "q": "Why is UDP often used for video calls and online gaming?",
+  "a": "Low overhead, no waiting to resend lost packets",
+  "opts": [
+   "It guarantees in-order delivery",
+   "It encrypts traffic by default",
+   "It uses a three-way handshake"
+  ],
+  "why": "For real-time traffic a late packet is useless, so UDP's lack of retransmission and handshakes keeps latency low; ordering and handshakes are TCP features."
+ },
+ {
+  "id": "bdeV_TjNfFA-08",
+  "v": "bdeV_TjNfFA",
+  "t": 374,
+  "ch": "TLS",
+  "cat": "Networking",
+  "q": "How are SSL and TLS related?",
+  "a": "TLS is the modern successor to SSL",
+  "opts": [
+   "SSL is the newer, more secure version",
+   "TLS is only used for email",
+   "They are unrelated protocols"
+  ],
+  "why": "SSL is deprecated and insecure; TLS replaced it, though people still say 'SSL certificate'."
+ },
+ {
+  "id": "bdeV_TjNfFA-09",
+  "v": "bdeV_TjNfFA",
+  "t": 400,
+  "ch": "VPN",
+  "cat": "Networking",
+  "q": "What does a VPN create?",
+  "a": "An encrypted tunnel over a public network",
+  "opts": [
+   "A faster physical connection",
+   "A new public IP range",
+   "A local DNS cache"
+  ],
+  "why": "A VPN encrypts traffic and tunnels it across the internet so remote devices can use a private network as if they were on it."
+ },
+ {
+  "id": "M9Kex1ID7GY-01",
+  "v": "M9Kex1ID7GY",
+  "t": 56,
+  "ch": "OSI Model",
+  "cat": "Networking",
+  "q": "At which OSI layer do TCP and UDP operate?",
+  "a": "Layer 4 (Transport)",
+  "opts": [
+   "Layer 3 (Network)",
+   "Layer 7 (Application)",
+   "Layer 2 (Data Link)"
+  ],
+  "why": "TCP and UDP are transport-layer protocols (Layer 4); IP is Layer 3 and HTTP is Layer 7."
+ },
+ {
+  "id": "M9Kex1ID7GY-02",
+  "v": "M9Kex1ID7GY",
+  "t": 180,
+  "ch": "Protocols (TCP vs UDP vs IP)",
+  "cat": "Networking",
+  "q": "Which packets make up TCP's three-way handshake, in order?",
+  "a": "SYN, SYN-ACK, ACK",
+  "opts": [
+   "SYN, ACK, FIN",
+   "ACK, SYN, SYN-ACK",
+   "SYN, FIN, ACK"
+  ],
+  "why": "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK; FIN is used to close a connection."
+ },
+ {
+  "id": "M9Kex1ID7GY-03",
+  "v": "M9Kex1ID7GY",
+  "t": 395,
+  "ch": "Ports",
+  "cat": "Networking",
+  "q": "Which range are the 'well-known' ports (used by services like SSH, HTTP, DNS)?",
+  "a": "0 to 1023",
+  "opts": [
+   "1024 to 49151",
+   "49152 to 65535",
+   "0 to 65535"
+  ],
+  "why": "Well-known ports are 0-1023; 1024-49151 are registered ports and 49152-65535 are dynamic/ephemeral."
+ },
+ {
+  "id": "M9Kex1ID7GY-04",
+  "v": "M9Kex1ID7GY",
+  "t": 469,
+  "ch": "IP Subnetting and CIDR range",
+  "cat": "Networking",
+  "q": "How many IP addresses does the CIDR block 10.0.0.0/16 contain?",
+  "a": "65,536",
+  "opts": [
+   "256",
+   "4,096",
+   "16,777,216"
+  ],
+  "why": "/16 leaves 16 host bits: 2^16 = 65,536 addresses. /24 would be 256 and /8 would be 16,777,216."
+ },
+ {
+  "id": "M9Kex1ID7GY-05",
+  "v": "M9Kex1ID7GY",
+  "t": 550,
+  "ch": "Routing",
+  "cat": "Networking",
+  "q": "What does a route with destination 0.0.0.0/0 represent?",
+  "a": "The default route (any destination)",
+  "opts": [
+   "A loopback-only route",
+   "A route that drops all traffic",
+   "The local subnet only"
+  ],
+  "why": "0.0.0.0/0 matches every address, so it's used as the default route when no more specific route matches."
+ },
+ {
+  "id": "M9Kex1ID7GY-06",
+  "v": "M9Kex1ID7GY",
+  "t": 647,
+  "ch": "DNS and different DNS records",
+  "cat": "Networking",
+  "q": "Which DNS record type maps a hostname to an IPv4 address?",
+  "a": "A",
+  "opts": [
+   "AAAA",
+   "MX",
+   "CNAME"
+  ],
+  "why": "An A record points to an IPv4 address; AAAA is for IPv6, MX for mail servers, CNAME for aliases."
+ },
+ {
+  "id": "M9Kex1ID7GY-07",
+  "v": "M9Kex1ID7GY",
+  "t": 647,
+  "ch": "DNS and different DNS records",
+  "cat": "Networking",
+  "q": "Which DNS record type makes one hostname an alias of another hostname?",
+  "a": "CNAME",
+  "opts": [
+   "A",
+   "TXT",
+   "NS"
+  ],
+  "why": "A CNAME (canonical name) record points a name, e.g. www.example.com, to another name instead of to an IP."
+ },
+ {
+  "id": "M9Kex1ID7GY-08",
+  "v": "M9Kex1ID7GY",
+  "t": 647,
+  "ch": "DNS and different DNS records",
+  "cat": "Networking",
+  "q": "Which DNS record type specifies the mail servers for a domain?",
+  "a": "MX",
+  "type": "text",
+  "answerGroups": [
+   [
+    "MX"
+   ]
+  ],
+  "why": "MX (mail exchanger) records list the servers that accept email for the domain, with priorities."
+ },
+ {
+  "id": "M9Kex1ID7GY-09",
+  "v": "M9Kex1ID7GY",
+  "t": 894,
+  "ch": "Ping",
+  "cat": "Networking",
+  "q": "What does a successful ping tell you?",
+  "a": "The host is reachable, and the round-trip time",
+  "opts": [
+   "Which ports are open on the host",
+   "Every router on the path",
+   "Which DNS server resolved the name"
+  ],
+  "why": "ping confirms reachability and shows latency; finding open ports is nmap's job and listing hops is traceroute's."
+ },
+ {
+  "id": "M9Kex1ID7GY-10",
+  "v": "M9Kex1ID7GY",
+  "t": 927,
+  "ch": "Traceroute",
+  "cat": "Networking",
+  "q": "What does traceroute show?",
+  "a": "Each router hop on the path to a destination",
+  "opts": [
+   "Open ports on the destination host",
+   "Active connections on your machine",
+   "The DNS records for a domain"
+  ],
+  "why": "traceroute lists the hops packets take and the delay at each, which helps find where a connection slows or breaks."
+ },
+ {
+  "id": "M9Kex1ID7GY-11",
+  "v": "M9Kex1ID7GY",
+  "t": 955,
+  "ch": "Netstat",
+  "cat": "Networking",
+  "q": "What is netstat (or its modern replacement ss) commonly used for?",
+  "a": "Listing connections and listening ports",
+  "opts": [
+   "Scanning remote hosts for open ports",
+   "Looking up DNS records",
+   "Tracing the path to a host"
+  ],
+  "why": "netstat/ss show your own machine's sockets, e.g. netstat -tulpn to see which process listens on which port."
+ },
+ {
+  "id": "M9Kex1ID7GY-12",
+  "v": "M9Kex1ID7GY",
+  "t": 1005,
+  "ch": "Nmap",
+  "cat": "Networking",
+  "q": "What is nmap primarily used for?",
+  "a": "Scanning hosts for open ports and services",
+  "opts": [
+   "Monitoring bandwidth per process",
+   "Editing the routing table",
+   "Managing DNS zones"
+  ],
+  "why": "nmap probes remote hosts to discover which ports are open and which services/versions are running."
+ }
+]

@@ -11,6 +11,7 @@ const COOKIE_NAME = "site_session";
 const SESSION_DAYS = 30;
 const LOGIN_PATH = "/__login";
 const LOGOUT_PATH = "/__logout";
+const ME_PATH = "/__me";
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -57,6 +58,13 @@ export async function onRequest(context) {
   // Everything else: let it through only with a valid session cookie.
   const token = readCookie(request.headers.get("Cookie") || "", COOKIE_NAME);
   if (token && (await validToken(token, secret))) {
+    // Tells the page who is signed in (used for the profile name and Log out).
+    if (url.pathname === ME_PATH) {
+      return new Response(JSON.stringify({ user: user }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
     return context.next();
   }
 

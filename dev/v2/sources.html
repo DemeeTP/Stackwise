@@ -1,0 +1,32 @@
+    <section id="resources" class="page">
+      <div class="src-shell">
+        <aside class="src-sidebar" aria-label="Sources topics">
+          <div class="src-sidebar-title">Topics</div>
+          <div class="src-topic-list" id="srcTopicList"></div>
+        </aside>
+        <div class="src-main">
+          <div class="src-head">
+            <div class="src-head-title" id="srcHeadTitle"></div>
+            <div class="src-head-stats" id="srcHeadStats"></div>
+          </div>
+          <div class="src-tabs-row">
+            <div class="src-tabs" role="tablist" id="srcTabs">
+              <button type="button" class="src-tab on" data-kind="youtube" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>YouTube courses <span class="n" data-count="youtube">0</span></button>
+              <button type="button" class="src-tab" data-kind="udemy" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Udemy courses <span class="n" data-count="udemy">0</span></button>
+              <button type="button" class="src-tab" data-kind="github" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7"/><path d="M18 10.5c0 4-5 3.5-9.5 6"/></svg>GitHub projects <span class="n" data-count="github">0</span></button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="srcAddBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add
+            </button>
+          </div>
+          <div class="src-grid" id="srcGrid"></div>
+        </div>
+      </div>
+      <div hidden aria-hidden="true">
+        <div class="bookmarks-topics-row"><div class="learn-topics" id="bookmarksTopics"></div><span id="bookmarksTotalWatchAll"></span></div>
+        <p id="bookmarksTotalWatch"></p>
+        <table id="bookmarksTable"></table>
+        <div id="bookmarkAddRow"><button type="button" id="bookmarkAddBtn"></button><span id="bookmarkSavedStatus"></span></div>
+      </div>
+    </section>

@@ -1,0 +1,1458 @@
+[
+  {
+    "id": "lx-01",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Show the last 20 lines of /var/log/syslog",
+    "answer": "tail -n 20 /var/log/syslog",
+    "accept": [
+      "^tail(?: (?:-n 20|-n20|-20|--lines=20|--lines 20) (?:'/var/log/syslog'|\"/var/log/syslog\"|/var/log/syslog)| (?:'/var/log/syslog'|\"/var/log/syslog\"|/var/log/syslog) (?:-n 20|-n20|-20|--lines=20|--lines 20))$"
+    ],
+    "hint": "tail prints the end of a file; -n sets how many lines",
+    "explain": "tail prints the end of a file, and -n 20 limits it to the last 20 lines."
+  },
+  {
+    "id": "lx-02",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Follow /var/log/nginx/access.log so new lines appear on screen as they are written",
+    "answer": "tail -f /var/log/nginx/access.log",
+    "accept": [
+      "^tail(?: -f (?:'/var/log/nginx/access\\.log'|\"/var/log/nginx/access\\.log\"|/var/log/nginx/access\\.log)| -F (?:'/var/log/nginx/access\\.log'|\"/var/log/nginx/access\\.log\"|/var/log/nginx/access\\.log)| --follow (?:'/var/log/nginx/access\\.log'|\"/var/log/nginx/access\\.log\"|/var/log/nginx/access\\.log)| (?:'/var/log/nginx/access\\.log'|\"/var/log/nginx/access\\.log\"|/var/log/nginx/access\\.log) -f| (?:'/var/log/nginx/access\\.log'|\"/var/log/nginx/access\\.log\"|/var/log/nginx/access\\.log) -F| (?:'/var/log/nginx/access\\.log'|\"/var/log/nginx/access\\.log\"|/var/log/nginx/access\\.log) --follow)$"
+    ],
+    "hint": "Same tool you use for the end of a file, plus the \"follow\" flag",
+    "explain": "tail -f keeps the file open and prints new lines as they are appended (Ctrl+C to stop)."
+  },
+  {
+    "id": "lx-03",
+    "topic": "Linux",
+    "level": 1,
+    "task": "List all files in the current directory, including hidden ones, in long format",
+    "answer": "ls -la",
+    "accept": [
+      "^ls(?: -l -a| -la| -l -A| -lA| -l (?:--all|--almost-all)| -a -l| -al| -A -l| -Al| (?:--all|--almost-all) -l)(?: \\./?)?$"
+    ],
+    "hint": "Combine the \"long listing\" flag with the \"all\" flag",
+    "explain": "-l shows permissions, owner, size and date, and -a includes dotfiles."
+  },
+  {
+    "id": "lx-04",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Print the full path of the directory you are currently in",
+    "answer": "pwd",
+    "accept": [
+      "^pwd$",
+      "^echo (?:\\$PWD|\"\\$PWD\"|\\$\\{PWD\\})$"
+    ],
+    "hint": "Three letters: \"print working directory\"",
+    "explain": "pwd prints the absolute path of the current working directory."
+  },
+  {
+    "id": "lx-05",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Create the directory /opt/app/releases, creating any missing parent directories too",
+    "answer": "mkdir -p /opt/app/releases",
+    "accept": [
+      "^mkdir(?: -p (?:'/opt/app/releases/?'|\"/opt/app/releases/?\"|/opt/app/releases/?)| --parents (?:'/opt/app/releases/?'|\"/opt/app/releases/?\"|/opt/app/releases/?)| (?:'/opt/app/releases/?'|\"/opt/app/releases/?\"|/opt/app/releases/?) -p| (?:'/opt/app/releases/?'|\"/opt/app/releases/?\"|/opt/app/releases/?) --parents)$"
+    ],
+    "hint": "mkdir has a flag that creates parents as needed",
+    "explain": "mkdir -p creates every missing directory in the path and does not complain if it already exists."
+  },
+  {
+    "id": "lx-06",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Copy the directory configs (with everything inside it) into the existing directory /backup",
+    "answer": "cp -r configs /backup",
+    "accept": [
+      "^cp(?: -r| -R| -a| (?:--recursive|--archive)) (?:'(?:\\./)?configs/?'|\"(?:\\./)?configs/?\"|(?:\\./)?configs/?) (?:'/backup/?'|\"/backup/?\"|/backup/?)$"
+    ],
+    "hint": "cp needs a flag to copy directories recursively",
+    "explain": "cp -r copies a directory tree; without it cp refuses to copy directories."
+  },
+  {
+    "id": "lx-07",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Delete the directory old_builds and everything inside it without being prompted",
+    "answer": "rm -rf old_builds",
+    "accept": [
+      "^rm(?: -r -f (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -rf (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -r --force (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -R -f (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -Rf (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -R --force (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| --recursive -f (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| --recursive --force (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -r (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -f| -r (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --force| -R (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -f| -R (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --force| --recursive (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -f| --recursive (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --force| -f -r (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -fr (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -f -R (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -fR (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -f --recursive (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| --force -r (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| --force -R (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| --force --recursive (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?)| -f (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -r| -f (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -R| -f (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --recursive| --force (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -r| --force (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -R| --force (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --recursive| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -r -f| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -rf| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -r --force| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -R -f| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -Rf| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -R --force| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --recursive -f| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --recursive --force| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -f -r| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -fr| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -f -R| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -fR| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) -f --recursive| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --force -r| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --force -R| (?:'(?:\\./)?old_builds/?'|\"(?:\\./)?old_builds/?\"|(?:\\./)?old_builds/?) --force --recursive)$"
+    ],
+    "hint": "rm with \"recursive\" and \"force\" flags",
+    "explain": "rm -r removes directories recursively and -f skips confirmation prompts, so double-check the path."
+  },
+  {
+    "id": "lx-08",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Rename the file app.conf to app.conf.bak (same directory)",
+    "answer": "mv app.conf app.conf.bak",
+    "accept": [
+      "^mv (?:'(?:\\./)?app\\.conf'|\"(?:\\./)?app\\.conf\"|(?:\\./)?app\\.conf) (?:'(?:\\./)?app\\.conf\\.bak'|\"(?:\\./)?app\\.conf\\.bak\"|(?:\\./)?app\\.conf\\.bak)$"
+    ],
+    "hint": "Linux has no separate rename command for this: you \"move\" it",
+    "explain": "mv moves a file, and moving it to a new name in the same directory renames it."
+  },
+  {
+    "id": "lx-09",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Make deploy.sh executable for everyone (user, group and others) without changing its other permissions",
+    "answer": "chmod +x deploy.sh",
+    "accept": [
+      "^chmod (?:\\+x|a\\+x|ugo\\+x) (?:'(?:\\./)?deploy\\.sh'|\"(?:\\./)?deploy\\.sh\"|(?:\\./)?deploy\\.sh)$"
+    ],
+    "hint": "Use chmod with a symbolic \"add execute\" mode",
+    "explain": "chmod +x adds the execute bit for user, group and others and leaves read/write bits untouched."
+  },
+  {
+    "id": "lx-10",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Set ~/.ssh/id_rsa so only its owner can read and write it (mode 600)",
+    "answer": "chmod 600 ~/.ssh/id_rsa",
+    "accept": [
+      "^chmod (?:0?600|u=rw,go=|u=rw,g=,o=) (?:~/\\.ssh/id_rsa|\\$HOME/\\.ssh/id_rsa|\"\\$HOME/\\.ssh/id_rsa\"|\\$\\{HOME\\}/\\.ssh/id_rsa)$"
+    ],
+    "hint": "Octal mode: owner rw = 6, group and others = 0",
+    "explain": "Mode 600 gives the owner read+write and nobody else any access, which ssh requires for private keys."
+  },
+  {
+    "id": "lx-11",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Recursively change the owner and group of /var/www/html (and everything in it) to www-data",
+    "answer": "chown -R www-data:www-data /var/www/html",
+    "accept": [
+      "^chown(?: -R| --recursive) www-data:www-data (?:'/var/www/html/?'|\"/var/www/html/?\"|/var/www/html/?)$"
+    ],
+    "hint": "chown takes user:group, and a capital-letter flag for recursion",
+    "explain": "chown -R user:group applies the new owner and group to the directory and all its contents."
+  },
+  {
+    "id": "lx-12",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Print the lines of app.log that contain the text ERROR (case-sensitive)",
+    "answer": "grep ERROR app.log",
+    "accept": [
+      "^grep(?:| -F| --fixed-strings) (?:-e )?(?:'ERROR'|\"ERROR\"|ERROR) (?:'(?:\\./)?app\\.log'|\"(?:\\./)?app\\.log\"|(?:\\./)?app\\.log)$",
+      "^cat (?:'(?:\\./)?app\\.log'|\"(?:\\./)?app\\.log\"|(?:\\./)?app\\.log) ?\\| ?grep (?:'ERROR'|\"ERROR\"|ERROR)$"
+    ],
+    "hint": "grep PATTERN FILE",
+    "explain": "grep prints every line of the file that matches the pattern."
+  },
+  {
+    "id": "lx-13",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Search every file under /etc/nginx for \"timeout\", ignoring upper/lower case",
+    "answer": "grep -ri timeout /etc/nginx",
+    "accept": [
+      "^grep(?: -r -i| -ri| -r --ignore-case| -R -i| -Ri| -R --ignore-case| --recursive -i| --recursive --ignore-case| -i -r| -ir| -i -R| -iR| -i --recursive| --ignore-case -r| --ignore-case -R| --ignore-case --recursive) (?:'timeout'|\"timeout\"|timeout) (?:'/etc/nginx/?'|\"/etc/nginx/?\"|/etc/nginx/?)$"
+    ],
+    "hint": "grep needs one flag for recursion and one for case-insensitivity",
+    "explain": "-r makes grep descend into directories and -i ignores case."
+  },
+  {
+    "id": "lx-14",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Count how many lines of access.log contain 404",
+    "answer": "grep -c 404 access.log",
+    "accept": [
+      "^grep (?:-c|--count) (?:'404'|\"404\"|404) (?:'(?:\\./)?access\\.log'|\"(?:\\./)?access\\.log\"|(?:\\./)?access\\.log)$",
+      "^grep (?:'404'|\"404\"|404) (?:'(?:\\./)?access\\.log'|\"(?:\\./)?access\\.log\"|(?:\\./)?access\\.log) ?\\| ?wc -l$",
+      "^cat (?:'(?:\\./)?access\\.log'|\"(?:\\./)?access\\.log\"|(?:\\./)?access\\.log) ?\\| ?grep (?:'404'|\"404\"|404) ?\\| ?wc -l$"
+    ],
+    "hint": "grep can count matching lines itself (or pipe into wc)",
+    "explain": "grep -c prints the number of matching lines instead of the lines themselves."
+  },
+  {
+    "id": "lx-15",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Using find, list all regular files under /var/log whose names end in .log",
+    "answer": "find /var/log -type f -name \"*.log\"",
+    "accept": [
+      "^find (?:'/var/log/?'|\"/var/log/?\"|/var/log/?)(?: -type f -name (?:'\\*\\.log'|\"\\*\\.log\"|\\\\\\*\\.log)| -name (?:'\\*\\.log'|\"\\*\\.log\"|\\\\\\*\\.log) -type f)$"
+    ],
+    "hint": "find PATH, then a test for the file type and a test for the name pattern (quote the pattern)",
+    "explain": "-type f limits results to regular files and -name \"*.log\" matches the name; quoting stops the shell expanding the *."
+  },
+  {
+    "id": "lx-16",
+    "topic": "Linux",
+    "level": 3,
+    "task": "Find regular files under /tmp that are larger than 100 MiB",
+    "answer": "find /tmp -type f -size +100M",
+    "accept": [
+      "^find (?:'/tmp/?'|\"/tmp/?\"|/tmp/?)(?: -type f -size \\+100M| -size \\+100M -type f)$"
+    ],
+    "hint": "find has a -size test; + means \"more than\" and M means mebibytes",
+    "explain": "-size +100M matches files bigger than 100 MiB, and -type f skips directories."
+  },
+  {
+    "id": "lx-17",
+    "topic": "Linux",
+    "level": 3,
+    "task": "Delete regular files in /var/backups/app that were last modified more than 7 days ago, using find",
+    "answer": "find /var/backups/app -type f -mtime +7 -delete",
+    "accept": [
+      "^find (?:'/var/backups/app/?'|\"/var/backups/app/?\"|/var/backups/app/?)(?: -type f -mtime \\+7| -mtime \\+7 -type f) (?:-delete|-exec rm(?: -f)? (?:\\{\\}|'\\{\\}'|\"\\{\\}\") (?:\\\\;|';'|\";\"|\\+))$"
+    ],
+    "hint": "Combine -type, an -mtime test with + for \"older than\", and an action at the end",
+    "explain": "-mtime +7 matches files modified more than 7 days ago and -delete removes each match."
+  },
+  {
+    "id": "lx-18",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Show free and used space on all mounted filesystems in human-readable units",
+    "answer": "df -h",
+    "accept": [
+      "^df (?:-h|--human-readable)$"
+    ],
+    "hint": "\"disk free\" plus the human-readable flag",
+    "explain": "df reports filesystem usage, and -h prints sizes like 12G instead of 1K blocks."
+  },
+  {
+    "id": "lx-19",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Show one human-readable total for the size of /var/lib/docker",
+    "answer": "du -sh /var/lib/docker",
+    "accept": [
+      "^du(?: -s -h (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| -sh (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| -s --human-readable (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| --summarize -h (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| --summarize --human-readable (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| -s (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -h| -s (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --human-readable| --summarize (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -h| --summarize (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --human-readable| -h -s (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| -hs (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| -h --summarize (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| --human-readable -s (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| --human-readable --summarize (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?)| -h (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -s| -h (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --summarize| --human-readable (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -s| --human-readable (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --summarize| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -s -h| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -sh| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -s --human-readable| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --summarize -h| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --summarize --human-readable| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -h -s| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -hs| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) -h --summarize| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --human-readable -s| (?:'/var/lib/docker/?'|\"/var/lib/docker/?\"|/var/lib/docker/?) --human-readable --summarize)$"
+    ],
+    "hint": "\"disk usage\" with the summarize and human-readable flags",
+    "explain": "du -s prints a single total instead of every subdirectory and -h formats it as K/M/G."
+  },
+  {
+    "id": "lx-20",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Show RAM and swap usage in human-readable units",
+    "answer": "free -h",
+    "accept": [
+      "^free (?:-h|--human)$"
+    ],
+    "hint": "A four-letter command plus the human-readable flag",
+    "explain": "free shows total, used and available memory, and -h picks readable units."
+  },
+  {
+    "id": "lx-21",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Check whether the nginx service is running (systemd)",
+    "answer": "systemctl status nginx",
+    "accept": [
+      "^systemctl status nginx(?:\\.service)?$",
+      "^service nginx status$"
+    ],
+    "hint": "systemctl SUBCOMMAND UNIT",
+    "explain": "systemctl status shows whether the unit is active, its main PID and its latest log lines."
+  },
+  {
+    "id": "lx-22",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Restart the nginx service (systemd)",
+    "answer": "systemctl restart nginx",
+    "accept": [
+      "^systemctl restart nginx(?:\\.service)?$",
+      "^service nginx restart$"
+    ],
+    "hint": "systemctl SUBCOMMAND UNIT",
+    "explain": "systemctl restart stops and starts the service so it picks up new binaries or config."
+  },
+  {
+    "id": "lx-23",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Make the docker service start at boot AND start it right now, in a single command",
+    "answer": "systemctl enable --now docker",
+    "accept": [
+      "^systemctl (?:enable --now docker(?:\\.service)?|enable docker(?:\\.service)? --now|--now enable docker(?:\\.service)?)$"
+    ],
+    "hint": "The enable subcommand has a flag that also starts the unit",
+    "explain": "enable creates the boot-time symlinks and --now starts the service immediately as well."
+  },
+  {
+    "id": "lx-24",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Show journal logs for the ssh.service unit, only from the current boot",
+    "answer": "journalctl -u ssh -b",
+    "accept": [
+      "^journalctl(?: (?:-u ?ssh(?:\\.service)?|--unit(?:=| )ssh(?:\\.service)?) -b| (?:-u ?ssh(?:\\.service)?|--unit(?:=| )ssh(?:\\.service)?) (?:-b ?0|--boot|--boot=0)| -b (?:-u ?ssh(?:\\.service)?|--unit(?:=| )ssh(?:\\.service)?)| (?:-b ?0|--boot|--boot=0) (?:-u ?ssh(?:\\.service)?|--unit(?:=| )ssh(?:\\.service)?))$"
+    ],
+    "hint": "journalctl: one flag picks the unit, another restricts to this boot",
+    "explain": "-u filters the journal to one systemd unit and -b limits it to the current boot."
+  },
+  {
+    "id": "lx-25",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Stream the nginx unit's journal logs live as new entries arrive",
+    "answer": "journalctl -u nginx -f",
+    "accept": [
+      "^journalctl(?: (?:-u ?nginx(?:\\.service)?|--unit(?:=| )nginx(?:\\.service)?) -f| (?:-u ?nginx(?:\\.service)?|--unit(?:=| )nginx(?:\\.service)?) --follow| -f (?:-u ?nginx(?:\\.service)?|--unit(?:=| )nginx(?:\\.service)?)| --follow (?:-u ?nginx(?:\\.service)?|--unit(?:=| )nginx(?:\\.service)?))$"
+    ],
+    "hint": "journalctl filter by unit, plus the same \"follow\" flag tail uses",
+    "explain": "-u nginx selects the unit and -f keeps printing new journal entries."
+  },
+  {
+    "id": "lx-26",
+    "topic": "Linux",
+    "level": 1,
+    "task": "List every process on the system (all users) with full details, using ps",
+    "answer": "ps aux",
+    "accept": [
+      "^ps (?:aux|axu|uax|-ef|-fe|-e -f|-f -e)$"
+    ],
+    "hint": "ps with BSD-style options for all users, user format and processes without a terminal",
+    "explain": "ps aux (or ps -ef) shows every process with its user, PID, CPU/memory use and command."
+  },
+  {
+    "id": "lx-27",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Print just the PIDs of processes named nginx",
+    "answer": "pgrep nginx",
+    "accept": [
+      "^pgrep(?: -x)? nginx$",
+      "^pidof nginx$"
+    ],
+    "hint": "Like grep, but for the process list",
+    "explain": "pgrep looks up processes by name and prints their PIDs."
+  },
+  {
+    "id": "lx-28",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Force-kill process 4521 with SIGKILL",
+    "answer": "kill -9 4521",
+    "accept": [
+      "^kill (?:-9|-KILL|-SIGKILL|-s (?:KILL|SIGKILL|9)) 4521$"
+    ],
+    "hint": "kill with the signal number that cannot be caught",
+    "explain": "Signal 9 (SIGKILL) ends the process immediately and cannot be ignored, so use it only when a normal kill fails."
+  },
+  {
+    "id": "lx-29",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Extract the gzip-compressed archive backup.tar.gz into the current directory",
+    "answer": "tar -xzf backup.tar.gz",
+    "accept": [
+      "^tar -?(?:xf|xzf|zxf|xvf|vxf|xzvf|xvzf|zxvf|zvxf|vxzf|vzxf) (?:'(?:\\./)?backup\\.tar\\.gz'|\"(?:\\./)?backup\\.tar\\.gz\"|(?:\\./)?backup\\.tar\\.gz)$",
+      "^tar --extract(?: --gzip)? (?:--file=|--file |-f )(?:'(?:\\./)?backup\\.tar\\.gz'|\"(?:\\./)?backup\\.tar\\.gz\"|(?:\\./)?backup\\.tar\\.gz)$"
+    ],
+    "hint": "tar with the eXtract, gZip and File letters",
+    "explain": "x extracts, z decompresses gzip and f names the archive file (GNU tar also auto-detects gzip with just -xf)."
+  },
+  {
+    "id": "lx-30",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Create a gzip-compressed archive named logs.tar.gz from the directory logs",
+    "answer": "tar -czf logs.tar.gz logs",
+    "accept": [
+      "^tar -?(?:czf|zcf|czvf|cvzf|zcvf|zvcf|vczf|vzcf|caf|acf|cavf|cvaf|acvf|avcf|vcaf|vacf) (?:'(?:\\./)?logs\\.tar\\.gz'|\"(?:\\./)?logs\\.tar\\.gz\"|(?:\\./)?logs\\.tar\\.gz) (?:'(?:\\./)?logs/?'|\"(?:\\./)?logs/?\"|(?:\\./)?logs/?)$"
+    ],
+    "hint": "tar with the Create, gZip and File letters; archive name comes before the source",
+    "explain": "c creates an archive, z compresses it with gzip and f sets the output file name."
+  },
+  {
+    "id": "lx-31",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Create a symbolic link /etc/nginx/sites-enabled/myapp that points to /etc/nginx/sites-available/myapp",
+    "answer": "ln -s /etc/nginx/sites-available/myapp /etc/nginx/sites-enabled/myapp",
+    "accept": [
+      "^ln(?: -s| -s -f| -sf| -s --force| --symbolic| --symbolic -f| --symbolic --force| -f -s| -fs| -f --symbolic| --force -s| --force --symbolic) (?:'/etc/nginx/sites-available/myapp'|\"/etc/nginx/sites-available/myapp\"|/etc/nginx/sites-available/myapp) (?:(?:'/etc/nginx/sites-enabled/myapp'|\"/etc/nginx/sites-enabled/myapp\"|/etc/nginx/sites-enabled/myapp)|(?:'/etc/nginx/sites-enabled/?'|\"/etc/nginx/sites-enabled/?\"|/etc/nginx/sites-enabled/?))$"
+    ],
+    "hint": "ln with the symbolic flag; target first, link name second",
+    "explain": "ln -s TARGET LINK creates a symlink, the usual way to enable an nginx site on Ubuntu."
+  },
+  {
+    "id": "lx-32",
+    "topic": "Linux",
+    "level": 3,
+    "task": "Add the existing user deploy to the docker group without removing them from their other groups",
+    "answer": "usermod -aG docker deploy",
+    "accept": [
+      "^usermod (?:-aG docker|(?:-a (?:-G docker|--groups docker|--groups=docker)|--append (?:-G docker|--groups docker|--groups=docker)|(?:-G docker|--groups docker|--groups=docker) -a|(?:-G docker|--groups docker|--groups=docker) --append)) deploy$",
+      "^gpasswd -a deploy docker$",
+      "^adduser deploy docker$"
+    ],
+    "hint": "usermod needs both the \"append\" and \"groups\" flags",
+    "explain": "-G sets supplementary groups and -a appends instead of replacing the existing list."
+  },
+  {
+    "id": "lx-33",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Set the environment variable APP_ENV to production so programs started from this shell can see it",
+    "answer": "export APP_ENV=production",
+    "accept": [
+      "^export APP_ENV=(?:production|'production'|\"production\")$"
+    ],
+    "hint": "Plain assignment is not enough; the variable must be exported",
+    "explain": "export marks the variable so child processes inherit it (no spaces around =)."
+  },
+  {
+    "id": "lx-34",
+    "topic": "Linux",
+    "level": 3,
+    "task": "Replace every occurrence of localhost with db.internal in config.yml, editing the file in place (use sed)",
+    "answer": "sed -i 's/localhost/db.internal/g' config.yml",
+    "accept": [
+      "^sed (?:-i|--in-place) (?:-e |--expression=)?(['\"])s([/|#,])localhost\\2db\\\\?\\.internal\\2g\\1 (?:\\./)?config\\.yml$"
+    ],
+    "hint": "sed with the in-place flag and an s/old/new/ expression with the global modifier",
+    "explain": "-i writes changes back to the file, and the g flag replaces every match on a line, not just the first."
+  },
+  {
+    "id": "lx-35",
+    "topic": "Linux",
+    "level": 3,
+    "task": "Print only the first space-separated field of every line in access.log",
+    "answer": "awk '{print $1}' access.log",
+    "accept": [
+      "^awk '\\{ ?print \\$1 ?;? ?\\}' (?:\\./)?access\\.log$",
+      "^cat (?:\\./)?access\\.log ?\\| ?awk '\\{ ?print \\$1 ?;? ?\\}'$",
+      "^cut(?: -d ?(?:' '|\" \") -f ?1| -f ?1 -d ?(?:' '|\" \")) (?:\\./)?access\\.log$"
+    ],
+    "hint": "awk splits lines into $1, $2, ... (single-quote the program)",
+    "explain": "awk splits each line on whitespace and {print $1} outputs the first field, such as the client IP."
+  },
+  {
+    "id": "lx-36",
+    "topic": "Linux",
+    "level": 3,
+    "task": "Count how many times each line appears in ips.txt and list the most frequent first",
+    "answer": "sort ips.txt | uniq -c | sort -rn",
+    "accept": [
+      "^(?:sort (?:'(?:\\./)?ips\\.txt'|\"(?:\\./)?ips\\.txt\"|(?:\\./)?ips\\.txt)|cat (?:'(?:\\./)?ips\\.txt'|\"(?:\\./)?ips\\.txt\"|(?:\\./)?ips\\.txt) ?\\| ?sort) ?\\| ?uniq (?:-c|--count) ?\\| ?sort(?: -r -n| -rn| -r --numeric-sort| --reverse -n| --reverse --numeric-sort| -n -r| -nr| -n --reverse| --numeric-sort -r| --numeric-sort --reverse)$"
+    ],
+    "hint": "uniq only merges adjacent lines, so sort first; then count, then sort numerically in reverse",
+    "explain": "sort groups identical lines, uniq -c counts each group and sort -rn orders by count, highest first."
+  },
+  {
+    "id": "lx-37",
+    "topic": "Linux",
+    "level": 1,
+    "task": "Show the first 15 lines of /etc/passwd",
+    "answer": "head -n 15 /etc/passwd",
+    "accept": [
+      "^head(?: (?:-n 15|-n15|-15|--lines=15|--lines 15) (?:'/etc/passwd'|\"/etc/passwd\"|/etc/passwd)| (?:'/etc/passwd'|\"/etc/passwd\"|/etc/passwd) (?:-n 15|-n15|-15|--lines=15|--lines 15))$"
+    ],
+    "hint": "The opposite of tail",
+    "explain": "head prints the beginning of a file, and -n 15 sets the number of lines."
+  },
+  {
+    "id": "lx-38",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Print the lines of app.log that do NOT contain DEBUG",
+    "answer": "grep -v DEBUG app.log",
+    "accept": [
+      "^grep (?:-v|--invert-match) (?:-e )?(?:'DEBUG'|\"DEBUG\"|DEBUG) (?:'(?:\\./)?app\\.log'|\"(?:\\./)?app\\.log\"|(?:\\./)?app\\.log)$"
+    ],
+    "hint": "grep has a flag that inverts the match",
+    "explain": "grep -v prints only the lines that do not match the pattern."
+  },
+  {
+    "id": "lx-39",
+    "topic": "Linux",
+    "level": 2,
+    "task": "You edited a systemd unit file; make systemd re-read all unit files",
+    "answer": "systemctl daemon-reload",
+    "accept": [
+      "^systemctl daemon-reload$"
+    ],
+    "hint": "A systemctl subcommand that reloads the manager itself, not a service",
+    "explain": "daemon-reload makes systemd reload unit files from disk; restart the service afterwards to apply them."
+  },
+  {
+    "id": "lx-40",
+    "topic": "Linux",
+    "level": 2,
+    "task": "Watch app.log live and show only new lines that contain ERROR",
+    "answer": "tail -f app.log | grep ERROR",
+    "accept": [
+      "^tail(?: -f| -F| --follow) (?:'(?:\\./)?app\\.log'|\"(?:\\./)?app\\.log\"|(?:\\./)?app\\.log) ?\\| ?grep(?:| --line-buffered) (?:'ERROR'|\"ERROR\"|ERROR)$"
+    ],
+    "hint": "Follow the file, then pipe it through a filter",
+    "explain": "tail -f streams new lines and the pipe to grep keeps only those matching ERROR."
+  },
+  {
+    "id": "gt-01",
+    "topic": "Git",
+    "level": 1,
+    "task": "Turn the current directory into a new Git repository",
+    "answer": "git init",
+    "accept": [
+      "^git init(?: \\./?)?$"
+    ],
+    "hint": "The subcommand that initialises a repo",
+    "explain": "git init creates the .git directory that holds the repository data."
+  },
+  {
+    "id": "gt-02",
+    "topic": "Git",
+    "level": 1,
+    "task": "Clone https://github.com/example/webapp.git into a folder with the default name",
+    "answer": "git clone https://github.com/example/webapp.git",
+    "accept": [
+      "^git clone (?:'https://github\\.com/example/webapp\\.git'|\"https://github\\.com/example/webapp\\.git\"|https://github\\.com/example/webapp\\.git)(?: webapp/?)?$"
+    ],
+    "hint": "git SUBCOMMAND URL",
+    "explain": "git clone downloads the whole repository and checks out the default branch into ./webapp."
+  },
+  {
+    "id": "gt-03",
+    "topic": "Git",
+    "level": 1,
+    "task": "Show which files are modified, staged or untracked",
+    "answer": "git status",
+    "accept": [
+      "^git status$"
+    ],
+    "hint": "The most-used git subcommand",
+    "explain": "git status summarises staged, unstaged and untracked changes on the current branch."
+  },
+  {
+    "id": "gt-04",
+    "topic": "Git",
+    "level": 1,
+    "task": "From the repository root, stage all changes: new, modified and deleted files",
+    "answer": "git add -A",
+    "accept": [
+      "^git add (?:-A|--all|\\.)$"
+    ],
+    "hint": "git add with the \"all\" flag (or the current directory)",
+    "explain": "git add -A stages every change in the working tree, including deletions."
+  },
+  {
+    "id": "gt-05",
+    "topic": "Git",
+    "level": 1,
+    "task": "Commit the staged changes with the message: Fix login bug",
+    "answer": "git commit -m \"Fix login bug\"",
+    "accept": [
+      "^git commit (?:-m ?|--message=|--message )(?:\"Fix login bug\"|'Fix login bug')$"
+    ],
+    "hint": "git commit plus the message flag (quote the message)",
+    "explain": "-m sets the commit message inline instead of opening an editor."
+  },
+  {
+    "id": "gt-06",
+    "topic": "Git",
+    "level": 1,
+    "task": "Create a new branch feature/login and switch to it in one command",
+    "answer": "git switch -c feature/login",
+    "accept": [
+      "^git (?:switch (?:-c|--create) |checkout -b )(?:'feature/login'|\"feature/login\"|feature/login)$"
+    ],
+    "hint": "switch (or checkout) with the \"create\" flag",
+    "explain": "git switch -c (or the older git checkout -b) creates the branch at HEAD and checks it out."
+  },
+  {
+    "id": "gt-07",
+    "topic": "Git",
+    "level": 1,
+    "task": "Switch to the existing local branch main",
+    "answer": "git switch main",
+    "accept": [
+      "^git (?:switch|checkout) main$"
+    ],
+    "hint": "The modern subcommand for changing branches",
+    "explain": "git switch main (or git checkout main) updates the working tree to the main branch."
+  },
+  {
+    "id": "gt-08",
+    "topic": "Git",
+    "level": 1,
+    "task": "List all branches, both local and remote-tracking",
+    "answer": "git branch -a",
+    "accept": [
+      "^git branch (?:-a|--all)$"
+    ],
+    "hint": "git branch with the \"all\" flag",
+    "explain": "-a includes remote-tracking branches such as remotes/origin/main."
+  },
+  {
+    "id": "gt-09",
+    "topic": "Git",
+    "level": 2,
+    "task": "Delete the local branch feature/old, but only if it has already been merged",
+    "answer": "git branch -d feature/old",
+    "accept": [
+      "^git branch (?:-d|--delete) (?:'feature/old'|\"feature/old\"|feature/old)$"
+    ],
+    "hint": "Lowercase delete flag (the uppercase one forces)",
+    "explain": "git branch -d refuses to delete unmerged work, while -D would force it."
+  },
+  {
+    "id": "gt-10",
+    "topic": "Git",
+    "level": 2,
+    "task": "Push the branch feature/login to origin and set it as the upstream",
+    "answer": "git push -u origin feature/login",
+    "accept": [
+      "^git push (?:(?:-u|--set-upstream) origin (?:'feature/login'|\"feature/login\"|feature/login)|origin (?:'feature/login'|\"feature/login\"|feature/login) (?:-u|--set-upstream))$"
+    ],
+    "hint": "git push REMOTE BRANCH plus the flag that sets upstream",
+    "explain": "-u records origin/feature/login as upstream, so later plain git push and git pull work."
+  },
+  {
+    "id": "gt-11",
+    "topic": "Git",
+    "level": 1,
+    "task": "Fetch and integrate the latest commits from the upstream of your current branch",
+    "answer": "git pull",
+    "accept": [
+      "^git pull$"
+    ],
+    "hint": "fetch + merge in one subcommand",
+    "explain": "git pull fetches from the upstream remote and integrates it into the current branch."
+  },
+  {
+    "id": "gt-12",
+    "topic": "Git",
+    "level": 2,
+    "task": "Fetch from all remotes and remove remote-tracking branches that no longer exist on the remote",
+    "answer": "git fetch --all --prune",
+    "accept": [
+      "^git fetch(?: --all --prune| --all -p| --prune --all| -p --all)$"
+    ],
+    "hint": "git fetch with an \"all remotes\" flag and a \"prune\" flag",
+    "explain": "--all fetches every remote and --prune deletes stale refs such as origin/deleted-branch."
+  },
+  {
+    "id": "gt-13",
+    "topic": "Git",
+    "level": 2,
+    "task": "Show the history of all branches as a graph, one line per commit",
+    "answer": "git log --oneline --graph --all",
+    "accept": [
+      "^git log(?: --oneline --graph --all| --oneline --all --graph| --graph --oneline --all| --graph --all --oneline| --all --oneline --graph| --all --graph --oneline)$"
+    ],
+    "hint": "git log with three long flags: one line, graph, all refs",
+    "explain": "--oneline shortens each commit, --graph draws branch lines and --all includes every branch."
+  },
+  {
+    "id": "gt-14",
+    "topic": "Git",
+    "level": 1,
+    "task": "Show only the 5 most recent commits in the log",
+    "answer": "git log -5",
+    "accept": [
+      "^git log(?: (?:-5|-n 5|-n5|--max-count=5|--max-count 5)| (?:-5|-n 5|-n5|--max-count=5|--max-count 5) --oneline| --oneline (?:-5|-n 5|-n5|--max-count=5|--max-count 5))$"
+    ],
+    "hint": "git log accepts a number limit",
+    "explain": "git log -5 (same as -n 5) limits the output to the last five commits."
+  },
+  {
+    "id": "gt-15",
+    "topic": "Git",
+    "level": 1,
+    "task": "Set your commit email to dev@example.com for all repositories on this machine",
+    "answer": "git config --global user.email \"dev@example.com\"",
+    "accept": [
+      "^git config (?:set )?--global user\\.email (?:'dev@example\\.com'|\"dev@example\\.com\"|dev@example\\.com)$"
+    ],
+    "hint": "git config with the global scope and the user.email key",
+    "explain": "--global writes to ~/.gitconfig, so every repo for this user uses that email."
+  },
+  {
+    "id": "gt-16",
+    "topic": "Git",
+    "level": 2,
+    "task": "Show the changes that are staged for the next commit",
+    "answer": "git diff --staged",
+    "accept": [
+      "^git diff (?:--staged|--cached)$"
+    ],
+    "hint": "git diff with a flag comparing the index to HEAD",
+    "explain": "Plain git diff shows unstaged changes, while --staged (alias --cached) shows what will be committed."
+  },
+  {
+    "id": "gt-17",
+    "topic": "Git",
+    "level": 2,
+    "task": "Unstage config.yml but keep your changes to it in the working tree",
+    "answer": "git restore --staged config.yml",
+    "accept": [
+      "^git (?:restore (?:--staged|-S)(?: --)? |reset(?: HEAD)?(?: --)? )(?:'(?:\\./)?config\\.yml'|\"(?:\\./)?config\\.yml\"|(?:\\./)?config\\.yml)$"
+    ],
+    "hint": "git restore with the flag that targets the index",
+    "explain": "git restore --staged removes the file from the index and leaves the edits in place (git reset FILE does the same)."
+  },
+  {
+    "id": "gt-18",
+    "topic": "Git",
+    "level": 2,
+    "task": "Throw away your unstaged changes to app.py, restoring it from the index",
+    "answer": "git restore app.py",
+    "accept": [
+      "^git (?:restore(?: --worktree| -W)?(?: --)? |checkout(?: --)? )(?:'(?:\\./)?app\\.py'|\"(?:\\./)?app\\.py\"|(?:\\./)?app\\.py)$"
+    ],
+    "hint": "The same subcommand used for unstaging, without the index flag",
+    "explain": "git restore FILE overwrites the working copy with the staged version, so the edits are lost."
+  },
+  {
+    "id": "gt-19",
+    "topic": "Git",
+    "level": 3,
+    "task": "Undo the last commit but keep its changes staged",
+    "answer": "git reset --soft HEAD~1",
+    "accept": [
+      "^git reset --soft (?:HEAD~1?|HEAD\\^1?|'HEAD\\^1?'|\"HEAD\\^1?\"|'HEAD~1?'|\"HEAD~1?\")$"
+    ],
+    "hint": "git reset with the gentlest mode, pointing at the parent of HEAD",
+    "explain": "--soft moves the branch back one commit and leaves the index and working tree untouched."
+  },
+  {
+    "id": "gt-20",
+    "topic": "Git",
+    "level": 2,
+    "task": "Stash your uncommitted changes, including untracked files",
+    "answer": "git stash -u",
+    "accept": [
+      "^git stash(?: push)? (?:-u|--include-untracked)$"
+    ],
+    "hint": "git stash plus the flag for untracked files",
+    "explain": "Plain git stash skips untracked files, and -u includes them."
+  },
+  {
+    "id": "gt-21",
+    "topic": "Git",
+    "level": 1,
+    "task": "Re-apply the most recent stash and remove it from the stash list",
+    "answer": "git stash pop",
+    "accept": [
+      "^git stash pop$"
+    ],
+    "hint": "Stash works like a stack",
+    "explain": "git stash pop applies the top stash entry and drops it if it applies cleanly."
+  },
+  {
+    "id": "gt-22",
+    "topic": "Git",
+    "level": 2,
+    "task": "Merge feature/login into the current branch, always creating a merge commit (no fast-forward)",
+    "answer": "git merge --no-ff feature/login",
+    "accept": [
+      "^git merge(?: --no-ff (?:'feature/login'|\"feature/login\"|feature/login)| (?:'feature/login'|\"feature/login\"|feature/login) --no-ff)$"
+    ],
+    "hint": "git merge with the flag that disables fast-forward",
+    "explain": "--no-ff forces a merge commit so the feature branch stays visible in history."
+  },
+  {
+    "id": "gt-23",
+    "topic": "Git",
+    "level": 2,
+    "task": "Replay the commits of your current branch on top of the local main branch",
+    "answer": "git rebase main",
+    "accept": [
+      "^git rebase main$"
+    ],
+    "hint": "Not merge, the other way to integrate",
+    "explain": "git rebase main re-applies your branch commits after main's tip, giving linear history."
+  },
+  {
+    "id": "gt-24",
+    "topic": "Git",
+    "level": 2,
+    "task": "Apply the single commit a1b2c3d onto the current branch",
+    "answer": "git cherry-pick a1b2c3d",
+    "accept": [
+      "^git cherry-pick a1b2c3d$"
+    ],
+    "hint": "You \"pick\" one commit off another branch",
+    "explain": "git cherry-pick copies the changes of one commit as a new commit on your branch."
+  },
+  {
+    "id": "gt-25",
+    "topic": "Git",
+    "level": 3,
+    "task": "Create an annotated tag v1.2.0 with the message: Release 1.2.0",
+    "answer": "git tag -a v1.2.0 -m \"Release 1.2.0\"",
+    "accept": [
+      "^git tag(?: (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') v1\\.2\\.0| -a (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') v1\\.2\\.0| --annotate (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') v1\\.2\\.0| v1\\.2\\.0 (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0')| -a v1\\.2\\.0 (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0')| --annotate v1\\.2\\.0 (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0')| (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') -a v1\\.2\\.0| (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') --annotate v1\\.2\\.0| (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') v1\\.2\\.0 -a| (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') v1\\.2\\.0 --annotate| v1\\.2\\.0 -a (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0')| v1\\.2\\.0 --annotate (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0')| v1\\.2\\.0 (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') -a| v1\\.2\\.0 (?:-m ?|--message=|--message )(?:\"Release 1\\.2\\.0\"|'Release 1\\.2\\.0') --annotate)$"
+    ],
+    "hint": "git tag with the annotate flag and a message flag",
+    "explain": "An annotated tag stores the tagger, date and message, unlike a lightweight tag."
+  },
+  {
+    "id": "dk-01",
+    "topic": "Docker",
+    "level": 1,
+    "task": "List the running containers",
+    "answer": "docker ps",
+    "accept": [
+      "^docker (?:ps|container (?:ls|list|ps))$"
+    ],
+    "hint": "Named after the Unix process-list command",
+    "explain": "docker ps (alias docker container ls) lists running containers only."
+  },
+  {
+    "id": "dk-02",
+    "topic": "Docker",
+    "level": 1,
+    "task": "List all containers, including stopped ones",
+    "answer": "docker ps -a",
+    "accept": [
+      "^docker (?:ps|container (?:ls|list|ps)) (?:-a|--all)$"
+    ],
+    "hint": "Same as listing running containers, plus the \"all\" flag",
+    "explain": "-a includes exited and created containers, not just running ones."
+  },
+  {
+    "id": "dk-03",
+    "topic": "Docker",
+    "level": 1,
+    "task": "Download the image nginx:1.25 without running it",
+    "answer": "docker pull nginx:1.25",
+    "accept": [
+      "^docker (?:image )?pull nginx:1\\.25$"
+    ],
+    "hint": "The opposite of push",
+    "explain": "docker pull fetches the image layers from the registry into the local image store."
+  },
+  {
+    "id": "dk-04",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Run nginx:1.25 in the background as a container named web, mapping host port 8080 to container port 80",
+    "answer": "docker run -d --name web -p 8080:80 nginx:1.25",
+    "accept": [
+      "^docker (?:container )?run(?: -d (?:--name web|--name=web) (?:-p ?8080:80|--publish 8080:80|--publish=8080:80)| --detach (?:--name web|--name=web) (?:-p ?8080:80|--publish 8080:80|--publish=8080:80)| -d (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) (?:--name web|--name=web)| --detach (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) (?:--name web|--name=web)| (?:--name web|--name=web) -d (?:-p ?8080:80|--publish 8080:80|--publish=8080:80)| (?:--name web|--name=web) --detach (?:-p ?8080:80|--publish 8080:80|--publish=8080:80)| (?:--name web|--name=web) (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) -d| (?:--name web|--name=web) (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) --detach| (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) -d (?:--name web|--name=web)| (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) --detach (?:--name web|--name=web)| (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) (?:--name web|--name=web) -d| (?:-p ?8080:80|--publish 8080:80|--publish=8080:80) (?:--name web|--name=web) --detach) nginx:1\\.25$"
+    ],
+    "hint": "docker run with detach, name and publish flags; host port comes first",
+    "explain": "-d detaches, --name sets the container name and -p HOST:CONTAINER publishes the port."
+  },
+  {
+    "id": "dk-05",
+    "topic": "Docker",
+    "level": 1,
+    "task": "Stream the logs of the container web live",
+    "answer": "docker logs -f web",
+    "accept": [
+      "^docker (?:container )?logs(?: -f web| --follow web| web -f| web --follow)$"
+    ],
+    "hint": "docker logs plus the follow flag",
+    "explain": "docker logs -f prints the container's stdout/stderr and keeps streaming new output."
+  },
+  {
+    "id": "dk-06",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Open an interactive bash shell inside the running container web",
+    "answer": "docker exec -it web bash",
+    "accept": [
+      "^docker (?:container )?exec(?: -i -t| -it| -i --tty| --interactive -t| --interactive --tty| -t -i| -ti| -t --interactive| --tty -i| --tty --interactive) web (?:bash|/bin/bash)$"
+    ],
+    "hint": "docker exec with the interactive and TTY flags",
+    "explain": "-i keeps stdin open and -t allocates a terminal, which an interactive shell needs."
+  },
+  {
+    "id": "dk-07",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Remove the container web even though it is still running, in one command",
+    "answer": "docker rm -f web",
+    "accept": [
+      "^docker (?:container )?rm(?: -f web| --force web| web -f| web --force)$"
+    ],
+    "hint": "docker rm with the force flag",
+    "explain": "docker rm -f kills the running container and then removes it."
+  },
+  {
+    "id": "dk-08",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Build an image tagged myapp:1.0 from the Dockerfile in the current directory",
+    "answer": "docker build -t myapp:1.0 .",
+    "accept": [
+      "^docker (?:build|image build|buildx build)(?: (?:-t myapp:1\\.0|--tag myapp:1\\.0|--tag=myapp:1\\.0) \\./?| \\./? (?:-t myapp:1\\.0|--tag myapp:1\\.0|--tag=myapp:1\\.0))$"
+    ],
+    "hint": "docker build with the tag flag and the build context at the end",
+    "explain": "-t names and tags the image, and the trailing dot sends the current directory as the build context."
+  },
+  {
+    "id": "dk-09",
+    "topic": "Docker",
+    "level": 1,
+    "task": "List the images stored locally",
+    "answer": "docker images",
+    "accept": [
+      "^docker (?:images|image (?:ls|list))$"
+    ],
+    "hint": "Plural of what you build",
+    "explain": "docker images (alias docker image ls) lists local images with tag, ID and size."
+  },
+  {
+    "id": "dk-10",
+    "topic": "Docker",
+    "level": 1,
+    "task": "Delete the local image myapp:1.0",
+    "answer": "docker rmi myapp:1.0",
+    "accept": [
+      "^docker (?:rmi|image rm|image remove) myapp:1\\.0$"
+    ],
+    "hint": "rm is for containers; images have their own variant",
+    "explain": "docker rmi (alias docker image rm) removes an image tag and its unused layers."
+  },
+  {
+    "id": "dk-11",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Give the local image myapp:1.0 the additional name registry.example.com/team/myapp:1.0",
+    "answer": "docker tag myapp:1.0 registry.example.com/team/myapp:1.0",
+    "accept": [
+      "^docker (?:image )?tag myapp:1\\.0 registry\\.example\\.com/team/myapp:1\\.0$"
+    ],
+    "hint": "docker tag SOURCE TARGET",
+    "explain": "docker tag adds a new name to the same image ID, and the registry host in the name tells push where to go."
+  },
+  {
+    "id": "dk-12",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Upload the image registry.example.com/team/myapp:1.0 to its registry",
+    "answer": "docker push registry.example.com/team/myapp:1.0",
+    "accept": [
+      "^docker (?:image )?push registry\\.example\\.com/team/myapp:1\\.0$"
+    ],
+    "hint": "The opposite of pull",
+    "explain": "docker push uploads the image to the registry named in its tag (log in first with docker login)."
+  },
+  {
+    "id": "dk-13",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Remove stopped containers, unused networks, dangling images and build cache without a confirmation prompt",
+    "answer": "docker system prune -f",
+    "accept": [
+      "^docker system prune (?:-f|--force)$"
+    ],
+    "hint": "A \"system\"-level prune plus the flag that skips the prompt",
+    "explain": "docker system prune cleans up unused objects, and -f skips the y/N question (add -a to also remove all unused images)."
+  },
+  {
+    "id": "dk-14",
+    "topic": "Docker",
+    "level": 1,
+    "task": "Show a live view of CPU and memory usage for all running containers",
+    "answer": "docker stats",
+    "accept": [
+      "^docker (?:container )?stats$"
+    ],
+    "hint": "Short for statistics",
+    "explain": "docker stats streams per-container CPU, memory, network and block I/O usage."
+  },
+  {
+    "id": "dk-15",
+    "topic": "Docker",
+    "level": 3,
+    "task": "Start a throwaway ubuntu:22.04 container with an interactive bash shell that is deleted when you exit",
+    "answer": "docker run --rm -it ubuntu:22.04 bash",
+    "accept": [
+      "^docker (?:container )?run(?: --rm -i -t| --rm -it| --rm -i --tty| --rm --interactive -t| --rm --interactive --tty| --rm -t -i| --rm -ti| --rm -t --interactive| --rm --tty -i| --rm --tty --interactive| -i --rm -t| -i --rm --tty| --interactive --rm -t| --interactive --rm --tty| -i -t --rm| -it --rm| -i --tty --rm| --interactive -t --rm| --interactive --tty --rm| -t --rm -i| -t --rm --interactive| --tty --rm -i| --tty --rm --interactive| -t -i --rm| -ti --rm| -t --interactive --rm| --tty -i --rm| --tty --interactive --rm) ubuntu:22\\.04(?: bash| /bin/bash)?$"
+    ],
+    "hint": "docker run with the auto-remove flag plus the interactive/TTY pair",
+    "explain": "--rm deletes the container on exit and -it gives you a usable interactive terminal."
+  },
+  {
+    "id": "dk-16",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Start all services from the compose.yaml in the current directory, in the background",
+    "answer": "docker compose up -d",
+    "accept": [
+      "^(?:docker compose|docker-compose)(?: -f compose\\.yaml| --file compose\\.yaml)? up (?:-d|--detach)$"
+    ],
+    "hint": "The Compose \"up\" subcommand with detach",
+    "explain": "docker compose up -d creates and starts every service in the background."
+  },
+  {
+    "id": "dk-17",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Stop and remove the containers and networks of the current Compose project (keep volumes)",
+    "answer": "docker compose down",
+    "accept": [
+      "^(?:docker compose|docker-compose) down$"
+    ],
+    "hint": "The opposite of \"up\"",
+    "explain": "docker compose down stops and removes the project's containers and networks, and volumes stay unless you add -v."
+  },
+  {
+    "id": "dk-18",
+    "topic": "Docker",
+    "level": 3,
+    "task": "Print only the status field (e.g. running) of container web using docker inspect and a Go template",
+    "answer": "docker inspect -f '{{.State.Status}}' web",
+    "accept": [
+      "^docker (?:container )?inspect(?: (?:-f |--format |--format=)(?:'\\{\\{ ?\\.State\\.Status ?\\}\\}'|\"\\{\\{ ?\\.State\\.Status ?\\}\\}\") web| web (?:-f |--format |--format=)(?:'\\{\\{ ?\\.State\\.Status ?\\}\\}'|\"\\{\\{ ?\\.State\\.Status ?\\}\\}\"))$"
+    ],
+    "hint": "docker inspect with the format flag and a {{...}} template for .State.Status",
+    "explain": "-f applies a Go template to the inspect JSON, so {{.State.Status}} prints just that field."
+  },
+  {
+    "id": "dk-19",
+    "topic": "Docker",
+    "level": 1,
+    "task": "Create a named volume called pgdata",
+    "answer": "docker volume create pgdata",
+    "accept": [
+      "^docker volume create pgdata$"
+    ],
+    "hint": "docker OBJECT ACTION NAME",
+    "explain": "docker volume create makes a Docker-managed volume you can mount with -v pgdata:/path."
+  },
+  {
+    "id": "dk-20",
+    "topic": "Docker",
+    "level": 2,
+    "task": "Run postgres:16 in the background as a container named db, with the environment variable POSTGRES_PASSWORD=secret",
+    "answer": "docker run -d --name db -e POSTGRES_PASSWORD=secret postgres:16",
+    "accept": [
+      "^docker (?:container )?run(?: -d (?:--name db|--name=db) (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret')| --detach (?:--name db|--name=db) (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret')| -d (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') (?:--name db|--name=db)| --detach (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') (?:--name db|--name=db)| (?:--name db|--name=db) -d (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret')| (?:--name db|--name=db) --detach (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret')| (?:--name db|--name=db) (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') -d| (?:--name db|--name=db) (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') --detach| (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') -d (?:--name db|--name=db)| (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') --detach (?:--name db|--name=db)| (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') (?:--name db|--name=db) -d| (?:-e |--env |--env=)(?:POSTGRES_PASSWORD=secret|\"POSTGRES_PASSWORD=secret\"|'POSTGRES_PASSWORD=secret'|POSTGRES_PASSWORD=\"secret\"|POSTGRES_PASSWORD='secret') (?:--name db|--name=db) --detach) postgres:16$"
+    ],
+    "hint": "docker run with detach, name and env flags; all flags go before the image",
+    "explain": "-e sets an environment variable in the container, and anything after the image name is passed to the container as its command instead."
+  },
+  {
+    "id": "k8-01",
+    "topic": "Kubernetes",
+    "level": 1,
+    "task": "List the pods in the current namespace",
+    "answer": "kubectl get pods",
+    "accept": [
+      "^kubectl get (?:pods|pod|po)$"
+    ],
+    "hint": "kubectl VERB RESOURCE",
+    "explain": "kubectl get pods lists pods with their ready count, status, restarts and age."
+  },
+  {
+    "id": "k8-02",
+    "topic": "Kubernetes",
+    "level": 1,
+    "task": "List the pods in the kube-system namespace",
+    "answer": "kubectl get pods -n kube-system",
+    "accept": [
+      "^kubectl (?:(?:-n kube-system|--namespace kube-system|--namespace=kube-system) get (?:pods|pod|po)|get (?:-n kube-system|--namespace kube-system|--namespace=kube-system) (?:pods|pod|po)|get (?:pods|pod|po) (?:-n kube-system|--namespace kube-system|--namespace=kube-system))$"
+    ],
+    "hint": "kubectl get pods plus the namespace flag",
+    "explain": "-n (or --namespace) runs the command against a namespace other than your current one."
+  },
+  {
+    "id": "k8-03",
+    "topic": "Kubernetes",
+    "level": 1,
+    "task": "List the pods in every namespace",
+    "answer": "kubectl get pods -A",
+    "accept": [
+      "^kubectl get (?:(?:pods|pod|po) (?:-A|--all-namespaces)|(?:-A|--all-namespaces) (?:pods|pod|po))$"
+    ],
+    "hint": "A capital-letter flag short for all-namespaces",
+    "explain": "-A (--all-namespaces) lists pods across the whole cluster with a NAMESPACE column."
+  },
+  {
+    "id": "k8-04",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Show detailed information and recent events for the pod web-7d4b9c",
+    "answer": "kubectl describe pod web-7d4b9c",
+    "accept": [
+      "^kubectl describe (?:(?:pods|pod|po) web-7d4b9c|(?:pods|pod|po)/web-7d4b9c)$"
+    ],
+    "hint": "Not get; the verb that gives a human-readable report",
+    "explain": "kubectl describe shows the pod's spec, status, conditions and events, useful for CrashLoopBackOff or Pending pods."
+  },
+  {
+    "id": "k8-05",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Stream the logs of the pod web-7d4b9c live",
+    "answer": "kubectl logs -f web-7d4b9c",
+    "accept": [
+      "^kubectl logs(?: -f (?:(?:pods|pod|po)/)?web-7d4b9c| --follow (?:(?:pods|pod|po)/)?web-7d4b9c| (?:(?:pods|pod|po)/)?web-7d4b9c -f| (?:(?:pods|pod|po)/)?web-7d4b9c --follow)$"
+    ],
+    "hint": "kubectl logs plus the follow flag",
+    "explain": "kubectl logs -f streams the container output, like docker logs -f."
+  },
+  {
+    "id": "k8-06",
+    "topic": "Kubernetes",
+    "level": 1,
+    "task": "Create or update the resources defined in deployment.yaml",
+    "answer": "kubectl apply -f deployment.yaml",
+    "accept": [
+      "^kubectl apply (?:-f |--filename |--filename=)(?:'(?:\\./)?deployment\\.yaml'|\"(?:\\./)?deployment\\.yaml\"|(?:\\./)?deployment\\.yaml)$"
+    ],
+    "hint": "The declarative verb, plus the file flag",
+    "explain": "kubectl apply -f creates the objects if missing and patches them to match the file if they exist."
+  },
+  {
+    "id": "k8-07",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Scale the deployment web to 5 replicas",
+    "answer": "kubectl scale deployment web --replicas=5",
+    "accept": [
+      "^kubectl scale (?:(?:(?:deployments|deployment|deploy) web|(?:deployments|deployment|deploy)/web) --replicas(?:=| )5|--replicas(?:=| )5 (?:(?:deployments|deployment|deploy) web|(?:deployments|deployment|deploy)/web))$"
+    ],
+    "hint": "kubectl scale RESOURCE NAME with a replicas flag",
+    "explain": "kubectl scale sets spec.replicas and the deployment controller adds or removes pods."
+  },
+  {
+    "id": "k8-08",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Open an interactive /bin/sh shell inside the pod web-7d4b9c",
+    "answer": "kubectl exec -it web-7d4b9c -- /bin/sh",
+    "accept": [
+      "^kubectl exec(?: -i -t (?:(?:pods|pod|po)/)?web-7d4b9c| -it (?:(?:pods|pod|po)/)?web-7d4b9c| -i --tty (?:(?:pods|pod|po)/)?web-7d4b9c| --stdin -t (?:(?:pods|pod|po)/)?web-7d4b9c| --stdin --tty (?:(?:pods|pod|po)/)?web-7d4b9c| -i (?:(?:pods|pod|po)/)?web-7d4b9c -t| -i (?:(?:pods|pod|po)/)?web-7d4b9c --tty| --stdin (?:(?:pods|pod|po)/)?web-7d4b9c -t| --stdin (?:(?:pods|pod|po)/)?web-7d4b9c --tty| -t -i (?:(?:pods|pod|po)/)?web-7d4b9c| -ti (?:(?:pods|pod|po)/)?web-7d4b9c| -t --stdin (?:(?:pods|pod|po)/)?web-7d4b9c| --tty -i (?:(?:pods|pod|po)/)?web-7d4b9c| --tty --stdin (?:(?:pods|pod|po)/)?web-7d4b9c| -t (?:(?:pods|pod|po)/)?web-7d4b9c -i| -t (?:(?:pods|pod|po)/)?web-7d4b9c --stdin| --tty (?:(?:pods|pod|po)/)?web-7d4b9c -i| --tty (?:(?:pods|pod|po)/)?web-7d4b9c --stdin| (?:(?:pods|pod|po)/)?web-7d4b9c -i -t| (?:(?:pods|pod|po)/)?web-7d4b9c -it| (?:(?:pods|pod|po)/)?web-7d4b9c -i --tty| (?:(?:pods|pod|po)/)?web-7d4b9c --stdin -t| (?:(?:pods|pod|po)/)?web-7d4b9c --stdin --tty| (?:(?:pods|pod|po)/)?web-7d4b9c -t -i| (?:(?:pods|pod|po)/)?web-7d4b9c -ti| (?:(?:pods|pod|po)/)?web-7d4b9c -t --stdin| (?:(?:pods|pod|po)/)?web-7d4b9c --tty -i| (?:(?:pods|pod|po)/)?web-7d4b9c --tty --stdin) -- (?:sh|/bin/sh)$"
+    ],
+    "hint": "Like docker exec: interactive + TTY flags, and -- before the command",
+    "explain": "-it attaches your terminal, and -- separates kubectl's arguments from the command run in the container."
+  },
+  {
+    "id": "k8-09",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Forward local port 8080 to port 80 of the service web",
+    "answer": "kubectl port-forward svc/web 8080:80",
+    "accept": [
+      "^kubectl port-forward (?:svc|service|services)/web 8080:80$"
+    ],
+    "hint": "kubectl port-forward TYPE/NAME LOCAL:REMOTE",
+    "explain": "port-forward tunnels localhost:8080 to port 80 of a pod behind the service, which is handy for debugging."
+  },
+  {
+    "id": "k8-10",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Wait for and show the progress of the rollout of deployment web",
+    "answer": "kubectl rollout status deployment/web",
+    "accept": [
+      "^kubectl rollout status (?:(?:deployments|deployment|deploy) web|(?:deployments|deployment|deploy)/web)$"
+    ],
+    "hint": "kubectl rollout has a subcommand for this",
+    "explain": "kubectl rollout status blocks until the new ReplicaSet is fully available or the rollout fails."
+  },
+  {
+    "id": "k8-11",
+    "topic": "Kubernetes",
+    "level": 3,
+    "task": "Roll the deployment web back to its previous revision",
+    "answer": "kubectl rollout undo deployment/web",
+    "accept": [
+      "^kubectl rollout undo (?:(?:deployments|deployment|deploy) web|(?:deployments|deployment|deploy)/web)$"
+    ],
+    "hint": "Another kubectl rollout subcommand, with an \"undo\" meaning",
+    "explain": "kubectl rollout undo switches the deployment back to the previous ReplicaSet's pod template."
+  },
+  {
+    "id": "k8-12",
+    "topic": "Kubernetes",
+    "level": 3,
+    "task": "Imperatively change the image of the container named web in deployment web to nginx:1.27",
+    "answer": "kubectl set image deployment/web web=nginx:1.27",
+    "accept": [
+      "^kubectl set image (?:(?:deployments|deployment|deploy) web|(?:deployments|deployment|deploy)/web) web=nginx:1\\.27$"
+    ],
+    "hint": "kubectl set image RESOURCE CONTAINER=IMAGE",
+    "explain": "kubectl set image updates the pod template, which triggers a rolling update."
+  },
+  {
+    "id": "k8-13",
+    "topic": "Kubernetes",
+    "level": 1,
+    "task": "List the nodes of the cluster",
+    "answer": "kubectl get nodes",
+    "accept": [
+      "^kubectl get (?:nodes|node|no)$"
+    ],
+    "hint": "kubectl get plus the resource for machines",
+    "explain": "kubectl get nodes shows each node with its status, roles, age and kubelet version."
+  },
+  {
+    "id": "k8-14",
+    "topic": "Kubernetes",
+    "level": 3,
+    "task": "Create a ConfigMap named app-config containing the key LOG_LEVEL with value debug, from the command line",
+    "answer": "kubectl create configmap app-config --from-literal=LOG_LEVEL=debug",
+    "accept": [
+      "^kubectl create (?:configmap|cm) app-config --from-literal(?:=| )(?:LOG_LEVEL=debug|'LOG_LEVEL=debug'|\"LOG_LEVEL=debug\")$"
+    ],
+    "hint": "kubectl create configmap NAME with a \"from literal\" flag",
+    "explain": "--from-literal=KEY=VALUE adds a key/value pair straight from the command line."
+  },
+  {
+    "id": "k8-15",
+    "topic": "Kubernetes",
+    "level": 2,
+    "task": "Switch kubectl's current context to staging",
+    "answer": "kubectl config use-context staging",
+    "accept": [
+      "^kubectl config use-context staging$"
+    ],
+    "hint": "A kubectl config subcommand",
+    "explain": "use-context changes current-context in your kubeconfig, so later commands target that cluster/user."
+  },
+  {
+    "id": "nw-01",
+    "topic": "Networking",
+    "level": 1,
+    "task": "Check whether 8.8.8.8 is reachable, sending exactly 4 ping packets",
+    "answer": "ping -c 4 8.8.8.8",
+    "accept": [
+      "^ping (?:-c ?4 8\\.8\\.8\\.8|8\\.8\\.8\\.8 -c ?4)$"
+    ],
+    "hint": "Linux ping runs forever unless you give it a count flag",
+    "explain": "-c 4 stops after four echo requests and then prints the loss/latency summary."
+  },
+  {
+    "id": "nw-02",
+    "topic": "Networking",
+    "level": 1,
+    "task": "Using the ip command, show the IP addresses of all network interfaces",
+    "answer": "ip addr",
+    "accept": [
+      "^ip (?:a|addr|address)(?: show)?$"
+    ],
+    "hint": "ip OBJECT, where the object is the address",
+    "explain": "ip addr lists each interface with its IPv4/IPv6 addresses and state (it replaces ifconfig)."
+  },
+  {
+    "id": "nw-03",
+    "topic": "Networking",
+    "level": 2,
+    "task": "Using the ip command, show the routing table",
+    "answer": "ip route",
+    "accept": [
+      "^ip (?:r|ro|route)(?: show)?$"
+    ],
+    "hint": "ip OBJECT, where the object is the route",
+    "explain": "ip route shows the kernel routing table, including the default gateway."
+  },
+  {
+    "id": "nw-04",
+    "topic": "Networking",
+    "level": 3,
+    "task": "Using ss, list listening TCP sockets with numeric ports and the process that owns each",
+    "answer": "ss -tlnp",
+    "accept": [
+      "^ss(?!.*([tlnp]).*\\1)(?=.*t)(?=.*l)(?=.*n)(?=.*p)(?: -[tlnp]+)+$"
+    ],
+    "hint": "Four short flags: TCP, listening, numeric, processes",
+    "explain": "-t TCP, -l listening, -n numeric ports and -p the owning process (needs root to see other users' processes)."
+  },
+  {
+    "id": "nw-05",
+    "topic": "Networking",
+    "level": 3,
+    "task": "Using lsof, show which process has TCP port 8080 open",
+    "answer": "lsof -i :8080",
+    "accept": [
+      "^lsof(?:| -P| -n| -n -P| -nP| -P -n| -Pn) -i ?(?:tcp|TCP)?:8080(?: -sTCP:LISTEN)?$"
+    ],
+    "hint": "lsof has an internet-address flag that takes :PORT",
+    "explain": "lsof -i :8080 lists open files (sockets) using port 8080, with the command and PID."
+  },
+  {
+    "id": "nw-06",
+    "topic": "Networking",
+    "level": 2,
+    "task": "Using dig, look up the IPv4 address of example.com and print only the answer",
+    "answer": "dig +short example.com",
+    "accept": [
+      "^dig (?:\\+short example\\.com(?: A)?|example\\.com(?: A)? \\+short|\\+short A example\\.com)$"
+    ],
+    "hint": "dig queries A records by default; one +option trims the output",
+    "explain": "+short prints only the answer records, without dig's header and sections."
+  },
+  {
+    "id": "nw-07",
+    "topic": "Networking",
+    "level": 2,
+    "task": "Using dig, look up the mail server (MX) records of example.com",
+    "answer": "dig example.com MX",
+    "accept": [
+      "^dig(?: \\+short)?(?: example\\.com (?:MX|mx)| (?:MX|mx) example\\.com| -t (?:MX|mx) example\\.com| example\\.com -t (?:MX|mx))(?: \\+short)?$"
+    ],
+    "hint": "dig NAME TYPE",
+    "explain": "Adding the record type MX makes dig query mail exchanger records instead of the default A record."
+  },
+  {
+    "id": "nw-08",
+    "topic": "Networking",
+    "level": 1,
+    "task": "Using curl, fetch only the HTTP response headers of https://example.com",
+    "answer": "curl -I https://example.com",
+    "accept": [
+      "^curl(?: -I| -I -L| -IL| -I --location| -I -s| -Is| -I -s -L| -I -sL| -Is -L| -IsL| -I -s --location| -Is --location| -I --silent| -I --silent -L| -I --silent --location| --head| --head -L| --head --location| --head -s| --head -s -L| --head -sL| --head -s --location| --head --silent| --head --silent -L| --head --silent --location| -I -L -s| -I -Ls| -IL -s| -ILs| -I -L --silent| -IL --silent| -I --location -s| -I --location --silent| --head -L -s| --head -Ls| --head -L --silent| --head --location -s| --head --location --silent| -s -I| -sI| -s -I -L| -s -IL| -sI -L| -sIL| -s -I --location| -sI --location| -s --head| -s --head -L| -s --head --location| --silent -I| --silent -I -L| --silent -IL| --silent -I --location| --silent --head| --silent --head -L| --silent --head --location| -L -I| -LI| -L --head| --location -I| --location --head| -s -L -I| -s -LI| -sL -I| -sLI| -s -L --head| -sL --head| -s --location -I| -s --location --head| --silent -L -I| --silent -LI| --silent -L --head| --silent --location -I| --silent --location --head| -L -I -s| -L -Is| -LI -s| -LIs| -L -I --silent| -LI --silent| -L --head -s| -L --head --silent| --location -I -s| --location -Is| --location -I --silent| --location --head -s| --location --head --silent| -L -s -I| -L -sI| -Ls -I| -LsI| -L -s --head| -Ls --head| -L --silent -I| -L --silent --head| --location -s -I| --location -sI| --location -s --head| --location --silent -I| --location --silent --head) (?:https://example\\.com/?|'https://example\\.com/?'|\"https://example\\.com/?\")$"
+    ],
+    "hint": "curl has a capital-letter flag that sends a HEAD request",
+    "explain": "-I sends a HEAD request and prints only the status line and headers."
+  },
+  {
+    "id": "nw-09",
+    "topic": "Networking",
+    "level": 2,
+    "task": "Download https://example.com/install.sh and save it as install.sh in the current directory",
+    "answer": "curl -O https://example.com/install.sh",
+    "accept": [
+      "^curl(?: -O| -O -s| -Os| -O --silent| -O -L| -OL| -O -L -s| -O -Ls| -OL -s| -OLs| -O -L --silent| -OL --silent| -O --location| -O --location -s| -O --location --silent| (?:--remote-name|-o install\\.sh|--output install\\.sh)| (?:--remote-name|-o install\\.sh|--output install\\.sh) -s| (?:--remote-name|-o install\\.sh|--output install\\.sh) --silent| (?:--remote-name|-o install\\.sh|--output install\\.sh) -L| (?:--remote-name|-o install\\.sh|--output install\\.sh) -L -s| (?:--remote-name|-o install\\.sh|--output install\\.sh) -Ls| (?:--remote-name|-o install\\.sh|--output install\\.sh) -L --silent| (?:--remote-name|-o install\\.sh|--output install\\.sh) --location| (?:--remote-name|-o install\\.sh|--output install\\.sh) --location -s| (?:--remote-name|-o install\\.sh|--output install\\.sh) --location --silent| -O -s -L| -O -sL| -Os -L| -OsL| -O -s --location| -Os --location| -O --silent -L| -O --silent --location| (?:--remote-name|-o install\\.sh|--output install\\.sh) -s -L| (?:--remote-name|-o install\\.sh|--output install\\.sh) -sL| (?:--remote-name|-o install\\.sh|--output install\\.sh) -s --location| (?:--remote-name|-o install\\.sh|--output install\\.sh) --silent -L| (?:--remote-name|-o install\\.sh|--output install\\.sh) --silent --location| -L -O| -LO| -L -O -s| -L -Os| -LO -s| -LOs| -L -O --silent| -LO --silent| -L (?:--remote-name|-o install\\.sh|--output install\\.sh)| -L (?:--remote-name|-o install\\.sh|--output install\\.sh) -s| -L (?:--remote-name|-o install\\.sh|--output install\\.sh) --silent| --location -O| --location -O -s| --location -Os| --location -O --silent| --location (?:--remote-name|-o install\\.sh|--output install\\.sh)| --location (?:--remote-name|-o install\\.sh|--output install\\.sh) -s| --location (?:--remote-name|-o install\\.sh|--output install\\.sh) --silent| -s -O| -sO| -s (?:--remote-name|-o install\\.sh|--output install\\.sh)| --silent -O| --silent (?:--remote-name|-o install\\.sh|--output install\\.sh)| -L -s -O| -L -sO| -Ls -O| -LsO| -L -s (?:--remote-name|-o install\\.sh|--output install\\.sh)| -Ls (?:--remote-name|-o install\\.sh|--output install\\.sh)| -L --silent -O| -L --silent (?:--remote-name|-o install\\.sh|--output install\\.sh)| --location -s -O| --location -sO| --location -s (?:--remote-name|-o install\\.sh|--output install\\.sh)| --location --silent -O| --location --silent (?:--remote-name|-o install\\.sh|--output install\\.sh)| -s -O -L| -s -OL| -sO -L| -sOL| -s -O --location| -sO --location| -s (?:--remote-name|-o install\\.sh|--output install\\.sh) -L| -s (?:--remote-name|-o install\\.sh|--output install\\.sh) --location| --silent -O -L| --silent -OL| --silent -O --location| --silent (?:--remote-name|-o install\\.sh|--output install\\.sh) -L| --silent (?:--remote-name|-o install\\.sh|--output install\\.sh) --location| -s -L -O| -s -LO| -sL -O| -sLO| -s -L (?:--remote-name|-o install\\.sh|--output install\\.sh)| -sL (?:--remote-name|-o install\\.sh|--output install\\.sh)| -s --location -O| -s --location (?:--remote-name|-o install\\.sh|--output install\\.sh)| --silent -L -O| --silent -LO| --silent -L (?:--remote-name|-o install\\.sh|--output install\\.sh)| --silent --location -O| --silent --location (?:--remote-name|-o install\\.sh|--output install\\.sh)) (?:'https://example\\.com/install\\.sh'|\"https://example\\.com/install\\.sh\"|https://example\\.com/install\\.sh)$",
+      "^wget (?:'https://example\\.com/install\\.sh'|\"https://example\\.com/install\\.sh\"|https://example\\.com/install\\.sh)$"
+    ],
+    "hint": "curl with the flag that keeps the remote file name (or use wget)",
+    "explain": "Plain curl prints to stdout, while -O saves the body under the file name from the URL."
+  },
+  {
+    "id": "nw-10",
+    "topic": "Networking",
+    "level": 3,
+    "task": "Using curl, send a POST with the JSON body {\"name\":\"test\"} (and a JSON Content-Type header) to http://localhost:3000/api/items",
+    "answer": "curl -X POST -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' http://localhost:3000/api/items",
+    "accept": [
+      "^curl(?: (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")| (?:-X ?POST|--request(?: |=)POST) (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")| (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json')| (?:-X ?POST|--request(?: |=)POST) (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json')| (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-X ?POST|--request(?: |=)POST) (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")| (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-X ?POST|--request(?: |=)POST)| (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-X ?POST|--request(?: |=)POST) (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json')| (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-X ?POST|--request(?: |=)POST)) (?:'http://localhost:3000/api/items'|\"http://localhost:3000/api/items\"|http://localhost:3000/api/items)$",
+      "^curl (?:'http://localhost:3000/api/items'|\"http://localhost:3000/api/items\"|http://localhost:3000/api/items)(?: (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")| (?:-X ?POST|--request(?: |=)POST) (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")| (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json')| (?:-X ?POST|--request(?: |=)POST) (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json')| (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-X ?POST|--request(?: |=)POST) (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")| (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-X ?POST|--request(?: |=)POST)| (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-X ?POST|--request(?: |=)POST) (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json')| (?:-d|--data|--data-raw|--data-binary) (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:-H|--header) (?:\"[Cc]ontent-[Tt]ype: ?application/json\"|'[Cc]ontent-[Tt]ype: ?application/json') (?:-X ?POST|--request(?: |=)POST))$",
+      "^curl(?: (?:-X ?POST|--request(?: |=)POST))? --json (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\") (?:'http://localhost:3000/api/items'|\"http://localhost:3000/api/items\"|http://localhost:3000/api/items)$",
+      "^curl (?:'http://localhost:3000/api/items'|\"http://localhost:3000/api/items\"|http://localhost:3000/api/items) --json (?:'\\{ ?\"name\": ?\"test\" ?\\}'|\"\\{ ?\\\\\"name\\\\\": ?\\\\\"test\\\\\" ?\\}\")$"
+    ],
+    "hint": "curl needs a method, a Content-Type header and a data flag (single-quote the JSON)",
+    "explain": "-H sets the Content-Type so the server parses JSON, -d sends the body (and implies POST) and -X POST makes the method explicit."
+  },
+  {
+    "id": "nw-11",
+    "topic": "Networking",
+    "level": 2,
+    "task": "SSH into 203.0.113.10 as user deploy, where sshd listens on port 2222",
+    "answer": "ssh -p 2222 deploy@203.0.113.10",
+    "accept": [
+      "^ssh (?:-p ?2222 deploy@203\\.0\\.113\\.10|deploy@203\\.0\\.113\\.10 -p ?2222|-p ?2222 -l deploy 203\\.0\\.113\\.10|-l deploy -p ?2222 203\\.0\\.113\\.10|ssh://deploy@203\\.0\\.113\\.10:2222)$"
+    ],
+    "hint": "ssh USER@HOST plus a lowercase port flag",
+    "explain": "ssh -p selects a non-default port, and user@host sets the login name."
+  },
+  {
+    "id": "nw-12",
+    "topic": "Networking",
+    "level": 2,
+    "task": "Using scp, copy the local file app.tar.gz to /tmp on 203.0.113.10, logging in as deploy",
+    "answer": "scp app.tar.gz deploy@203.0.113.10:/tmp",
+    "accept": [
+      "^scp (?:'(?:\\./)?app\\.tar\\.gz'|\"(?:\\./)?app\\.tar\\.gz\"|(?:\\./)?app\\.tar\\.gz) deploy@203\\.0\\.113\\.10:/tmp/?$"
+    ],
+    "hint": "scp SOURCE USER@HOST:PATH",
+    "explain": "scp copies over SSH, and the remote side is written as user@host:path."
+  },
+  {
+    "id": "py-01",
+    "topic": "Python",
+    "level": 1,
+    "task": "Run the script app.py with python3",
+    "answer": "python3 app.py",
+    "accept": [
+      "^python3 (?:'(?:\\./)?app\\.py'|\"(?:\\./)?app\\.py\"|(?:\\./)?app\\.py)$"
+    ],
+    "hint": "Interpreter name followed by the file",
+    "explain": "python3 FILE runs the script with the Python 3 interpreter (Ubuntu has no plain \"python\" by default)."
+  },
+  {
+    "id": "py-02",
+    "topic": "Python",
+    "level": 1,
+    "task": "Create a virtual environment in the directory .venv using the standard library",
+    "answer": "python3 -m venv .venv",
+    "accept": [
+      "^python3 -m venv (?:'(?:\\./)?\\.venv/?'|\"(?:\\./)?\\.venv/?\"|(?:\\./)?\\.venv/?)$"
+    ],
+    "hint": "Run the built-in venv module with -m",
+    "explain": "python3 -m venv creates an isolated environment with its own python and pip."
+  },
+  {
+    "id": "py-03",
+    "topic": "Python",
+    "level": 1,
+    "task": "Activate the virtual environment in .venv in your bash shell",
+    "answer": "source .venv/bin/activate",
+    "accept": [
+      "^(?:source|\\.) (?:'(?:\\./)?\\.venv/bin/activate'|\"(?:\\./)?\\.venv/bin/activate\"|(?:\\./)?\\.venv/bin/activate)$"
+    ],
+    "hint": "The activate script must be sourced, not executed",
+    "explain": "Sourcing bin/activate changes PATH in the current shell so python and pip come from the venv."
+  },
+  {
+    "id": "py-04",
+    "topic": "Python",
+    "level": 1,
+    "task": "Install all packages listed in requirements.txt with pip",
+    "answer": "pip install -r requirements.txt",
+    "accept": [
+      "^(?:pip3?|python3 -m pip) install (?:-r ?|--requirement |--requirement=)(?:'(?:\\./)?requirements\\.txt'|\"(?:\\./)?requirements\\.txt\"|(?:\\./)?requirements\\.txt)$"
+    ],
+    "hint": "pip install with the \"requirements file\" flag",
+    "explain": "pip install -r reads package specs from the file, one per line."
+  },
+  {
+    "id": "py-05",
+    "topic": "Python",
+    "level": 2,
+    "task": "Install exactly version 2.31.0 of the requests package with pip",
+    "answer": "pip install requests==2.31.0",
+    "accept": [
+      "^(?:pip3?|python3 -m pip) install (?:'requests==2\\.31\\.0'|\"requests==2\\.31\\.0\"|requests==2\\.31\\.0)$"
+    ],
+    "hint": "pip version pins use a double equals sign",
+    "explain": "package==version pins an exact release, which keeps builds reproducible."
+  },
+  {
+    "id": "py-06",
+    "topic": "Python",
+    "level": 2,
+    "task": "Serve the files in the current directory over HTTP on port 9000 using only Python's standard library",
+    "answer": "python3 -m http.server 9000",
+    "accept": [
+      "^python3 -m http\\.server 9000$"
+    ],
+    "hint": "Run the http.server module with -m, and give the port",
+    "explain": "python3 -m http.server PORT starts a simple static file server, which is handy for quick tests (not for production)."
+  },
+  {
+    "id": "py-07",
+    "topic": "Python",
+    "level": 2,
+    "task": "Pretty-print the JSON file data.json using only Python's standard library",
+    "answer": "python3 -m json.tool data.json",
+    "accept": [
+      "^(?:python3 -m json\\.tool (?:'(?:\\./)?data\\.json'|\"(?:\\./)?data\\.json\"|(?:\\./)?data\\.json)|python3 -m json\\.tool < ?(?:'(?:\\./)?data\\.json'|\"(?:\\./)?data\\.json\"|(?:\\./)?data\\.json)|cat (?:'(?:\\./)?data\\.json'|\"(?:\\./)?data\\.json\"|(?:\\./)?data\\.json) ?\\| ?python3 -m json\\.tool)$"
+    ],
+    "hint": "The json package ships a command-line module",
+    "explain": "python3 -m json.tool validates the JSON and prints it indented."
+  },
+  {
+    "id": "py-08",
+    "topic": "Python",
+    "level": 3,
+    "task": "Using python3 -c, print a random hex token from the secrets module's token_hex with 16 bytes",
+    "answer": "python3 -c \"import secrets; print(secrets.token_hex(16))\"",
+    "accept": [
+      "^python3 -c (['\"])(?:import secrets; ?print\\(secrets\\.token_hex\\(16\\)\\);?|from secrets import token_hex; ?print\\(token_hex\\(16\\)\\);?)\\1$"
+    ],
+    "hint": "Import the module, then print its token_hex call; separate statements with ;",
+    "explain": "python3 -c runs a one-line program, and secrets.token_hex(16) returns 32 hex characters for keys or passwords."
+  }
+]

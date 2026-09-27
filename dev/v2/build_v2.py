@@ -1,0 +1,322 @@
+"""Builds devops-practice-site.html from base_v117.html + the v2 sources in this folder.
+Always starts from the pristine base, so it can be re-run after any edit."""
+import json, os, re, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.path.join(HERE, '..')
+BASE = os.path.join(WORK, 'base_v117.html')
+OUT = os.path.join(WORK, 'devops-practice-site.html')
+T = os.path.join(WORK, 'tests_v1')
+
+s = open(BASE, encoding='utf-8').read()
+
+
+def rep(old, new, count=1):
+    global s
+    n = s.count(old)
+    assert n >= 1, ('MISSING', old[:120])
+    if count == 1:
+        assert n == 1, ('NOT UNIQUE', n, old[:120])
+    s = s.replace(old, new) if count == 0 else s.replace(old, new, count)
+
+
+def cut_section(sec_id, new_html):
+    """Replace <section id="sec_id" ...> ... its matching </section> (sections never nest here)."""
+    global s
+    a = s.index('    <section id="%s"' % sec_id)
+    b = s.index('    </section>\n', a) + len('    </section>\n')
+    s = s[:a] + new_html.rstrip('\n') + '\n' + s[b:]
+
+
+read = lambda p: open(os.path.join(HERE, p), encoding='utf-8').read()
+
+# ---------------- data ----------------
+tests = []
+for f in ['q_linux', 'q_networking', 'q_git', 'q_python', 'q_devops']:
+    tests += json.load(open(os.path.join(T, f + '.json')))
+data = {
+    'videos': {k: {'t': v['t'], 'a': v['a'], 'len': v['len']} for k, v in json.load(open(os.path.join(T, 'videos.json'))).items()},
+    'tests': tests,
+    'drills': json.load(open(os.path.join(T, 'drills.json'))),
+    'essays': json.load(open(os.path.join(T, 'essays.json'))),
+}
+data_js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+# ---------------- CSS ----------------
+css = read('app.css') + """
+  .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
+  .loop-node{transition:none;}
+"""
+rep('</style>', css + '</style>')
+
+# ---------------- header ----------------
+rep('''      <div class="nav-item" id="resourcesNavItem">''',
+    '''      <a class="nav-link" data-target="home" id="homeNavLink"><span>Home</span></a>
+      <div class="nav-item" id="resourcesNavItem">''')
+exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
+rep(exam_link, '      <a class="nav-link" data-target="exam"><span data-i18n="nav_exam">Exam</span></a>\n')
+CHEV = '<svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+ICON = lambda name: {
+    'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+    'gear': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    'moon': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>',
+    'logout': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+}[name]
+right = '''    <div class="topbar-right">
+      <button type="button" class="xp-chip" id="xpChip" title="Your streak and XP"></button>
+      <div class="profile-wrap">
+        <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
+          <span class="avatar avatar-sm" id="topAvatar"></span><span class="profile-btn-name" id="topName"></span>''' + CHEV + '''
+        </button>
+        <div class="profile-menu" id="profileMenu" role="menu" hidden>
+          <div class="profile-menu-head"><span class="avatar avatar-md" id="menuAvatar"></span><div><b id="menuName"></b><small id="menuSub"></small></div></div>
+          <button type="button" class="menu-item" role="menuitem" data-go="profile">''' + ICON('user') + '''Profile</button>
+          <button type="button" class="menu-item" role="menuitem" data-go="settings">''' + ICON('gear') + '''Settings</button>
+          <button type="button" class="menu-item" role="menuitem" id="themeToggle" aria-pressed="false">''' + ICON('moon') + '''Dark mode<span class="switch" id="themeSwitchDot"></span></button>
+          <div class="menu-sep"></div>
+          <button type="button" class="menu-item" role="menuitem" data-action="logout">''' + ICON('logout') + '''Log out</button>
+        </div>
+      </div>
+    </div>
+'''
+rep('    </nav>\n  </div>\n  <div class="mega-menu"', '    </nav>\n' + right + '  </div>\n  <div class="mega-menu"')
+# remove old pen + moon buttons
+m = re.search(r'  <button type="button" id="editModeToggle" class="edit-mode-btn".*?</button>\n  <button type="button" id="themeToggle" class="theme-toggle-btn".*?</button>\n', s, re.S)
+assert m
+s = s[:m.start()] + s[m.end():]
+
+# Practice tools cards: Exam, Cheat sheets, Essay, Command drills
+a = s.index('      <div class="mega-cards" id="megaCards-practice">')
+b = s.index('      </div>\n    </div>\n', a)
+cards_old = s[a:b]
+def card(target, title, icon_inner, desc):
+    return ('        <button type="button" class="mega-card" data-open-page="%s">\n'
+            '          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</svg></span><span class="mega-card-title">%s</span></span>\n'
+            '          <span class="mega-card-desc">%s</span>\n'
+            '        </button>\n') % (target, icon_inner, title, desc)
+cards_new = ('      <div class="mega-cards" id="megaCards-practice">\n' +
+    card('exam', 'Exam', '<circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/>',
+         '30 fresh questions, 5 from every topic. Miss one and jump to the video moment that explains it.') +
+    card('cheatsheets', 'Cheat sheets', '<rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>',
+         'Every command and term in one line. Search a topic or download it for later.') +
+    card('essay', 'Essay', '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+         'Write 200-250 words on a tech topic, get instant feedback, and compare with a model answer.') +
+    card('tools', 'Command drills', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+         'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'))
+s = s[:a] + cards_new + s[b:]
+rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs: drill questions, skim the one-liners, explain a topic in your own words, and sort the tools.</p>',
+    '<p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and drill real commands.</p>')
+
+# ---------------- pages ----------------
+cut_section('home', read('home.html'))
+cut_section('resources', read('sources.html'))
+cut_section('tools', read('drills.html'))
+rep('  </main>\n', read('pages.html') + '  </main>\n' + read('footer.html'))
+
+# exam markup: close button, eye toggle on the history head
+rep('        <span class="qgen-status" id="examScore"></span>\n      </div>',
+    '        <span class="qgen-status" id="examScore"></span>\n        <button class="qgen-btn" id="examCloseBtn" type="button" style="display:none;">Close exam</button>\n      </div>')
+rep("exam_intro: '30 questions, 5 pulled at random from every topic, shuffled together with no labels showing which topic each one is from - answer them all, then submit to see your score.',",
+    "exam_intro: '30 fresh questions, 5 from each of Linux, Python, Networking, Git, DevOps and Grammar, shuffled together. Answer them all, then submit: every mistake shows why, and a link to the moment in the video that explains it.',")
+
+# data script before the main script
+rep('\n<script>\n(function(){\n', '\n<script>window.__DP_DATA = ' + data_js + ';</script>\n<script>\n(function(){\n')
+
+# ---------------- JS patches ----------------
+rep("    document.body.classList.toggle('page-learn', id === 'learn');\n    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});\n  }",
+    "    document.body.classList.toggle('page-learn', id === 'learn');\n    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});\n    if(typeof dpOnPage === 'function') dpOnPage(id);\n  }")
+rep("  var validPageTargets = ['home', 'learn', 'cheatsheets', 'resources', 'practice', 'essay', 'tools', 'exam'];",
+    "  var validPageTargets = ['home', 'learn', 'cheatsheets', 'resources', 'essay', 'tools', 'exam', 'profile', 'settings', 'privacy', 'cookies', 'terms'];")
+rep("  showPage(startPage && validPageTargets.indexOf(startPage) > -1 ? startPage : 'learn');",
+    "  showPage(startPage && validPageTargets.indexOf(startPage) > -1 ? startPage : 'home');")
+
+# Docs sidebar: click the open topic to fold/unfold its chapters; read marks
+rep("""        btn.innerHTML = catIcon(topic) + '<span>' + topic + '</span>';
+        if(isActive) btn.setAttribute('aria-current', 'true');
+        btn.addEventListener('click', function(){
+          if(learnState.topic === topic) return;
+          goTo(topic, lastChapterFor(topic));
+        });
+        topicsEl.appendChild(btn);
+        if(isActive){""",
+"""        var folded = isActive && dpDocsCollapsed(topic);
+        if(folded) btn.className += ' collapsed';
+        btn.innerHTML = catIcon(topic) + '<span>' + topic + '</span>' + (isActive ? '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' : '');
+        if(isActive){ btn.setAttribute('aria-current', 'true'); btn.setAttribute('aria-expanded', folded ? 'false' : 'true'); }
+        btn.addEventListener('click', function(){
+          if(learnState.topic === topic){
+            dpSetDocsCollapsed(topic, !dpDocsCollapsed(topic));
+            renderLearnTopics();
+            return;
+          }
+          dpSetDocsCollapsed(topic, false);
+          goTo(topic, lastChapterFor(topic));
+        });
+        topicsEl.appendChild(btn);
+        if(isActive && !folded){""")
+rep("""            item.innerHTML = '<span class="learn-chapter-num">' + (i + 1) + '</span><span>' + ch.title + '</span>';
+            item.addEventListener('click', function(){
+              goTo(learnState.topic, i);""",
+"""            item.innerHTML = '<span class="learn-chapter-num">' + (i + 1) + '</span><span>' + ch.title + '</span>' +
+              (dpIsRead(topic, i) ? '<svg class="read-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><title>Read</title><polyline points="20 6 9 17 4 12"/></svg>' : '');
+            item.addEventListener('click', function(){
+              goTo(learnState.topic, i);""")
+rep("""      setupChmodCalc();
+      applyUIStrings();
+    }""", """      setupChmodCalc();
+      applyUIStrings();
+      if(dpReady) dpAfterLearnRender(contentEl, learnState);
+    }""")
+rep("    megaHooks.docsCount = function(topic){", "    megaHooks.learnRerender = renderLearnAll;\n    megaHooks.docsCount = function(topic){")
+
+# Exam: bigger pool + fresh picks + sources + history eyes + close + XP
+rep("""      base = base.filter(function(it){ return it.cat !== cat; }).concat(catOverrides[cat]);
+    });
+    return base;
+  }""", """      base = base.filter(function(it){ return it.cat !== cat; }).concat(catOverrides[cat]);
+    });
+    return base.concat(dpVideoBankItems());
+  }""")
+a = s.index('  function pickExamSet(){')
+b = s.index('\n  }\n', a) + 4
+s = s[:a] + '  function pickExamSet(){ return dpPickExamSet(); }\n' + s[b:]
+rep("""          (examEwKey ? explainWhyAreaHtml(examEwKey) : '') + '</div>';""", """          dpExamSourceHtml(item) + '</div>';""")
+rep("""        missed.push({
+          q: eq.item.q,""", """        missed.push({
+          src: eq.item.src || null,
+          q: eq.item.q,""")
+rep("""              '<div class="exam-history-miss-line right"><span class="exam-history-miss-label">' + t('exam_correct_label') + '</span>' + m.correctText + '</div>' +
+            '</div>';""", """              '<div class="exam-history-miss-line right"><span class="exam-history-miss-label">' + t('exam_correct_label') + '</span>' + m.correctText + '</div>' +
+              (m.src ? dpWatchAtHtml(m.src) : '') +
+            '</div>';""")
+rep("""          '<button type="button" class="exam-history-toggle" data-idx="' + idx + '">' + t('exam_sneak_peek') + '</button>' +""",
+    """          '<span class="exam-history-toggle" data-idx="' + idx + '">' + dpEyeBtn(false, 'this exam') + '</span>' +""")
+rep("""        var detail = document.getElementById('examHistoryDetail' + btn.dataset.idx);
+        if(!detail) return;
+        var isHidden = detail.hasAttribute('hidden');
+        if(isHidden){ detail.removeAttribute('hidden'); btn.textContent = t('exam_hide'); }
+        else { detail.setAttribute('hidden', ''); btn.textContent = t('exam_sneak_peek'); }""",
+"""        var detail = document.getElementById('examHistoryDetail' + btn.dataset.idx);
+        if(!detail) return;
+        var isHidden = detail.hasAttribute('hidden');
+        if(isHidden) detail.removeAttribute('hidden'); else detail.setAttribute('hidden', '');
+        btn.innerHTML = dpEyeBtn(isHidden, 'this exam');""")
+rep("""    recordExamAttempt(correct, total);
+    renderExam();""", """    recordExamAttempt(correct, total);
+    dpExamFinished(correct, total);
+    renderExam();""")
+rep("""    examSubmitBtn.style.display = examSubmitted ? 'none' : '';
+    examQuestions.forEach(function(eq, i){""", """    examSubmitBtn.style.display = examSubmitted ? 'none' : '';
+    var dpClose = document.getElementById('examCloseBtn');
+    if(dpClose) dpClose.style.display = examSubmitted ? '' : 'none';
+    examQuestions.forEach(function(eq, i){""")
+rep("""    if(!examQuestions.length){
+      examBank.innerHTML = '<p style="color:var(--ink-soft);">' + t('exam_click_start') + '</p>';""",
+"""    if(!examQuestions.length){
+      var dpClose0 = document.getElementById('examCloseBtn');
+      if(dpClose0) dpClose0.style.display = 'none';
+      examBank.innerHTML = '<p style="color:var(--ink-soft);">' + t('exam_click_start') + '</p>';""")
+
+# Essay: 20 prompts with written samples, local respin, offline grading, eyes
+rep("""  var ESSAY_THEMES = [""", """  if(window.__DP_DATA && window.__DP_DATA.essays && window.__DP_DATA.essays.length){
+    ESSAY_TOPICS = window.__DP_DATA.essays.map(function(e){ return e.q; });
+  }
+  var ESSAY_THEMES = [""")
+rep("""        : { q: ESSAY_TOPICS[Math.floor(Math.random() * ESSAY_TOPICS.length)] };""",
+    """        : { q: ESSAY_TOPICS[Math.floor(Math.random() * ESSAY_TOPICS.length)] };
+      if(ESSAY_TOPICS.indexOf(essayTopic.q) < 0) essayTopic = { q: ESSAY_TOPICS[Math.floor(Math.random() * ESSAY_TOPICS.length)] };""")
+rep("""    function fetchEssaySample(topicText){
+""", """    function fetchEssaySample(topicText){
+      var written = dpEssayEntry(topicText);
+      if(written){
+        essaySampleCache = {topic: topicText, sample: written.sample};
+        renderEssaySample(essaySampleCache);
+        return;
+      }
+""")
+rep("""      var paras = state.sample.split(/\\n{2,}/).map(function(p){ return p.trim(); }).filter(Boolean);
+      var html = paras.map(function(p){ return '<p>' + escapeHtml(p) + '</p>'; }).join('');
+      essaySampleBodyEl.innerHTML = html + '<div class="essay-sample-note">' + escapeHtml(t('essay_sample_note')) + '</div>';""",
+"""      essaySampleBodyEl.innerHTML = dpEssaySampleHtml(state.sample) + '<div class="essay-sample-note">' + escapeHtml(t('essay_sample_note')) + '</div>';""")
+a = s.index("      if(essayAiReady()){\n        var theme = pickEssayTheme();")
+b = s.index("      } else {\n        setTimeout(function(){ finishEssayRespin(pickDifferentStaticTopic()); }, 260);\n      }\n", a)
+b_end = b + len("      } else {\n        setTimeout(function(){ finishEssayRespin(pickDifferentStaticTopic()); }, 260);\n      }\n")
+s = s[:a] + "      // Always local: 20 prompts, each with a written sample answer.\n      setTimeout(function(){ finishEssayRespin(pickDifferentStaticTopic()); }, 320);\n" + s[b_end:]
+rep("""      if(!essayAiReady()){
+        essayStatusEl.textContent = t('essay_gen_unavailable');
+        return;
+      }""", """      if(!essayAiReady()){
+        var localText = essayInput.value.trim();
+        essayLastResult = dpLocalGradeEssay(essayTopic.q, localText);
+        renderEssayResult(essayLastResult);
+        saveEssayState();
+        recordEssayAttempt(essayTopic.q, localText, essayLastResult);
+        dpEssayDone(essayLastResult);
+        essayStatusEl.textContent = '';
+        return;
+      }""")
+rep("""        if(essayLastResult) recordEssayAttempt(topicText, essayText, essayLastResult);""",
+    """        if(essayLastResult){ recordEssayAttempt(topicText, essayText, essayLastResult); dpEssayDone(essayLastResult); }""")
+rep("""          (overall ? '<div class="essay-overall"><b>' + escapeHtml(t('essay_overall_label')) + ':</b> ' + escapeHtml(overall) + '</div>' : '')""",
+    """          (overall ? '<div class="essay-overall"><b>' + escapeHtml(t('essay_overall_label')) + ':</b> ' + escapeHtml(overall) + '</div>' : '') +
+          (result.local ? '<div class="essay-local-note">Checked in your browser with a writing checklist (task coverage, structure, linking words, vocabulary range and common errors), not by a person or an AI. Treat the score as a guide.</div>' : '')""")
+rep("""            '<button type="button" class="exam-history-toggle" data-idx="' + idx + '">' + t('essay_view') + '</button>' +""",
+    """            '<span class="exam-history-toggle" data-idx="' + idx + '">' + dpEyeBtn(false, 'this essay') + '</span>' +""")
+rep("""          if(isHidden){ detail.removeAttribute('hidden'); btn.textContent = t('essay_hide'); }
+          else { detail.setAttribute('hidden', ''); btn.textContent = t('essay_view'); }""",
+"""          if(isHidden) detail.removeAttribute('hidden'); else detail.setAttribute('hidden', '');
+          btn.innerHTML = dpEyeBtn(isHidden, 'this essay');""")
+
+rep("""  function renderBookmarks(){
+    if(!bookmarksTable) return;""", """  function renderBookmarks(){
+    if(dpReady) renderSources();
+    if(!bookmarksTable) return;""")
+# ---------------- app layer ----------------
+app_js = ''.join(open(p, encoding='utf-8').read() for p in sorted(glob.glob(os.path.join(HERE, 'js', '*.js'))))
+app_js += '''
+  // exam + essay glue that needs the exam/essay scope above
+  function dpExamFinished(correct, total){
+    var pct = Math.round(correct / total * 100);
+    dpStat('examsTaken');
+    if(pct > (dpProg.stats.bestExamPct || 0)){ dpProg.stats.bestExamPct = pct; dpSaveProg(); }
+    var xp = dpAwardXp(correct, 'Exam: ' + correct + '/' + total, null, true);
+    if(pct >= 80) xp += dpAwardXp(25, 'Exam score of ' + pct + '%', null, true);
+    if(xp) dpToast('<span class="xp">+' + xp + ' XP</span><span>Exam submitted</span>');
+  }
+  function dpEssayDone(result){
+    dpStat('essays');
+    var today = dpDayKey();
+    var n = (dpProg.stats['essays:' + today] || 0);
+    dpProg.stats['essays:' + today] = n + 1; dpSaveProg();
+    if(n < 3) dpAwardXp(15, 'Submitted an essay');
+  }
+  (function(){
+    var closeBtn = document.getElementById('examCloseBtn');
+    if(closeBtn) closeBtn.addEventListener('click', function(){
+      examQuestions = []; examAnswers = {}; examSubmitted = false;
+      examScore.textContent = ''; examStartBtn.textContent = t('exam_start');
+      renderExam();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+    // one eye on the History heading hides or shows the whole list of past exams / essays
+    [['examHistory', 'past exams', 'fn-exam-history-open'], ['essayHistory', 'past essays', 'fn-essay-history-open']].forEach(function(cfg){
+      var list = document.getElementById(cfg[0]);
+      if(!list) return;
+      var head = list.parentElement.querySelector('.exam-history-head');
+      if(!head) return;
+      var open = true;
+      try { open = localStorage.getItem(cfg[2]) !== '0'; } catch(e){}
+      var holder = document.createElement('span');
+      head.appendChild(holder);
+      var paint = function(){ holder.innerHTML = dpEyeBtn(open, cfg[1]); list.hidden = !open; };
+      holder.addEventListener('click', function(){ open = !open; try { localStorage.setItem(cfg[2], open ? '1' : '0'); } catch(e){} paint(); });
+      paint();
+    });
+  })();
+'''
+tail = '\n})();\n</script>'
+idx = s.rindex(tail)
+s = s[:idx] + '\n' + app_js + s[idx:]
+
+open(OUT, 'w', encoding='utf-8').write(s)
+print('built', OUT, len(s), 'bytes; tests', len(tests), 'drills', len(data['drills']), 'essays', len(data['essays']))

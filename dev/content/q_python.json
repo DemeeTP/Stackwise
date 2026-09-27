@@ -1,0 +1,649 @@
+[
+ {
+  "id": "JJmcL1N2KQs-01",
+  "v": "JJmcL1N2KQs",
+  "t": 135,
+  "ch": "Comments, Variables & Data Types",
+  "cat": "Python",
+  "q": "In Python 3, what does x = 10 / 2 store in x?",
+  "a": "5.0 (a float)",
+  "opts": [
+   "5 (an int)",
+   "'5' (a string)",
+   "5.0 (a string)"
+  ],
+  "why": "The / operator always does true division and returns a float, even when the result is whole. Use // for integer (floor) division."
+ },
+ {
+  "id": "JJmcL1N2KQs-02",
+  "v": "JJmcL1N2KQs",
+  "t": 590,
+  "ch": "String Formatting & Methods",
+  "cat": "Python",
+  "q": "What does this print? name = 'Bob'; print(f'{name} has {len(name)} letters')",
+  "a": "Bob has 3 letters",
+  "opts": [
+   "Bob has len(name) letters",
+   "{name} has 3 letters",
+   "name has 3 letters"
+  ],
+  "why": "An f-string evaluates every expression inside {} and inserts the result: {name} becomes Bob and {len(name)} becomes 3."
+ },
+ {
+  "id": "JJmcL1N2KQs-03",
+  "v": "JJmcL1N2KQs",
+  "t": 1060,
+  "ch": "Lists",
+  "cat": "Python",
+  "q": "What does this print? nums = [1, 2, 3]; nums.append(4); nums.pop(0); print(nums)",
+  "a": "[2, 3, 4]",
+  "opts": [
+   "[1, 2, 3]",
+   "[1, 2, 3, 4]",
+   "[2, 3]"
+  ],
+  "why": "append(4) adds 4 to the end giving [1, 2, 3, 4], then pop(0) removes the item at index 0 (the 1), leaving [2, 3, 4]."
+ },
+ {
+  "id": "JJmcL1N2KQs-04",
+  "v": "JJmcL1N2KQs",
+  "t": 1455,
+  "ch": "Tuples & Sets",
+  "cat": "Python",
+  "q": "What does print(len({1, 2, 2, 3, 3})) output?",
+  "a": "3",
+  "opts": [
+   "5",
+   "2",
+   "4"
+  ],
+  "why": "A set only keeps unique values, so {1, 2, 2, 3, 3} becomes {1, 2, 3}, which has length 3."
+ },
+ {
+  "id": "JJmcL1N2KQs-05",
+  "v": "JJmcL1N2KQs",
+  "t": 1455,
+  "ch": "Tuples & Sets",
+  "cat": "Python",
+  "q": "What happens when you run t = (1, 2); t[0] = 5 ?",
+  "a": "A TypeError is raised",
+  "opts": [
+   "t becomes (5, 2)",
+   "t becomes (5, 1, 2)",
+   "A new tuple is created silently"
+  ],
+  "why": "Tuples are immutable: you can't change their items after creation, so item assignment raises TypeError ('tuple' object does not support item assignment)."
+ },
+ {
+  "id": "JJmcL1N2KQs-06",
+  "v": "JJmcL1N2KQs",
+  "t": 1989,
+  "ch": "Dictionaries",
+  "cat": "Python",
+  "q": "What does this print? d = {'a': 1}; print(d.get('b', 0))",
+  "a": "0",
+  "opts": [
+   "None",
+   "1",
+   "KeyError"
+  ],
+  "why": "dict.get(key, default) returns the default when the key is missing instead of raising an error. d['b'] would raise KeyError."
+ },
+ {
+  "id": "JJmcL1N2KQs-07",
+  "v": "JJmcL1N2KQs",
+  "t": 2535,
+  "ch": "Functions",
+  "cat": "Python",
+  "q": "What does greet('Sam') return? def greet(name, greeting='Hello'): return f'{greeting} {name}'",
+  "a": "Hello Sam",
+  "opts": [
+   "Sam Hello",
+   "Sam",
+   "It raises a TypeError"
+  ],
+  "why": "greeting has a default value, so calling greet with one argument uses 'Hello' for greeting and returns 'Hello Sam'."
+ },
+ {
+  "id": "JJmcL1N2KQs-08",
+  "v": "JJmcL1N2KQs",
+  "t": 2965,
+  "ch": "Conditionals",
+  "cat": "Python",
+  "q": "Which keyword checks another condition after an if, before the final else?",
+  "a": "elif",
+  "type": "text",
+  "answerGroups": [
+   [
+    "elif"
+   ]
+  ],
+  "why": "Python uses elif (short for 'else if') to chain extra conditions: if ... elif ... else. 'else if' is a syntax error in Python."
+ },
+ {
+  "id": "JJmcL1N2KQs-09",
+  "v": "JJmcL1N2KQs",
+  "t": 3549,
+  "ch": "Loops",
+  "cat": "Python",
+  "q": "Which numbers does range(1, 10, 3) produce?",
+  "a": "1, 4, 7",
+  "opts": [
+   "1, 4, 7, 10",
+   "1, 3, 6, 9",
+   "3, 6, 9"
+  ],
+  "why": "range(start, stop, step) starts at 1 and adds 3 each time, stopping before 10 (the stop value is excluded): 1, 4, 7."
+ },
+ {
+  "id": "JJmcL1N2KQs-10",
+  "v": "JJmcL1N2KQs",
+  "t": 3906,
+  "ch": "Modules",
+  "cat": "Python",
+  "q": "Which statement imports only the datetime class from the datetime module?",
+  "a": "from datetime import datetime",
+  "opts": [
+   "import datetime.datetime",
+   "import datetime from datetime",
+   "include datetime"
+  ],
+  "why": "The 'from module import name' form pulls a single name into your namespace. 'import datetime from datetime' is JavaScript-style and invalid in Python."
+ },
+ {
+  "id": "JJmcL1N2KQs-11",
+  "v": "JJmcL1N2KQs",
+  "t": 4552,
+  "ch": "Classes & Objects",
+  "cat": "Python",
+  "q": "Which special method runs automatically when you create a new object from a class?",
+  "a": "__init__",
+  "opts": [
+   "__new_object__",
+   "__create__",
+   "__main__"
+  ],
+  "why": "__init__ is the initializer (constructor) method; Python calls it right after creating the instance so you can set its attributes."
+ },
+ {
+  "id": "JJmcL1N2KQs-12",
+  "v": "JJmcL1N2KQs",
+  "t": 5177,
+  "ch": "Working With Files",
+  "cat": "Python",
+  "q": "Which open() mode adds text to the end of an existing file instead of overwriting it?",
+  "a": "'a' (append)",
+  "opts": [
+   "'w' (write)",
+   "'r' (read)",
+   "'x' (exclusive create)"
+  ],
+  "why": "'a' opens the file for appending, so new writes go after the existing content. 'w' truncates the file first, wiping what was there."
+ },
+ {
+  "id": "JJmcL1N2KQs-13",
+  "v": "JJmcL1N2KQs",
+  "t": 5457,
+  "ch": "Working With JSON",
+  "cat": "Python",
+  "q": "Which function turns a JSON string into a Python dictionary?",
+  "a": "json.loads()",
+  "opts": [
+   "json.dumps()",
+   "json.dump()",
+   "json.parse()"
+  ],
+  "why": "json.loads() parses (loads) a JSON string into Python objects. json.dumps() goes the other way, and json.parse() is JavaScript, not Python."
+ },
+ {
+  "id": "fWjsdhR3z3c-01",
+  "v": "fWjsdhR3z3c",
+  "t": 25,
+  "ch": "Variables",
+  "cat": "Python",
+  "q": "Which of these is a valid Python variable name?",
+  "a": "my_var",
+  "opts": [
+   "2var",
+   "my-var",
+   "class"
+  ],
+  "why": "Names can use letters, digits and underscores but can't start with a digit, can't contain '-', and can't be a reserved keyword like class."
+ },
+ {
+  "id": "fWjsdhR3z3c-02",
+  "v": "fWjsdhR3z3c",
+  "t": 90,
+  "ch": "Data Types",
+  "cat": "Python",
+  "q": "What happens when you run print('7' + 3)?",
+  "a": "A TypeError is raised",
+  "opts": [
+   "It prints 10",
+   "It prints 73",
+   "It prints '7'3"
+  ],
+  "why": "Python won't automatically mix a str and an int with +. Convert first: int('7') + 3 gives 10, or '7' + str(3) gives '73'."
+ },
+ {
+  "id": "fWjsdhR3z3c-03",
+  "v": "fWjsdhR3z3c",
+  "t": 230,
+  "ch": "Logic Statements",
+  "cat": "Python",
+  "q": "With x = 15, which branch runs? if x > 20: print('big') elif x > 10: print('medium') else: print('small')",
+  "a": "The elif branch, printing medium",
+  "opts": [
+   "The if branch, printing big",
+   "The else branch, printing small",
+   "Both elif and else run"
+  ],
+  "why": "15 > 20 is False, so Python checks the elif: 15 > 10 is True, so it prints 'medium' and skips the else."
+ },
+ {
+  "id": "fWjsdhR3z3c-04",
+  "v": "fWjsdhR3z3c",
+  "t": 290,
+  "ch": "For Loop",
+  "cat": "Python",
+  "q": "What is the last number printed by for i in range(5): print(i) ?",
+  "a": "4",
+  "opts": [
+   "5",
+   "6",
+   "0"
+  ],
+  "why": "range(5) produces 0, 1, 2, 3, 4. The stop value 5 is excluded, so the last number printed is 4."
+ },
+ {
+  "id": "fWjsdhR3z3c-05",
+  "v": "fWjsdhR3z3c",
+  "t": 350,
+  "ch": "While Loop",
+  "cat": "Python",
+  "q": "What is count after this runs? n = 10; count = 0; while n > 1: n = n // 2; count += 1",
+  "a": "3",
+  "opts": [
+   "4",
+   "5",
+   "2"
+  ],
+  "why": "n goes 10 -> 5 -> 2 -> 1, that's three passes through the loop; then n > 1 is False and the loop stops with count = 3."
+ },
+ {
+  "id": "fWjsdhR3z3c-06",
+  "v": "fWjsdhR3z3c",
+  "t": 420,
+  "ch": "Functions",
+  "cat": "Python",
+  "q": "What does a Python function return if it has no return statement?",
+  "a": "None",
+  "opts": [
+   "0",
+   "An empty string",
+   "False"
+  ],
+  "why": "Every function returns something; if execution reaches the end without a return, Python returns None."
+ },
+ {
+  "id": "fWjsdhR3z3c-07",
+  "v": "fWjsdhR3z3c",
+  "t": 480,
+  "ch": "Pass",
+  "cat": "Python",
+  "q": "What does the pass statement do?",
+  "a": "Nothing; it's a placeholder for an empty block",
+  "opts": [
+   "Skips to the next loop iteration",
+   "Exits the current function",
+   "Ignores any error in the block"
+  ],
+  "why": "pass is a no-op that lets you write an empty function, class or if block without a syntax error. Skipping to the next iteration is what continue does."
+ },
+ {
+  "id": "fWjsdhR3z3c-08",
+  "v": "fWjsdhR3z3c",
+  "t": 540,
+  "ch": "Try Except",
+  "cat": "Python",
+  "q": "What does this print? try: print(1 / 0) except ZeroDivisionError: print('oops')",
+  "a": "oops",
+  "opts": [
+   "0",
+   "inf",
+   "Nothing, the program crashes"
+  ],
+  "why": "1 / 0 raises ZeroDivisionError before anything is printed; the matching except block catches it and prints 'oops'."
+ },
+ {
+  "id": "t8pPdKYpowI-01",
+  "v": "t8pPdKYpowI",
+  "t": 1144,
+  "ch": "Strings and Number Data Types",
+  "cat": "Python",
+  "q": "What does print(17 % 5) output?",
+  "a": "2",
+  "opts": [
+   "3",
+   "3.4",
+   "12"
+  ],
+  "why": "% is the modulo operator and returns the remainder: 17 = 3 * 5 + 2, so the result is 2. 17 // 5 would give 3."
+ },
+ {
+  "id": "t8pPdKYpowI-02",
+  "v": "t8pPdKYpowI",
+  "t": 2373,
+  "ch": "Encapsulate Logic with Functions",
+  "cat": "Python",
+  "q": "def f(x, y=2): return x * y. What does print(f(3), f(3, 3)) output?",
+  "a": "6 9",
+  "opts": [
+   "6 6",
+   "9 9",
+   "5 6"
+  ],
+  "why": "f(3) uses the default y=2 so returns 6; f(3, 3) overrides the default with 3 and returns 9."
+ },
+ {
+  "id": "t8pPdKYpowI-03",
+  "v": "t8pPdKYpowI",
+  "t": 3240,
+  "ch": "Scope",
+  "cat": "Python",
+  "q": "x = 10 at top level; function g() does x = 5 inside. After calling g(), what does print(x) show?",
+  "a": "10",
+  "opts": [
+   "5",
+   "None",
+   "It raises a NameError"
+  ],
+  "why": "Assigning x inside g() creates a new local variable that only exists in the function; the global x stays 10. You'd need 'global x' to change it."
+ },
+ {
+  "id": "t8pPdKYpowI-04",
+  "v": "t8pPdKYpowI",
+  "t": 3590,
+  "ch": "Accepting User Input",
+  "cat": "Python",
+  "q": "What data type does input() return, even if the user types a number?",
+  "a": "str",
+  "opts": [
+   "int",
+   "float",
+   "It depends on what was typed"
+  ],
+  "why": "input() always returns a string. To do math with it, convert it explicitly, e.g. int(input())."
+ },
+ {
+  "id": "t8pPdKYpowI-05",
+  "v": "t8pPdKYpowI",
+  "t": 4528,
+  "ch": "Conditionals (if / else) and Boolean Data Type",
+  "cat": "Python",
+  "q": "Which of these values is falsy (treated as False in an if)?",
+  "a": "0",
+  "opts": [
+   "'0'",
+   "[0]",
+   "' '"
+  ],
+  "why": "The number 0 is falsy. '0' and ' ' are non-empty strings and [0] is a non-empty list, so all three are truthy."
+ },
+ {
+  "id": "t8pPdKYpowI-06",
+  "v": "t8pPdKYpowI",
+  "t": 6258,
+  "ch": "Error Handling with Try / Except",
+  "cat": "Python",
+  "q": "Which exception does int('abc') raise?",
+  "a": "ValueError",
+  "opts": [
+   "TypeError",
+   "NameError",
+   "KeyError"
+  ],
+  "why": "int() accepts a string but 'abc' isn't a valid number, so the value is wrong, not the type: Python raises ValueError (invalid literal for int())."
+ },
+ {
+  "id": "t8pPdKYpowI-07",
+  "v": "t8pPdKYpowI",
+  "t": 6611,
+  "ch": "While Loops",
+  "cat": "Python",
+  "q": "Which keyword immediately exits a while loop, even if its condition is still True?",
+  "a": "break",
+  "type": "text",
+  "answerGroups": [
+   [
+    "break"
+   ]
+  ],
+  "why": "break jumps out of the innermost loop right away. continue only skips to the next iteration."
+ },
+ {
+  "id": "t8pPdKYpowI-08",
+  "v": "t8pPdKYpowI",
+  "t": 7363,
+  "ch": "Lists and For Loops",
+  "cat": "Python",
+  "q": "What does print([10, 20, 30, 40][1:3]) output?",
+  "a": "[20, 30]",
+  "opts": [
+   "[10, 20, 30]",
+   "[20, 30, 40]",
+   "[10, 20]"
+  ],
+  "why": "Slicing [1:3] takes indexes 1 and 2 (the end index 3 is excluded), which are 20 and 30."
+ },
+ {
+  "id": "t8pPdKYpowI-09",
+  "v": "t8pPdKYpowI",
+  "t": 8843,
+  "ch": "Sets",
+  "cat": "Python",
+  "q": "What does print({1, 2, 3} & {2, 3, 4}) output?",
+  "a": "{2, 3}",
+  "opts": [
+   "{1, 2, 3, 4}",
+   "{1, 4}",
+   "{1}"
+  ],
+  "why": "& is set intersection: it keeps only elements found in both sets. | would give the union {1, 2, 3, 4}."
+ },
+ {
+  "id": "t8pPdKYpowI-10",
+  "v": "t8pPdKYpowI",
+  "t": 9511,
+  "ch": "Built-In Functions",
+  "cat": "Python",
+  "q": "What does print(max([4, 9, 2]), len('devops')) output?",
+  "a": "9 6",
+  "opts": [
+   "9 5",
+   "4 6",
+   "2 6"
+  ],
+  "why": "max() returns the largest item (9) and len() counts the characters in 'devops' (6)."
+ },
+ {
+  "id": "t8pPdKYpowI-11",
+  "v": "t8pPdKYpowI",
+  "t": 9865,
+  "ch": "Dictionary Data Type",
+  "cat": "Python",
+  "q": "d = {'name': 'web', 'port': 80}. What happens when you access d['host']?",
+  "a": "A KeyError is raised",
+  "opts": [
+   "It returns None",
+   "It returns an empty string",
+   "It adds 'host' with value None"
+  ],
+  "why": "Square-bracket access on a missing key raises KeyError. Use d.get('host') if you want None (or a default) instead."
+ },
+ {
+  "id": "t8pPdKYpowI-12",
+  "v": "t8pPdKYpowI",
+  "t": 10892,
+  "ch": "Modularize your project with Modules",
+  "cat": "Python",
+  "q": "You have helper.py next to main.py. Which line in main.py makes its functions available?",
+  "a": "import helper",
+  "opts": [
+   "import helper.py",
+   "include helper",
+   "require('helper')"
+  ],
+  "why": "A module is imported by its file name without the .py extension; you then call helper.some_function(). include/require aren't Python."
+ },
+ {
+  "id": "t8pPdKYpowI-13",
+  "v": "t8pPdKYpowI",
+  "t": 13227,
+  "ch": "Packages, PyPI and pip",
+  "cat": "Python",
+  "q": "What is PyPI?",
+  "a": "The public repository of Python packages",
+  "opts": [
+   "Python's built-in interpreter",
+   "A Python code formatter",
+   "The Python standard library"
+  ],
+  "why": "PyPI (the Python Package Index) hosts third-party packages; pip install <name> downloads them from there."
+ },
+ {
+  "id": "t8pPdKYpowI-14",
+  "v": "t8pPdKYpowI",
+  "t": 17042,
+  "ch": "Object Oriented Programming: Classes and Objects",
+  "cat": "Python",
+  "q": "In a method defined as def describe(self):, what does self refer to?",
+  "a": "The object the method is called on",
+  "opts": [
+   "The class's parent class",
+   "The module the class is in",
+   "A new copy of the class"
+  ],
+  "why": "When you call obj.describe(), Python passes obj as the first argument, self, so the method can read and change that instance's attributes."
+ },
+ {
+  "id": "guCFLTU-XRM-01",
+  "v": "guCFLTU-XRM",
+  "t": 95,
+  "ch": "Use Case - Scripting and Automation",
+  "cat": "Python",
+  "q": "Which standard library module lets a Python script run shell commands like df or ls?",
+  "a": "subprocess",
+  "opts": [
+   "shutil",
+   "sys",
+   "json"
+  ],
+  "why": "subprocess (e.g. subprocess.run(['df', '-h'])) starts external commands and can capture their output. shutil copies/moves files, it doesn't run commands."
+ },
+ {
+  "id": "guCFLTU-XRM-02",
+  "v": "guCFLTU-XRM",
+  "t": 198,
+  "ch": "Use Case - Cloud Computing",
+  "cat": "Python",
+  "q": "What is boto3?",
+  "a": "The AWS SDK for Python",
+  "opts": [
+   "A Python web framework",
+   "A Docker image builder",
+   "A Python testing library"
+  ],
+  "why": "boto3 is Amazon's official Python SDK for managing AWS services such as EC2 and S3 from code."
+ },
+ {
+  "id": "guCFLTU-XRM-03",
+  "v": "guCFLTU-XRM",
+  "t": 245,
+  "ch": "Use Case - Containerization",
+  "cat": "Python",
+  "q": "Which Python package (pip install ...) is the official Docker SDK for managing containers?",
+  "a": "docker",
+  "opts": [
+   "boto3",
+   "flask",
+   "pandas"
+  ],
+  "why": "The Docker SDK for Python is installed with pip install docker and used via import docker, e.g. docker.from_env().containers.list()."
+ },
+ {
+  "id": "guCFLTU-XRM-04",
+  "v": "guCFLTU-XRM",
+  "t": 305,
+  "ch": "Use Case - Monitoring and Alerting",
+  "cat": "Python",
+  "q": "Which Python library is commonly used to read a machine's CPU, memory and disk usage?",
+  "a": "psutil",
+  "opts": [
+   "requests",
+   "boto3",
+   "pandas"
+  ],
+  "why": "psutil (process and system utilities) exposes metrics like psutil.cpu_percent() and psutil.virtual_memory(), which is ideal for monitoring scripts."
+ },
+ {
+  "id": "guCFLTU-XRM-05",
+  "v": "guCFLTU-XRM",
+  "t": 369,
+  "ch": "Use Case - Data analysis and Visualization",
+  "cat": "Python",
+  "q": "Which Python library is best known for analysing tabular data with DataFrames?",
+  "a": "pandas",
+  "opts": [
+   "flask",
+   "paramiko",
+   "boto3"
+  ],
+  "why": "pandas provides the DataFrame, a table-like structure for filtering, grouping and summarising data such as logs or metrics."
+ },
+ {
+  "id": "guCFLTU-XRM-06",
+  "v": "guCFLTU-XRM",
+  "t": 455,
+  "ch": "Project - Create EC2 instance using Python Boto3 module",
+  "cat": "Python",
+  "q": "Which boto3 EC2 client method launches new EC2 instances?",
+  "a": "run_instances()",
+  "opts": [
+   "start_instances()",
+   "new_instances()",
+   "launch_instances()"
+  ],
+  "why": "ec2.run_instances(ImageId=..., InstanceType=..., MinCount=1, MaxCount=1) launches new instances. start_instances() only starts existing stopped ones."
+ },
+ {
+  "id": "guCFLTU-XRM-07",
+  "v": "guCFLTU-XRM",
+  "t": 648,
+  "ch": "Project - Database Password Rotation using Python script",
+  "cat": "Python",
+  "q": "Which standard library module should you use to generate secure random passwords?",
+  "a": "secrets",
+  "opts": [
+   "random",
+   "hashlib",
+   "math"
+  ],
+  "why": "secrets uses a cryptographically secure random source, made for passwords and tokens. random is predictable and not meant for security."
+ },
+ {
+  "id": "guCFLTU-XRM-08",
+  "v": "guCFLTU-XRM",
+  "t": 793,
+  "ch": "Project - Resource monitoring Python application using Flask",
+  "cat": "Python",
+  "q": "What is Flask?",
+  "a": "A lightweight Python web framework",
+  "opts": [
+   "A Python monitoring agent",
+   "An AWS monitoring service",
+   "A container orchestration tool"
+  ],
+  "why": "Flask is a minimal web framework for building web apps and APIs in Python, e.g. a small dashboard that serves resource metrics."
+ }
+]

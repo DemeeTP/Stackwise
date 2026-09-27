@@ -1,0 +1,342 @@
+[
+  {
+    "q": "Some argue that automation and DevOps practices improve efficiency more than human decision-making. Others believe human skills remain essential. Discuss both views and give your opinion.",
+    "theme": "automation vs. human decision-making in DevOps",
+    "sample": "Over the past decade, automation has changed the way technology teams build, test and release software. This raises an important question about whether machines or people should make the key decisions in DevOps.\n\nOn the one hand, automation brings clear gains in speed and consistency. Automated pipelines can build, test and deploy code many times a day without the fatigue or mistakes that affect people. For example, a company that manages its infrastructure with a tool such as Terraform can create identical environments in minutes rather than days. As a result, engineers can spend more time on work that genuinely requires creativity.\n\nOn the other hand, human judgment remains essential in many situations. Automated systems follow the rules they are given, but they cannot understand business priorities or unexpected risks. Moreover, when a serious incident occurs, someone has to weigh the trade-offs, communicate with customers and decide whether to roll back a release. Although monitoring tools can raise an alert, they cannot take responsibility for the outcome.\n\nIn conclusion, I believe that automation and human skills work best together rather than in competition. Routine and repetitive tasks should be automated wherever possible, because this reduces errors and saves time. However, important decisions should stay in human hands. Therefore, the most successful teams will be those that use automation to support their engineers, not to replace them.",
+    "keywords": [
+      "automation",
+      "automated",
+      "pipeline",
+      "human",
+      "judgment",
+      "decision",
+      "deploy",
+      "incident",
+      "engineers",
+      "errors"
+    ]
+  },
+  {
+    "q": "Some believe that remote work makes teams more productive by removing office distractions. Others think working in person is essential for collaboration and company culture. Discuss both views and give your opinion.",
+    "theme": "remote work vs. in-person collaboration",
+    "sample": "Since the pandemic, many companies have had to decide whether their employees should work from home or return to the office. Opinions on this issue remain strongly divided.\n\nOn the one hand, remote work can make teams more productive. Employees avoid long commutes and the constant interruptions of an open-plan office, so they can concentrate on demanding tasks for longer periods. For example, a developer who works from home can often finish a complex feature without being pulled into unplanned conversations. Moreover, companies can hire talented people from anywhere, not only from the city where their office is located.\n\nOn the other hand, working in person has real advantages for collaboration and company culture. Face-to-face conversations make it easier to solve problems quickly, share ideas and build trust between colleagues. In addition, new employees often learn faster when they can observe experienced team members and ask questions informally. Without regular contact, some staff may feel isolated, and as a result their motivation can decline.\n\nIn conclusion, I believe that a hybrid model offers the best balance for most teams. Employees should be able to work remotely when they need to focus, while also meeting in the office regularly for planning, training and team events. Although this approach requires clear communication and good organization, it combines the productivity of remote work with the strong relationships that in-person collaboration creates.",
+    "keywords": [
+      "remote",
+      "office",
+      "home",
+      "productivity",
+      "collaboration",
+      "culture",
+      "distractions",
+      "team",
+      "communication",
+      "hybrid"
+    ]
+  },
+  {
+    "q": "Some argue that companies should adopt new technology as soon as it becomes available. Others believe it is safer to wait and let a technology mature before adopting it. Discuss both views and give your opinion.",
+    "theme": "adopting new technology early vs. waiting for it to mature",
+    "sample": "New technologies appear in the software industry almost every month, and each one promises to make businesses faster or more competitive. As a result, companies must decide how quickly they should adopt these innovations.\n\nOn the one hand, early adoption can give a company a significant advantage. Businesses that experiment with new tools before their competitors may launch better products, attract skilled engineers and build a reputation for innovation. For example, companies that moved to containers and Kubernetes early were often able to deploy software much faster than their rivals. Moreover, early adopters can influence how a technology develops by giving feedback to its creators.\n\nOn the other hand, waiting for a technology to mature is often the safer choice. New tools frequently contain bugs, lack proper documentation and change rapidly, which can create unexpected costs. In addition, there may be few experienced professionals available to support them. If a young technology is abandoned by its developers, a company may have to spend months replacing it.\n\nIn conclusion, I believe that most companies should take a balanced and careful approach. They should test promising technologies in small, low-risk projects before using them in critical systems. However, they should not wait so long that they fall behind the market. Therefore, the wisest strategy is to adopt new technology gradually, based on evidence rather than excitement.",
+    "keywords": [
+      "adopt",
+      "adoption",
+      "new technology",
+      "early",
+      "mature",
+      "risk",
+      "innovation",
+      "competitors",
+      "bugs",
+      "stable"
+    ]
+  },
+  {
+    "q": "Some believe that strict security policies are necessary even if they slow down developers. Others argue that usability and speed should come first, with security added carefully around them. Discuss both views and give your opinion.",
+    "theme": "strict security policies vs. developer speed and convenience",
+    "sample": "Every technology company has to protect its systems and data, but security measures can also make daily work slower and more frustrating. This creates a difficult balance between protection and productivity.\n\nOn the one hand, strict security policies are necessary because the cost of a breach can be enormous. A single leaked password or unpatched server can expose customer data, damage a company's reputation and lead to heavy fines. For example, requiring multi-factor authentication and regular access reviews can prevent many common attacks. Moreover, clear rules help ensure that every employee follows the same standards, regardless of deadlines or personal habits.\n\nOn the other hand, policies that are too strict can seriously reduce developer productivity. When engineers must wait days for access approvals or work with slow, complicated tools, they may become frustrated and look for ways to bypass the rules. As a result, badly designed security can actually make a company less safe. In addition, slow processes can delay important releases and weaken the business in a competitive market.\n\nIn conclusion, I believe that security should never be treated as optional, but it must be designed with usability in mind. Companies should automate security checks inside their development pipelines, so that protection happens without constant manual approvals. Therefore, the best approach is to make the secure option the easiest option for developers.",
+    "keywords": [
+      "security",
+      "policies",
+      "developers",
+      "speed",
+      "usability",
+      "breach",
+      "access",
+      "productivity",
+      "data",
+      "risk"
+    ]
+  },
+  {
+    "q": "Some argue that certifications are the best way to prove a person's skills in technology. Others believe hands-on experience matters far more than any certificate. Discuss both views and give your opinion.",
+    "theme": "certifications vs. hands-on experience for a tech career",
+    "sample": "In the technology sector, employers and job seekers often disagree about the best way to demonstrate professional ability. Some focus on formal certificates, while others value practical experience above everything else.\n\nOn the one hand, certifications offer a clear and recognized way to prove knowledge. They show that a candidate has studied a subject in a structured way and passed an independent exam. For example, a cloud certification from AWS or Microsoft can help a graduate with little work history get noticed by recruiters. Moreover, preparing for an exam encourages people to learn areas of a technology that they might otherwise ignore.\n\nOn the other hand, hands-on experience usually says much more about what a person can actually do. Passing a multiple-choice test is very different from fixing a production outage at night or designing a system that real customers depend on. In addition, some candidates memorize exam answers without understanding the concepts behind them. As a result, many hiring managers prefer to see real projects, a portfolio or previous job achievements.\n\nIn conclusion, I believe that experience matters more, although certifications still have value. A certificate can open the door to an interview, especially at the start of a career. However, it is practical skills that allow someone to succeed in the role. Therefore, the best strategy is to use certifications as a supplement to real projects, not as a replacement for them.",
+    "keywords": [
+      "certification",
+      "certificate",
+      "exam",
+      "experience",
+      "hands-on",
+      "skills",
+      "employers",
+      "projects",
+      "career",
+      "knowledge"
+    ]
+  },
+  {
+    "q": "Some believe that open-source software is the better choice for businesses because it is transparent and flexible. Others think proprietary software is safer because of dedicated support and accountability. Discuss both views and give your opinion.",
+    "theme": "open-source vs. proprietary software for a business",
+    "sample": "When businesses choose software, one of the main decisions is whether to rely on open-source products or to pay for proprietary solutions. Both options have strong supporters, and each has clear benefits and risks.\n\nOn the one hand, open-source software offers transparency and flexibility. Because the source code is public, companies can inspect it for security issues, adapt it to their own needs and avoid depending on a single vendor. For example, many businesses run their servers on Linux, which is free, reliable and supported by a large global community. Moreover, the absence of licensing fees can significantly reduce costs, particularly for smaller companies.\n\nOn the other hand, proprietary software provides dedicated support and clear accountability. If a critical system fails, the company can contact the vendor and expect help within an agreed time. In addition, commercial products are often easier to install and come with detailed documentation and training. As a result, organizations without large technical teams may find them safer and simpler to manage.\n\nIn conclusion, I believe that open-source software is the better choice for most businesses, provided they have the skills to support it. Its flexibility and lower cost are strong advantages in a fast-changing market. However, for highly critical systems, a company may still prefer a commercial product or a paid support contract for an open-source tool. Therefore, the decision should depend on the company's expertise and its tolerance for risk.",
+    "keywords": [
+      "open-source",
+      "proprietary",
+      "vendor",
+      "support",
+      "licensing",
+      "source code",
+      "flexibility",
+      "accountability",
+      "cost",
+      "community"
+    ]
+  },
+  {
+    "q": "Some argue that a company should build its own in-house IT team. Others believe outsourcing technical work to specialists is more efficient. Discuss both views and give your opinion.",
+    "theme": "building an in-house IT team vs. outsourcing technical work",
+    "sample": "As technology becomes central to almost every business, companies must decide who should build and maintain their systems. The main choice is between employing an internal IT team and outsourcing the work to external specialists.\n\nOn the one hand, an in-house team understands the company deeply. Internal staff know the business processes, the customers and the existing systems, so they can respond quickly when problems appear. For example, an in-house engineer can walk over to the finance department and fix an urgent issue before the end of the day. Moreover, keeping this knowledge inside the company reduces its dependence on an external supplier.\n\nOn the other hand, outsourcing can be more efficient and flexible. Specialist firms already employ experts in areas such as security, cloud migration or data analysis, which a smaller company might struggle to hire. In addition, outsourcing allows a business to increase or reduce technical capacity according to its needs, without the long-term cost of permanent salaries. As a result, managers can focus on the company's core activities.\n\nIn conclusion, I believe that the best solution is usually a combination of both approaches. A company should keep a small internal team that owns its most important systems and understands its strategy. However, it can outsource specialist or temporary projects to trusted partners. Therefore, the business gains expert support while still keeping control of its technology.",
+    "keywords": [
+      "in-house",
+      "outsourcing",
+      "outsource",
+      "internal",
+      "team",
+      "specialists",
+      "cost",
+      "control",
+      "supplier",
+      "knowledge"
+    ]
+  },
+  {
+    "q": "Some believe that continuous, frequent software releases are the best way to deliver value to users. Others think scheduled, carefully tested releases are safer for the business. Discuss both views and give your opinion.",
+    "theme": "continuous deployment vs. scheduled, tested releases",
+    "sample": "Software companies release updates to their products in very different ways. While some deploy changes many times a day, others prefer fixed release dates with extensive testing beforehand.\n\nOn the one hand, continuous and frequent releases can deliver value to users much faster. Small changes are easier to review and test, and if something goes wrong, the cause can be found and fixed quickly. For example, many online platforms deploy dozens of times per day and use feature flags to switch on new functions gradually. Moreover, frequent releases allow teams to collect user feedback early and improve the product step by step.\n\nOn the other hand, scheduled and carefully tested releases can be safer, especially in regulated industries. Banks, hospitals and airlines cannot afford unexpected failures, so they often need detailed testing, approvals and documentation before every change. In addition, customers who run business-critical software may prefer predictable update dates so that they can prepare their own staff. As a result, a slower release cycle can protect both the company and its clients.\n\nIn conclusion, I believe that frequent releases are the better approach for most modern software products. However, they only work well when a team has strong automated testing, monitoring and a fast rollback process. Therefore, companies in high-risk sectors should move towards continuous delivery gradually, rather than changing their entire process at once.",
+    "keywords": [
+      "release",
+      "continuous",
+      "deploy",
+      "deployment",
+      "testing",
+      "scheduled",
+      "feedback",
+      "rollback",
+      "users",
+      "risk"
+    ]
+  },
+  {
+    "q": "Some argue that engineers should specialize deeply in one technology to become experts. Others believe being a generalist with broad skills is more valuable in a fast-changing industry. Discuss both views and give your opinion.",
+    "theme": "specializing deeply vs. being a generalist engineer",
+    "sample": "Engineers often face an important career choice between becoming an expert in one area and developing a wide range of skills. Both paths can lead to success, but they suit different situations.\n\nOn the one hand, deep specialization can make an engineer extremely valuable. Experts are able to solve complex problems that others cannot, and companies are often willing to pay high salaries for their knowledge. For example, a database performance specialist may be the only person who can fix a slow system that is costing a business thousands of dollars every hour. Moreover, specialists often earn respect and recognition within their professional communities.\n\nOn the other hand, generalists are well prepared for a fast-changing industry. Technologies can become outdated within a few years, and an engineer who has focused on a single tool may find their skills in lower demand. In addition, generalists understand how different parts of a system connect, which makes them effective in small teams and leadership roles. As a result, they can adapt more easily when priorities change.\n\nIn conclusion, I believe that the strongest engineers combine both approaches. They build broad knowledge across areas such as coding, infrastructure and security, but they also develop real depth in one or two fields. Although this takes time and effort, it provides both flexibility and expertise. Therefore, I would advise young engineers to start broad and specialize gradually.",
+    "keywords": [
+      "specialize",
+      "specialist",
+      "specialization",
+      "generalist",
+      "expert",
+      "skills",
+      "career",
+      "knowledge",
+      "adapt",
+      "depth"
+    ]
+  },
+  {
+    "q": "Some believe that startups offer the best environment for career growth because of the variety of responsibilities. Others think established companies are better because of stability and structure. Discuss both views and give your opinion.",
+    "theme": "startups vs. established companies for career growth",
+    "sample": "Choosing the right employer is one of the most important decisions at the start of a career. Many young professionals are unsure whether a small startup or a large, established company will help them grow faster.\n\nOn the one hand, startups offer a wide variety of responsibilities. Because teams are small, employees are often asked to work on many different tasks, from writing code to talking with customers. For example, a junior developer at a startup might set up the company's deployment pipeline within their first few months. Moreover, the fast pace and direct contact with founders can help people develop confidence and business awareness very quickly.\n\nOn the other hand, established companies provide stability and structure. They usually offer reliable salaries, clear career paths and formal training. In addition, employees can learn from experienced colleagues and follow tested processes, which helps them build strong professional habits. As a result, a large company can be a safer environment for someone who is still developing the basics of their profession.\n\nIn conclusion, I believe that the best choice depends on a person's goals and tolerance for risk. However, for most early-career professionals, I would recommend starting at an established company to build solid foundations. After gaining experience, they can move to a startup, where their skills will allow them to benefit fully from the variety and responsibility it offers.",
+    "keywords": [
+      "startup",
+      "established",
+      "company",
+      "career",
+      "growth",
+      "stability",
+      "responsibilities",
+      "structure",
+      "training",
+      "risk"
+    ]
+  },
+  {
+    "q": "Some argue that written, asynchronous communication is the best way for distributed teams to collaborate. Others believe real-time meetings are necessary to avoid misunderstandings and delays. Discuss both views and give your opinion.",
+    "theme": "asynchronous written communication vs. real-time meetings",
+    "sample": "As more teams work across different cities and time zones, the way they communicate has become increasingly important. The main debate is whether written, asynchronous messages or live meetings are more effective.\n\nOn the one hand, asynchronous communication has several strong advantages for distributed teams. Written updates allow people to respond when it suits their schedule, which is essential when colleagues live in different time zones. For example, a well-written design document can be reviewed by engineers in Europe and Asia without anyone having to join a call at midnight. Moreover, written communication creates a permanent record that new team members can read later.\n\nOn the other hand, real-time meetings can prevent misunderstandings and delays. Some problems are complex or sensitive, and discussing them in a short video call is often faster than exchanging dozens of messages. In addition, meetings help people build personal relationships and trust, which are difficult to develop through text alone. As a result, teams that rely only on written messages may feel disconnected.\n\nIn conclusion, I believe that asynchronous communication should be the default for distributed teams, but it should not be the only method. Routine updates, decisions and documentation work best in writing. However, urgent issues, difficult conversations and team-building activities benefit from live discussion. Therefore, a successful team uses each method in the situations where it is most effective.",
+    "keywords": [
+      "asynchronous",
+      "written",
+      "meetings",
+      "real-time",
+      "communication",
+      "distributed",
+      "time zones",
+      "documentation",
+      "misunderstandings",
+      "team"
+    ]
+  },
+  {
+    "q": "Some believe that legacy systems should be replaced with modern rewrites as soon as possible. Others think it is wiser to maintain and gradually improve legacy systems instead. Discuss both views and give your opinion.",
+    "theme": "maintaining legacy systems vs. full rewrites",
+    "sample": "Many organizations still depend on software that was written decades ago. When these legacy systems become difficult to maintain, companies must decide whether to replace them completely or to improve them step by step.\n\nOn the one hand, a full rewrite can remove years of technical debt. Old systems are often built with outdated languages and tools, which makes them expensive to maintain and difficult to hire for. For example, a bank that still uses COBOL may struggle to find engineers who can safely change its core systems. Moreover, a modern rewrite can improve security, performance and the speed at which new features are delivered.\n\nOn the other hand, rewriting a large system is risky and expensive. Legacy software usually contains many hidden business rules that nobody has documented, and these can easily be lost during a rewrite. In addition, such projects often take much longer than planned, while the business still has to keep the old system running. As a result, some companies spend years on a rewrite that is never completed.\n\nIn conclusion, I believe that gradual improvement is usually the wiser approach. Teams can replace one component at a time, add automated tests and move functionality to modern services step by step. Although this process is slower, it reduces risk and delivers value continuously. Therefore, a complete rewrite should only be chosen when the existing system can no longer support the business.",
+    "keywords": [
+      "legacy",
+      "rewrite",
+      "maintain",
+      "modern",
+      "technical debt",
+      "gradual",
+      "risk",
+      "outdated",
+      "system",
+      "refactor"
+    ]
+  },
+  {
+    "q": "Some argue that artificial intelligence tools make software developers significantly more productive. Others believe that relying too heavily on AI tools weakens a developer's own skills over time. Discuss both views and give your opinion.",
+    "theme": "relying on AI coding tools vs. building skills without them",
+    "sample": "Artificial intelligence tools that can write and explain code have quickly become part of many developers' daily work. However, there is an ongoing debate about whether they truly improve performance or gradually weaken important skills.\n\nOn the one hand, AI tools can make developers significantly more productive. They can generate repetitive code, suggest fixes for errors and explain unfamiliar libraries within seconds. For example, a developer who needs to write unit tests for a large module can use an AI assistant to produce a first draft and then review it. Moreover, these tools help beginners to explore new languages without spending hours searching through documentation.\n\nOn the other hand, relying too heavily on AI can reduce a developer's own abilities. If engineers accept suggestions without understanding them, they may gradually lose their problem-solving and debugging skills. In addition, AI-generated code can contain subtle bugs or security weaknesses that an inexperienced developer might not notice. As a result, a team could become dependent on a tool that it cannot properly supervise.\n\nIn conclusion, I believe that AI tools are valuable, provided that developers use them critically. Engineers should treat AI suggestions as a starting point, always reviewing and testing the result before accepting it. Furthermore, junior developers should still learn the fundamentals without assistance. Therefore, AI should support human expertise rather than replace it.",
+    "keywords": [
+      "ai",
+      "artificial intelligence",
+      "tools",
+      "productive",
+      "productivity",
+      "skills",
+      "code",
+      "developers",
+      "debugging",
+      "rely"
+    ]
+  },
+  {
+    "q": "Some believe that a company's success depends mainly on the quality of its technology. Others think it depends more on the people and the culture behind it. Discuss both views and give your opinion.",
+    "theme": "a company's success being driven by technology vs. by people and culture",
+    "sample": "Business leaders often discuss what really makes a company successful. While some emphasize the quality of its products and systems, others argue that people and culture are the true foundation of success.\n\nOn the one hand, technology can be a decisive advantage. A fast, reliable and innovative product attracts customers and allows a company to grow without increasing its costs at the same rate. For example, the success of many online retailers depends heavily on efficient logistics software and a website that works smoothly under heavy traffic. Moreover, weak technology can damage a company's reputation very quickly, no matter how talented its staff are.\n\nOn the other hand, technology is created and maintained by people. A company with motivated employees, good leadership and a healthy culture will continue to improve its products and adapt to change. In addition, a positive culture helps a business attract and keep talented professionals, while a toxic environment causes experienced staff to leave. As a result, even excellent technology can decline without the right team behind it.\n\nIn conclusion, I believe that people and culture matter more in the long term. Technology can provide a strong advantage, but competitors can often copy it within a few years. However, a strong culture of learning, trust and responsibility is much harder to copy. Therefore, companies should invest in their people first, because they are the ones who build great technology.",
+    "keywords": [
+      "success",
+      "technology",
+      "people",
+      "culture",
+      "employees",
+      "leadership",
+      "product",
+      "talent",
+      "team",
+      "company"
+    ]
+  },
+  {
+    "q": "Some argue that a single monolithic application is the most practical architecture for most software products. Others believe that splitting a system into microservices makes it easier to scale and maintain. Discuss both views and give your opinion.",
+    "theme": "monolithic architecture vs. microservices",
+    "sample": "Software teams must decide early how to structure their applications, and this choice can affect a product for many years. The two main options are a single monolithic application and a system made of many small, independent microservices.\n\nOn the one hand, a monolith is often the most practical choice, especially for new products. All the code is in one place, so it is easier to develop, test and deploy, and there is no need to manage communication between many services. For example, a small startup with five developers can usually release features much faster with one well-organized application. Moreover, a monolith is often cheaper to run because it needs less infrastructure and monitoring.\n\nOn the other hand, microservices can make large systems easier to scale and maintain. Each service can be developed, deployed and scaled independently, so different teams can work without constantly blocking each other. In addition, if one service fails, the rest of the system can often continue to work. As a result, many large technology companies rely on microservices to support millions of users.\n\nIn conclusion, I believe that most teams should start with a well-designed monolith. Microservices bring real benefits, but they also add complexity in networking, monitoring and data management. Therefore, a company should split its application into services only when its size and its teams have clearly outgrown a single codebase.",
+    "keywords": [
+      "monolith",
+      "monolithic",
+      "microservices",
+      "architecture",
+      "scale",
+      "services",
+      "deploy",
+      "complexity",
+      "codebase",
+      "maintain"
+    ]
+  },
+  {
+    "q": "Some believe that agile methods help teams respond quickly to changing requirements. Others think more structured, carefully planned processes lead to more predictable results. Discuss both views and give your opinion.",
+    "theme": "agile methodology vs. more structured, planned processes",
+    "sample": "Every software project needs a process for planning and delivering work. Although agile methods have become very popular, some organizations still prefer more structured approaches with detailed plans prepared in advance.\n\nOn the one hand, agile methods help teams respond quickly to change. Work is divided into short iterations, and the team regularly shows results to stakeholders and adjusts its priorities based on their feedback. For example, a team building a mobile app can release a basic version after a few weeks and then improve it using real user data. Moreover, agile encourages close collaboration and allows problems to be discovered early.\n\nOn the other hand, structured and carefully planned processes can lead to more predictable results. When requirements are clear and stable, detailed planning helps managers estimate budgets, deadlines and resources with greater accuracy. In addition, industries such as aviation and healthcare often require formal documentation and approval at every stage. As a result, a planned process may be the only realistic option for some projects.\n\nIn conclusion, I believe that agile is the better approach for most software projects, because requirements rarely stay the same for long. However, teams should not use agile as an excuse to avoid planning altogether. Therefore, the most effective organizations combine flexible, iterative delivery with enough structure to keep their goals, budgets and deadlines under control.",
+    "keywords": [
+      "agile",
+      "planning",
+      "planned",
+      "structured",
+      "requirements",
+      "iterations",
+      "sprint",
+      "feedback",
+      "predictable",
+      "deadlines"
+    ]
+  },
+  {
+    "q": "Some argue that every engineer should take part in a strict on-call rotation for the systems they build. Others believe a dedicated SRE team should be responsible for keeping production running. Discuss both views and give your opinion.",
+    "theme": "strict on-call rotations vs. a dedicated SRE team",
+    "sample": "Keeping software running reliably around the clock is a major challenge for technology companies. One key question is whether the engineers who build a system should also support it, or whether a separate reliability team should take responsibility.\n\nOn the one hand, a strict on-call rotation for all engineers creates strong ownership. When developers are woken up by alerts from their own code, they have a clear reason to write more reliable software and improve monitoring. For example, a team that receives repeated night-time alerts about a memory leak will usually make fixing it a priority. Moreover, the people who wrote the code often understand the problem best and can resolve incidents quickly.\n\nOn the other hand, a dedicated SRE team brings specialist skills and consistency. Site reliability engineers focus on monitoring, incident response and capacity planning, so they can build shared tools and standards across the whole company. In addition, frequent on-call duties can cause stress and burnout among product developers, which may reduce their productivity. As a result, some companies prefer to protect their developers' time and concentrate operational work in one team.\n\nIn conclusion, I believe that a shared model works best. Development teams should remain on call for their own services, because this keeps them responsible for quality. However, a dedicated SRE team should support them with tooling, training and guidance. Therefore, reliability becomes a shared responsibility rather than a burden placed on a single group.",
+    "keywords": [
+      "on-call",
+      "rotation",
+      "sre",
+      "reliability",
+      "incident",
+      "alerts",
+      "monitoring",
+      "burnout",
+      "ownership",
+      "production"
+    ]
+  },
+  {
+    "q": "Some believe that cloud infrastructure is the best choice for most companies because it is flexible and scalable. Others think on-premise infrastructure is better because it offers more control and predictable costs. Discuss both views and give your opinion.",
+    "theme": "cloud infrastructure vs. on-premise infrastructure",
+    "sample": "In the past, companies had to buy and manage their own servers, but today they can rent computing power from cloud providers. This has created a debate about which type of infrastructure is better for a business.\n\nOn the one hand, cloud infrastructure offers great flexibility and scalability. Companies can launch new servers in minutes and pay only for the resources they use, instead of making large investments in hardware. For example, an online shop can automatically add capacity during a holiday sale and then reduce it when traffic returns to normal. Moreover, cloud providers offer managed databases, backups and security services that would be expensive to build internally.\n\nOn the other hand, on-premise infrastructure gives organizations more control and more predictable costs. Some companies must keep sensitive data on their own premises because of strict regulations. In addition, cloud bills can grow quickly and unexpectedly if usage is not carefully monitored. As a result, businesses with large and stable workloads sometimes find that owning their hardware is cheaper over several years.\n\nIn conclusion, I believe that the cloud is the better option for most companies, particularly small and growing ones. It allows them to move quickly without large upfront costs. However, organizations with strict legal requirements or very stable workloads should carefully compare both options. Therefore, a hybrid approach, which combines cloud services with some on-premise systems, may be the most sensible choice for them.",
+    "keywords": [
+      "cloud",
+      "on-premise",
+      "infrastructure",
+      "servers",
+      "hardware",
+      "scalability",
+      "cost",
+      "control",
+      "data",
+      "providers"
+    ]
+  },
+  {
+    "q": "Some argue that junior engineers learn best through close mentorship from experienced colleagues. Others believe self-directed learning builds stronger and more independent engineers. Discuss both views and give your opinion.",
+    "theme": "mentorship vs. self-directed learning for junior engineers",
+    "sample": "Junior engineers need to develop a large number of technical and professional skills in a short time. There is a debate about whether they learn best with guidance from experienced colleagues or by studying independently.\n\nOn the one hand, mentorship can speed up a junior engineer's development considerably. An experienced mentor can explain not only how a system works but also why certain decisions were made. For example, a senior developer who reviews a junior colleague's code can point out security risks and better design patterns that the junior would not find alone. Moreover, mentors help newcomers understand company culture and build their professional networks.\n\nOn the other hand, self-directed learning builds independence and problem-solving skills. Engineers who research problems, read documentation and experiment on their own learn how to find answers without waiting for help. In addition, the technology industry changes so quickly that every engineer must be able to learn new tools independently throughout their career. As a result, juniors who rely too much on a mentor may struggle when they face unfamiliar challenges alone.\n\nIn conclusion, I believe that the most effective approach combines both methods. Junior engineers should be encouraged to try solving problems themselves first, but they should have a mentor available when they are stuck. Therefore, companies should offer structured mentorship while also giving juniors time to explore and learn independently.",
+    "keywords": [
+      "mentor",
+      "mentorship",
+      "junior",
+      "self-directed",
+      "learning",
+      "independent",
+      "guidance",
+      "senior",
+      "skills",
+      "experience"
+    ]
+  },
+  {
+    "q": "Some believe that paid enterprise tools are worth the cost because of their reliability and support. Others think free and open-source alternatives are good enough for most teams. Discuss both views and give your opinion.",
+    "theme": "paid enterprise tools vs. free and open-source alternatives",
+    "sample": "Technology teams rely on many tools for tasks such as project management, monitoring and communication. When choosing them, companies must decide whether to pay for enterprise products or to use free and open-source alternatives.\n\nOn the one hand, paid enterprise tools can be worth their cost. They usually come with professional support, service-level agreements and features such as advanced security and user management. For example, a large company using a paid monitoring platform can contact the vendor immediately if the system stops sending alerts during an outage. Moreover, enterprise tools are often easier to set up, which saves engineers valuable time.\n\nOn the other hand, free and open-source alternatives are good enough for many teams. Tools such as Prometheus, Grafana and GitLab Community Edition are widely used and supported by active communities. In addition, they allow companies to avoid expensive licensing fees and to customize the software for their own needs. As a result, startups and small teams can build a strong set of tools on a very limited budget.\n\nIn conclusion, I believe that free and open-source tools are the better starting point for most teams. They are flexible, affordable and often of excellent quality. However, as a company grows and its systems become more critical, paying for enterprise features or support may become necessary. Therefore, teams should review their needs regularly and pay only when a tool clearly saves time or reduces risk.",
+    "keywords": [
+      "enterprise",
+      "paid",
+      "free",
+      "open-source",
+      "tools",
+      "cost",
+      "support",
+      "licensing",
+      "vendor",
+      "budget"
+    ]
+  }
+]
