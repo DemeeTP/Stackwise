@@ -7,6 +7,83 @@
       "creator": "Traversy Media",
       "duration": "39m",
       "topic": "Linux"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZaA0kNm18pE",
+      "title": "Cloud Computing Explained: The Most Important Concepts To Know",
+      "creator": "Be A Better Dev",
+      "duration": "46m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vA5TTz6BXhY",
+      "title": "Git & GitHub Crash Course 2025",
+      "creator": "Traversy Media",
+      "duration": "49m",
+      "topic": "Git"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
+      "title": "Git & GitHub Crash Course For Beginners",
+      "creator": "Traversy Media",
+      "duration": "33m",
+      "topic": "Git"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=mAFoROnOfHs",
+      "title": "Git & GitHub Crash Course for Beginners [2026]",
+      "creator": "freeCodeCamp.org",
+      "duration": "1h 21m",
+      "topic": "Git"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=iYM2zFP3Zn0",
+      "title": "HTTP Crash Course & Exploration",
+      "creator": "Traversy Media",
+      "duration": "39m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xj_GjnD4uyI",
+      "title": "Every Networking Concept Explained In 20 Minutes",
+      "creator": "TechWorld with Nana",
+      "duration": "23m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JJmcL1N2KQs",
+      "title": "Python Crash Course For Beginners",
+      "creator": "Traversy Media",
+      "duration": "1h 36m",
+      "topic": "Python"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fWjsdhR3z3c",
+      "title": "Learn Python in Less than 10 Minutes for Beginners (Fast & Easy)",
+      "creator": "Indently",
+      "duration": "11m",
+      "topic": "Python"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=CLh2ACdXNbc",
+      "title": "20% of Linux Commands You'll Use 80% of the Time (Real-World Example)",
+      "creator": "TechWorld with Nana",
+      "duration": "25m",
+      "topic": "Linux"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=GzIFoJBVwh8",
+      "title": "Linux Commands for DevOps | Linux Essentials for DevOps | Linux Tutorial | Edureka",
+      "creator": "edureka!",
+      "duration": "1h 20m",
+      "topic": "Linux"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cBokz0LTizk",
+      "title": "Linux Tutorial - Basic Command Line",
+      "creator": "Traversy Media",
+      "duration": "20m",
+      "topic": "Linux"
     }
   ]
 }
