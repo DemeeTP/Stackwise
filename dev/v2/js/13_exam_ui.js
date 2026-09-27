@@ -3,7 +3,7 @@
   // The question cards themselves are still rendered by renderExam(); this layer decides
   // which one is on screen, adds the navigator, timer, confirm dialogs and the result view.
   var dpExamIdx = 0, dpExamStartTs = 0, dpExamEndSecs = 0, dpExamAuto = false, dpExamConfirmed = false;
-  var dpExamFilterSel = 'all', dpExamTimer = null, dpExamResultFor = null;
+  var dpExamFilterSel = 'all', dpExamTimer = null, dpExamResultFor = null, dpExamNavTok = 0;
 
   function dpExamMode(){ return !examQuestions.length ? 'idle' : (examSubmitted ? 'result' : 'run'); }
   function dpExamAnswered(eq){
@@ -48,9 +48,9 @@
       dpExamStartTimer();
       if(dpExamAuto){
         dpExamAuto = false;
-        var from = dpExamIdx;
+        var from = dpExamIdx, tok = dpExamNavTok;
         setTimeout(function(){
-          if(dpExamMode() !== 'run' || dpExamIdx !== from) return;
+          if(dpExamMode() !== 'run' || dpExamIdx !== from || tok !== dpExamNavTok) return;
           var n = examQuestions.length, nxt = -1;
           for(var k = 1; k <= n; k++){ var j = (from + k) % n; if(!dpExamAnswered(examQuestions[j])){ nxt = j; break; } }
           if(nxt < 0 && from < n - 1) nxt = from + 1;
@@ -106,6 +106,7 @@
   }
   function dpExamGoTo(i){
     if(i < 0 || i >= examQuestions.length) return;
+    dpExamNavTok++;
     dpExamIdx = i;
     dpExamPaint(true);
     var bar = document.getElementById('examRunBar');

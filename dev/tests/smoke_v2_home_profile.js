@@ -26,7 +26,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('4 stat cards (level, streak, docs, tests)', await page.locator('#homeStats .stat-card').count() === 4);
   check('streak shows 1 day on first visit', /1 day/.test(await page.locator('#homeStats').innerText()));
   check('daily visit XP awarded once', /5 XP/.test(await page.locator('#xpChip').innerText()));
-  check('7 topic slides', await page.locator('#homeSlidesTrack .slide').count() === 7);
+  check('8 topic slides', await page.locator('#homeSlidesTrack .slide').count() === 8);
   const t0 = await page.locator('#homeSlidesTrack').evaluate(el => el.style.transform);
   await page.click('#homeSlidesNext'); await page.waitForTimeout(200);
   const t1 = await page.locator('#homeSlidesTrack').evaluate(el => el.style.transform);

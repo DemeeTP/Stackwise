@@ -9,7 +9,7 @@ const path = require('path');
   const url = 'file://' + path.resolve(__dirname, 'devops-practice-site.html');
   let failures = [];
   const check = (n, c) => { if (!c) failures.push(n); console.log((c ? 'PASS' : 'FAIL') + ' - ' + n); };
-  const TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps'];
+  const TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps'];
 
   await page.goto(url);
   await page.evaluate(() => localStorage.clear());
@@ -34,8 +34,8 @@ const path = require('path');
   check('Docs tab is active first', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Docs');
   check('Docs panel visible, others hidden', await page.locator('#megaPanel-docs').isVisible() && await page.locator('#megaPanel-practice').isHidden() && await page.locator('#megaPanel-sources').isHidden());
   const docTiles = (await page.locator('#megaGrid-docs .mega-tile > span:nth-child(2)').allTextContents()).map(t => t.trim());
-  check('7 Docs tiles in order', JSON.stringify(docTiles) === JSON.stringify(TOPICS));
-  check('every Docs tile has a logo', await page.locator('#megaGrid-docs .mega-tile .cat-icon.cat-logo').count() === 7);
+  check('8 Docs tiles in order', JSON.stringify(docTiles) === JSON.stringify(TOPICS));
+  check('every Docs tile has a logo', await page.locator('#megaGrid-docs .mega-tile .cat-icon.cat-logo').count() === 8);
   const dockerMeta = (await page.locator('#megaGrid-docs .mega-tile[data-topic="Docker"] .mega-tile-meta').textContent()).trim();
   check('Docker tile shows its chapter count', dockerMeta === '5 chapters');
 
@@ -87,7 +87,7 @@ const path = require('path');
   check('Kubernetes is the open topic', (await page.locator('.docs-topic-list .learn-topic-btn.active').textContent()).trim() === 'Kubernetes');
   check('Resources link is highlighted on Docs', await page.locator('#resourcesNavLink.active').count() === 1);
   const sideTopics = (await page.locator('.docs-topic-list .learn-topic-btn').allTextContents()).map(t => t.trim());
-  check('sidebar lists all 7 topics vertically', JSON.stringify(sideTopics) === JSON.stringify(TOPICS));
+  check('sidebar lists all 8 topics vertically', JSON.stringify(sideTopics) === JSON.stringify(TOPICS));
   const b1 = await page.locator('.docs-topic-list .learn-topic-btn').nth(0).boundingBox();
   const b2 = await page.locator('.docs-topic-list .learn-topic-btn').nth(1).boundingBox();
   check('topics are stacked (vertical)', Math.abs(b1.x - b2.x) < 2 && b2.y > b1.y);
@@ -167,11 +167,11 @@ const path = require('path');
     bak: JSON.parse(localStorage.getItem('fn-content-overrides-learn-v2-backup') || '{}')
   }));
   console.log('  migrated:', mig);
-  check('content version now 3', mig.ver === '3');
+  check('content version now 4', mig.ver === '4');
   check('DevOps ch1 edit kept in place', mig.cur['learn:DevOps:0:body'] === 'CORE');
-  check('old DevOps ch5 (Cloud) moved to ch3', mig.cur['learn:DevOps:2:body'] === 'CLOUD');
-  check('old DevOps ch7 moved to ch5', mig.cur['learn:DevOps:4:body'] === 'FITS' && !mig.cur['learn:DevOps:6:body']);
-  check('old Docker/Kubernetes edits backed up, not shown', mig.bak['learn:DevOps:2:body'] === 'OLD DOCKER' && mig.bak['learn:DevOps:3:body'] === 'OLD K8S' && !mig.cur['learn:DevOps:3:body']);
+  check('old DevOps ch5 (Cloud) now Cloud ch2', mig.cur['learn:Cloud:1:body'] === 'CLOUD' && !mig.cur['learn:DevOps:2:body']);
+  check('old DevOps ch7 moved to ch4', mig.cur['learn:DevOps:3:body'] === 'FITS' && !mig.cur['learn:DevOps:6:body']);
+  check('old Docker/Kubernetes edits backed up, not shown', mig.bak['learn:DevOps:2:body'] === 'OLD DOCKER' && mig.bak['learn:DevOps:3:body'] === 'OLD K8S' && JSON.stringify(mig.cur).indexOf('OLD') === -1);
   check('other topics untouched', mig.cur['learn:Git:1:body'] === 'GIT');
 
   // same migration with the keys stored in the opposite order
@@ -186,7 +186,28 @@ const path = require('path');
   await page.reload();
   await page.waitForTimeout(300);
   const mig2 = await page.evaluate(() => JSON.parse(localStorage.getItem('fn-content-overrides') || '{}'));
-  check('reverse-order keys migrate correctly', mig2['learn:DevOps:2:body'] === 'CLOUD' && mig2['learn:DevOps:3:body'] === 'PRACTICES' && mig2['learn:DevOps:4:body'] === 'FITS' && Object.keys(mig2).length === 3);
+  check('reverse-order keys migrate correctly', mig2['learn:Cloud:1:body'] === 'CLOUD' && mig2['learn:DevOps:2:body'] === 'PRACTICES' && mig2['learn:DevOps:3:body'] === 'FITS' && Object.keys(mig2).length === 3);
+
+  // ---- v3 -> v4: Cloud computing & AWS leaves DevOps; edits, read ticks and the open chapter follow ----
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('fn-learn-content-version', '3');
+    localStorage.setItem('fn-content-overrides', JSON.stringify({'learn:DevOps:2:body': 'CLOUD3', 'learn:DevOps:5:body': 'TF', 'learn:DevOps:1:body': 'CICD'}));
+    localStorage.setItem('fn-docs-read', JSON.stringify({'DevOps:2': 1, 'DevOps:7': 2, 'Git:0': 3}));
+    localStorage.setItem('fn-learn-state', JSON.stringify({topic: 'DevOps', chapter: 5, last: {DevOps: 2, Git: 1}}));
+  });
+  await page.reload();
+  await page.waitForTimeout(400);
+  const m4 = await page.evaluate(() => ({
+    ver: localStorage.getItem('fn-learn-content-version'),
+    ov: JSON.parse(localStorage.getItem('fn-content-overrides') || '{}'),
+    rd: JSON.parse(localStorage.getItem('fn-docs-read') || '{}'),
+    ls: JSON.parse(localStorage.getItem('fn-learn-state') || '{}')
+  }));
+  check('v3 -> v4 version bump', m4.ver === '4');
+  check('Cloud chapter edit moved to Cloud ch2', m4.ov['learn:Cloud:1:body'] === 'CLOUD3' && m4.ov['learn:DevOps:4:body'] === 'TF' && m4.ov['learn:DevOps:1:body'] === 'CICD' && !m4.ov['learn:DevOps:5:body']);
+  check('read ticks follow the chapters', m4.rd['Cloud:1'] === 1 && m4.rd['DevOps:6'] === 2 && m4.rd['Git:0'] === 3 && !m4.rd['DevOps:7']);
+  check('open chapter follows (DevOps ch6 -> ch5)', m4.ls.topic === 'DevOps' && m4.ls.chapter === 4 && m4.ls.last.Cloud === 1 && m4.ls.last.Git === 1);
 
   // ---- phone width: menu fits, no sideways scroll ----
   await page.evaluate(() => localStorage.clear());

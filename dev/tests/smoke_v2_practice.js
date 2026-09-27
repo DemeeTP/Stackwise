@@ -100,14 +100,13 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await headEye.click(); await page.waitForTimeout(100);
   check('and shows them again', await page.locator('#examHistory').isVisible());
   await page.click('#examStartBtn'); await page.waitForTimeout(300);
-  await page.click('#examQuitBtn'); await page.waitForTimeout(150);
-  await page.click('#examQuitYes'); await page.waitForTimeout(250);
-  check('Quit asks, then returns to the landing view', await page.locator('#examLanding').isVisible() && await page.locator('#examBank .qcard').count() === 0);
-  await page.click('#examStartBtn'); await page.waitForTimeout(300);
   const secondSet = await page.$$eval('#examBank .qcard .qcard-top > span:nth-child(2)', els => els.map(e => e.textContent));
   const repeats = secondSet.filter(q => firstSet.indexOf(q) > -1).length;
   console.log('  repeats between two exams:', repeats);
   check('next exam mostly new questions (<=3 repeats)', repeats <= 3);
+  await page.click('#examQuitBtn'); await page.waitForTimeout(150);
+  await page.click('#examQuitYes'); await page.waitForTimeout(250);
+  check('Quit asks, then returns to the landing view', await page.locator('#examLanding').isVisible() && await page.locator('#examBank .qcard').count() === 0);
 
   // ---- essay ----
   await page.click('#resourcesNavLink'); await page.click('.mega-side-item[data-mega-tab="practice"]'); await page.click('.mega-card[data-open-page="essay"]');

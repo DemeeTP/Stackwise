@@ -359,6 +359,53 @@ rep("  renderExam();\n  renderExamHistory();\n\n  onLangChange", "  try { render
 rep("    history.unshift({ ts: Date.now(), correct: correct, total: total, missed: missed });",
     "    history.unshift({ ts: Date.now(), correct: correct, total: total, missed: missed, cats: dpExamCats(), secs: dpExamSecs() });")
 
+# ---------- v120: Cloud topic ----------
+for old in ["  var MEGA_TOPICS = ['Linux','Python','Networking','Git','Docker','Kubernetes','DevOps'];",
+            "  var CHEATSHEETS_TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps'];",
+            "  var LEARN_TOPICS_ORDER = ['Linux','Python','Networking','Git','Docker','Kubernetes','DevOps'];",
+            "  var CAT_LOGOS = ['Linux','Python','Networking','Git','Docker','Kubernetes','DevOps'];"]:
+    rep(old, old.replace("'Kubernetes', 'DevOps'", "'Kubernetes', 'Cloud', 'DevOps'").replace("'Kubernetes','DevOps'", "'Kubernetes','Cloud','DevOps'"))
+rep("  var LEARN_CONTENT_VERSION = '3';", "  var LEARN_CONTENT_VERSION = '4';")
+rep("""        if(Object.keys(movedLearnEdits).length) localStorage.setItem('fn-content-overrides-learn-v2-backup', JSON.stringify(movedLearnEdits));
+      } else {""", """        if(Object.keys(movedLearnEdits).length) localStorage.setItem('fn-content-overrides-learn-v2-backup', JSON.stringify(movedLearnEdits));
+      } else if(learnVer !== '3') {""")
+rep("""      localStorage.setItem(CONTENT_OVERRIDES_KEY, JSON.stringify(contentOverrides));
+      localStorage.setItem('fn-learn-content-version', LEARN_CONTENT_VERSION);""", """      if(learnVer === '2' || learnVer === '3'){
+        // v3 -> v4: "Cloud computing & AWS" (DevOps chapter 3) became chapter 2 of the new
+        // Cloud topic; the DevOps chapters after it move up one. Pen edits, read ticks and
+        // the open chapter all follow.
+        var dpMapDevOps = function(n){ n = parseInt(n, 10); return n === 2 ? ['Cloud', 1] : ['DevOps', n > 2 ? n - 1 : n]; };
+        var prevOverrides = contentOverrides;
+        contentOverrides = {};
+        Object.keys(prevOverrides).forEach(function(k){
+          var m = /^learn:DevOps:(\\d+):(.*)$/.exec(k);
+          if(m){ var to = dpMapDevOps(m[1]); contentOverrides['learn:' + to[0] + ':' + to[1] + ':' + m[2]] = prevOverrides[k]; }
+          else if(!contentOverrides.hasOwnProperty(k)) contentOverrides[k] = prevOverrides[k];
+        });
+        try {
+          var readMarks = JSON.parse(localStorage.getItem('fn-docs-read') || 'null');
+          if(readMarks){
+            var newMarks = {};
+            Object.keys(readMarks).forEach(function(k){
+              var m = /^DevOps:(\\d+)$/.exec(k);
+              if(m){ var to = dpMapDevOps(m[1]); newMarks[to[0] + ':' + to[1]] = readMarks[k]; } else newMarks[k] = readMarks[k];
+            });
+            localStorage.setItem('fn-docs-read', JSON.stringify(newMarks));
+          }
+          var ls = JSON.parse(localStorage.getItem('fn-learn-state') || 'null');
+          if(ls){
+            if(ls.topic === 'DevOps'){ var cur = dpMapDevOps(ls.chapter); ls.topic = cur[0]; ls.chapter = cur[1]; }
+            if(ls.last && ls.last.DevOps !== undefined){
+              var lastTo = dpMapDevOps(ls.last.DevOps);
+              if(lastTo[0] === 'Cloud'){ ls.last.Cloud = 1; ls.last.DevOps = 0; } else ls.last.DevOps = lastTo[1];
+            }
+            localStorage.setItem('fn-learn-state', JSON.stringify(ls));
+          }
+        } catch(e2){}
+      }
+      localStorage.setItem(CONTENT_OVERRIDES_KEY, JSON.stringify(contentOverrides));
+      localStorage.setItem('fn-learn-content-version', LEARN_CONTENT_VERSION);""")
+
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys
 _sys.path.insert(0, os.path.join(WORK, 'learn_v2'))

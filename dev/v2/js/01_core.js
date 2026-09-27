@@ -4,7 +4,7 @@
   // helper above (showPage, catIcon, bookmarkRows, Q, setEditMode, ...).
   // =====================================================================
   var DP = window.__DP_DATA || {videos: {}, tests: [], drills: [], essays: []};
-  var DP_TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps'];
+  var DP_TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps'];
   var DP_TOPIC_BLURB = {
     Linux: 'The operating system under almost every server. Files, permissions, processes, SSH and the commands you will type every day.',
     Python: 'The glue language of DevOps. Syntax, data structures, functions, classes and the scripts that automate the boring parts.',
@@ -12,7 +12,8 @@
     Git: 'Version control for everything. Commits, branches, merges, remotes and the CI pipelines that start with a push.',
     Docker: 'Package an app with everything it needs and run it the same way everywhere. Images, containers, Dockerfiles and Compose.',
     Kubernetes: 'Run many containers across many machines and keep them healthy. Pods, Deployments, Services and kubectl.',
-    DevOps: 'How it all fits together: CI/CD, cloud and AWS, infrastructure as code, monitoring and the culture behind it.'
+    Cloud: 'Renting servers, storage and networks by the hour. AWS, Azure and Google Cloud, IAM, VPCs, S3 and keeping the bill small.',
+    DevOps: 'How it all fits together: CI/CD, infrastructure as code, configuration, monitoring and the culture behind it.'
   };
   var DP_ICONS = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',

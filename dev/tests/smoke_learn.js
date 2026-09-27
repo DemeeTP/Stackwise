@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
 
   const topicBtns = await page.locator('.learn-topic-btn').allTextContents();
   console.log('topic buttons:', topicBtns);
-  check('7 Docs topics', topicBtns.length === 7);
+  check('8 Docs topics', topicBtns.length === 8);
 
   const activeTopicClass = await page.locator('.learn-topic-btn.active').count();
   check('active topic btn count is 1 (Linux, default)', activeTopicClass === 1);
@@ -103,7 +103,7 @@ const { chromium } = require('playwright');
   check('Networking > Docker & Kubernetes networking covers kube-proxy and Ingress', /kube-proxy/.test(k8sNetText) && /Ingress/.test(k8sNetText));
 
   // Learn v2: every chapter should be real prose, not a cheat-sheet list, and link its videos
-  const topics = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps'];
+  const topics = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps'];
   for (const topic of topics) {
     await page.evaluate((tp) => { const b = [...document.querySelectorAll('.learn-topic-btn')].find(x => x.textContent.trim() === tp); if(!b.classList.contains('active') || b.classList.contains('collapsed')) b.click(); }, topic);
     await page.waitForTimeout(120);
@@ -118,7 +118,7 @@ const { chromium } = require('playwright');
       check(topic + ' ch' + (i + 1) + ' has 300+ words (' + words + ')', words >= 300);
       check(topic + ' ch' + (i + 1) + ' has no cheat-grid items', gridItems === 0);
       // no library video covers cron/journalctl or Ansible yet, so those two chapters honestly link none
-      const noVideo = (topic === 'Linux' && i === 8) || (topic === 'DevOps' && i === 6);
+      const noVideo = (topic === 'Linux' && i === 8) || (topic === 'DevOps' && i === 5) || (topic === 'Cloud' && (i === 0 || i === 5));
       check(topic + ' ch' + (i + 1) + ' links at least one Resources video', noVideo ? srcLinks === 0 : srcLinks >= 1);
     }
   }
@@ -128,7 +128,7 @@ const { chromium } = require('playwright');
   await page.locator('.learn-chapter-item', { hasText: 'Core tools' }).click();
   await page.waitForTimeout(150);
   const devopsContentText = await page.locator('#learnContent').innerText();
-  check('DevOps > Core tools now covers cloud platforms', /AWS/.test(devopsContentText) && /Azure/.test(devopsContentText) && /GCP/.test(devopsContentText) && /DigitalOcean/.test(devopsContentText));
+  check('DevOps > Core tools points to the Cloud topic', /Cloud/.test(devopsContentText) && !/DigitalOcean/.test(devopsContentText));
 
   console.log('Errors:', errors.filter(e => !e.includes('TUNNEL')));
   await browser.close();

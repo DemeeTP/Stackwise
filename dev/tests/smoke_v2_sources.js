@@ -37,7 +37,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
 
   // ---- layout ----
   const topics = (await page.locator('#srcTopicList .src-topic > span:nth-child(2)').allTextContents()).map(t => t.trim());
-  check('All topics, then the 7 topics down the left', JSON.stringify(topics) === JSON.stringify(['All topics', 'Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps']));
+  check('All topics, then the 8 topics down the left', JSON.stringify(topics) === JSON.stringify(['All topics', 'Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps']));
   const b0 = await page.locator('#srcTopicList .src-topic').nth(1).boundingBox();
   const b1 = await page.locator('#srcTopicList .src-topic').nth(2).boundingBox();
   check('topics are stacked vertically', Math.abs(b0.x - b1.x) < 2 && b1.y > b0.y);
@@ -59,10 +59,13 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#srcTabs [data-kind="github"]'); await page.waitForTimeout(200);
   check('GitHub tab shows the Git repos', await page.locator('#srcGrid .src-card').count() === lib.filter(i => i.topic === 'Git' && /github\.com/.test(i.url)).length && /first-contributions/.test(await page.locator('#srcGrid').innerText()));
   await page.click('#srcTabs [data-kind="udemy"]'); await page.waitForTimeout(200);
-  check('empty Udemy tab explains how to add one', /No udemy courses for Git yet/i.test(await page.locator('#srcGrid').innerText()));
+  const gitUdemy = lib.filter(i => i.topic === 'Git' && /udemy\.com/.test(i.url)).length;
+  check('Udemy tab lists the Git courses (' + gitUdemy + ')', gitUdemy >= 10 && await page.locator('#srcGrid .src-card').count() === gitUdemy);
+  check('Udemy cards have course art, length and Open course', await page.locator('#srcGrid .src-card .src-course-art').count() === gitUdemy && /Open course/.test(await page.locator('#srcGrid .src-card').first().innerText()) && await page.locator('#srcGrid .src-card .src-course-art .src-dur').count() === gitUdemy);
+  check('Udemy links open udemy.com in a new tab', /^https:\/\/www\.udemy\.com\/course\//.test(await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('href')) && await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('target') === '_blank');
 
   // ---- add a Udemy course through the dialog ----
-  await page.click('#srcGrid [data-src-add]'); await page.waitForTimeout(150);
+  await page.click('#srcAddBtn'); await page.waitForTimeout(150);
   await page.fill('#edUrl', 'https://www.udemy.com/course/git-complete/');
   await page.waitForTimeout(100);
   check('type auto-detected from the link', await page.inputValue('#edKind') === 'udemy');
@@ -70,17 +73,25 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.fill('#edCreator', 'Some Instructor');
   await page.fill('#edH', '6'); await page.fill('#edM', '30');
   await page.click('#edSave'); await page.waitForTimeout(250);
-  check('added course shows in the Udemy tab', await page.locator('#srcGrid .src-card').count() === 1 && /Git Complete/.test(await page.locator('#srcGrid').innerText()));
-  check('length stored as 6h 30m', /6h 30m/.test(await page.locator('#srcGrid').innerText()));
+  const mine = page.locator('#srcGrid .src-card', { hasText: 'Git Complete' });
+  check('added course shows in the Udemy tab', await page.locator('#srcGrid .src-card').count() === gitUdemy + 1 && await mine.count() === 1);
+  check('length stored as 6h 30m', /6h 30m/.test(await mine.innerText()));
   // edit via the more menu
-  await page.click('#srcGrid [data-more-row]'); await page.click('.more-menu [data-mm="edit"]'); await page.waitForTimeout(150);
+  await mine.locator('[data-more-row]').click(); await page.click('.more-menu [data-mm="edit"]'); await page.waitForTimeout(150);
   await page.fill('#edTitle', 'Git Complete (updated)');
   await page.click('#edSave'); await page.waitForTimeout(200);
   check('edit saves the new title', /Git Complete \(updated\)/.test(await page.locator('#srcGrid').innerText()));
   // remove
-  await page.click('#srcGrid [data-more-row]'); await page.click('.more-menu [data-mm="remove"]'); await page.waitForTimeout(150);
+  await page.locator('#srcGrid .src-card', { hasText: 'Git Complete (updated)' }).locator('[data-more-row]').click(); await page.click('.more-menu [data-mm="remove"]'); await page.waitForTimeout(150);
   await page.click('#rmOk'); await page.waitForTimeout(200);
-  check('remove deletes the card', await page.locator('#srcGrid .src-card').count() === 0);
+  check('remove deletes the card', await page.locator('#srcGrid .src-card').count() === gitUdemy && !/Git Complete/.test(await page.locator('#srcGrid').innerText()));
+
+  // ---- Cloud topic ----
+  await page.click('#srcTopicList .src-topic[data-topic="Cloud"]'); await page.waitForTimeout(250);
+  check('Cloud Udemy tab lists its courses', await page.locator('#srcGrid .src-card').count() === lib.filter(i => i.topic === 'Cloud' && /udemy\.com/.test(i.url)).length);
+  await page.click('#srcTabs [data-kind="youtube"]'); await page.waitForTimeout(200);
+  check('the cloud videos moved from DevOps to Cloud', await page.locator('#srcGrid .src-card').count() === 3 && /Cloud Computing Explained/.test(await page.locator('#srcGrid').innerText()));
+  await page.click('#srcTopicList .src-topic[data-topic="Git"]'); await page.waitForTimeout(200);
 
   // ---- watched + review ----
   await page.click('#srcTabs [data-kind="youtube"]'); await page.waitForTimeout(200);

@@ -32,7 +32,7 @@ const path = require('path');
     backup: localStorage.getItem('fn-content-overrides-learn-v1-backup'),
     cur: localStorage.getItem(k)
   }), key || 'fn-content-overrides');
-  check('content version set to 3', st.ver === '3');
+  check('content version set to 4', st.ver === '4');
   check('old learn edit backed up', !!st.backup && st.backup.indexOf('OLD LEARN TEXT') > -1);
   check('old learn edit removed from live overrides', !!st.cur && st.cur.indexOf('OLD LEARN TEXT') === -1);
   check('non-learn edits kept', !!st.cur && st.cur.indexOf('keep me') > -1);

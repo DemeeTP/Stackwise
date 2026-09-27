@@ -38,7 +38,7 @@ const path = require('path');
 
   // ---- topic pills: default Linux, switching works ----
   const topicBtns = await page.locator('#csTopics .cs-topic-btn').allTextContents();
-  check('7 topic pills rendered', topicBtns.length === 7);
+  check('8 topic pills rendered', topicBtns.length === 8);
   const activeTopicBtn = await page.locator('#csTopics .cs-topic-btn.active').textContent();
   check('Linux active by default', activeTopicBtn.trim() === 'Linux');
   let blockCount = await page.locator('#csContent .cs-block').count();
@@ -49,9 +49,12 @@ const path = require('path');
   await page.locator('#csTopics .cs-topic-btn', { hasText: 'DevOps' }).click();
   await page.waitForTimeout(150);
   blockCount = await page.locator('#csContent .cs-block').count();
-  check('DevOps topic shows its 4 blocks', blockCount === 4);
+  check('DevOps topic shows its 3 blocks', blockCount === 3);
   const devopsCsText = await page.locator('#csContent').innerText();
-  check('DevOps cheat sheet mentions AWS (cloud platforms block)', /AWS/.test(devopsCsText));
+  check('DevOps cheat sheet no longer carries the cloud blocks', !/Region \/ AZ/.test(devopsCsText));
+  await page.locator('#csTopics .cs-topic-btn', { hasText: 'Cloud' }).click();
+  await page.waitForTimeout(150);
+  check('Cloud cheat sheet has 6 blocks incl. AWS and Azure', await page.locator('#csContent .cs-block').count() === 6 && /AWS/.test(await page.locator('#csContent').innerText()) && /Azure/.test(await page.locator('#csContent').innerText()));
 
   // ---- persists across reload ----
   await page.reload();
@@ -59,7 +62,7 @@ const path = require('path');
   await page.click('#resourcesNavLink').then(() => page.click('.mega-side-item[data-mega-tab="practice"]')).then(() => page.click('.mega-card[data-open-page="cheatsheets"]'));
   await page.waitForTimeout(150);
   const persistedTopic = await page.locator('#csTopics .cs-topic-btn.active').textContent();
-  check('selected topic persists across reload', persistedTopic.trim() === 'DevOps');
+  check('selected topic persists across reload', persistedTopic.trim() === 'Cloud');
 
   // ---- search filters within the topic, and does NOT affect Learn's own cheat-grid ----
   await page.fill('#csSearch', 'kubernetes');

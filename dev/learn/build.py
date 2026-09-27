@@ -97,7 +97,7 @@ def build():
     sys.path.insert(0, HERE)
     diags = _diag_calls()
     chmod = open(os.path.join(HERE, 'chmod_calc.html')).read()
-    topics = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps']
+    topics = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps']
     js = ['  var LEARN_EN = {']
     for ti, topic in enumerate(topics):
         mod = importlib.import_module('topic_' + topic.lower())
@@ -119,7 +119,11 @@ def splice(s):
     block = build()
     a = s.index('  var LEARN_EN = {')
     b = s.index('var LEARN_KA = {')
-    return s[:a] + block + s[b:]
+    s = s[:a] + block + s[b:]
+    import cheats
+    a = s.index('    <section id="cheatsheetsSourceEn"')
+    b = s.index('</section>', a)
+    return s[:a] + cheats.build_source() + s[b:]
 
 
 if __name__ == '__main__':

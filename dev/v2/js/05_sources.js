@@ -13,7 +13,8 @@
     Git: 'Commits, branches and pull requests.',
     Docker: 'Images, containers and Compose.',
     Kubernetes: 'Pods, Deployments and Services.',
-    DevOps: 'CI/CD, cloud and how it all fits.'
+    Cloud: 'AWS, Azure and Google Cloud basics.',
+    DevOps: 'CI/CD, IaC and how it all fits.'
   };
   var SRC_ALL_KEY = 'fn-src-all';
   var dpSrcAll = false;
@@ -127,7 +128,16 @@
         (vid ? dpThumbBarHtml(vid) : '') +
       '</a>';
     } else if(kind === 'udemy'){
-      top = '<div class="src-course-head">' + DP_ICONS.course + '<span>Udemy course</span></div>';
+      var tp0 = normalizeBookmarkTopic(row.topic);
+      top = '<a class="src-course-art"' + (href ? ' href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"' : '') + ' aria-label="Open ' + escapeAttr(title) + ' on Udemy">' +
+        '<span class="src-course-glow"></span>' +
+        '<span class="src-course-badge">' + DP_ICONS.course + 'Udemy</span>' +
+        '<span class="src-course-free">Free</span>' +
+        '<span class="src-course-logo">' + catIcon(tp0, 'lg') + '</span>' +
+        '<span class="src-course-name"><small>Course</small>' + dpEsc(tp0 === 'DevOps' ? 'DevOps' : tp0) + '</span>' +
+        (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
+        (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Finished</span>' : '') +
+      '</a>';
     } else if(kind === 'github'){
       var m = String(row.resource || '').match(/github\.com\/([^\/?#]+)\/([^\/?#]+)/i);
       top = '<div class="src-repo-head">' + DP_ICONS.repo + '<span>' + (m ? dpEsc(m[1]) + ' / <b style="color:var(--ink)">' + dpEsc(m[2].replace(/\.git$/, '')) + '</b>' : 'Repository') + '</span></div>';
@@ -141,16 +151,16 @@
     return '<article class="src-card" data-row="' + i + '"' + delay + '>' + top +
       '<div class="src-body">' +
         '<div class="src-title" title="' + escapeAttr(title) + '">' + dpEsc(title) + '</div>' +
-        '<div class="src-creator">' + (row.creator ? '<span>' + dpEsc(row.creator) + '</span>' : '') + (kind !== 'youtube' && row.duration ? '<span>· ' + dpEsc(row.duration) + '</span>' : '') + (rev && rev.stars ? dpStarsHtml(rev.stars) : '') + score + '</div>' +
+        '<div class="src-creator">' + (row.creator ? '<span>' + dpEsc(row.creator) + '</span>' : '') + (kind !== 'youtube' && kind !== 'udemy' && row.duration ? '<span>· ' + dpEsc(row.duration) + '</span>' : '') + (rev && rev.stars ? dpStarsHtml(rev.stars) : '') + score + '</div>' +
         (vid && !row.watched && dpWatchPct(vid) ? '<div class="src-progress-text">' + DP_ICONS.play + '<span>' + dpEsc(dpProgressLabel(vid)) + '</span></div>' : '') +
         (rev && (rev.learned || rev.helped) ? '<div class="src-review-snippet">' + dpEsc(rev.learned || rev.helped) + '</div>' : '') +
         '<div class="src-actions">' +
           (vid ? '<a class="btn-open" href="' + escapeAttr(href) + '" data-play="' + vid + '"><span>' + (dpResumeAt(vid) && !row.watched ? 'Resume' : 'Watch') + '</span>' + DP_ICONS.play + '</a>' :
-            href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>Open</span>' + DP_ICONS.ext + '</a>' : '') +
+            href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>' + (kind === 'udemy' ? 'Open course' : 'Open') + '</span>' + DP_ICONS.ext + '</a>' : '') +
           (hasTest ? '<button type="button" class="btn-test" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>Take a test</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
-          (kind !== 'other' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
+          (kind !== 'other' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : kind === 'udemy' ? 'Finished' : 'Watched') : (kind === 'github' ? 'Mark explored' : kind === 'udemy' ? 'Mark finished' : 'Mark watched')) + '</span></button>' : '') +
           '<button type="button" class="mini-btn rev' + (rev ? ' on' : '') + '" data-review-row="' + i + '">' + DP_ICONS.chat + '<span>' + (rev ? 'Your review' : 'Review') + '</span></button>' +
           '<button type="button" class="mini-btn more" data-more-row="' + i + '" title="More" aria-label="More options" aria-haspopup="menu">' + DP_ICONS.more + '</button>' +
         '</div>' +
