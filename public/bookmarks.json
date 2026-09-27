@@ -84,6 +84,153 @@
       "creator": "Traversy Media",
       "duration": "20m",
       "topic": "Linux"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gyXfooY7MqU",
+      "title": "The 20% of networking you'll use 80% of the time: Networking tips for DevOps",
+      "creator": "DevOps For Developers",
+      "duration": "10m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=bEFAFHIahXk",
+      "title": "Learn Networking In 25 MINUTES [Crash Course] | Networking Fundamentals + Cloud Networking Concepts",
+      "creator": "Vishakha Sadhwani",
+      "duration": "26m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=w0SQGCt-6Ro",
+      "title": "Networking Concepts Every DevOps Engineer Must Know",
+      "creator": "TechWorld with Nana",
+      "duration": "39m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=bdeV_TjNfFA",
+      "title": "Every Networking Concept Explained | Networking 101 (2026)",
+      "creator": "Tech With Diego",
+      "duration": "8m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=M9Kex1ID7GY",
+      "title": "Networking Fundamentals for DevOps Engineers | DevOps Networking",
+      "creator": "Cloud Champ",
+      "duration": "18m",
+      "topic": "Networking"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=MIWH2CpVyXs",
+      "title": "The ONLY Continuous Integration (CI) Tutorial you need as an Engineer",
+      "creator": "TechWorld with Nana",
+      "duration": "28m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=H_a5DTKSEjY",
+      "title": "The ONLY Kubernetes Course You'll Ever Need [2026] | Kubernetes For DevOps + AI | Part 1",
+      "creator": "Vishakha Sadhwani",
+      "duration": "35m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=s_o8dwzRlu4",
+      "title": "Kubernetes Crash Course for Absolute Beginners [NEW]",
+      "creator": "TechWorld with Nana",
+      "duration": "1h 12m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pg19Z8LL06w",
+      "title": "Docker Crash Course for Absolute Beginners [NEW]",
+      "creator": "TechWorld with Nana",
+      "duration": "1h 8m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=H8Lyj2D_cWo",
+      "title": "What is Docker? Simply Explained by Shradha Ma'am",
+      "creator": "Apna College",
+      "duration": "20m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DQdB7wFEygo",
+      "title": "The Only Docker Tutorial You Need To Get Started",
+      "creator": "The Coding Sloth",
+      "duration": "12m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=FhLu0ASUrzA",
+      "title": "AWS DevOps Tutorial For Beginners | AWS DevOps Training | AWS DevOps Integration | Edureka",
+      "creator": "edureka!",
+      "duration": "30m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=OGYEXGy8ca4",
+      "title": "AWS Explained: The Most Important AWS Services To Know",
+      "creator": "Be A Better Dev",
+      "duration": "1h 5m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UB1O30fR-EE",
+      "title": "HTML Crash Course For Absolute Beginners",
+      "creator": "Traversy Media",
+      "duration": "1h 1m",
+      "topic": "DevOps"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=t8pPdKYpowI",
+      "title": "Python Tutorial for Beginners - Learn Python in 5 Hours [FULL COURSE]",
+      "creator": "TechWorld with Nana",
+      "duration": "5h 31m",
+      "topic": "Python"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=guCFLTU-XRM",
+      "title": "How I use Python as DevOps Engineer | Python for Devops",
+      "creator": "Cloud Champ",
+      "duration": "15m",
+      "topic": "Python"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ez8F0nW6S-w",
+      "title": "Complete Git and GitHub Tutorial for Beginners",
+      "creator": "Apna College",
+      "duration": "1h 14m",
+      "topic": "Git"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=R8_veQiYBjI",
+      "title": "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker",
+      "creator": "TechWorld with Nana",
+      "duration": "33m",
+      "topic": "Git"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qP8kir2GUgo",
+      "title": "GitLab CI CD Tutorial for Beginners [Crash Course]",
+      "creator": "TechWorld with Nana",
+      "duration": "1h 9m",
+      "topic": "Git"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aIH72Jag4Vc",
+      "title": "How Linux is used in devops | Linux for DevOps",
+      "creator": "Cloud Champ",
+      "duration": "7m",
+      "topic": "Linux"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=lCq4mYQL0WY",
+      "title": "Linux commands for Cloud and Devops engineers",
+      "creator": "Cloud Champ",
+      "duration": "57m",
+      "topic": "Linux"
     }
   ]
 }
