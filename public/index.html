@@ -987,15 +987,7 @@
       <!-- Chevrons are placeholders for now - real dropdown sub-menus land once their
            contents are decided; each button still navigates directly in one click. -->
       <div class="nav-item" id="resourcesNavItem">
-        <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn cheatsheets resources" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
-      </div>
-      <div class="nav-item" id="practiceNavItem">
-        <a class="nav-link" data-target="practice" data-dropdown="true"><span data-i18n="nav_practice">Practice</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
-        <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-item" data-nav-target="practice" data-i18n="nav_practice_questions">Questions</button>
-          <button type="button" class="nav-dropdown-item" data-nav-target="essay" data-i18n="nav_practice_essay">Essay</button>
-          <button type="button" class="nav-dropdown-item" data-nav-target="tools" data-i18n="nav_practice_tools">Tools</button>
-        </div>
+        <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn practice cheatsheets essay tools resources" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
       </div>
       <a class="nav-link" data-target="exam"><span data-i18n="nav_exam">Exam</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
     </nav>
@@ -1004,7 +996,6 @@
     <div class="mega-side" role="tablist" aria-label="Resources">
       <button type="button" class="mega-side-item active" data-mega-tab="docs" role="tab" aria-selected="true"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg><span>Docs</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
       <button type="button" class="mega-side-item" data-mega-tab="practice" role="tab" aria-selected="false"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Practice tools</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
-      <button type="button" class="mega-side-item" data-mega-tab="cheatsheets" role="tab" aria-selected="false"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg><span>Cheat Sheets</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
       <button type="button" class="mega-side-item" data-mega-tab="sources" role="tab" aria-selected="false"><svg class="mega-side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg><span>Sources</span><svg class="mega-side-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
     </div>
     <div class="mega-panel" id="megaPanel-docs" data-mega-panel="docs" role="tabpanel">
@@ -1034,12 +1025,6 @@
           <span class="mega-card-desc">Sort real DevOps tools from everything else by dragging each one into the right circle.</span>
         </button>
       </div>
-    </div>
-    <div class="mega-panel" id="megaPanel-cheatsheets" data-mega-panel="cheatsheets" role="tabpanel" hidden>
-      <h3 class="mega-title">Cheat Sheets</h3>
-      <p class="mega-desc">Every command and term in one line. Searchable, and downloadable per topic.</p>
-      <div class="mega-grid" id="megaGrid-cheatsheets"></div>
-      <button type="button" class="mega-explore" id="megaExplore-cheatsheets" data-open-page="cheatsheets">Open Cheat Sheets <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
     </div>
     <div class="mega-panel" id="megaPanel-sources" data-mega-panel="sources" role="tabpanel" hidden>
       <h3 class="mega-title">Sources</h3>
