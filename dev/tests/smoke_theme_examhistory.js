@@ -38,7 +38,7 @@ const { chromium } = require('playwright');
   console.log('theme toggle CSS position (expect fixed):', btnPos);
 
   // --- Exam history ---
-  await page.click('.nav-link[data-target="exam"]');
+  await page.click('.site-footer [data-go="exam"]');
   await page.waitForTimeout(200);
   const emptyHistoryText = await page.locator('#examHistory').textContent();
   console.log('history empty state text present:', emptyHistoryText.includes('No exam attempts yet'));
@@ -50,7 +50,8 @@ const { chromium } = require('playwright');
   // re-locate fresh each time since renderExam() rebuilds the whole card list on every click
   let cardCount = await page.locator('#examBank .qcard').count();
   for (let i = 0; i < cardCount; i++) {
-    const card = page.locator('#examBank .qcard').nth(i);
+    await page.click('#examNav [data-exam-jump="' + i + '"]');
+    const card = page.locator('#examBank .qcard.cur');
     if (await card.locator('.qcard-typed-input').count() > 0) {
       await card.locator('.qcard-typed-input').fill('placeholderanswer');
     } else {
@@ -83,11 +84,12 @@ const { chromium } = require('playwright');
   console.log('miss/perfect entries rendered in detail:', missEntries);
 
   // do a second exam attempt, confirm history accumulates (newest first)
-  await page.click('#examStartBtn');
+  await page.click('#examAgainBtn');
   await page.waitForTimeout(200);
   cardCount = await page.locator('#examBank .qcard').count();
   for (let i = 0; i < cardCount; i++) {
-    const card2 = page.locator('#examBank .qcard').nth(i);
+    await page.click('#examNav [data-exam-jump="' + i + '"]');
+    const card2 = page.locator('#examBank .qcard.cur');
     if (await card2.locator('.qcard-typed-input').count() > 0) {
       await card2.locator('.qcard-typed-input').fill('anotherplaceholder');
     } else {

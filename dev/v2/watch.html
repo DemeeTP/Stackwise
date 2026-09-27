@@ -1,0 +1,42 @@
+    <section id="watch" class="page">
+      <div class="watch-layout">
+        <div class="watch-main">
+          <button type="button" class="watch-back" id="watchBack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>
+            <span id="watchBackLabel">Sources</span>
+          </button>
+          <div class="watch-stage">
+            <div class="watch-player" id="watchPlayerBox"><div id="watchPlayer"></div></div>
+            <div class="watch-fallback" id="watchFallback" hidden></div>
+          </div>
+          <div class="watch-progress-row">
+            <div class="watch-progress"><i id="watchBar"></i></div>
+            <span class="watch-progress-label" id="watchPct">Not started</span>
+          </div>
+          <h1 class="watch-title" id="watchTitle"></h1>
+          <div class="watch-meta-row">
+            <div class="watch-channel">
+              <span class="watch-chan-avatar" id="watchChanAvatar"></span>
+              <div class="watch-chan-text"><b id="watchChannel"></b><small>on YouTube</small></div>
+              <a class="btn-sub" id="watchSubscribe" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+                Subscribe
+              </a>
+            </div>
+            <div class="watch-actions" id="watchActions"></div>
+          </div>
+          <p class="watch-note">Plays through YouTube's own player, so every view still counts for the creator. Subscribe opens their channel on YouTube.</p>
+        </div>
+        <aside class="watch-side">
+          <div class="panel watch-panel">
+            <div class="watch-panel-head"><h3>Chapters</h3><span id="watchChapCount"></span></div>
+            <ol class="watch-chapters" id="watchChapters"></ol>
+          </div>
+          <div class="panel watch-panel">
+            <div class="watch-panel-head"><h3>Up next</h3><span id="watchNextTopic"></span></div>
+            <div class="watch-next" id="watchNext"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+

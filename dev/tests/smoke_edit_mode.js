@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
   check('edit mode toggle present', await editBtn.count() === 1);
 
   // ---- Off by default: nothing is contenteditable, no dashed outlines ----
-  await page.click('.nav-link[data-target="exam"]');
+  await page.click('.site-footer [data-go="exam"]');
   await page.waitForTimeout(200);
   const editableBeforeCount = await page.locator('[data-edit-id][contenteditable="true"]').count();
   check('edit mode off by default: nothing is contenteditable', editableBeforeCount === 0);
@@ -85,13 +85,13 @@ const { chromium } = require('playwright');
   check('edit mode bar hides again once toggled off', barHiddenAgain);
 
   // ---- Edited home title still shows (content persists even with edit mode off) ----
-  await page.click('.nav-link[data-target="exam"]');
+  await page.click('.site-footer [data-go="exam"]');
   await page.waitForTimeout(200);
   const titleStillCustom = (await page.locator('[data-edit-id="i18n:exam_title"]').textContent()).trim();
   check('custom title still shows with edit mode off', titleStillCustom === 'My Custom Exam Site');
 
   // ---- Rewind: undoes exactly one edit at a time, not everything at once ----
-  await page.click('.nav-link[data-target="exam"]');
+  await page.click('.site-footer [data-go="exam"]');
   await page.waitForTimeout(200);
   await page.evaluate(() => document.getElementById('editModeToggle').click()); // edit mode back on
   await page.waitForTimeout(200);

@@ -14,11 +14,12 @@
       topic: row ? normalizeBookmarkTopic(row.topic) : 'DevOps'
     };
   }
+  // Self-contained (no DP_ICONS): exam history renders before this layer initialises.
   function dpWatchAtHtml(q, label){
     var whole = !q.ch || q.ch === 'Whole video';
     var t0 = q.t || 0;
     return '<a class="watch-at" href="' + escapeAttr(dpYtUrl(q.v, t0)) + '" target="_blank" rel="noopener noreferrer">' +
-      '<span class="play">' + DP_ICONS.play + '</span><span>' + (label || (whole ? 'Watch the video' + (t0 ? ' from ' + dpClock(t0) : '') : 'Watch where it\'s explained · ' + dpClock(t0))) +
+      '<span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span><span>' + (label || (whole ? 'Watch the video' + (t0 ? ' from ' + dpClock(t0) : '') : 'Watch where it\'s explained · ' + dpClock(t0))) +
       '<small>' + (whole ? 'Covered in this video' : dpEsc(q.ch)) + '</small></span></a>';
   }
   function dpQText(s){ return dpEsc(s).replace(/\n/g, '<br>'); }

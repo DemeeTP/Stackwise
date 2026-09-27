@@ -56,6 +56,10 @@
                 <div class="hint" id="avatarStatus" style="font-size:0.8rem; margin-top:4px;"></div>
               </div>
             </div>
+            <div class="avatar-gallery-wrap">
+              <div class="avatar-gallery-head"><b>Or pick an avatar</b><span>Drawn for this site. Click one to use it.</span></div>
+              <div class="avatar-gallery" id="avatarGallery"></div>
+            </div>
             <form id="profileForm" autocomplete="off">
               <div class="field-row">
                 <div class="field"><label for="pfUsername">Username*</label><input id="pfUsername" maxlength="30" required><span class="hint" id="pfUsernameHint">Letters, numbers, dots, dashes and underscores.</span></div>
@@ -128,7 +132,7 @@
 
     <section id="privacy" class="page legal">
       <h1>Privacy Policy</h1>
-      <div class="updated">Last updated: 27 September 2026</div>
+      <div class="updated">Last updated: 28 September 2026</div>
       <p>DevOps practice (study.demee.cc) is a private study site. This page explains what information the site handles and where it goes. The short version: your progress stays in your own browser, there are no ads and no analytics.</p>
       <h2>What the site stores, and where</h2>
       <p>Everything you do on the site (your profile and photo, XP and streak, notes, video reviews, test and exam scores, essays, cheat sheet and Docs positions, theme) is saved in your browser's local storage on the device you're using. It is not sent to the server and is not visible to anyone else. It doesn't sync between devices or browsers.</p>
@@ -139,7 +143,9 @@
       <p>The site is hosted on Cloudflare Pages. Like any web host, Cloudflare processes technical data such as your IP address and browser details to deliver pages and protect against abuse. See Cloudflare's own privacy policy for how they handle it.</p>
       <h2>Third-party content</h2>
       <ul>
-        <li>Video thumbnails in Sources are loaded from YouTube's image servers (i.ytimg.com), so YouTube can see that your browser requested them.</li>
+        <li>Videos play in YouTube's embedded player, using YouTube's privacy-enhanced mode (youtube-nocookie.com). YouTube receives the usual technical data when the player loads, and once you press play it may store data in your browser under its own privacy policy.</li>
+        <li>Video thumbnails are loaded from YouTube's image servers (i.ytimg.com), and the site asks YouTube's public oEmbed service for a video's channel link so the Subscribe button knows where to go. YouTube can see these requests.</li>
+        <li>Your watch position for each video is saved in local storage, like the rest of your progress.</li>
         <li>Links to YouTube, Udemy and GitHub open those sites, which have their own privacy policies.</li>
         <li>The page font (Inter) is loaded from Google Fonts.</li>
       </ul>
@@ -155,12 +161,14 @@
 
     <section id="cookies" class="page legal">
       <h1>Cookie Policy</h1>
-      <div class="updated">Last updated: 27 September 2026</div>
-      <p>This site uses a single cookie, and only to keep you signed in. There are no advertising, analytics or tracking cookies.</p>
+      <div class="updated">Last updated: 28 September 2026</div>
+      <p>This site sets a single cookie, and only to keep you signed in. It sets no advertising, analytics or tracking cookies. The embedded YouTube player is the one exception from a third party, described below.</p>
       <table class="legal-table">
         <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lifetime</th></tr>
         <tr><td><code>site_session</code></td><td>Remembers that you've signed in, so you aren't asked for the password on every page. It holds an expiry time and a signature, not your password.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax.</td><td>30 days, or until you log out</td></tr>
       </table>
+      <h2>YouTube player</h2>
+      <p>Videos on the Watch page play in YouTube's embedded player in privacy-enhanced mode. YouTube doesn't set cookies for the player until you press play; after that, YouTube may use cookies or similar storage under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. This site doesn't control or read them.</p>
       <h2>Local storage</h2>
       <p>Separately from cookies, the site saves your progress (profile, XP, notes, scores and settings) in your browser's local storage. It never leaves your device. The <button type="button" class="linkish" data-go="privacy">Privacy Policy</button> explains what's in it and how to remove it.</p>
       <h2>Managing cookies</h2>
@@ -169,7 +177,7 @@
 
     <section id="terms" class="page legal">
       <h1>Terms of Use</h1>
-      <div class="updated">Last updated: 27 September 2026</div>
+      <div class="updated">Last updated: 28 September 2026</div>
       <p>By using DevOps practice you agree to these terms.</p>
       <h2>Personal study use</h2>
       <p>The site is a personal learning tool. Access is limited to people who have the password. Please don't share the password or try to get around the sign-in.</p>

@@ -35,7 +35,8 @@ tests = []
 for f in ['q_linux', 'q_networking', 'q_git', 'q_python', 'q_devops']:
     tests += json.load(open(os.path.join(T, f + '.json')))
 data = {
-    'videos': {k: {'t': v['t'], 'a': v['a'], 'len': v['len']} for k, v in json.load(open(os.path.join(T, 'videos.json'))).items()},
+    'videos': {k: {'t': v['t'], 'a': v['a'], 'len': v['len'], 'ch': v.get('ch', [])} for k, v in json.load(open(os.path.join(T, 'videos.json'))).items()},
+    'channels': json.load(open(os.path.join(T, 'channels.json'))),
     'tests': tests,
     'drills': json.load(open(os.path.join(T, 'drills.json'))),
     'essays': json.load(open(os.path.join(T, 'essays.json'))),
@@ -54,7 +55,8 @@ rep('''      <div class="nav-item" id="resourcesNavItem">''',
     '''      <a class="nav-link" data-target="home" id="homeNavLink"><span>Home</span></a>
       <div class="nav-item" id="resourcesNavItem">''')
 exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
-rep(exam_link, '      <a class="nav-link" data-target="exam"><span data-i18n="nav_exam">Exam</span></a>\n')
+rep(exam_link, '')
+rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch"')
 CHEV = '<svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
 ICON = lambda name: {
     'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
@@ -111,11 +113,10 @@ rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs
 cut_section('home', read('home.html'))
 cut_section('resources', read('sources.html'))
 cut_section('tools', read('drills.html'))
-rep('  </main>\n', read('pages.html') + '  </main>\n' + read('footer.html'))
+rep('  </main>\n', read('watch.html') + read('pages.html') + '  </main>\n' + read('footer.html'))
 
 # exam markup: close button, eye toggle on the history head
-rep('        <span class="qgen-status" id="examScore"></span>\n      </div>',
-    '        <span class="qgen-status" id="examScore"></span>\n        <button class="qgen-btn" id="examCloseBtn" type="button" style="display:none;">Close exam</button>\n      </div>')
+cut_section('exam', read('exam.html'))
 rep("exam_intro: '30 questions, 5 pulled at random from every topic, shuffled together with no labels showing which topic each one is from - answer them all, then submit to see your score.',",
     "exam_intro: '30 fresh questions, 5 from each of Linux, Python, Networking, Git, DevOps and Grammar, shuffled together. Answer them all, then submit: every mistake shows why, and a link to the moment in the video that explains it.',")
 
@@ -317,6 +318,52 @@ app_js += '''
 tail = '\n})();\n</script>'
 idx = s.rindex(tail)
 s = s[:idx] + '\n' + app_js + s[idx:]
+
+# ---------------- v119 patches ----------------
+rep("""    megaHooks.openDocs = function(topic){
+      if(!currentLearn()[topic]) return;
+      goTo(topic, lastChapterFor(topic));
+      goToPage('learn');
+    };""", """    megaHooks.openDocs = function(topic){
+      if(!currentLearn()[topic]) return;
+      goTo(topic, lastChapterFor(topic));
+      goToPage('learn');
+    };
+    megaHooks.openDocsAt = function(topic, ch){
+      if(!currentLearn()[topic]) return;
+      var n = currentLearn()[topic].chapters.length;
+      goTo(topic, (ch === null || ch === undefined || isNaN(ch)) ? lastChapterFor(topic) : Math.max(0, Math.min(ch, n - 1)));
+      goToPage('learn');
+    };
+    megaHooks.docsState = function(){ return {topic: learnState.topic, chapter: learnState.chapter}; };""")
+rep("  var SITE_EDITS_URL = 'edits.json';", "  var SITE_EDITS_URL = (/^https?:$/.test(location.protocol) ? '/' : '') + 'edits.json';")
+rep("  var BOOKMARKS_LIBRARY_URL = 'bookmarks.json';", "  var BOOKMARKS_LIBRARY_URL = (/^https?:$/.test(location.protocol) ? '/' : '') + 'bookmarks.json';")
+rep("    renderMegaGrid('sources', megaHooks.sourcesCount, 'video');", "    if(!(typeof dpRenderMegaSources === 'function' && dpReady && dpRenderMegaSources())) renderMegaGrid('sources', megaHooks.sourcesCount, 'video');")
+rep("""      examBank.appendChild(card);
+    });
+    updateExamStatus();
+  }""", """      examBank.appendChild(card);
+    });
+    updateExamStatus();
+    if(typeof dpExamAfterRender === 'function' && dpReady) dpExamAfterRender();
+  }""")
+rep("""      examScore.textContent = '';
+      return;
+    }
+    examSubmitBtn.style.display""", """      examScore.textContent = '';
+      if(typeof dpExamAfterRender === 'function' && dpReady) dpExamAfterRender();
+      return;
+    }
+    examSubmitBtn.style.display""")
+rep("  renderExam();\n  renderExamHistory();\n\n  onLangChange", "  try { renderExam(); renderExamHistory(); } catch(e){ if(window.console) console.error(e); }\n\n  onLangChange")
+rep("    history.unshift({ ts: Date.now(), correct: correct, total: total, missed: missed });",
+    "    history.unshift({ ts: Date.now(), correct: correct, total: total, missed: missed, cats: dpExamCats(), secs: dpExamSecs() });")
+
+# Docs chapters (topic_*.py + new_*.py)
+import sys as _sys
+_sys.path.insert(0, os.path.join(WORK, 'learn_v2'))
+import build as _learn
+s = _learn.splice(s)
 
 open(OUT, 'w', encoding='utf-8').write(s)
 print('built', OUT, len(s), 'bytes; tests', len(tests), 'drills', len(data['drills']), 'essays', len(data['essays']))

@@ -8,7 +8,7 @@ const path = require('path');
 let edits = null; // what /edits.json returns (null = 404)
 const html = fs.readFileSync(path.resolve(__dirname, 'devops-practice-site.html'));
 const server = http.createServer((req, res) => {
-  if (req.url === '/' || req.url.startsWith('/index.html')) { res.writeHead(200, {'Content-Type': 'text/html'}); return res.end(html); }
+  if (req.url === '/' || req.url.startsWith('/index.html') || !/\.[a-z]+(\?|$)/i.test(req.url)) { res.writeHead(200, {'Content-Type': 'text/html'}); return res.end(html); }
   if (req.url.startsWith('/edits.json')) {
     if (!edits) { res.writeHead(404); return res.end(); }
     res.writeHead(200, {'Content-Type': 'application/json'}); return res.end(JSON.stringify(edits));
@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
   const a = await ctxA.newPage();
   a.on('pageerror', e => errors.push(e.message));
   await a.goto(base); await a.waitForTimeout(400);
-  await a.click('.nav-link[data-target="exam"]'); await a.waitForTimeout(200);
+  await a.click('.site-footer [data-go="exam"]'); await a.waitForTimeout(200);
   check('exam title starts as the built-in text', (await a.locator('#exam h2').textContent()) === 'Exam');
   await a.evaluate(() => document.getElementById('editModeToggle').click()); await a.waitForTimeout(150);
   await a.locator('#exam h2').click();
@@ -49,11 +49,11 @@ const server = http.createServer((req, res) => {
   let b = await ctxB.newPage();
   b.on('pageerror', e => errors.push(e.message));
   await b.goto(base); await b.waitForTimeout(400);
-  await b.click('.nav-link[data-target="exam"]'); await b.waitForTimeout(150);
+  await b.click('.site-footer [data-go="exam"]'); await b.waitForTimeout(150);
   check('other device does not see the edit before it is published', (await b.locator('#exam h2').textContent()) === 'Exam');
   edits = exported;
   await b.reload(); await b.waitForTimeout(500);
-  await b.click('.nav-link[data-target="exam"]'); await b.waitForTimeout(150);
+  await b.click('.site-footer [data-go="exam"]'); await b.waitForTimeout(150);
   check('other device sees the edit once edits.json is published', (await b.locator('#exam h2').textContent()) === 'My DevOps home');
 
   // a Learn chapter edit published site-wide shows on a freshly rendered page too
@@ -66,7 +66,7 @@ const server = http.createServer((req, res) => {
   }
 
   // this browser's own newer edit wins over the published one
-  await b.click('.nav-link[data-target="exam"]'); await b.waitForTimeout(150);
+  await b.click('.site-footer [data-go="exam"]'); await b.waitForTimeout(150);
   await b.evaluate(() => document.getElementById('editModeToggle').click()); await b.waitForTimeout(150);
   await b.locator('#exam h2').click();
   await b.keyboard.press('Control+A');
@@ -75,7 +75,7 @@ const server = http.createServer((req, res) => {
   await b.waitForTimeout(200);
   await b.evaluate(() => document.getElementById('editModeToggle').click()); await b.waitForTimeout(150);
   await b.reload(); await b.waitForTimeout(500);
-  await b.click('.nav-link[data-target="exam"]'); await b.waitForTimeout(150);
+  await b.click('.site-footer [data-go="exam"]'); await b.waitForTimeout(150);
   check('this browser\'s own edit wins over the published one', (await b.locator('#exam h2').textContent()) === 'Phone version');
   await ctxB.close();
 

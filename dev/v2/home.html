@@ -17,6 +17,7 @@
           <div class="hero-mini" id="heroMini"></div>
         </div>
         <div class="hero-art" aria-hidden="true">
+          <div class="hero-badge" id="heroBadge"></div>
           <svg class="loop" viewBox="60 80 440 240">
             <defs>
               <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="0">
@@ -43,7 +44,6 @@
             <div class="hero-term-bar"><i></i><i></i><i></i></div>
             <div class="hero-term-body" id="heroTerm"></div>
           </div>
-          <div class="hero-badge" id="heroBadge"></div>
         </div>
       </div>
 
@@ -74,25 +74,25 @@
           </div>
         </div>
         <div class="path">
-          <button type="button" class="path-step" data-go="learn">
-            <span class="path-num">1</span>
-            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span>
-            <b>Read the Docs</b><span>Plain-English chapters on how each tool works, with diagrams and real commands.</span>
+          <button type="button" class="path-step" data-go="learn" style="--c:#6366F1">
+            <span class="path-top"><span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span><span class="path-num">01</span></span>
+            <b>Read the Docs</b><span class="path-text">Plain-English chapters on how each tool works, with diagrams and real commands.</span>
+            <span class="path-go">Open Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
           </button>
-          <button type="button" class="path-step" data-go="resources">
-            <span class="path-num">2</span>
-            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg></span>
-            <b>Watch the videos</b><span>Hand-picked courses in Sources, sorted by topic, with your watch time.</span>
+          <button type="button" class="path-step" data-go="resources" style="--c:#EF4444">
+            <span class="path-top"><span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg></span><span class="path-num">02</span></span>
+            <b>Watch the videos</b><span class="path-text">Hand-picked courses that play right here. Stop halfway and pick up where you left off.</span>
+            <span class="path-go">Open Sources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
           </button>
-          <button type="button" class="path-step" data-go="resources">
-            <span class="path-num">3</span>
-            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-            <b>Take a test</b><span>Five questions from that exact video. Miss one and jump straight to the moment it was explained.</span>
+          <button type="button" class="path-step" data-go="resources" style="--c:#14B8A6">
+            <span class="path-top"><span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="path-num">03</span></span>
+            <b>Take a test</b><span class="path-text">Five questions from that exact video. Miss one and jump straight to the moment it was explained.</span>
+            <span class="path-go">Find a test <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
           </button>
-          <button type="button" class="path-step" data-go="exam">
-            <span class="path-num">4</span>
-            <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></span>
-            <b>Pass the exam</b><span>30 fresh questions across every topic. Earn XP and watch your level climb.</span>
+          <button type="button" class="path-step" data-go="exam" style="--c:#F59E0B">
+            <span class="path-top"><span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></span><span class="path-num">04</span></span>
+            <b>Pass the exam</b><span class="path-text">30 fresh questions across every topic. Earn XP and watch your level climb.</span>
+            <span class="path-go">Start the exam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
           </button>
         </div>
       </div>

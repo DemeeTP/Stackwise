@@ -101,13 +101,25 @@ def build():
     js = ['  var LEARN_EN = {']
     for ti, topic in enumerate(topics):
         mod = importlib.import_module('topic_' + topic.lower())
+        chapters = list(mod.CHAPTERS)
+        try:
+            chapters += importlib.import_module('new_' + topic.lower()).NEW_CHAPTERS
+        except ImportError:
+            pass
         chs = []
-        for ch in mod.CHAPTERS:
+        for ch in chapters:
             chs.append('        {\n          title: ' + json.dumps(ch['title'], ensure_ascii=False) +
                        ',\n          html: ' + to_js(ch['html'], diags, chmod) + '\n        }')
         js.append(f'    {topic}: {{\n      chapters: [\n' + ',\n'.join(chs) + '\n      ]\n    }' + (',' if ti < len(topics) - 1 else ''))
     js.append('  };\n')
     return '\n'.join(js)
+
+
+def splice(s):
+    block = build()
+    a = s.index('  var LEARN_EN = {')
+    b = s.index('var LEARN_KA = {')
+    return s[:a] + block + s[b:]
 
 
 if __name__ == '__main__':

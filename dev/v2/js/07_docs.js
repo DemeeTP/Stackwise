@@ -7,6 +7,7 @@
   var dpReadObserver = null, dpReadTimer = null;
   function dpAfterLearnRender(contentEl, state){
     if(!contentEl) return;
+    if(dpCurrentPage === 'learn') dpRouteChanged();
     var topic = state.topic, idx = state.chapter;
     var td = currentLearn()[topic];
     var ch = td && td.chapters[idx];

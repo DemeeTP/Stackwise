@@ -19,7 +19,7 @@ const path = require('path');
   // ---- top bar ----
   const navLabels = (await page.locator('.topbar-nav > .nav-item > .nav-link, .topbar-nav > .nav-link').allTextContents()).map(t => t.trim());
   console.log('  nav:', navLabels);
-  check('top bar is Home, Resources, Exam', JSON.stringify(navLabels) === JSON.stringify(['Home', 'Resources', 'Exam']));
+  check('top bar is Home, Resources (Exam lives in Resources)', JSON.stringify(navLabels) === JSON.stringify(['Home', 'Resources']));
   check('no Practice item in the top bar', await page.locator('#practiceNavItem').count() === 0);
   check('menu starts closed', await page.locator('#resourcesMega').isHidden());
 
@@ -37,7 +37,7 @@ const path = require('path');
   check('7 Docs tiles in order', JSON.stringify(docTiles) === JSON.stringify(TOPICS));
   check('every Docs tile has a logo', await page.locator('#megaGrid-docs .mega-tile .cat-icon.cat-logo').count() === 7);
   const dockerMeta = (await page.locator('#megaGrid-docs .mega-tile[data-topic="Docker"] .mega-tile-meta').textContent()).trim();
-  check('Docker tile shows its chapter count', dockerMeta === '2 chapters');
+  check('Docker tile shows its chapter count', dockerMeta === '5 chapters');
 
   // ---- switch tabs ----
   await page.click('.mega-side-item[data-mega-tab="practice"]');
@@ -49,7 +49,7 @@ const path = require('path');
   check('tabbing onto a tab does NOT switch the panel either', await page.locator('#megaPanel-practice').isVisible());
   await page.click('.mega-side-item[data-mega-tab="sources"]');
   check('clicking Sources switches the panel', await page.locator('#megaPanel-sources').isVisible());
-  check('Sources tiles show video counts', /\d+ videos?/.test(await page.locator('#megaGrid-sources .mega-tile[data-topic="Linux"] .mega-tile-meta').textContent()));
+  check('Sources shows YouTube / Udemy / GitHub boxes with counts', await page.locator('#megaGrid-sources [data-mega-kind]').count() === 3 && /\d+ videos?/.test(await page.locator('#megaGrid-sources [data-mega-kind="youtube"] .mega-kind-count').textContent()));
 
   // ---- Practice tools: 4 cards, in order, each opens its page ----
   await page.click('.mega-side-item[data-mega-tab="practice"]');
@@ -91,7 +91,7 @@ const path = require('path');
   const b1 = await page.locator('.docs-topic-list .learn-topic-btn').nth(0).boundingBox();
   const b2 = await page.locator('.docs-topic-list .learn-topic-btn').nth(1).boundingBox();
   check('topics are stacked (vertical)', Math.abs(b1.x - b2.x) < 2 && b2.y > b1.y);
-  check('open topic shows its chapters nested under it', await page.locator('.docs-chapters .learn-chapter-item').count() === 2);
+  check('open topic shows its chapters nested under it', await page.locator('.docs-chapters .learn-chapter-item').count() === 5);
   check('breadcrumb reads Docs / Kubernetes', (await page.locator('.docs-breadcrumb').innerText()).replace(/\s+/g, ' ').trim() === 'Docs / Kubernetes');
   check('chapter title is the H1', (await page.locator('.docs-title').textContent()).trim() === 'How Kubernetes works');
 
@@ -128,18 +128,19 @@ const path = require('path');
   check('Resources link highlighted on Cheat sheets', await page.locator('#resourcesNavLink.active').count() === 1);
   await page.click('#resourcesNavLink');
   await page.click('.mega-side-item[data-mega-tab="sources"]');
-  await page.click('#megaGrid-sources .mega-tile[data-topic="Git"]');
+  await page.click('#megaGrid-sources [data-mega-kind="github"]');
   await page.waitForTimeout(150);
-  check('Sources tile opens the video library', await page.locator('section.page.active').getAttribute('id') === 'resources');
-  check('...on the Git topic', (await page.locator('#bookmarksTopics .bookmarks-topic-btn.active').textContent()).trim() === 'Git');
+  check('GitHub box opens the library on GitHub projects', await page.locator('section.page.active').getAttribute('id') === 'resources' && await page.locator('#srcTabs .src-tab.on').getAttribute('data-kind') === 'github');
+  await page.click('#srcTopicList .src-topic[data-topic="Git"]'); await page.waitForTimeout(150);
+  check('...and narrows to the Git topic', (await page.locator('.src-head-title h1').innerText()).trim() === 'Git');
   check('Resources link highlighted on Sources', await page.locator('#resourcesNavLink.active').count() === 1);
   await page.click('#resourcesNavLink'); await page.click('.mega-side-item[data-mega-tab="practice"]');
   await page.click('.mega-card[data-open-page="essay"]');
   await page.waitForTimeout(100);
   check('Resources link highlighted on Essay too', await page.locator('#resourcesNavLink.active').count() === 1);
-  await page.click('.nav-link[data-target="exam"]');
+  await page.click('.site-footer [data-go="exam"]');
   await page.waitForTimeout(100);
-  check('Resources link not highlighted on Exam', await page.locator('#resourcesNavLink.active').count() === 0);
+  check('Resources link highlighted on Exam (it lives in Practice tools)', await page.locator('#resourcesNavLink.active').count() === 1);
 
   // ---- keyboard: Enter on Resources opens and focuses the first tile ----
   await page.focus('#resourcesNavLink');

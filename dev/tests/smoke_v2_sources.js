@@ -9,19 +9,37 @@ const { serve, checker, fresh } = require('./v2_helpers');
   const browser = await browser_launch();
   async function browser_launch(){ return chromium.launch(); }
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+  await page.route('https://www.youtube.com/iframe_api', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: `
+    window.__yt = {t: 0, state: -1, opts: null, lastStart: 0};
+    window.YT = {Player: function(id, opts){
+      window.__yt.opts = opts; window.__yt.t = opts.playerVars.start || 0; window.__yt.lastStart = window.__yt.t;
+      var el = document.getElementById(id); var f = document.createElement('iframe'); f.id = id; el.replaceWith(f);
+      this.getCurrentTime = function(){ return window.__yt.t; };
+      this.getDuration = function(){ return window.__DP_DATA.videos[opts.videoId] ? window.__DP_DATA.videos[opts.videoId].len : 600; };
+      this.getPlayerState = function(){ return window.__yt.state; };
+      this.seekTo = function(s){ window.__yt.t = s; };
+      this.playVideo = function(){ window.__yt.state = 1; };
+      this.pauseVideo = function(){ window.__yt.state = 2; };
+      this.loadVideoById = function(o){ window.__yt.t = o.startSeconds || 0; window.__yt.lastStart = window.__yt.t; };
+      this.cueVideoById = this.loadVideoById;
+    }};
+    setTimeout(function(){ window.onYouTubeIframeAPIReady && window.onYouTubeIframeAPIReady(); }, 10);` }));
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const { check, done } = checker();
   await fresh(page, base, { 'fn-theme': 'light', 'fn-bookmarks-rows-v2': '[]' });
   await page.click('#resourcesNavLink'); await page.click('.mega-side-item[data-mega-tab="sources"]');
-  await page.click('.mega-tile[data-mega-open="sources"][data-topic="Linux"]');
+  check('Resources → Sources shows YouTube / Udemy / GitHub boxes', JSON.stringify(await page.$$eval('#megaGrid-sources [data-mega-kind]', e => e.map(x => x.getAttribute('data-mega-kind')))) === '["youtube","udemy","github"]');
+  await page.click('#megaGrid-sources [data-mega-kind="youtube"]');
   await page.waitForTimeout(600);
+  check('the YouTube box opens every YouTube video across topics', (await page.locator('.src-head-title h1').innerText()) === 'All sources' && await page.locator('#srcGrid .src-card').count() === lib.filter(i => /youtube/.test(i.url)).length && /\/sources\/all\/youtube$/.test(page.url()));
+  await page.click('#srcTopicList .src-topic[data-topic="Linux"]'); await page.waitForTimeout(300);
 
   // ---- layout ----
   const topics = (await page.locator('#srcTopicList .src-topic > span:nth-child(2)').allTextContents()).map(t => t.trim());
-  check('topics listed down the left', JSON.stringify(topics) === JSON.stringify(['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps']));
-  const b0 = await page.locator('#srcTopicList .src-topic').nth(0).boundingBox();
-  const b1 = await page.locator('#srcTopicList .src-topic').nth(1).boundingBox();
+  check('All topics, then the 7 topics down the left', JSON.stringify(topics) === JSON.stringify(['All topics', 'Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'DevOps']));
+  const b0 = await page.locator('#srcTopicList .src-topic').nth(1).boundingBox();
+  const b1 = await page.locator('#srcTopicList .src-topic').nth(2).boundingBox();
   check('topics are stacked vertically', Math.abs(b0.x - b1.x) < 2 && b1.y > b0.y);
   const tabs = (await page.locator('#srcTabs .src-tab:not([hidden])').allTextContents()).map(t => t.replace(/\d+/g, '').trim());
   check('YouTube / Udemy / GitHub tabs', tabs.slice(0, 3).join('|') === 'YouTube courses|Udemy courses|GitHub projects');
@@ -31,7 +49,9 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('cards are boxes with an Open button', await page.locator('#srcGrid .src-card .btn-open').count() === linuxVideos);
   check('every Linux video has a Take a test button', await page.locator('#srcGrid .src-card .btn-test').count() === linuxVideos);
   const openHref = await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('href');
-  check('Open links to the video in a new tab', /youtube\.com\/watch\?v=/.test(openHref) && await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('target') === '_blank');
+  check('Watch button plays in the site (YouTube link kept for middle-click)', /youtube\.com\/watch\?v=/.test(openHref) && await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('target') === null && (await page.locator('#srcGrid .src-card .btn-open').first().innerText()).trim() === 'Watch');
+  check('no stray scrollbar on the tab row', await page.evaluate(() => { const t = document.getElementById('srcTabs'); return t.scrollHeight <= t.clientHeight + 1; }));
+  check('topic blurb is one short line, stats on the right', await page.evaluate(() => { const h = document.querySelector('.src-head'), st = document.getElementById('srcHeadStats'), ti = document.getElementById('srcHeadTitle'); return st.getBoundingClientRect().top < ti.getBoundingClientRect().bottom && st.getBoundingClientRect().left > ti.getBoundingClientRect().left + 200; }));
 
   // ---- switching topic in the sidebar changes the middle, no dropdown ----
   await page.click('#srcTopicList .src-topic[data-topic="Git"]'); await page.waitForTimeout(250);
@@ -129,6 +149,59 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('retake prefers questions you have not just seen', overlap === Math.max(0, 5 - freshAvailable));
   await page.keyboard.press('Escape');
   check('card shows the best test score', /Test 2\/5/.test(await page.locator('#srcGrid').innerText()));
+
+  // ---- watching inside the site (fake YouTube player API) ----
+  await page.click('#srcTopicList .src-topic[data-topic="Docker"]'); await page.waitForTimeout(200);
+  await page.click('#srcTabs [data-kind="youtube"]'); await page.waitForTimeout(200);
+  const vid = await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('data-play');
+  await page.click('#srcGrid .src-card .btn-open >> nth=0'); await page.waitForTimeout(600);
+  check('Watch opens /watch/<id> in the site', await page.locator('section.page.active').getAttribute('id') === 'watch' && new URL(page.url()).pathname === '/watch/' + vid);
+  check('player made with the privacy-enhanced host', await page.evaluate(() => window.__yt && window.__yt.opts.host === 'https://www.youtube-nocookie.com'));
+  const vinfo = await page.evaluate(v => window.__DP_DATA.videos[v], vid);
+  check('title and channel shown', (await page.locator('#watchTitle').innerText()).length > 5 && (await page.locator('#watchChannel').innerText()) === vinfo.a);
+  const chanUrl = await page.evaluate(a => window.__DP_DATA.channels[a], vinfo.a);
+  check('Subscribe goes to the channel with the subscribe prompt', (await page.getAttribute('#watchSubscribe', 'href')) === chanUrl + '?sub_confirmation=1' && (await page.getAttribute('#watchSubscribe', 'target')) === '_blank');
+  check('all chapters listed', await page.locator('#watchChapters li').count() === vinfo.ch.length);
+  check('up next lists other Docker videos', await page.locator('#watchNext .watch-next-item').count() >= 1);
+  await page.evaluate(() => { window.__yt.t = 1300; window.__yt.state = 1; });
+  await page.waitForTimeout(3400);
+  const saved = await page.evaluate(v => JSON.parse(localStorage.getItem('fn-watch-v1'))[v], vid);
+  check('position saved while playing', saved && Math.round(saved.pos) === 1300 && saved.dur === vinfo.len);
+  const pct = Math.round(1300 / vinfo.len * 100);
+  check('progress shows the percentage watched', (await page.locator('#watchPct').innerText()).indexOf(pct + '% watched') === 0);
+  const ch3 = vinfo.ch[3][0];
+  await page.click('#watchChapters li:nth-child(4) button'); await page.waitForTimeout(150);
+  check('clicking a chapter seeks the player', await page.evaluate(() => window.__yt.t) === ch3);
+  await page.evaluate(() => { window.__yt.t = 1300; });
+  await page.click('#watchBack'); await page.waitForTimeout(300);
+  check('back button returns to Sources', await page.locator('section.page.active').getAttribute('id') === 'resources');
+  const card = page.locator('#srcGrid .src-card').first();
+  check('card shows a progress bar and Resume', await card.locator('.thumb-progress').count() === 1 && (await card.locator('.btn-open').innerText()).trim() === 'Resume' && /% watched/.test(await card.innerText()));
+  await page.click('#homeNavLink'); await page.waitForTimeout(400);
+  check('home offers Continue watching', /Continue watching/i.test(await page.locator('#homeContinue').innerText()) && /Resume at/.test(await page.locator('#homeContinue').innerText()));
+  await page.click('#homeContinue [data-play]'); await page.waitForTimeout(500);
+  check('resuming starts near where you stopped', await page.evaluate(() => window.__yt.t) >= 1290 && await page.evaluate(() => window.__yt.t) <= 1300);
+  const xpBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total);
+  await page.evaluate(d => { window.__yt.t = Math.round(d * 0.93); window.__yt.state = 1; }, vinfo.len);
+  await page.waitForTimeout(3400);
+  check('reaching 90% marks it watched with XP', await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total) === xpBefore + 15 && /Watched/.test(await page.locator('#watchPct').innerText()));
+  await page.evaluate(() => { window.__yt.state = 2; });
+  // a test's "Watch where it's explained" link opens the in-site player at that second
+  await page.click('#watchActions [data-test-video]'); await page.waitForTimeout(250);
+  for (let k = 0; k < 5; k++) {
+    const typed = await page.locator('#testTyped').count();
+    if (typed) { await page.fill('#testTyped', 'zzz-wrong'); await page.keyboard.press('Enter'); }
+    else await page.click('#testRoot .test-opt >> nth=0');
+    await page.waitForTimeout(120);
+    if (await page.locator('#testFeedback .watch-at').count()) break;
+    await page.click('#testNext'); await page.waitForTimeout(120);
+  }
+  const link = page.locator('#testFeedback .watch-at');
+  if (await link.count()) {
+    const want = parseInt(((await link.getAttribute('href')).match(/t=(\d+)/) || [0, 0])[1], 10);
+    await link.click(); await page.waitForTimeout(400);
+    check('watch-at link seeks the in-site player', await page.locator('#appModal').isHidden() && await page.evaluate(() => window.__yt.t) === want);
+  }
 
   // ---- phone ----
   await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200);

@@ -1,0 +1,71 @@
+    <section id="exam" class="page">
+      <div class="exam-landing" id="examLanding">
+        <div class="exam-hero">
+          <div class="exam-hero-copy">
+            <span class="hero-eyebrow"><span class="dot"></span><span>Fresh questions every time</span></span>
+            <h2 data-i18n="exam_title">Exam</h2>
+            <p class="exam-lead" data-i18n="exam_intro">30 fresh questions, 5 from each of Linux, Python, Networking, Git, DevOps and Grammar, shuffled together. Answer them all, then submit: every mistake shows why, and a link to the moment in the video that explains it.</p>
+            <div class="exam-chips">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>30 questions</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>6 topics</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>About 15 minutes</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 19 10 12 10 13 2"/></svg>Up to 70 XP</span>
+            </div>
+            <div class="exam-cta">
+              <button class="btn btn-grad btn-lg" id="examStartBtn" data-i18n="exam_start">Start exam</button>
+              <span class="exam-keys"><kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>←</kbd><kbd>→</kbd> move</span>
+            </div>
+          </div>
+          <div class="exam-hero-art" aria-hidden="true">
+            <div class="exam-deck">
+              <div class="exam-deck-card c3"><i></i><i></i><i></i></div>
+              <div class="exam-deck-card c2"><i></i><i></i><i></i></div>
+              <div class="exam-deck-card c1">
+                <span class="exam-deck-q">Q12</span>
+                <span class="exam-deck-line w80"></span><span class="exam-deck-line w55"></span>
+                <span class="exam-deck-opt"><b></b></span>
+                <span class="exam-deck-opt ok"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></b></span>
+                <span class="exam-deck-opt"><b></b></span>
+              </div>
+              <div class="exam-deck-ring" id="examDeckRing"></div>
+            </div>
+          </div>
+        </div>
+        <div class="exam-dash">
+          <div class="panel exam-record" id="examRecord"></div>
+          <div class="panel exam-strength" id="examStrength"></div>
+        </div>
+      </div>
+
+      <div class="exam-run-bar" id="examRunBar" hidden>
+        <button type="button" class="exam-quit" id="examQuitBtn" aria-label="Quit exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <div class="exam-run-mid">
+          <div class="exam-run-top"><b id="examPos">Question 1 of 30</b><span class="qgen-status" id="examStatus"></span></div>
+          <div class="exam-progress"><i id="examProgFill"></i></div>
+        </div>
+        <span class="exam-timer" id="examTimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="9" y1="2" x2="15" y2="2"/></svg><span id="examTimerText">0:00</span></span>
+        <button class="btn btn-grad" id="examSubmitBtn" style="display:none;" data-i18n="exam_submit">Submit exam</button>
+      </div>
+      <div class="exam-nav" id="examNav" hidden></div>
+
+      <div class="exam-result" id="examResult" hidden></div>
+      <div class="exam-result-actions" id="examResultActions" hidden>
+        <div class="exam-filter" id="examFilter"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="qgen-status" id="examScore"></span>
+          <button class="btn" id="examCloseBtn" type="button" style="display:none;">Close exam</button>
+        </div>
+      </div>
+
+      <div id="examBank" class="exam-bank"></div>
+
+      <div class="exam-stepper" id="examStepper" hidden>
+        <button type="button" class="btn" id="examPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>Previous</button>
+        <button type="button" class="btn btn-primary" id="examNext">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
+      </div>
+
+      <div class="exam-history-wrap" id="examHistoryWrap">
+        <div class="exam-history-head" data-i18n="exam_history">History</div>
+        <div class="exam-history" id="examHistory"></div>
+      </div>
+    </section>

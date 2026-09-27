@@ -79,12 +79,13 @@
     ],
     Python: [
       function(){
-        var arr = []; while(arr.length < 6) arr.push(1 + dpRand(9));
+        var arr = dpShuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 6); // distinct values, so every option differs
         var i = dpRand(3), j = i + 2 + dpRand(3);
         var fmt = function(a){ return '[' + a.join(', ') + ']'; };
         var ans = fmt(arr.slice(i, j));
         var cands = [fmt(arr.slice(i, j + 1)), fmt(arr.slice(i + 1, j + 1)), fmt(arr.slice(Math.max(0, i - 1), j)), fmt(arr.slice(i + 1, j)), fmt(arr.slice(i, j - 1))];
         var opts = cands.filter(function(c, k){ return c !== ans && cands.indexOf(c) === k; }).slice(0, 3);
+        for(var e2 = 1; opts.length < 3 && e2 < 6; e2++){ var x2 = fmt(arr.slice(Math.max(0, i - e2), j + e2)); if(x2 !== ans && opts.indexOf(x2) < 0) opts.push(x2); }
         return {cat: 'Python', q: 'What does <code>nums[' + i + ':' + j + ']</code> return when <code>nums = ' + fmt(arr) + '</code>?', a: '<b>' + ans + '</b> - Slicing starts at index ' + i + ' (included) and stops before index ' + j + ' (excluded); indexes start at 0.', opts: opts, gen: true};
       },
       function(){

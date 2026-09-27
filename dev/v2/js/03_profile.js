@@ -78,6 +78,7 @@
   if(dpXpChip) dpXpChip.addEventListener('click', function(){ dpGo('profile'); });
 
   function dpRefreshChrome(){
+    if(typeof dpRenderAvatarGallery === 'function' && DP_AVATARS) dpRenderAvatarGallery();
     var lv = dpLevelInfo(dpProg.total);
     var streak = dpStreak();
     if(dpXpChip){
@@ -117,6 +118,8 @@
         var line = document.getElementById('accountLine');
         if(line) line.textContent = 'Signed in as ' + data.user + '.';
         dpRefreshChrome();
+        var uf = document.getElementById('pfUsername');
+        if(uf && !uf.value && !dpProfile.username) uf.value = data.user;
       }
     }).catch(function(){});
   })();

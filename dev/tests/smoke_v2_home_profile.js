@@ -14,7 +14,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   // ---- landing ----
   check('opens on Home by default', await page.locator('section.page.active').getAttribute('id') === 'home');
   const nav = (await page.locator('.topbar-nav > .nav-link, .topbar-nav > .nav-item > .nav-link').allTextContents()).map(t => t.trim());
-  check('Home is the first top-bar item', nav[0] === 'Home' && nav.length === 3);
+  check('Home is the first top-bar item, no separate Exam link', nav[0] === 'Home' && nav.length === 2 && nav.indexOf('Exam') < 0);
   check('Home link is highlighted', await page.locator('#homeNavLink.active').count() === 1);
   check('no pen button in the top bar', await page.locator('.topbar #editModeToggle, .edit-mode-btn').count() === 0);
   check('no separate moon button in the top bar', await page.locator('.theme-toggle-btn').count() === 0);
@@ -95,6 +95,17 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('photo survives a reload', await page.locator('#topAvatar img').count() === 1);
   await page.click('#avatarRemoveBtn'); await page.waitForTimeout(200);
   check('Remove goes back to the generated avatar', await page.locator('#topAvatar svg').count() === 1);
+  check('12 drawn avatars to pick from', await page.locator('#avatarGallery .avatar-pick').count() === 12);
+  await page.click('#avatarGallery [data-avatar-pick="fox"]'); await page.waitForTimeout(150);
+  check('picking an avatar sets it everywhere', /^data:image\/svg\+xml/.test(await page.locator('#topAvatar img').getAttribute('src') || '') && await page.locator('#avatarGallery .avatar-pick.on').count() === 1);
+  await page.reload(); await page.waitForTimeout(700);
+  check('picked avatar survives a reload', /^data:image\/svg\+xml/.test(await page.locator('#topAvatar img').getAttribute('src') || ''));
+  // side nav follows the scroll
+  await page.evaluate(() => { const el = document.getElementById('setData'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); }); await page.waitForTimeout(400);
+  check('settings nav highlights the section in view', (await page.locator('.settings-nav button.on').innerText()).trim() === 'Your data');
+  check('settings nav stays on screen while scrolling', await page.evaluate(() => { const r = document.querySelector('.settings-nav').getBoundingClientRect(); return r.top >= 0 && r.top < 200; }));
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(200);
+  await page.click('#avatarRemoveBtn'); await page.waitForTimeout(150);
   await page.click('[data-theme-choice="dark"]'); await page.waitForTimeout(100);
   check('theme: Dark', await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'dark' && await page.evaluate(() => localStorage.getItem('fn-theme')) === 'dark');
   await page.click('[data-theme-choice="system"]'); await page.waitForTimeout(100);
@@ -136,6 +147,23 @@ const { serve, checker, fresh } = require('./v2_helpers');
     if (active !== t) check('footer link ' + t + ' works', false);
   }
   check('footer topic links open Docs', await (async () => { await page.click('.site-footer [data-docs-topic="Kubernetes"]'); await page.waitForTimeout(200); return (await page.locator('.docs-topic-list .learn-topic-btn.active').innerText()).trim() === 'Kubernetes'; })());
+
+  // ---- real URLs ----
+  await page.goto(base + 'exam'); await page.waitForTimeout(700);
+  check('/exam opens the exam directly', await page.locator('section.page.active').getAttribute('id') === 'exam');
+  await page.goto(base + 'docs/kubernetes/3'); await page.waitForTimeout(700);
+  check('/docs/kubernetes/3 opens that chapter', await page.locator('section.page.active').getAttribute('id') === 'learn' && (await page.locator('.docs-topic-list .learn-topic-btn.active').innerText()).trim() === 'Kubernetes' && /\/docs\/kubernetes\/3$/.test(page.url()));
+  await page.click('.site-footer [data-go="privacy"]'); await page.waitForTimeout(250);
+  check('clicking a page updates the address bar', /\/privacy$/.test(page.url()));
+  await page.goBack(); await page.waitForTimeout(400);
+  check('Back returns to the chapter', await page.locator('section.page.active').getAttribute('id') === 'learn' && /\/docs\/kubernetes\/3$/.test(page.url()));
+  await page.goForward(); await page.waitForTimeout(400);
+  check('Forward goes to Privacy again', await page.locator('section.page.active').getAttribute('id') === 'privacy');
+  await page.goto(base + 'no-such-page'); await page.waitForTimeout(700);
+  check('unknown paths fall back to Home', await page.locator('section.page.active').getAttribute('id') === 'home' && new URL(page.url()).pathname === '/');
+  await page.goto(base + 'sources/git/github'); await page.waitForTimeout(700);
+  check('/sources/git/github opens that tab', (await page.locator('.src-head-title h1').innerText()) === 'Git' && await page.locator('#srcTabs .src-tab.on').getAttribute('data-kind') === 'github');
+  check('nav links carry real hrefs', await page.locator('.site-footer a[data-go="exam"]').count() === 0 || (await page.locator('.site-footer a[data-go="exam"]').getAttribute('href')) === '/exam');
 
   // ---- phone ----
   await page.setViewportSize({ width: 390, height: 844 });

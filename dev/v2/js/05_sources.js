@@ -6,6 +6,19 @@
   var dpSrcKind = 'youtube';
   try { var sk = localStorage.getItem(SRC_KIND_KEY); if(['youtube', 'udemy', 'github', 'other'].indexOf(sk) > -1) dpSrcKind = sk; } catch(e){}
   var DP_KIND_LABEL = {youtube: 'YouTube courses', udemy: 'Udemy courses', github: 'GitHub projects', other: 'Other links'};
+  var DP_TOPIC_SHORT = {
+    Linux: 'Files, permissions, processes and SSH.',
+    Python: 'Scripts that automate the boring parts.',
+    Networking: 'IPs, ports, DNS and HTTP.',
+    Git: 'Commits, branches and pull requests.',
+    Docker: 'Images, containers and Compose.',
+    Kubernetes: 'Pods, Deployments and Services.',
+    DevOps: 'CI/CD, cloud and how it all fits.'
+  };
+  var SRC_ALL_KEY = 'fn-src-all';
+  var dpSrcAll = false;
+  try { dpSrcAll = localStorage.getItem(SRC_ALL_KEY) === '1'; } catch(e){}
+  function dpSetSrcAll(on){ dpSrcAll = !!on; try { localStorage.setItem(SRC_ALL_KEY, on ? '1' : '0'); } catch(e){} }
 
   function dpKindOf(row){
     if(row.kind && DP_KIND_LABEL[row.kind]) return row.kind;
@@ -37,13 +50,16 @@
     var grid = document.getElementById('srcGrid');
     if(!listEl || !grid) return;
     var topic = bookmarksTopicState;
+    var all = dpSrcAll;
 
-    listEl.innerHTML = BOOKMARK_TOPICS.map(function(tp){
+    listEl.innerHTML = '<button type="button" class="src-topic src-topic-all' + (all ? ' active' : '') + '" data-topic-all="1"' + (all ? ' aria-current="true"' : '') + '><span class="src-all-icon">' + DP_ICONS.grid + '</span><span>All topics</span><span class="count">' + bookmarkRows.length + '</span></button>' +
+      BOOKMARK_TOPICS.map(function(tp){
       var n = dpRowsForTopic(tp).length;
-      return '<button type="button" class="src-topic' + (tp === topic ? ' active' : '') + '" data-topic="' + tp + '"' + (tp === topic ? ' aria-current="true"' : '') + '>' + catIcon(tp) + '<span>' + tp + '</span><span class="count">' + n + '</span></button>';
+      var on = !all && tp === topic;
+      return '<button type="button" class="src-topic' + (on ? ' active' : '') + '" data-topic="' + tp + '"' + (on ? ' aria-current="true"' : '') + '>' + catIcon(tp) + '<span>' + tp + '</span><span class="count">' + n + '</span></button>';
     }).join('');
 
-    var items = dpRowsForTopic(topic);
+    var items = all ? bookmarkRows.map(function(r, i){ return {row: r, i: i}; }) : dpRowsForTopic(topic);
     var counts = {youtube: 0, udemy: 0, github: 0, other: 0};
     items.forEach(function(x){ counts[dpKindOf(x.row)]++; });
     document.querySelectorAll('#srcTabs [data-count]').forEach(function(el){ el.textContent = counts[el.getAttribute('data-count')]; });
@@ -59,22 +75,37 @@
     if(dpSrcKind === 'other' && !counts.other) dpSrcKind = 'youtube';
     document.querySelectorAll('#srcTabs .src-tab').forEach(function(tb){ tb.classList.toggle('on', tb.getAttribute('data-kind') === dpSrcKind); tb.setAttribute('aria-selected', tb.getAttribute('data-kind') === dpSrcKind ? 'true' : 'false'); });
 
-    var watchedSecs = bookmarkTopicWatchedSeconds(topic);
-    var totalSecs = 0;
-    items.forEach(function(x){ totalSecs += roundToMinuteSeconds(parseDurationSeconds(x.row.duration)); });
-    document.getElementById('srcHeadTitle').innerHTML = catIcon(topic, 'lg') + '<div><h1>' + topic + '</h1><div class="stat-sub">' + dpEsc(DP_TOPIC_BLURB[topic] ? DP_TOPIC_BLURB[topic].split('.')[0] + '.' : '') + '</div></div>';
+    var watchedSecs = 0, totalSecs = 0, allWatched = 0;
+    items.forEach(function(x){ totalSecs += roundToMinuteSeconds(parseDurationSeconds(x.row.duration)); watchedSecs += dpRowWatchedSeconds(x.row); });
+    bookmarkRows.forEach(function(r){ allWatched += dpRowWatchedSeconds(r); });
+    document.getElementById('srcHeadTitle').innerHTML = (all ? '<span class="src-all-icon lg">' + DP_ICONS.grid + '</span>' : catIcon(topic, 'lg')) + '<div><h1>' + (all ? 'All sources' : topic) + '</h1><div class="stat-sub">' + dpEsc(all ? 'Everything you learn from, in one place.' : (DP_TOPIC_SHORT[topic] || '')) + '</div></div>';
     document.getElementById('srcHeadStats').innerHTML =
-      '<span class="pill">' + DP_ICONS.clock + 'Watched <b>' + formatDurationSeconds(watchedSecs) + '</b> of ' + formatDurationSeconds(totalSecs) + '</span>' +
-      '<span class="pill">' + DP_ICONS.bolt + 'All topics <b>' + formatDurationSeconds(bookmarkAllTopicsWatchedSeconds()) + '</b></span>';
+      '<span class="pill">' + DP_ICONS.clock + 'Watched <b>' + formatDurationSeconds(roundToMinuteSeconds(watchedSecs)) + '</b> of ' + formatDurationSeconds(totalSecs) + '</span>' +
+      (all ? '' : '<span class="pill">' + DP_ICONS.bolt + 'All topics <b>' + formatDurationSeconds(roundToMinuteSeconds(allWatched)) + '</b></span>');
 
     var shown = items.filter(function(x){ return dpKindOf(x.row) === dpSrcKind; });
     if(!shown.length){
-      grid.innerHTML = '<div class="src-empty" style="grid-column:1/-1"><b>No ' + DP_KIND_LABEL[dpSrcKind].toLowerCase() + ' for ' + topic + ' yet</b>' +
+      grid.innerHTML = '<div class="src-empty" style="grid-column:1/-1"><b>No ' + DP_KIND_LABEL[dpSrcKind].toLowerCase() + (all ? '' : ' for ' + topic) + ' yet</b>' +
         (dpSrcKind === 'udemy' ? 'Paste a udemy.com course link to keep track of it here.' : dpSrcKind === 'github' ? 'Paste a github.com repository link to keep it here.' : 'Add a link to get started.') +
         '<div style="margin-top:14px"><button type="button" class="btn btn-primary btn-sm" data-src-add="1">Add ' + (dpSrcKind === 'other' ? 'a link' : DP_KIND_LABEL[dpSrcKind].replace(/s$/, '').replace(' courses', ' course').replace(' projects', ' project')) + '</button></div></div>';
+      dpAfterSourcesRender();
       return;
     }
     grid.innerHTML = shown.map(function(x, k){ return dpCardHtml(x.row, x.i, k); }).join('');
+    dpAfterSourcesRender();
+  }
+  function dpAfterSourcesRender(){
+    if(typeof dpRouteChanged === 'function' && dpCurrentPage === 'resources') dpRouteChanged();
+    if(dpCurrentPage === 'watch' && typeof dpRenderWatch === 'function') dpRenderWatch(false);
+    if(dpCurrentPage === 'home') dpRenderHomeDynamic();
+  }
+  function dpRowWatchedSeconds(row){
+    var dur = roundToMinuteSeconds(parseDurationSeconds(row.duration));
+    if(row.watched) return dur;
+    var vid = dpKindOf(row) === 'youtube' ? youTubeId(row.resource) : null;
+    if(!vid) return 0;
+    var w = dpWatchData[vid];
+    return w ? Math.min(dur || w.max || 0, w.max || 0) : 0;
   }
 
   function dpCardHtml(row, i, k){
@@ -87,12 +118,13 @@
     var top = '';
     var vid = kind === 'youtube' ? youTubeId(row.resource) : null;
     if(kind === 'youtube'){
-      top = '<a class="src-thumb" ' + (href ? 'href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="Play ' + escapeAttr(title) + '" data-open-row="' + i + '">' +
+      top = '<a class="src-thumb" ' + (href ? 'href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="Play ' + escapeAttr(title) + '"' + (vid ? ' data-play="' + vid + '"' : ' data-open-row="' + i + '"') + '>' +
         '<span class="src-thumb-fallback slide-bg-' + normalizeBookmarkTopic(row.topic) + '">' + catIcon(normalizeBookmarkTopic(row.topic), 'lg') + '</span>' +
         (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' : '') +
         '<span class="src-play">' + DP_ICONS.play + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
         (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Watched</span>' : '') +
+        (vid ? dpThumbBarHtml(vid) : '') +
       '</a>';
     } else if(kind === 'udemy'){
       top = '<div class="src-course-head">' + DP_ICONS.course + '<span>Udemy course</span></div>';
@@ -110,9 +142,11 @@
       '<div class="src-body">' +
         '<div class="src-title" title="' + escapeAttr(title) + '">' + dpEsc(title) + '</div>' +
         '<div class="src-creator">' + (row.creator ? '<span>' + dpEsc(row.creator) + '</span>' : '') + (kind !== 'youtube' && row.duration ? '<span>· ' + dpEsc(row.duration) + '</span>' : '') + (rev && rev.stars ? dpStarsHtml(rev.stars) : '') + score + '</div>' +
+        (vid && !row.watched && dpWatchPct(vid) ? '<div class="src-progress-text">' + DP_ICONS.play + '<span>' + dpEsc(dpProgressLabel(vid)) + '</span></div>' : '') +
         (rev && (rev.learned || rev.helped) ? '<div class="src-review-snippet">' + dpEsc(rev.learned || rev.helped) + '</div>' : '') +
         '<div class="src-actions">' +
-          (href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>Open</span>' + DP_ICONS.ext + '</a>' : '') +
+          (vid ? '<a class="btn-open" href="' + escapeAttr(href) + '" data-play="' + vid + '"><span>' + (dpResumeAt(vid) && !row.watched ? 'Resume' : 'Watch') + '</span>' + DP_ICONS.play + '</a>' :
+            href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>Open</span>' + DP_ICONS.ext + '</a>' : '') +
           (hasTest ? '<button type="button" class="btn-test" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>Take a test</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
@@ -214,6 +248,17 @@
           }
           hint.textContent = 'Filled in from YouTube';
         }).catch(function(){ hint.textContent = ''; });
+      } else if(id && window.fetch && (!titleEl.value || !creatorEl.value)){
+        hint.textContent = 'Looking up the video…';
+        fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){
+            if(!j){ hint.textContent = ''; return; }
+            if(!titleEl.value && j.title) titleEl.value = j.title;
+            if(!creatorEl.value && j.author_name) creatorEl.value = j.author_name;
+            if(j.author_name && j.author_url){ dpChannelCache[j.author_name] = j.author_url; dpSave(CHANNELS_KEY, dpChannelCache); }
+            hint.textContent = 'Filled in from YouTube. Add the length yourself.';
+          }).catch(function(){ hint.textContent = ''; });
       }
     });
     kindEl.addEventListener('change', syncLabels);
@@ -282,7 +327,9 @@
     if(!sec) return;
     sec.addEventListener('click', function(e){
       var t0;
+      if((t0 = e.target.closest('.src-topic-all'))){ dpSetSrcAll(true); renderSources(); return; }
       if((t0 = e.target.closest('.src-topic'))){
+        dpSetSrcAll(false);
         bookmarksTopicState = t0.getAttribute('data-topic');
         try { localStorage.setItem(BOOKMARKS_TOPIC_STATE_KEY, bookmarksTopicState); } catch(err){}
         renderSources();
@@ -307,4 +354,48 @@
   document.addEventListener('click', function(e){
     var tb = e.target.closest('[data-test-video]');
     if(tb){ e.preventDefault(); dpStartTest(tb.getAttribute('data-test-video')); }
+  });
+
+  // Resources menu → Sources: one box per kind of source, across every topic.
+  (function(){
+    var baseOpen = megaHooks.openSources;
+    megaHooks.openSources = function(topic){ dpSetSrcAll(false); if(baseOpen) baseOpen(topic); };
+  })();
+  function dpOpenSourcesKind(kind){
+    dpSetSrcAll(true);
+    dpSrcKind = kind;
+    try { localStorage.setItem(SRC_KIND_KEY, kind); } catch(e){}
+    closeAllNavDropdowns();
+    goToPage('resources');
+  }
+  var DP_KIND_BOX = {
+    youtube: {icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>', desc: 'Watch here, pick up where you stopped, then take the test.', unit: 'video'},
+    udemy: {icon: DP_ICONS.course, desc: 'Paid courses you\'re taking, with your notes and reviews.', unit: 'course'},
+    github: {icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>', desc: 'Real repositories to read, run and learn from.', unit: 'repo'}
+  };
+  function dpRenderMegaSources(){
+    var grid = document.getElementById('megaGrid-sources');
+    if(!grid) return false;
+    var counts = {youtube: 0, udemy: 0, github: 0};
+    bookmarkRows.forEach(function(r){ var k = dpKindOf(r); if(counts[k] !== undefined) counts[k]++; });
+    grid.className = 'mega-kinds';
+    grid.innerHTML = ['youtube', 'udemy', 'github'].map(function(k){
+      var b = DP_KIND_BOX[k];
+      return '<button type="button" class="mega-kind mega-kind-' + k + '" data-mega-kind="' + k + '">' +
+        '<span class="mega-kind-icon">' + b.icon + '</span>' +
+        '<span class="mega-kind-title">' + DP_KIND_LABEL[k] + '</span>' +
+        '<span class="mega-kind-count">' + counts[k] + ' ' + b.unit + (counts[k] === 1 ? '' : 's') + '</span>' +
+        '<span class="mega-kind-desc">' + b.desc + '</span>' +
+        '<span class="mega-kind-go">Open ' + DP_ICONS.arrow + '</span></button>';
+    }).join('');
+    var panel = document.getElementById('megaPanel-sources');
+    if(panel){
+      var d = panel.querySelector('.mega-desc');
+      if(d) d.textContent = 'Everything you learn from, sorted by type. Each one opens with every topic, and you can narrow it down from there.';
+    }
+    return true;
+  }
+  document.addEventListener('click', function(e){
+    var k = e.target.closest('[data-mega-kind]');
+    if(k){ e.preventDefault(); dpOpenSourcesKind(k.getAttribute('data-mega-kind')); }
   });

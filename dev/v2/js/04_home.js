@@ -58,32 +58,64 @@
       dpAnimateBars(stats);
     }
 
-    // continue cards
+    // continue cards: every card gets a picture on top
     var cont = document.getElementById('homeContinue');
     if(cont){
       var cards = [];
-      if(last){
-        var ch = currentLearn()[last.topic].chapters[last.chapter];
-        cards.push('<button type="button" class="continue-card" data-docs-topic="' + last.topic + '"><span class="continue-kicker">Continue reading</span>' + catIcon(last.topic, 'md') + '<b>' + dpEsc(ch.title) + '</b><span class="muted">' + dpEsc(last.topic) + ' · chapter ' + (last.chapter + 1) + ' of ' + currentLearn()[last.topic].chapters.length + '</span><span class="go">Open chapter ' + DP_ICONS.arrow + '</span></button>');
-      } else {
-        cards.push('<button type="button" class="continue-card" data-docs-topic="Linux"><span class="continue-kicker">Start here</span>' + catIcon('Linux', 'md') + '<b>Finding your way around Linux</b><span class="muted">The first chapter of the Docs. About 8 minutes.</span><span class="go">Start reading ' + DP_ICONS.arrow + '</span></button>');
+      var arrow = DP_ICONS.arrow;
+      // 1. Docs
+      var dTopic = last ? last.topic : 'Linux', dCh = last ? last.chapter : 0;
+      var dChs = currentLearn()[dTopic].chapters;
+      var readInTopic = dChs.filter(function(c, k){ return dpIsRead(dTopic, k); }).length;
+      var topicPct = Math.round(readInTopic / dChs.length * 100);
+      cards.push('<button type="button" class="continue-card" data-docs-topic="' + dTopic + '">' +
+        '<span class="continue-media slide-bg-' + dTopic + '"><span class="continue-art-icon">' + catIcon(dTopic, 'lg') + '</span>' +
+          '<span class="continue-art-lines"><i></i><i></i><i></i></span>' +
+          '<span class="continue-chip">Chapter ' + (dCh + 1) + ' of ' + dChs.length + '</span>' +
+          '<span class="thumb-progress light"><i style="width:' + topicPct + '%"></i></span></span>' +
+        '<span class="continue-kicker">' + (last ? 'Continue reading' : 'Start here') + '</span>' +
+        '<b>' + dpEsc(dChs[dCh].title) + '</b><span class="muted">' + dpEsc(dTopic) + ' · ' + readInTopic + ' of ' + dChs.length + ' chapters read</span>' +
+        '<span class="go">' + (last ? 'Open chapter' : 'Start reading') + ' ' + arrow + '</span></button>');
+      // 2. Video: in progress first, otherwise the next unwatched one
+      var ipv = dpInProgressVideos()[0];
+      var nv = ipv ? dpVideoRow(ipv) : dpNextVideo();
+      var vid = ipv || (nv ? youTubeId(nv.resource) : null);
+      if(vid){
+        var vTitle = (nv && nv.title) || (DP.videos[vid] || {}).t || 'Video';
+        var vTopic = nv ? normalizeBookmarkTopic(nv.topic) : 'DevOps';
+        var pct = dpWatchPct(vid);
+        cards.push('<button type="button" class="continue-card" data-play="' + vid + '">' +
+          '<span class="continue-media slide-bg-' + vTopic + '"><span class="continue-art-icon">' + catIcon(vTopic, 'lg') + '</span>' +
+            '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' +
+            '<span class="continue-play">' + DP_ICONS.play + '</span>' +
+            (ipv ? '<span class="continue-chip">' + pct + '% watched</span>' : (nv && nv.duration ? '<span class="continue-chip">' + dpEsc(nv.duration) + '</span>' : '')) +
+            dpThumbBarHtml(vid) + '</span>' +
+          '<span class="continue-kicker">' + (ipv ? 'Continue watching' : 'Next video') + '</span>' +
+          '<b>' + dpEsc(vTitle) + '</b><span class="muted">' + dpEsc((nv && nv.creator) || (DP.videos[vid] || {}).a || '') + (ipv ? ' · ' + dpEsc(dpProgressLabel(vid)) : '') + '</span>' +
+          '<span class="go">' + (ipv ? 'Resume at ' + dpClock(dpResumeAt(vid)) : 'Watch now') + ' ' + arrow + '</span></button>');
       }
-      var nv = dpNextVideo();
-      if(nv){
-        var vid = youTubeId(nv.resource);
-        cards.push('<button type="button" class="continue-card" data-src-topic="' + escapeAttr(normalizeBookmarkTopic(nv.topic)) + '"><span class="continue-kicker">Next video</span>' +
-          (vid ? '<span class="continue-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg" onerror="this.remove()"></span>' : '') +
-          '<b>' + dpEsc(nv.title || nv.resource) + '</b><span class="muted">' + dpEsc(nv.creator || '') + (nv.duration ? ' · ' + dpEsc(nv.duration) : '') + '</span><span class="go">Go to Sources ' + DP_ICONS.arrow + '</span></button>');
-      }
+      // 3. Exam
       var eh = dpLoad('fn-exam-history', []);
       var lastExam = eh && eh[0];
-      cards.push('<button type="button" class="continue-card" data-go="exam"><span class="continue-kicker">Exam</span>' +
-        '<b>' + (lastExam ? 'Last score: ' + lastExam.correct + ' / ' + lastExam.total + ' (' + Math.round(lastExam.correct / lastExam.total * 100) + '%)' : 'Take your first exam') + '</b>' +
-        '<span class="muted">30 fresh questions: 5 from each of Linux, Python, Networking, Git, DevOps and Grammar.</span><span class="go">' + (lastExam ? 'Beat it' : 'Start exam') + ' ' + DP_ICONS.arrow + '</span></button>');
-      var drills = dpLoad('fn-drills-v1', {});
-      cards.push('<button type="button" class="continue-card" data-go="tools"><span class="continue-kicker">Command drills</span>' +
-        '<b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
-        '<span class="muted">' + ((DP.drills || []).length) + ' real-world tasks across Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + DP_ICONS.arrow + '</span></button>');
+      var ePct = lastExam ? Math.round(lastExam.correct / lastExam.total * 100) : 0;
+      var best = 0; (eh || []).forEach(function(x){ best = Math.max(best, Math.round(x.correct / x.total * 100)); });
+      cards.push('<button type="button" class="continue-card" data-go="exam">' +
+        '<span class="continue-media continue-media-exam">' +
+          (lastExam ? '<span class="ring big" style="--p:' + ePct + '"><b>' + ePct + '%</b></span>' :
+            '<span class="continue-trophy">' + DP_ICONS.trophy + '</span>') +
+          '<span class="continue-bars">' + (eh || []).slice(0, 8).reverse().map(function(x){ return '<i style="height:' + Math.max(8, Math.round(x.correct / x.total * 100)) + '%"></i>'; }).join('') + '</span>' +
+          (lastExam ? '<span class="continue-chip">Best ' + best + '%</span>' : '<span class="continue-chip">30 questions</span>') + '</span>' +
+        '<span class="continue-kicker">Exam</span>' +
+        '<b>' + (lastExam ? 'Last score: ' + lastExam.correct + ' / ' + lastExam.total : 'Take your first exam') + '</b>' +
+        '<span class="muted">' + (lastExam ? (eh.length + ' exam' + (eh.length === 1 ? '' : 's') + ' taken · ' + dpRelTime(lastExam.ts)) : '5 fresh questions from each of Linux, Python, Networking, Git, DevOps and Grammar.') + '</span>' +
+        '<span class="go">' + (lastExam ? 'Beat it' : 'Start exam') + ' ' + arrow + '</span></button>');
+      if(cards.length < 3){
+        var drills = dpLoad('fn-drills-v1', {});
+        cards.push('<button type="button" class="continue-card" data-go="tools">' +
+          '<span class="continue-media continue-media-exam"><span class="continue-trophy" style="color:#5EEAD4">' + DP_ICONS.terminal + '</span><span class="continue-chip">' + (DP.drills || []).length + ' drills</span></span>' +
+          '<span class="continue-kicker">Command drills</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
+          '<span class="muted">Real tasks across Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
+      }
       cont.innerHTML = cards.slice(0, 3).join('');
     }
     dpRenderSlides(true);
