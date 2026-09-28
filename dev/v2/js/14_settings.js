@@ -181,10 +181,9 @@
     if(!dpAuth.checked){ el.innerHTML = '<p class="stat-sub">Checking…</p>'; return; }
     if(!dpAuth.available){ el.innerHTML = '<p>Accounts work on study.demee.cc. Here, everything is kept in this browser.</p>'; return; }
     if(!dpMe){
-      el.innerHTML = '<p>You\'re not signed in. Your progress is kept in this browser only. Sign in to save it to an account, post reviews, and add friends.</p><div class="oauth-list inline">' + dpSignInButtonsHtml() + '</div>';
+      el.innerHTML = '<p>You\'re not signed in. Your progress is kept in this browser only. Sign in to save it to an account and post reviews.</p><div class="oauth-list inline">' + dpSignInButtonsHtml() + '</div>';
       return;
     }
-    el.innerHTML = '<div class="acct-card">' + dpUserAvatarHtml(dpMe, 'avatar-md') + '<div><b>' + dpEsc(dpMe.name || dpMe.username) + '</b><small>@' + dpEsc(dpMe.username) + (dpMe.email ? ' · ' + dpEsc(dpMe.email) : '') + '</small></div></div>' +
-      '<p class="stat-sub">Your progress and notes sync to this account. Your email is only used to sign you in and is never shown to anyone.</p>' +
-      '<div class="acct-actions"><button type="button" class="btn" data-action="logout">' + DP_ICONS.logout + 'Log out</button><button type="button" class="btn btn-ghost danger-text" id="deleteAccountBtn">Delete account</button></div>';
+    el.innerHTML = '<div class="setting-row danger-row"><div><b>Delete account</b><small>Permanently deletes your account, synced progress, notes, reviews and replies. This can\'t be undone.</small></div>' +
+      '<button type="button" class="btn btn-sm btn-danger" id="deleteAccountBtn">Delete</button></div>';
   }

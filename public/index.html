@@ -2710,6 +2710,44 @@
   .loop-node circle{transform-box:fill-box; transform-origin:center; transition:transform .18s var(--ease), stroke .18s, fill .18s;}
   .loop-node[data-docs-topic]:hover circle, .loop-node[data-docs-topic]:focus-visible circle{transform:scale(1.12); stroke:var(--g1); stroke-width:2.5; fill:color-mix(in srgb, var(--g1) 18%, var(--paper));}
   .loop-node[data-docs-topic]:hover text{fill:var(--g1);}
+  /* v130: site search in the top bar */
+  .site-search{position:relative; display:flex; align-items:center; width:260px; height:36px; border-radius:999px; border:1px solid var(--line); background:var(--paper-raised); transition:width .2s var(--ease), border-color .15s, box-shadow .15s;}
+  .site-search:hover{border-color:var(--ink-soft);}
+  .site-search.focus{width:340px; border-color:var(--g1); box-shadow:0 0 0 3px color-mix(in srgb, var(--g1) 22%, transparent);}
+  .site-search .ss-icon{width:16px; height:16px; margin-left:12px; color:var(--ink-soft); flex:0 0 auto;}
+  .site-search input{flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:0.85rem; padding:0 8px;}
+  .site-search input::placeholder{color:var(--ink-soft);}
+  .site-search .ss-kbd{margin-right:10px; font-size:0.7rem; padding:1px 6px; color:var(--ink-soft);}
+  .site-search.focus .ss-kbd, .site-search.has-q .ss-kbd{display:none;}
+  .site-search .ss-clear{display:none; width:26px; height:26px; margin-right:6px; border:0; border-radius:50%; background:transparent; color:var(--ink-soft); cursor:pointer; place-items:center; padding:0;}
+  .site-search .ss-clear:hover{background:var(--line); color:var(--ink);}
+  .site-search .ss-clear svg{width:13px; height:13px;}
+  .site-search.has-q .ss-clear{display:grid;}
+  .search-results{position:absolute; top:calc(100% + 8px); left:0; width:min(460px, 92vw); max-height:min(70vh, 520px); overflow:auto; z-index:120; padding:6px; border-radius:14px; border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow-2);}
+  .sr-item{display:flex; align-items:center; gap:11px; width:100%; padding:9px 10px; border:0; border-radius:10px; background:transparent; color:var(--ink); text-align:left; font:inherit; cursor:pointer; text-decoration:none;}
+  .sr-item.on{background:color-mix(in srgb, var(--g1) 12%, transparent);}
+  .sr-ic{width:30px; height:30px; flex:0 0 auto; display:grid; place-items:center; border-radius:8px; background:var(--paper-raised); border:1px solid var(--line); color:var(--g1);}
+  .sr-ic svg{width:15px; height:15px;}
+  .sr-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .sr-txt b{font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .sr-txt b.mono{font-family:var(--mono); font-size:0.82rem;}
+  .sr-txt small{font-size:0.76rem; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .sr-txt mark{background:transparent; color:var(--g1); font-weight:800;}
+  .sr-kind{flex:0 0 auto; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft);}
+  .sr-empty{padding:18px 12px; text-align:center; color:var(--ink-soft); font-size:0.86rem;}
+  .search-flash{animation:searchFlash 1.6s ease;}
+  @keyframes searchFlash{0%,40%{background:color-mix(in srgb, var(--g1) 20%, transparent);} 100%{background:transparent;}}
+  .danger-row{border-top:none; padding-top:4px;}
+  @media (max-width:1100px){ .site-search{width:200px;} .site-search.focus{width:260px;} }
+  @media (max-width:760px){
+    .site-search{width:36px; justify-content:center;}
+    .site-search input, .site-search .ss-kbd{display:none;}
+    .site-search .ss-icon{margin:0;}
+    .site-search.focus{position:fixed; left:12px; right:12px; top:10px; width:auto; z-index:130;}
+    .site-search.focus input{display:block;}
+    .site-search.focus .ss-icon{margin-left:12px;}
+    .search-results{position:fixed; left:12px; right:12px; top:56px; width:auto;}
+  }
 
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
@@ -2729,6 +2767,13 @@
       </div>
     </nav>
     <div class="topbar-right">
+      <div class="site-search" id="siteSearch" role="search">
+        <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="siteSearchInput" placeholder="Search docs, commands, videos" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+        <kbd class="ss-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="ss-clear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Search results" hidden></div>
+      </div>
       <button type="button" class="xp-chip" id="xpChip" title="Your streak and XP"></button>
       <button type="button" class="icon-btn guest-theme-btn" id="guestThemeBtn" title="Dark mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
       <div class="notif-wrap" id="notifWrap" hidden>
@@ -16821,12 +16866,11 @@ function pyRunSource(source, globalsEnv, printFn){
     if(!dpAuth.checked){ el.innerHTML = '<p class="stat-sub">Checking…</p>'; return; }
     if(!dpAuth.available){ el.innerHTML = '<p>Accounts work on study.demee.cc. Here, everything is kept in this browser.</p>'; return; }
     if(!dpMe){
-      el.innerHTML = '<p>You\'re not signed in. Your progress is kept in this browser only. Sign in to save it to an account, post reviews, and add friends.</p><div class="oauth-list inline">' + dpSignInButtonsHtml() + '</div>';
+      el.innerHTML = '<p>You\'re not signed in. Your progress is kept in this browser only. Sign in to save it to an account and post reviews.</p><div class="oauth-list inline">' + dpSignInButtonsHtml() + '</div>';
       return;
     }
-    el.innerHTML = '<div class="acct-card">' + dpUserAvatarHtml(dpMe, 'avatar-md') + '<div><b>' + dpEsc(dpMe.name || dpMe.username) + '</b><small>@' + dpEsc(dpMe.username) + (dpMe.email ? ' · ' + dpEsc(dpMe.email) : '') + '</small></div></div>' +
-      '<p class="stat-sub">Your progress and notes sync to this account. Your email is only used to sign you in and is never shown to anyone.</p>' +
-      '<div class="acct-actions"><button type="button" class="btn" data-action="logout">' + DP_ICONS.logout + 'Log out</button><button type="button" class="btn btn-ghost danger-text" id="deleteAccountBtn">Delete account</button></div>';
+    el.innerHTML = '<div class="setting-row danger-row"><div><b>Delete account</b><small>Permanently deletes your account, synced progress, notes, reviews and replies. This can\'t be undone.</small></div>' +
+      '<button type="button" class="btn btn-sm btn-danger" id="deleteAccountBtn">Delete</button></div>';
   }
 
   // ---------- Profile banners: 12 designs, drawn as SVG (animated gently, still if reduced motion) ----------
@@ -18207,9 +18251,10 @@ function pyRunSource(source, globalsEnv, printFn){
 
   // ---------- Guests: clicking something that leads into a learning page just drops the sign-in down ----------
   // (no page switch, no scroll jump, no re-render). The gate above is only the fallback for typed URLs.
-  var DP_DEST_SEL = '[data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
+  var DP_DEST_SEL = '[data-gated], [data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
   function dpDestPage(el){
     var t;
+    if(el.hasAttribute('data-gated')) return el.getAttribute('data-gated');
     if(el.hasAttribute('data-play')) return 'watch';
     if(el.hasAttribute('data-docs-topic')) return 'learn';
     if(el.hasAttribute('data-cs-topic') || el.hasAttribute('data-cs-topic2')) return 'cheatsheets';
@@ -18539,6 +18584,180 @@ function pyRunSource(source, globalsEnv, printFn){
       });
     });
   }
+
+  // ---------- Site search (top bar, left of the XP chip) ----------
+  // Searches pages, Docs chapters and their sections (and chapter text), cheat sheet lines,
+  // videos and courses. Results reuse the site's own data-* links, so clicks, middle-clicks
+  // and the guest sign-in wall all work the same as everywhere else.
+  var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
+  var DP_SEARCH_PAGES = [
+    ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Command drills', 'Type the command'],
+    ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
+    ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
+  ];
+  function dpSearchText(html){
+    var d = document.createElement('div'); d.innerHTML = html || '';
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function dpBuildSearch(){
+    var idx = [];
+    DP_SEARCH_PAGES.forEach(function(p){
+      idx.push({kind: 'page', title: p[1], sub: p[2], attrs: 'data-go="' + p[0] + '"', w: 8});
+    });
+    var L = currentLearn();
+    DP_TOPICS.forEach(function(tp){
+      var td = L[tp]; if(!td) return;
+      td.chapters.forEach(function(ch, i){
+        var at = 'data-docs-topic="' + tp + '" data-docs-ch="' + i + '"';
+        idx.push({kind: 'doc', title: ch.title, sub: tp + ' · Docs chapter ' + (i + 1), attrs: at, w: 6, body: dpSearchText(ch.html).toLowerCase(), bodyRaw: null, html: ch.html});
+        (String(ch.html || '').match(/<h[34][^>]*>[\s\S]*?<\/h[34]>/g) || []).forEach(function(h){
+          var t = dpSearchText(h);
+          if(t) idx.push({kind: 'section', title: t, sub: tp + ' · ' + ch.title, attrs: at, w: 3, heading: t});
+        });
+      });
+    });
+    var cheats = (window.__DP_DATA && window.__DP_DATA.cheats) || {};
+    Object.keys(cheats).forEach(function(tp){
+      (cheats[tp] || []).forEach(function(sec){
+        (sec[1] || []).forEach(function(line){
+          var cmd = String(line[0] || '').replace(/^`/, '');
+          idx.push({kind: 'cheat', title: cmd, sub: (line[1] || '') + ' · ' + tp + ' cheat sheet', attrs: 'data-cs-topic="' + tp + '"', w: 0, code: /^`/.test(line[0] || '')});
+        });
+      });
+    });
+    (typeof bookmarkRows !== 'undefined' ? bookmarkRows : []).forEach(function(row){
+      var kind = dpKindOf(row), title = row.title || row.resource;
+      if(!title) return;
+      var who = row.creator ? row.creator + ' · ' : '';
+      if(kind === 'youtube'){
+        var vid = youTubeId(row.resource);
+        if(vid) idx.push({kind: 'video', title: title, sub: who + normalizeBookmarkTopic(row.topic) + ' · YouTube', attrs: 'data-play="' + vid + '"', w: 2});
+      } else {
+        var href = dpHref(row);
+        if(href) idx.push({kind: kind === 'udemy' ? 'course' : 'repo', title: title, sub: who + normalizeBookmarkTopic(row.topic) + (kind === 'udemy' ? ' · Udemy' : ' · GitHub'), href: href, w: 1});
+      }
+    });
+    idx.forEach(function(it){ it.t = it.title.toLowerCase(); it.s = (it.sub || '').toLowerCase(); });
+    return idx;
+  }
+  // Short words (like "ps" or "cd") only count at the start of a word, so "ps" doesn't match "DevOps".
+  function dpTokIn(str, w){ return w.length < 3 ? new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(str) : str.indexOf(w) > -1; }
+  function dpSearchScore(it, q, toks){
+    var t = it.t, sc = 0;
+    if(t === q) sc = 100;
+    else if(t.indexOf(q) === 0) sc = 80;
+    else if(new RegExp('(^|[^a-z0-9])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t)) sc = 62;
+    else if(q.length > 2 && t.indexOf(q) > -1) sc = 48;
+    else if(toks.every(function(w){ return dpTokIn(t, w); })) sc = 36;
+    else if(toks.every(function(w){ return dpTokIn(t, w) || dpTokIn(it.s, w); })) sc = 22;
+    else if(it.body && toks.every(function(w){ return dpTokIn(it.body, w); })) sc = 9;
+    return sc ? sc + it.w - Math.min(t.length, 80) / 40 : 0;
+  }
+  var DP_SEARCH_KIND = {page: ['Page', 'grid'], doc: ['Docs', 'book'], section: ['Docs', 'book'], cheat: ['Cheat sheet', 'cards'], video: ['Video', 'play'], course: ['Course', 'course'], repo: ['GitHub', 'repo']};
+  function dpSearchHl(text, toks){
+    var out = dpEsc(text);
+    toks.forEach(function(w){
+      if(w.length < 2) return;
+      out = out.replace(new RegExp('(' + dpEsc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'ig'), '<mark>$1</mark>');
+    });
+    return out;
+  }
+  function dpSnippet(it, toks, q){
+    var txt = dpSearchText(it.html), low = txt.toLowerCase(), at = low.indexOf(q);
+    if(at < 0){ var longest = toks.slice().sort(function(a, b){ return b.length - a.length; })[0]; at = low.indexOf(longest); }
+    if(at < 0) return it.sub;
+    var a = Math.max(0, at - 40);
+    return (a ? '…' : '') + txt.slice(a, at + 80).trim() + '…';
+  }
+  function dpRunSearch(){
+    var inp = document.getElementById('siteSearchInput'), box = document.getElementById('searchResults');
+    if(!inp || !box) return;
+    var q = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    document.getElementById('siteSearch').classList.toggle('has-q', !!q);
+    if(!q){ box.hidden = true; dpSearchHits = []; inp.setAttribute('aria-expanded', 'false'); return; }
+    if(!dpSearchIdx) dpSearchIdx = dpBuildSearch();
+    var toks = q.split(' ').filter(Boolean);
+    var hits = [];
+    dpSearchIdx.forEach(function(it){ var s = dpSearchScore(it, q, toks); if(s > 0) hits.push({it: it, s: s}); });
+    hits.sort(function(a, b){ return b.s - a.s; });
+    // Keep one entry per destination for sections that share a chapter with a better hit.
+    var seen = {}, list = [];
+    hits.forEach(function(h){
+      var key = h.it.kind + '|' + h.it.title + '|' + (h.it.attrs || h.it.href);
+      if(seen[key] || list.length >= 10) return;
+      seen[key] = 1; list.push(h);
+    });
+    dpSearchHits = list;
+    dpSearchSel = list.length ? 0 : -1;
+    box.innerHTML = list.length ? list.map(function(h, k){
+      var it = h.it, kd = DP_SEARCH_KIND[it.kind];
+      var sub = h.s < 20 && it.kind === 'doc' ? dpSnippet(it, toks, q) : it.sub;
+      var open = it.href ? '<a class="sr-item" role="option" id="sr' + k + '" href="' + escapeAttr(it.href) + '" target="_blank" rel="noopener noreferrer" data-gated="resources"' : '<button type="button" class="sr-item" role="option" id="sr' + k + '" ' + it.attrs + (it.heading ? ' data-search-h="' + escapeAttr(it.heading) + '"' : '');
+      return open + (k === 0 ? ' aria-selected="true"' : '') + '><span class="sr-ic">' + DP_ICONS[kd[1]] + '</span><span class="sr-txt"><b' + (it.code ? ' class="mono"' : '') + '>' + dpSearchHl(it.title, toks) + '</b><small>' + dpSearchHl(sub, toks) + '</small></span><span class="sr-kind">' + kd[0] + '</span>' + (it.href ? '</a>' : '</button>');
+    }).join('') : '<div class="sr-empty">No results for <b>' + dpEsc(inp.value.trim()) + '</b></div>';
+    box.hidden = false;
+    inp.setAttribute('aria-expanded', 'true');
+    dpSearchPaintSel();
+  }
+  function dpSearchPaintSel(){
+    var box = document.getElementById('searchResults'), inp = document.getElementById('siteSearchInput');
+    box.querySelectorAll('.sr-item').forEach(function(el, k){ el.classList.toggle('on', k === dpSearchSel); el.setAttribute('aria-selected', k === dpSearchSel ? 'true' : 'false'); });
+    var on = box.querySelector('.sr-item.on');
+    if(on){ inp.setAttribute('aria-activedescendant', on.id); on.scrollIntoView({block: 'nearest'}); } else inp.removeAttribute('aria-activedescendant');
+  }
+  function dpCloseSearch(clear){
+    var box = document.getElementById('searchResults'), inp = document.getElementById('siteSearchInput');
+    if(box) box.hidden = true;
+    if(inp){ inp.setAttribute('aria-expanded', 'false'); if(clear){ inp.value = ''; document.getElementById('siteSearch').classList.remove('has-q'); } }
+  }
+  (function(){
+    var wrap = document.getElementById('siteSearch'), inp = document.getElementById('siteSearchInput'), box = document.getElementById('searchResults');
+    if(!wrap || !inp || !box) return;
+    var t = null;
+    inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(dpRunSearch, 60); });
+    inp.addEventListener('focus', function(){ wrap.classList.add('focus'); if(inp.value.trim()) dpRunSearch(); });
+    inp.addEventListener('blur', function(){ wrap.classList.remove('focus'); });
+    inp.addEventListener('keydown', function(e){
+      var n = dpSearchHits.length;
+      if(e.key === 'ArrowDown' && n){ e.preventDefault(); dpSearchSel = (dpSearchSel + 1) % n; dpSearchPaintSel(); }
+      else if(e.key === 'ArrowUp' && n){ e.preventDefault(); dpSearchSel = (dpSearchSel - 1 + n) % n; dpSearchPaintSel(); }
+      else if(e.key === 'Enter'){ var on = box.querySelector('.sr-item.on'); if(on){ e.preventDefault(); on.click(); } }
+      else if(e.key === 'Escape'){ e.preventDefault(); if(!box.hidden) dpCloseSearch(false); else { inp.value = ''; wrap.classList.remove('has-q'); inp.blur(); } }
+    });
+    // On phones the bar is just an icon: tapping it opens the full-width field.
+    wrap.addEventListener('mousedown', function(e){
+      if(e.target === inp || e.target.closest('.search-results, .ss-clear')) return;
+      e.preventDefault(); wrap.classList.add('focus'); inp.focus();
+    });
+    wrap.querySelector('.ss-clear').addEventListener('click', function(){ inp.value = ''; dpRunSearch(); inp.focus(); });
+    box.addEventListener('mousemove', function(e){
+      var it = e.target.closest('.sr-item'); if(!it) return;
+      var k = Array.prototype.indexOf.call(box.querySelectorAll('.sr-item'), it);
+      if(k !== dpSearchSel){ dpSearchSel = k; dpSearchPaintSel(); }
+    });
+    // A result click bubbles on to the site's normal handlers; we just tidy up and, for a
+    // Docs section, scroll to its heading once the chapter is open.
+    box.addEventListener('click', function(e){
+      var it = e.target.closest('.sr-item'); if(!it) return;
+      var h = it.getAttribute('data-search-h');
+      setTimeout(function(){ dpCloseSearch(true); inp.blur(); }, 0);
+      if(h) setTimeout(function(){
+        if(dpCurrentPage !== 'learn') return;
+        var hs = document.querySelectorAll('#learnContent h3, #learnContent h4');
+        for(var i = 0; i < hs.length; i++){ if(hs[i].textContent.replace(/\s+/g, ' ').trim() === h){ hs[i].scrollIntoView({behavior: 'smooth', block: 'start'}); hs[i].classList.add('search-flash'); break; } }
+      }, 350);
+    });
+    document.addEventListener('click', function(e){ if(!e.target.closest('#siteSearch')) dpCloseSearch(false); });
+    document.addEventListener('keydown', function(e){
+      var tag = (document.activeElement || {}).tagName || '';
+      if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
+      if((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
+        if(dpCurrentPage === 'watch' && e.key === '/') return;
+        e.preventDefault(); inp.focus(); inp.select();
+      }
+    });
+  })();
 
   // ---------- Page hooks + init ----------
   var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Command drills · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps'};

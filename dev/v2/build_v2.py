@@ -69,6 +69,13 @@ ICON = lambda name: {
     'logout': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
 }[name]
 right = '''    <div class="topbar-right">
+      <div class="site-search" id="siteSearch" role="search">
+        <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="siteSearchInput" placeholder="Search docs, commands, videos" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+        <kbd class="ss-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="ss-clear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Search results" hidden></div>
+      </div>
       <button type="button" class="xp-chip" id="xpChip" title="Your streak and XP"></button>
       <button type="button" class="icon-btn guest-theme-btn" id="guestThemeBtn" title="Dark mode" aria-label="Toggle dark mode">''' + ICON('moon') + '''</button>
       <div class="notif-wrap" id="notifWrap" hidden>
