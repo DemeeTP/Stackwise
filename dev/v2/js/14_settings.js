@@ -158,23 +158,19 @@
     if((t0 = e.target.closest('[data-banner-pick]'))){ dpCloseModal(); dpSetMyBanner(t0.getAttribute('data-banner-pick')); dpToast('<span>Banner changed to ' + dpEsc(dpBannerById(t0.getAttribute('data-banner-pick')).name) + '</span>'); return; }
     if(e.target.closest('#changePicBtn') || e.target.closest('#setAvatar')){ dpOpenPicturePicker(); return; }
     if(e.target.closest('#changeBannerBtn') || e.target.closest('#setBanner')){ dpOpenBannerPicker(); return; }
-    if(e.target.closest('#visToggle')){
+    if((t0 = e.target.closest('[data-vis]'))){
       if(!dpMe) return;
-      var btn = e.target.closest('#visToggle'), want = !dpMe.isPublic;
-      btn.disabled = true;
+      var want = t0.getAttribute('data-vis') === 'public';
+      if(want === !!dpMe.isPublic) return;
+      var opts = document.querySelectorAll('[data-vis]');
+      opts.forEach(function(b){ b.disabled = true; });
       dpApi('PUT', '/api/profile', {isPublic: want}).then(function(r){
-        btn.disabled = false;
+        opts.forEach(function(b){ b.disabled = false; });
         if(!r.ok){ dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not change it.') + '</span>'); return; }
         dpApplyServerUser(r.data.user); dpMe.isPublic = r.data.user.isPublic;
         dpFillProfileForm();
-        dpToast('<span>' + (dpMe.isPublic ? DP_ICONS.globe + ' Your profile is public' : DP_ICONS.lock + ' Your profile is private: only friends see it') + '</span>');
+        dpToast('<span class="toast-icon ' + (dpMe.isPublic ? 'pub' : 'priv') + '">' + (dpMe.isPublic ? DP_ICONS.globe : DP_ICONS.lock) + '</span><span class="toast-text"><b>' + (dpMe.isPublic ? 'Your profile is public' : 'Your profile is friends-only') + '</b><small>' + (dpMe.isPublic ? 'Anyone can see your stats and reviews.' : 'Only friends see your stats. Reviews still show on videos.') + '</small></span>', 3400);
       });
-      return;
-    }
-    if(e.target.closest('#copyProfileLink')){
-      var link = location.origin + '/u/' + encodeURIComponent(dpMe ? dpMe.username : dpUsername());
-      var ok = function(){ dpToast('<span>Link copied</span>', 1600); };
-      if(navigator.clipboard) navigator.clipboard.writeText(link).then(ok, function(){ window.prompt('Your profile link', link); }); else window.prompt('Your profile link', link);
       return;
     }
     if(e.target.closest('#deleteAccountBtn')){ dpDeleteAccount(); return; }

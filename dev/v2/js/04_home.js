@@ -23,12 +23,15 @@
     var last = dpLastDocs();
 
     var label = document.getElementById('heroContinueLabel');
-    if(label) label.textContent = last ? 'Continue: ' + currentLearn()[last.topic].chapters[last.chapter].title : 'Start with the Docs';
+var dpGuestNow = document.body.classList.contains('guest');
+    if(label) label.textContent = dpGuestNow ? 'Start learning free' : last ? 'Continue: ' + currentLearn()[last.topic].chapters[last.chapter].title : 'Start with the Docs';
     var eyebrow = document.getElementById('heroEyebrow');
     if(eyebrow){
       var h = new Date().getHours();
       var hello = h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-      eyebrow.textContent = hello + ', ' + dpDisplayName() + (streak > 1 ? ' · ' + streak + '-day streak' : '');
+      eyebrow.textContent = dpGuestNow ? 'Your free DevOps study space' : hello + ', ' + dpDisplayName() + (streak > 1 ? ' · ' + streak + '-day streak' : '');
+      var art = document.getElementById('guestCtaArt');
+      if(art && !art.firstChild) art.innerHTML = dpBannerSvg('constellation') + '<span class="mock-win mock-doc"><span class="mock-bar"><i></i><i></i><i></i><em>linux / ch-1</em></span><span class="mock-doc-body"><span class="mock-doc-side"><i class="on"></i><i></i><i></i><i></i></span><span class="mock-doc-main"><b class="mock-h"></b><i></i><i></i><i class="s"></i><span class="mock-code"><em class="c1"></em><em class="c2"></em><em class="c3"></em></span></span></span></span>';
     }
     var mini = document.getElementById('heroMini');
     if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> command drills</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';

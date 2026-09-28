@@ -33,6 +33,10 @@
       </div>
     </section>
 
+    <section id="signin" class="page">
+      <div id="signinPage"></div>
+    </section>
+
     <section id="user" class="page">
       <div id="userPage"></div>
     </section>
@@ -67,6 +71,7 @@
                 <div class="field"><label for="pfUsername">Username*</label><input id="pfUsername" maxlength="30" required><span class="hint" id="pfUsernameHint">Letters, numbers, dots, dashes and underscores.</span></div>
                 <div class="field"><label for="pfName">Name</label><input id="pfName" maxlength="60"></div>
               </div>
+              <div class="field" id="pfEmailRow" hidden><label>Email</label><div class="email-ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="pfEmail"></span><small>Private: only used to sign you in, never shown</small></div></div>
               <div class="field"><label for="pfBio">Bio</label><textarea id="pfBio" rows="3" maxlength="160" placeholder="Share your interests and goals"></textarea><span class="hint" id="pfBioCount">0 / 160</span></div>
               <div class="field-row">
                 <div class="field"><label for="pfLocation">Location</label><input id="pfLocation" maxlength="60" placeholder="City, Country"></div>
@@ -76,9 +81,12 @@
                 <div class="field"><label for="pfGithub">GitHub username</label><input id="pfGithub" maxlength="39"></div>
                 <div class="field"><label for="pfLinkedin">LinkedIn username</label><input id="pfLinkedin" maxlength="100"></div>
               </div>
-              <div class="setting-row vis-row" id="visRow" hidden>
-                <div><b>Public profile</b><small id="visHint">Anyone can see your profile, stats and reviews. Turn off to show them only to friends.</small></div>
-                <button type="button" class="toggle" id="visToggle" aria-pressed="true" aria-label="Public profile"><span class="switch"></span></button>
+              <div class="vis-pick" id="visRow" hidden>
+                <b class="vis-title">Who can see your profile</b>
+                <div class="vis-options">
+                  <button type="button" class="vis-opt" data-vis="public" aria-pressed="false"><span class="vis-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></span><span><b>Everyone</b><small>Your profile, stats and reviews are public.</small></span><i class="vis-check"></i></button>
+                  <button type="button" class="vis-opt" data-vis="private" aria-pressed="false"><span class="vis-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Friends only</b><small>Only friends see your profile and stats. Your reviews still show on videos.</small></span><i class="vis-check"></i></button>
+                </div>
               </div>
               <div class="modal-actions" style="justify-content:flex-start">
                 <button type="submit" class="btn btn-grad" id="profileSaveBtn">Save changes</button>

@@ -1,0 +1,74 @@
+
+  // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
+  // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
+  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'command drills', profile: 'your profile', settings: 'Settings'};
+  var dpSignInNext = '', dpSignInFor = '';
+  var AUTH_HINT_KEY = 'fn-auth-hint';
+  function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
+  function dpIsGuestWalled(){ return dpAuth.checked && dpAuth.available && !dpMe; }
+
+  // Called first thing in dpOnPage. Returns true when it sent the visitor to the sign-in page instead.
+  function dpGate(id){
+    if(!DP_GATED[id]){ document.body.classList.remove('on-gated'); return false; }
+    document.body.classList.add('on-gated');
+    if(dpIsGuestWalled()){
+      dpCurrentPage = id;
+      dpSignInFor = id;
+      dpSignInNext = DP_ROUTING ? dpCurrentPath() : '';
+      showPage('signin');
+      return true;
+    }
+    return false;
+  }
+  // While we don't yet know if someone is signed in, a learning page stays hidden (no flash of content).
+  if(!dpAuthHint() && /^https?:$/.test(location.protocol)) document.body.classList.add('auth-pending');
+  setTimeout(function(){ document.body.classList.remove('auth-pending'); }, 4000);
+  function dpGateAfterAuth(){
+    document.body.classList.remove('auth-pending');
+    try { if(dpMe) localStorage.setItem(AUTH_HINT_KEY, '1'); else localStorage.removeItem(AUTH_HINT_KEY); } catch(e){}
+    if(dpCurrentPage === 'signin' && dpMe){ var go = dpSignInNext; dpSignInNext = ''; if(DP_ROUTING && go && go !== '/signin') dpApplyPath(go.split('?')[0]); else goToPage('home'); return; }
+    if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
+  }
+
+  // ---------- Middle-click / Ctrl-click opens things in a new tab ----------
+  function dpHrefFor(el){
+    if(!DP_ROUTING) return null;
+    var t;
+    if(el.id === 'brandHomeBtn' || el.id === 'footerBrand') return '/';
+    if((t = el.getAttribute('data-play'))) return '/watch/' + t;
+    if((t = el.getAttribute('data-docs-topic'))) return '/docs/' + dpSlug(t);
+    if((t = el.getAttribute('data-cs-topic')) || (t = el.getAttribute('data-cs-topic2'))) return '/cheat-sheets/' + dpSlug(t);
+    if((t = el.getAttribute('data-src-topic'))) return '/sources/' + dpSlug(t) + '/youtube';
+    if((t = el.getAttribute('data-src-kind')) || (t = el.getAttribute('data-mega-kind'))) return '/sources/all/' + t;
+    if((t = el.getAttribute('data-mega-open'))){ var tp = dpSlug(el.getAttribute('data-topic')); return t === 'docs' ? '/docs/' + tp : t === 'cheatsheets' ? '/cheat-sheets/' + tp : '/sources/' + tp + '/youtube'; }
+    if((t = el.getAttribute('data-user'))) return '/u/' + encodeURIComponent(t);
+    t = el.getAttribute('data-go') || el.getAttribute('data-mega-page') || el.getAttribute('data-open-page') || el.getAttribute('data-target');
+    if(t && DP_PAGE_PATH[t]) return DP_PAGE_PATH[t];
+    return null;
+  }
+  var DP_LINKISH = '#brandHomeBtn, #footerBrand, [data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-user], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
+  // Stops the browser's scroll-wheel autoscroll on these, so the middle click can open a tab.
+  document.addEventListener('mousedown', function(e){
+    if(e.button !== 1) return;
+    var el = e.target.closest(DP_LINKISH);
+    if(el && dpHrefFor(el) && !el.getAttribute('href')) e.preventDefault();
+  });
+  document.addEventListener('auxclick', function(e){
+    if(e.button !== 1) return;
+    var el = e.target.closest(DP_LINKISH);
+    if(!el || el.getAttribute('href')) return;          // real links open a tab by themselves
+    var href = dpHrefFor(el);
+    if(!href) return;
+    e.preventDefault();
+    window.open(href, '_blank', 'noopener');
+  });
+  document.addEventListener('click', function(e){
+    if(!(e.ctrlKey || e.metaKey)) return;
+    var el = e.target.closest(DP_LINKISH);
+    if(!el || el.getAttribute('href')) return;
+    var href = dpHrefFor(el);
+    if(!href) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    window.open(href, '_blank', 'noopener');
+  }, true);

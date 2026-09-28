@@ -171,8 +171,7 @@
     if(acts){
       var extra = acts.querySelector('.profile-extra');
       if(!extra){ extra = document.createElement('span'); extra.className = 'profile-extra'; acts.insertBefore(extra, acts.firstChild); }
-      extra.innerHTML = dpMe ? '<span class="pill-mini ' + (dpMe.isPublic ? 'pub' : '') + '">' + (dpMe.isPublic ? DP_ICONS.globe + 'Public' : DP_ICONS.lock + 'Private') + '</span>' +
-        (DP_ROUTING ? '<button type="button" class="btn btn-ghost btn-sm" id="copyProfileLink">' + DP_ICONS.link + 'Copy link</button>' : '') : '';
+      extra.innerHTML = dpMe ? '<span class="pill-mini ' + (dpMe.isPublic ? 'pub' : '') + '">' + (dpMe.isPublic ? DP_ICONS.globe + 'Public' : DP_ICONS.lock + 'Private') + '</span>' : '';
     }
 
     var lv = dpLevelInfo(dpProg.total);
@@ -232,7 +231,9 @@
     var where = document.getElementById('profileSaveWhere');
     if(where) where.textContent = dpMe ? '* Required. Saved to your account. Your email is never shown.' : '* Required. Saved in this browser until you sign in.';
     var vr = document.getElementById('visRow');
-    if(vr){ vr.hidden = !dpMe; var vt0 = document.getElementById('visToggle'); if(vt0 && dpMe){ vt0.setAttribute('aria-pressed', dpMe.isPublic ? 'true' : 'false'); vt0.classList.toggle('on', !!dpMe.isPublic); } }
+    if(vr){ vr.hidden = !dpMe; if(dpMe) vr.querySelectorAll('[data-vis]').forEach(function(b){ var on = (b.getAttribute('data-vis') === 'public') === !!dpMe.isPublic; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    var er = document.getElementById('pfEmailRow');
+    if(er){ er.hidden = !dpMe; var ev = document.getElementById('pfEmail'); if(ev && dpMe) ev.textContent = dpMe.email || 'No email shared'; }
     dpSyncThemeUi();
     dpPaintAccountSection();
   }

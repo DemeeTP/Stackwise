@@ -8,7 +8,7 @@
   var DP_SYNC_SKIP = {'fn-page': 1, 'fn-edit-mode': 1, 'fn-edit-undo-stack': 1, 'fn-content-overrides': 1, 'fn-sync-meta': 1, 'fn-channels-v1': 1,
     'fn-static-version': 1, 'fn-avatar-v1': 1, 'fn-profile-v1': 1, 'fn-profile-banner': 1, 'fn-theme': 1, 'fn-src-kind': 1, 'fn-src-all': 1,
     'fn-src-level': 1, 'fn-src-sort': 1, 'fn-exam-history-open': 1, 'fn-essay-history-open': 1, 'fn-learn-content-version': 1,
-    'fn-bookmarks-dismissed': 1, 'fn-sync-owner': 1, 'fn-cs-view': 1};
+    'fn-bookmarks-dismissed': 1, 'fn-auth-hint': 1, 'fn-sync-owner': 1, 'fn-cs-view': 1};
   function dpSyncable(k){
     if(typeof k !== 'string' || k.indexOf('fn-') !== 0 || DP_SYNC_SKIP[k]) return false;
     if(k.indexOf('fn-content-overrides') === 0 || k.indexOf('fn-reviews-uploaded') === 0 || k.indexOf('fn-edit') === 0) return false;
@@ -189,7 +189,7 @@
   function dpSyncStart(){
     if(!dpMe) return;
     dpApi('GET', '/api/progress').then(function(res){
-      if(!res.ok) return;
+      if(!res.ok){ dpMaybeWelcome(); return; }
       var server = (res.data && res.data.items) || {};
       var owner = null; try { owner = localStorage.getItem('fn-sync-owner'); } catch(e){}
       var keys = {};
@@ -222,13 +222,16 @@
       dpSyncActive = true;
       dpSyncPush(push).then(function(){
         if(typeof dpUploadLocalReviews === 'function') dpUploadLocalReviews();
+        var reloading = false;
         if(changedLocal){
           var last = 0; try { last = parseInt(sessionStorage.getItem('dp-sync-reload') || '0', 10); } catch(e){}
           if(Date.now() - last > 15000){
             try { sessionStorage.setItem('dp-sync-reload', String(Date.now())); sessionStorage.setItem('dp-sync-toast', '1'); } catch(e){}
+            reloading = true;
             location.reload();
           }
         }
+        if(!reloading) dpMaybeWelcome();
       });
     });
   }

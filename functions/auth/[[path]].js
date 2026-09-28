@@ -100,8 +100,8 @@ export async function onRequest(context) {
   if (provider === "dev") {
     if (!localTest || !env.DB) return error(404, "Not found");
     const handle = (url.searchParams.get("user") || "tester").replace(/[^a-z0-9]/gi, "").slice(0, 20) || "tester";
-    const userId = await findOrCreateUser(env, "dev", handle, { email: url.searchParams.get("email") || (handle + "@example.test"), name: handle, avatar: "", handle });
-    return new Response(null, { status: 303, headers: { Location: safeNext(url.searchParams.get("next")), "Set-Cookie": await createSession(env, userId) } });
+    const r = await findOrCreateUser(env, "dev", handle, { email: url.searchParams.get("email") || (handle + "@example.test"), name: handle, avatar: "", handle });
+    return new Response(null, { status: 303, headers: { Location: withWelcome(safeNext(url.searchParams.get("next")), r.isNew), "Set-Cookie": await createSession(env, r.id) } });
   }
 
   const p = PROVIDERS[provider];
@@ -133,14 +133,20 @@ export async function onRequest(context) {
   if (!saved || saved.p !== provider || !code || saved.s !== url.searchParams.get("state")) return redirectHome("state", clearState);
   try {
     const prof = await p.profile(env, code, redirectUri, saved.v);
-    const userId = await findOrCreateUser(env, provider, prof.id, prof);
-    const headers = new Headers({ Location: safeNext(saved.n), "Cache-Control": "no-store" });
+    const r = await findOrCreateUser(env, provider, prof.id, prof);
+    const headers = new Headers({ Location: withWelcome(safeNext(saved.n), r.isNew), "Cache-Control": "no-store" });
     headers.append("Set-Cookie", clearState);
-    headers.append("Set-Cookie", await createSession(env, userId));
+    headers.append("Set-Cookie", await createSession(env, r.id));
     return new Response(null, { status: 303, headers });
   } catch (e) {
     return redirectHome("failed", clearState);
   }
+}
+
+// A brand-new account lands with ?welcome=1 so the page can ask for a username.
+function withWelcome(next, isNew) {
+  if (!isNew) return next;
+  return next + (next.indexOf("?") > -1 ? "&" : "?") + "welcome=1";
 }
 
 function redirectHome(reason, setCookie) {
@@ -154,8 +160,8 @@ function redirectHome(reason, setCookie) {
 async function findOrCreateUser(env, provider, providerId, prof) {
   const db = env.DB;
   const ident = await db.prepare("SELECT user_id FROM identities WHERE provider = ? AND provider_id = ?").bind(provider, providerId).first();
-  if (ident) return ident.user_id;
-  let userId = null;
+  if (ident) return { id: ident.user_id, isNew: false };
+  let userId = null, isNew = false;
   if (prof.email) {
     const byEmail = await db.prepare("SELECT id FROM users WHERE email = ?").bind(prof.email).first();
     if (byEmail) userId = byEmail.id;
@@ -167,10 +173,14 @@ async function findOrCreateUser(env, provider, providerId, prof) {
       "INSERT INTO users (username, name, email, avatar, created_at, last_active) VALUES (?, ?, ?, ?, ?, ?)"
     ).bind(username, String(prof.name || username).slice(0, 60), prof.email || null, String(prof.avatar || "").slice(0, 500), t, t).run();
     userId = res.meta.last_row_id;
+    isNew = true;
+    try {
+      await db.prepare("INSERT INTO notifications (user_id, kind, body, created_at) VALUES (?, 'welcome', '', ?)").bind(userId, t).run();
+    } catch (e) { /* notifications table not created yet */ }
   }
   await db.prepare("INSERT OR IGNORE INTO identities (provider, provider_id, user_id, email) VALUES (?, ?, ?, ?)")
     .bind(provider, providerId, userId, prof.email || null).run();
-  return userId;
+  return { id: userId, isNew };
 }
 
 async function freeUsername(db, seed) {

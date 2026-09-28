@@ -39,7 +39,9 @@ check('old password login URL redirects home', r.status === 303 && r.headers.get
 
 const alice = client(), bob = client(), carol = client();
 r = await alice.req('/auth/dev?user=alice' + tag + '&next=/exam');
-check('dev sign-in sets a session and returns to next', r.status === 303 && r.headers.get('location') === '/exam' && !!alice.jar().sid);
+check('first sign-in returns to next with ?welcome=1 (pick a username)', r.status === 303 && r.headers.get('location') === '/exam?welcome=1' && !!alice.jar().sid);
+r = await client().req('/auth/dev?user=alice' + tag + '&next=/exam');
+check('signing in again has no welcome', r.headers.get('location') === '/exam');
 await bob.req('/auth/dev?user=bob' + tag);
 await carol.req('/auth/dev?user=carol' + tag + '&email=admin@example.test');
 r = await alice.req('/api/me');
@@ -129,6 +131,23 @@ r = await alice.req('/api/friends/' + aName, { method: 'POST', body: {} });
 check("can't friend yourself", r.status === 400);
 r = await alice.req('/api/friends/' + bName, { method: 'DELETE', body: {} });
 check('unfriend', r.data.relation === 'none');
+
+// notifications
+r = await alice.req('/api/notifications');
+const kinds = r.data.items.map(n => n.kind);
+check('alice has welcome, like and reply notifications', kinds.includes('welcome') && kinds.includes('review_reply') && r.data.unread >= 2);
+check('a like that was taken back is not listed', !r.data.items.some(n => n.kind === 'review_like' && n.actor && n.actor.username === bName));
+check('reply notification names the replier and quotes it', r.data.items.some(n => n.kind === 'review_reply' && n.actor.username === bName && /nginx/.test(n.body)));
+r = await bob.req('/api/reviews/' + aRev.id + '/vote', { method: 'POST', body: { value: 1 } });
+check('liking notifies the author', (await alice.req('/api/notifications')).data.items.some(n => n.kind === 'review_like' && n.actor.username === bName));
+await alice.req('/api/notifications', { method: 'POST', body: {} });
+check('mark all read', (await alice.req('/api/notifications')).data.unread === 0);
+check('guests get no notifications', (await guest.req('/api/notifications')).status === 401);
+r = await carol.req('/api/friends/' + aName, { method: 'POST', body: {} });
+check('friend request notifies', (await alice.req('/api/notifications')).data.items.some(n => n.kind === 'friend_request' && n.actor.username === cName && !n.read));
+await alice.req('/api/friends/' + cName, { method: 'POST', body: {} });
+const cn = (await carol.req('/api/notifications')).data.items;
+check('accepting notifies the requester and clears the request', cn.some(n => n.kind === 'friend_accept' && n.actor.username === aName) && !(await alice.req('/api/notifications')).data.items.some(n => n.kind === 'friend_request' && n.actor.username === cName));
 
 // logout + account deletion
 r = await carol.req('/auth/logout', { method: 'POST', body: {} });

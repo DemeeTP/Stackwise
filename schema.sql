@@ -1,4 +1,3 @@
--- DevOps practice (study.demee.cc) database. Safe to run more than once.
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE COLLATE NOCASE,
@@ -73,3 +72,15 @@ CREATE TABLE IF NOT EXISTS friendships (
   PRIMARY KEY (user_low, user_high)
 );
 CREATE INDEX IF NOT EXISTS idx_friendships_high ON friendships(user_high);
+CREATE TABLE IF NOT EXISTS notifications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  actor_id INTEGER,
+  item TEXT,
+  review_id INTEGER,
+  body TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  read INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at);

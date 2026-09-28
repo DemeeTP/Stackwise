@@ -3,6 +3,7 @@
   var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Command drills · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps'};
   function dpOnPage(id){
     if(!dpReady) return;
+    if(dpGate(id)) return;
     var prev = dpCurrentPage;
     dpCurrentPage = id;
     if(DP_PAGE_TITLES[id]) document.title = DP_PAGE_TITLES[id];
@@ -11,6 +12,7 @@
     if(id === 'profile') dpRenderProfile();
     if(id === 'settings') dpFillProfileForm();
     if(id === 'user') dpRenderUser();
+    if(id === 'signin') dpRenderSignIn();
     if(id === 'cheatsheets') dpRenderCheats();
     if(id === 'resources') renderSources();
     if(id === 'tools') dpRenderDrills();
@@ -30,7 +32,6 @@
   })();
 
   dpReady = true;
-  dpMarkVisit();
   dpSyncThemeUi();
   dpRefreshChrome();
   if(megaHooks.learnRerender) megaHooks.learnRerender();
@@ -52,7 +53,8 @@
     if(mq.addEventListener) mq.addEventListener('change', onChange); else if(mq.addListener) mq.addListener(onChange);
   }
   // Accounts: who's signed in, then pull their saved progress. Review ratings load for everyone.
-  dpLoadMe().then(function(me){ if(me) dpSyncStart(); });
+  // XP for the daily visit only counts for people who can actually use the site (not guests at the sign-in wall).
+  dpLoadMe().then(function(me){ if(me || !dpAuth.available){ dpMarkVisit(); dpRefreshChrome(); } if(me) dpSyncStart(); });
   dpLoadReviewSummary();
   // Read-only hooks for the automated smoke tests (no effect on the page).
   window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, drillMatch: dpDrillMatch, level: dpLevelInfo, splitComment: dpSplitComment};

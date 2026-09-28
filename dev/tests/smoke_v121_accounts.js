@@ -19,15 +19,37 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   const a = await newUser();
   // guest with local progress
   await a.goto(B + '/');
-  await a.evaluate(() => { localStorage.clear(); localStorage.setItem('fn-docs-read', JSON.stringify({'Linux:0': 1700000000000, 'Git:2': 1700000000001})); localStorage.setItem('fn-learn-notes-Linux', 'my private linux note'); localStorage.setItem('fn-reviews-v1', JSON.stringify({'yt:7aRjGIhwyQM': {stars: 5, helped: 'Old local review', learned: ''}})); });
+  await a.evaluate(() => { localStorage.clear(); localStorage.setItem('fn-docs-read', JSON.stringify({'Linux:0': 1700000000000, 'Git:2': 1700000000001})); localStorage.setItem('fn-learn-notes-Linux', 'my private linux note'); localStorage.setItem('fn-reviews-v1', JSON.stringify({'yt:7aRjGIhwyQM': {stars: 5, helped: 'Old local review', learned: ''}})); localStorage.setItem('fn-profile-v1', JSON.stringify({username: 'AliceLocal', name: 'Alice Local'})); });
   await a.reload(); await a.waitForTimeout(1500);
-  check('guest sees the Sign in button', await a.isVisible('#signInBtn'));
-  await a.click('#signInBtn'); await a.waitForSelector('.signin-modal', {timeout: 5000}).catch(() => {});
-  check('sign-in modal offers Google and GitHub', await a.locator('#appModal .oauth-google').count() === 1 && await a.locator('#appModal .oauth-github').count() === 1);
-  await a.keyboard.press('Escape');
-  // sign in (test-only route)
+  check('guest top bar: Sign in, no avatar/name/XP', await a.isVisible('#signInBtn') && !(await a.isVisible('#profileBtn')) && !(await a.isVisible('#xpChip')) && await a.isVisible('#guestThemeBtn'));
+  check('guest home: no personal stats, a sign-up call to action', !(await a.isVisible('#homeStats')) && await a.isVisible('.guest-cta'));
+  await a.click('#signInBtn'); await a.waitForTimeout(600);
+  check('Sign in opens the sign-in page with Google and GitHub', new URL(a.url()).pathname === '/signin' && await a.locator('#signin .oauth-google').count() === 1 && await a.locator('#signin .oauth-github').count() === 1);
+  await a.screenshot({ path: SH + 'signin_page.png' });
+  // the learning pages are behind the sign-in
+  await a.goto(B + '/docs/linux/2'); await a.waitForTimeout(1500);
+  check('a Docs link sends guests to sign in, remembering where they were going', new URL(a.url()).pathname === '/signin' && /next=%2Fdocs%2Flinux%2F2/.test(a.url()) && /open the Docs/.test(await a.locator('.si-for').innerText()));
+  check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F2/.test(await a.getAttribute('#signin .oauth-google', 'href')));
+  await a.goto(B + '/'); await a.waitForTimeout(1200);
+  await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
+  check('guests can open the Resources menu', await a.isVisible('#resourcesMega'));
+  await a.click('#megaGrid-docs .mega-tile[data-topic="Git"]'); await a.waitForTimeout(500);
+  check('...but a topic in it goes to sign in', await a.locator('section.page.active').getAttribute('id') === 'signin');
+  await a.goto(B + '/'); await a.waitForTimeout(1200);
+  await a.click('#heroContinueBtn'); await a.waitForTimeout(400);
+  check('home buttons that lead to learning go to sign in', await a.locator('section.page.active').getAttribute('id') === 'signin');
+  // middle click on the logo opens a new tab
+  await a.goto(B + '/privacy'); await a.waitForTimeout(1000);
+  const [tab] = await Promise.all([a.context().waitForEvent('page', {timeout: 5000}).catch(() => null), a.click('#brandHomeBtn', {button: 'middle'})]);
+  check('middle-clicking the logo opens Home in a new tab', !!tab && /\/$/.test(tab.url()));
+  if (tab) await tab.close();
+  // sign in (test-only route): a new account picks its username
   await a.goto(B + '/auth/dev?user=alice&next=/'); await a.waitForTimeout(3500);
-  check('signed in: Sign in button hidden, menu says Log out', !(await a.isVisible('#signInBtn')) && await a.locator('#profileMenu [data-action="logout"]').count() === 1);
+  check('first sign-in asks for a username, prefilled with the one used before', await a.isVisible('.welcome-modal') && await a.inputValue('#wlUser') === 'AliceLocal' && /alice@example\.test/.test(await a.locator('.welcome-modal .email-ro').innerText()));
+  await a.screenshot({ path: SH + 'welcome.png' });
+  await a.fill('#wlUser', 'alice'); await a.click('#wlSave'); await a.waitForTimeout(900);
+  check('signed in: avatar menu back, Sign in hidden, menu says Log out', !(await a.isVisible('#signInBtn')) && await a.isVisible('#profileBtn') && await a.locator('#profileMenu [data-action="logout"]').count() === 1 && await a.isVisible('#notifBtn'));
+  check('the welcome step saved the username and name', (await a.evaluate(() => fetch('/api/me').then(r => r.json()))).user.name === 'Alice Local');
   const prog = await a.evaluate(() => fetch('/api/progress').then(r => r.json()));
   check('local progress was sent to the account', prog.items['fn-docs-read'] && /Linux:0/.test(prog.items['fn-docs-read'].v) && prog.items['fn-learn-notes-Linux'] && prog.items['fn-learn-notes-Linux'].v === 'my private linux note');
   const me = await a.evaluate(() => fetch('/api/users/alice').then(r => r.json()));
@@ -57,6 +79,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   const meNow = await a.evaluate(() => fetch('/api/me').then(r => r.json()));
   check('banner and picture saved to the account', meNow.user.banner === 'aurora' && meNow.user.avatar === 'preset:owl');
   check('settings has no page editing, export or import', await a.locator('#editModeToggle, #exportProgressBtn, #importProgressBtn').count() === 0);
+  check('settings shows the email read-only, apart from the username', /alice@example\.test/.test(await a.locator('#pfEmail').innerText()) && await a.inputValue('#pfUsername') === 'alice');
   await a.screenshot({ path: SH + 'settings_in.png' });
 
   // bob: likes, replies, friend request
@@ -76,26 +99,41 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   check('friend request sent', /Request sent/.test(await b.locator('#userPage .profile-actions').innerText()));
   await b.screenshot({ path: SH + 'user_page.png' });
 
-  // alice accepts on her profile
+  // alice: the bell has everything, and she accepts from it
+  await a.goto(B + '/'); await a.waitForTimeout(2500);
+  check('bell shows unread notifications', await a.isVisible('#notifCount') && parseInt(await a.locator('#notifCount').innerText(), 10) >= 3);
+  await a.click('#notifBtn'); await a.waitForTimeout(700);
+  const ntxt = await a.locator('#notifPanel').innerText();
+  check('notifications: welcome, like, reply (with the text) and friend request', /Welcome/.test(ntxt) && /liked your review/.test(ntxt) && /replied to your review/.test(ntxt) && /Same here/.test(ntxt) && /friend request/.test(ntxt));
+  await a.screenshot({ path: SH + 'notifications.png' });
+  await a.click('#notifPanel [data-friend-act="add"]'); await a.waitForTimeout(1500);
+  await a.click('#notifReadAll').catch(() => {}); await a.waitForTimeout(600);
+  check('mark all as read clears the count', await a.locator('#notifCount').isHidden());
+  await a.keyboard.press('Escape');
   await a.goto(B + '/profile'); await a.waitForTimeout(2000);
-  check('profile shows the incoming request', /bob/.test(await a.locator('.friend-requests').first().innerText()));
-  await a.click('.friend-req [data-friend-act="add"]'); await a.waitForTimeout(1500);
-  check('now friends', /bob/.test(await a.locator('#friendsBody .people').innerText()));
+  check('accepted from the bell: now friends', /bob/.test(await a.locator('#friendsBody .people').innerText()));
   check('profile banner is the chosen one', await a.locator('#profileBanner .bn-aurora').count() === 1);
+  check('no Copy link button on the profile', await a.locator('#copyProfileLink').count() === 0);
   await a.screenshot({ path: SH + 'profile_in.png', fullPage: true });
+  const bn = await b.evaluate(() => fetch('/api/notifications').then(r => r.json()));
+  check('bob is told alice accepted', bn.items.some(n => n.kind === 'friend_accept'));
+
+  // guests can read a public profile's reviews, but not post
+  const guest = await newUser();
+  await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
+  await guest.click('#userPage .my-review'); await guest.waitForTimeout(900);
+  check('guest reads reviews, gets "Sign in to write a review."', await guest.locator('.rev-item').count() === 1 && (await guest.locator('.rev-signin').innerText()).trim().startsWith('Sign in to write a review.') && await guest.locator('#revBody').count() === 0);
+  await guest.keyboard.press('Escape');
 
   // private profile: guests can't see, friends can
   await a.goto(B + '/settings'); await a.waitForTimeout(1200);
-  await a.click('#visToggle'); await a.waitForTimeout(900);
-  const guest = await newUser();
+  await a.click('[data-vis="private"]'); await a.waitForTimeout(900);
+  check('Friends only is picked, with a designed toast', await a.locator('[data-vis="private"].on').count() === 1 && await a.locator('.toast .toast-icon.priv').count() === 1);
+  await a.screenshot({ path: SH + 'vis_private.png' });
   await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
   check('guest sees a private profile, no reviews', await guest.locator('.user-private').count() === 1 && !(/systemd/.test(await guest.locator('#userPage').innerText())));
   await b.goto(B + '/u/alice'); await b.waitForTimeout(1800);
   check('friend still sees the reviews', /systemd/.test(await b.locator('#userPage').innerText()));
-  // guest can read reviews but not post
-  await guest.goto(B + '/watch/7aRjGIhwyQM'); await guest.waitForTimeout(1200);
-  await guest.click('.btn-reviews'); await guest.waitForTimeout(900);
-  check('guest reads reviews, gets a sign-in prompt instead of the form', await guest.locator('.rev-item').count() === 1 && await guest.locator('.rev-signin').count() === 1 && await guest.locator('#revBody').count() === 0);
 
   // sync across devices: bob marks a chapter read on device 1, device 2 gets it
   await b.evaluate(() => { var r = JSON.parse(localStorage.getItem('fn-docs-read') || '{}'); r['Docker:1'] = Date.now(); localStorage.setItem('fn-docs-read', JSON.stringify(r)); });

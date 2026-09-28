@@ -130,7 +130,38 @@ export async function onRequest(context) {
         db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
         db.prepare("DELETE FROM users WHERE id = ?").bind(id),
       ]);
+      try { await db.prepare("DELETE FROM notifications WHERE user_id = ? OR actor_id = ?").bind(id, id).run(); } catch (e) {}
       return json({ ok: true }, 200, { "Set-Cookie": "sid=; Path=/; Secure; SameSite=Lax; HttpOnly; Max-Age=0" });
+    }
+
+    // ---------- notifications ----------
+    if (path === "notifications") {
+      if (!me) return error(401, "Sign in first");
+      if (method === "GET") {
+        try {
+          const rows = await db.prepare(
+            "SELECT n.id, n.kind, n.item, n.review_id, n.body, n.created_at, n.read, u.username, u.name, u.avatar FROM notifications n " +
+            "LEFT JOIN users u ON u.id = n.actor_id WHERE n.user_id = ? ORDER BY n.created_at DESC LIMIT 60").bind(me.id).all();
+          const unread = await db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND read = 0").bind(me.id).first();
+          return json({
+            unread: unread.n,
+            items: rows.results.map((r) => ({
+              id: r.id, kind: r.kind, item: r.item, reviewId: r.review_id, body: r.body, created: r.created_at, read: !!r.read,
+              actor: r.username ? { username: r.username, name: r.name || r.username, avatar: r.avatar } : null,
+            })),
+          });
+        } catch (e) { return json({ unread: 0, items: [], setup: false }); }
+      }
+      if (method === "POST") {
+        try {
+          const ids = Array.isArray(body.ids) ? body.ids.map((x) => parseInt(x, 10)).filter((x) => x > 0).slice(0, 100) : null;
+          if (ids && ids.length) await db.prepare("UPDATE notifications SET read = 1 WHERE user_id = ? AND id IN (" + ids.map(() => "?").join(",") + ")").bind(me.id, ...ids).run();
+          else await db.prepare("UPDATE notifications SET read = 1 WHERE user_id = ?").bind(me.id).run();
+          // keep the table small: anything older than 90 days goes
+          await db.prepare("DELETE FROM notifications WHERE user_id = ? AND created_at < ?").bind(me.id, now() - 90 * 86400000).run();
+        } catch (e) {}
+        return json({ ok: true });
+      }
     }
 
     // ---------- people ----------
@@ -195,13 +226,18 @@ export async function onRequest(context) {
             const recent = await db.prepare("SELECT COUNT(*) AS n FROM friendships WHERE requested_by = ? AND created_at > ?").bind(me.id, now() - 86400000).first();
             if (recent.n >= 50) return error(429, "That's a lot of friend requests for one day. Try again tomorrow.");
             await db.prepare("INSERT INTO friendships (user_low, user_high, requested_by, status, created_at) VALUES (?, ?, ?, 'pending', ?)").bind(lo, hi, me.id, now()).run();
+            await notify(db, target.id, "friend_request", me.id);
           } else if (row.status === "pending" && row.requested_by === target.id) {
             await db.prepare("UPDATE friendships SET status = 'accepted' WHERE user_low = ? AND user_high = ?").bind(lo, hi).run();
+            await unnotify(db, me.id, "friend_request", target.id);
+            await notify(db, target.id, "friend_accept", me.id);
           }
           return json({ relation: await relationTo(db, me, target) });
         }
         if (method === "DELETE") {
           await db.prepare("DELETE FROM friendships WHERE user_low = ? AND user_high = ?").bind(lo, hi).run();
+          await unnotify(db, target.id, "friend_request", me.id);
+          await unnotify(db, me.id, "friend_request", target.id);
           return json({ relation: "none" });
         }
       }
@@ -267,6 +303,7 @@ export async function onRequest(context) {
             db.prepare("DELETE FROM review_replies WHERE review_id = ?").bind(id),
             db.prepare("DELETE FROM reviews WHERE id = ?").bind(id),
           ]);
+          try { await db.prepare("DELETE FROM notifications WHERE review_id = ?").bind(id).run(); } catch (e) {}
           return json({ ok: true });
         }
         if (seg[2] === "vote" && method === "POST") {
@@ -275,6 +312,8 @@ export async function onRequest(context) {
           if (v === 0) await db.prepare("DELETE FROM review_votes WHERE review_id = ? AND user_id = ?").bind(id, me.id).run();
           else if (v === 1 || v === -1) await db.prepare("INSERT INTO review_votes (review_id, user_id, value) VALUES (?, ?, ?) ON CONFLICT(review_id, user_id) DO UPDATE SET value = excluded.value").bind(id, me.id, v).run();
           else return error(400, "Vote 1, -1 or 0.");
+          await unnotify(db, review.user_id, "review_like", me.id, id);
+          if (v === 1) await notify(db, review.user_id, "review_like", me.id, { item: review.item, review_id: id });
           const c = await db.prepare("SELECT SUM(value = 1) AS up, SUM(value = -1) AS down FROM review_votes WHERE review_id = ?").bind(id).first();
           return json({ up: c.up || 0, down: c.down || 0, myVote: v });
         }
@@ -283,6 +322,10 @@ export async function onRequest(context) {
           if (!text) return error(400, "Write something first.");
           if (await tooMany(db, me.id)) return error(429, "Slow down a little: too many posts in the last hour.");
           await db.prepare("INSERT INTO review_replies (review_id, user_id, body, created_at) VALUES (?, ?, ?, ?)").bind(id, me.id, text, now()).run();
+          const snippet = text.slice(0, 140);
+          await notify(db, review.user_id, "review_reply", me.id, { item: review.item, review_id: id, body: snippet });
+          const others = await db.prepare("SELECT DISTINCT user_id FROM review_replies WHERE review_id = ? AND user_id != ? AND user_id != ?").bind(id, me.id, review.user_id).all();
+          for (const o of others.results.slice(0, 20)) await notify(db, o.user_id, "thread_reply", me.id, { item: review.item, review_id: id, body: snippet });
           return json({ ok: true });
         }
       }
@@ -314,6 +357,22 @@ async function relationTo(db, me, target) {
   if (!row) return "none";
   if (row.status === "accepted") return "friends";
   return row.requested_by === me.id ? "pending_out" : "pending_in";
+}
+
+// Notifications never block the action that caused them (e.g. before the table exists).
+async function notify(db, userId, kind, actorId, extra) {
+  if (!userId || userId === actorId) return;
+  extra = extra || {};
+  try {
+    await db.prepare("INSERT INTO notifications (user_id, kind, actor_id, item, review_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(userId, kind, actorId || null, extra.item || null, extra.review_id || null, extra.body || "", now()).run();
+  } catch (e) {}
+}
+async function unnotify(db, userId, kind, actorId, reviewId) {
+  try {
+    if (reviewId) await db.prepare("DELETE FROM notifications WHERE user_id = ? AND kind = ? AND actor_id = ? AND review_id = ?").bind(userId, kind, actorId, reviewId).run();
+    else await db.prepare("DELETE FROM notifications WHERE user_id = ? AND kind = ? AND actor_id = ?").bind(userId, kind, actorId).run();
+  } catch (e) {}
 }
 
 async function tooMany(db, userId) {

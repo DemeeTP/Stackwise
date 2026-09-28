@@ -6,6 +6,8 @@ function serve(extra){
   const books = fs.readFileSync(path.resolve(__dirname, 'site/bookmarks.json'));
   const server = http.createServer((req, res) => {
     const u = req.url.split('?')[0];
+    // No accounts backend in these tests (like the Claude preview): /api and /auth are 404.
+    if (u.startsWith('/api/') || u.startsWith('/auth/')) { res.writeHead(404, {'Content-Type': 'application/json'}); return res.end('{"error":"not here"}'); }
     // Like Cloudflare Pages with no 404.html: any path that isn't a file gets index.html.
     if (u === '/' || u === '/index.html' || (!/\.[a-z0-9]+$/i.test(u) && !u.startsWith('/__'))) { res.writeHead(200, {'Content-Type': 'text/html'}); return res.end(html); }
     if (u === '/bookmarks.json') { res.writeHead(200, {'Content-Type': 'application/json'}); return res.end(books); }

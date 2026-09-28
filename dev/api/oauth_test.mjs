@@ -36,7 +36,7 @@ const loc = new URL(r.headers.get('location'));
 expectChallenge = loc.searchParams.get('code_challenge');
 check('Google authorize URL has PKCE S256, state, email scope', loc.searchParams.get('code_challenge_method') === 'S256' && !!expectChallenge && loc.searchParams.get('scope') === 'openid email profile' && !!r.jar.oauth_state);
 r = await c('/auth/google/callback?code=gcode&state=' + loc.searchParams.get('state'));
-check('Google callback signs in and returns to next', r.status === 303 && r.headers.get('location') === '/settings' && !!r.jar.sid && !r.jar.oauth_state);
+check('Google callback signs in and returns to next', r.status === 303 && r.headers.get('location') === '/settings?welcome=1' && !!r.jar.sid && !r.jar.oauth_state);
 let me = await (await c('/api/me')).json();
 check('account created from Google profile', me.user && me.user.name === 'Alice Oauth' && me.user.avatar === 'https://example.test/a.png' && me.user.email === 'alice.oauth@example.test');
 const uname = me.user && me.user.username;

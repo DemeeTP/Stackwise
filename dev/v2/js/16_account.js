@@ -5,6 +5,9 @@
   var dpMe = null;                                  // the signed-in user, or null
   var dpAuth = {checked: false, available: false, db: false, providers: {}};
   var dpMeWaiters = [];
+  var dpPreSignInProfile = {};
+  // A new account arrives with ?welcome=1 (the router tidies the URL right away, so note it now).
+  var dpWelcomeFlag = /[?&]welcome=1/.test(location.search);
 
   function dpApi(method, path, body){
     if(typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return Promise.resolve({ok: false, status: 0, data: {error: 'offline'}});
@@ -59,6 +62,8 @@
         // Keep the account's picture, banner and details, unless this browser has
         // local ones and the account has none yet (first sign-in): then send ours up.
         var local = dpLoad(PROFILE_KEY, {}) || {};
+        dpPreSignInProfile = local;
+        if(dpWelcomeFlag){ try { sessionStorage.setItem('dp-welcome', JSON.stringify(local)); } catch(e){} dpWelcomeFlag = false; }
         var fill = {};
         if(!dpMe.bio && local.bio) fill.bio = local.bio;
         if(!dpMe.location && local.location) fill.location = local.location;
@@ -79,6 +84,10 @@
       ws.forEach(function(fn){ try { fn(dpMe); } catch(e){ if(window.console) console.error(e); } });
       if(dpCurrentPage === 'settings') dpFillProfileForm();
       if(dpCurrentPage === 'profile') dpRenderProfile();
+      if(dpCurrentPage === 'home') dpRenderHomeDynamic();
+      if(dpCurrentPage === 'signin') dpRenderSignIn();
+      dpGateAfterAuth();
+      dpStartNotifs();
       return dpMe;
     });
   }
@@ -100,6 +109,7 @@
     var sep = item && item.previousElementSibling;
     if(sep && sep.classList.contains('menu-sep')) sep.hidden = !dpAuth.available;
     document.body.classList.toggle('signed-in', !!dpMe);
+    document.body.classList.toggle('guest', !!(dpAuth.available && !dpMe));
     if(typeof dpPaintAccountSection === 'function') dpPaintAccountSection();
   }
 
@@ -108,7 +118,8 @@
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>'
   };
   function dpSignInButtonsHtml(){
-    var next = (typeof dpCurrentPath === 'function' && DP_ROUTING) ? dpCurrentPath() : '/';
+    var next = dpSignInNext || ((DP_ROUTING && dpCurrentPage !== 'signin') ? dpCurrentPath() : '/');
+    if(/^\/signin/.test(next)) next = '/';
     return ['google', 'github'].map(function(p){
       var ready = !!dpAuth.providers[p];
       var label = p === 'google' ? 'Continue with Google' : 'Continue with GitHub';
@@ -116,18 +127,13 @@
         : '<span class="oauth-btn oauth-' + p + ' off" title="Not set up on the server yet">' + DP_PROVIDER_ICON[p] + '<span>' + label + '</span><small>not set up yet</small></span>';
     }).join('');
   }
+  // Sign-in lives on its own page (/signin); this just takes you there and remembers where you were.
   function dpOpenSignIn(why){
     if(!dpAuth.available){ dpToast('<span>Sign-in works on study.demee.cc.</span>', 3200); return; }
-    dpOpenModal('<div class="signin-modal"><div class="signin-art">' + dpBannerSvg('constellation') + '<span class="signin-logo">' + (document.querySelector('#brandHomeBtn img') ? '<img src="' + document.querySelector('#brandHomeBtn img').src + '" alt="">' : '') + '</span></div>' +
-      '<h3 id="appModalTitle">Sign in to DevOps practice</h3>' +
-      '<p class="modal-sub">' + dpEsc(why || 'Save your progress to your account, post reviews, and add friends.') + '</p>' +
-      '<div class="oauth-list">' + dpSignInButtonsHtml() + '</div>' +
-      '<ul class="signin-points"><li>' + DP_ICONS.check + 'Your XP, notes and scores follow you to any device</li><li>' + DP_ICONS.check + 'What you did in this browser is kept and added to the account</li><li>' + DP_ICONS.check + 'Your notes stay private. Only your reviews and public profile are seen by others</li></ul>' +
-      '<p class="signin-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>');
-    var body = document.getElementById('appModalBody');
-    if(body) body.addEventListener('click', function(e){ if(e.target.closest('[data-go]')) dpCloseModal(); });
+    if(dpCurrentPage !== 'signin'){ dpSignInFor = ''; dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
+    dpCloseModal(); closeAllNavDropdowns(); dpCloseProfileMenu();
+    goToPage('signin');
   }
-
   function dpClearLocalData(){
     try {
       var keep = {'fn-theme': 1};
@@ -179,3 +185,8 @@
     if(msg) setTimeout(function(){ dpToast('<span>' + dpEsc(msg) + '</span>', 4200); }, 400);
     try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])signin=\w+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(e){}
   })();
+  // Guests have no profile menu, so the theme switch sits next to Sign in.
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('#guestThemeBtn')) return;
+    dpSetTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });

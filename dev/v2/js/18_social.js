@@ -73,7 +73,7 @@
     var composer;
     if(st.loading) composer = '';
     else if(st.err) composer = '<div class="rev-empty">' + dpEsc(st.err) + '</div>';
-    else if(!dpMe) composer = '<div class="rev-signin"><span>' + DP_ICONS.chat + 'Sign in to write a review, like or reply.</span><button type="button" class="btn btn-grad btn-sm" data-action="signin">Sign in</button></div>';
+    else if(!dpMe) composer = '<div class="rev-signin"><span>' + DP_ICONS.chat + 'Sign in to write a review.</span><button type="button" class="btn btn-grad btn-sm" data-action="signin">Sign in</button></div>';
     else {
       var stars = st.draftStars !== undefined ? st.draftStars : (mine ? mine.stars : 0);
       var text = st.draftText !== undefined ? st.draftText : (mine ? mine.body : '');

@@ -70,6 +70,11 @@ ICON = lambda name: {
 }[name]
 right = '''    <div class="topbar-right">
       <button type="button" class="xp-chip" id="xpChip" title="Your streak and XP"></button>
+      <button type="button" class="icon-btn guest-theme-btn" id="guestThemeBtn" title="Dark mode" aria-label="Toggle dark mode">''' + ICON('moon') + '''</button>
+      <div class="notif-wrap" id="notifWrap" hidden>
+        <button type="button" class="notif-btn" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-count" id="notifCount" hidden></span></button>
+        <div class="notif-panel" id="notifPanel" hidden></div>
+      </div>
       <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" hidden>Sign in</button>
       <div class="profile-wrap">
         <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
