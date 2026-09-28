@@ -189,7 +189,7 @@
     var key = dpRowKey(row);
     for(var k = prev + 1; k <= n && k <= prev + 50; k++) dpAwardXp(2, 'Lecture ' + k + ' of ' + (row.title || 'a course'), 'lec:' + slug + ':' + k, true);
     if(total && n >= total && !row.watched){
-      row.watched = true; saveBookmarks();
+      row.watched = true; row.watchedAt = Date.now(); saveBookmarks();
       if(!dpProg.once['watched:' + key]) dpStat('coursesFinished');
       dpAwardXp(25, 'Finished ' + (row.title || 'a course'), 'watched:' + key);
       dpToast('<span class="xp">' + DP_ICONS.trophy + '</span><span>Course finished! Leave a review for others?</span>', 3600);
@@ -220,7 +220,7 @@
         (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' : '') +
         '<span class="src-play">' + DP_ICONS.play + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
-        (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Watched</span>' : '') +
+        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Watched</b></span>' : '') +
         (vid ? dpThumbBarHtml(vid) : '') +
       '</a>';
     } else if(kind === 'udemy'){
@@ -233,7 +233,7 @@
         '<span class="src-course-logo">' + catIcon(tp0, 'lg') + '</span>' +
         '<span class="src-course-name"><small>' + dpEsc(tp0) + ' course</small>' + (total ? total + ' lectures' : '') + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
-        (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Finished</span>' : '') +
+        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Finished</b></span>' : '') +
         (upct ? '<span class="thumb-progress"><i style="width:' + upct + '%"></i></span>' : '') +
       '</a>';
     } else if(kind === 'github'){
@@ -254,7 +254,7 @@
         '<input class="ud-num" type="number" min="0" max="' + tt + '" value="' + dn + '" aria-label="Lectures done" inputmode="numeric"><span class="ud-of">/ ' + tt + '</span>' +
         '<button type="button" class="ud-btn" data-ud-step="1" aria-label="One more lecture done"' + (dn >= tt ? ' disabled' : '') + '>' + DP_ICONS.plus + '</button></div>';
     }
-    return '<article class="src-card kind-' + kind + '" data-row="' + i + '"' + delay + '>' + top +
+    return '<article class="src-card kind-' + kind + (row.watched ? ' is-watched' : '') + '" data-row="' + i + '"' + delay + '>' + top +
       '<div class="src-body">' +
         '<div class="src-tags">' + dpLevelPill(row) + (item ? dpRatingChip(item) : '') + score + '</div>' +
         '<div class="src-title" title="' + escapeAttr(title) + '">' + dpEsc(title) + '</div>' +
@@ -264,7 +264,7 @@
         '<div class="src-actions">' +
           (vid ? '<a class="btn-open" href="' + escapeAttr(href) + '" data-play="' + vid + '"><span>' + (dpResumeAt(vid) && !row.watched ? 'Resume' : 'Watch') + '</span>' + DP_ICONS.play + '</a>' :
             href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>' + (kind === 'udemy' ? (dpUdemyDone(row) && !row.watched ? 'Continue on Udemy' : 'Open course') : 'Open') + '</span>' + DP_ICONS.ext + '</a>' : '') +
-          (hasTest ? '<button type="button" class="btn-test" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>Take a test</span></button>' : '') +
+          (hasTest ? '<button type="button" class="btn-test' + (tr && dpTestPassed(tr) ? ' is-passed' : '') + '" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>' + (tr ? 'Retake · best ' + tr.best + '/' + (tr.of || 5) : 'Take a test') + '</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
           (kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
@@ -275,14 +275,27 @@
 
   function dpToggleWatched(i){
     var row = bookmarkRows[i]; if(!row) return;
-    row.watched = !row.watched;
+    row.watched = !row.watched; if(row.watched) row.watchedAt = Date.now();
     saveBookmarks();
     if(row.watched){
       var key = dpRowKey(row);
       if(!dpProg.once['watched:' + key]) dpStat('videosWatched');
       dpAwardXp(15, (dpKindOf(row) === 'github' ? 'Explored ' : 'Watched ') + (row.title || 'a source'), 'watched:' + key);
     }
-    renderSources();
+    dpRefreshCard(i);
+  }
+  // Redraw one card in place (no full re-render, no fade-in replay, focus kept).
+  function dpRefreshCard(i, focusSel){
+    var el = document.querySelector('#srcGrid .src-card[data-row="' + i + '"]');
+    if(!el || !bookmarkRows[i]){ if(dpCurrentPage === 'resources') renderSources(); return; }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = dpCardHtml(bookmarkRows[i], i, 0);
+    var n = tmp.firstElementChild;
+    n.classList.add('no-anim');
+    n.removeAttribute('style');
+    if(!el.isConnected) return;
+    try { el.replaceWith(n); } catch(e){ return; }
+    if(focusSel){ var f = n.querySelector(focusSel); if(f && !f.disabled) try { f.focus({preventScroll: true}); } catch(e){} }
   }
 
   (function(){
@@ -309,7 +322,8 @@
       if((t0 = e.target.closest('[data-src-quick]'))){ dpSrcSort = t0.getAttribute('data-src-quick'); try { localStorage.setItem(SRC_SORT_KEY, dpSrcSort); } catch(err){} renderSources(); dpToast('<span>' + (dpSrcSort === 'short' ? 'Shortest' : 'Longest') + ' first</span>', 1400); return; }
       if((t0 = e.target.closest('[data-ud-step]'))){
         var ur = bookmarkRows[parseInt(t0.closest('[data-ud-row]').getAttribute('data-ud-row'), 10)];
-        if(ur){ dpUdemySet(ur, dpUdemyDone(ur) + parseInt(t0.getAttribute('data-ud-step'), 10)); renderSources(); }
+        var ui = parseInt(t0.closest('[data-ud-row]').getAttribute('data-ud-row'), 10), stp = t0.getAttribute('data-ud-step');
+        if(ur){ dpUdemySet(ur, dpUdemyDone(ur) + parseInt(stp, 10)); dpRefreshCard(ui, '[data-ud-step="' + stp + '"]'); }
         return;
       }
       if((t0 = e.target.closest('[data-open-row]'))){
@@ -320,7 +334,7 @@
     sec.addEventListener('change', function(e){
       if(e.target.id === 'srcSort'){ dpSrcSort = e.target.value; try { localStorage.setItem(SRC_SORT_KEY, dpSrcSort); } catch(err){} renderSources(); return; }
       var num = e.target.closest('.ud-num');
-      if(num){ var ur = bookmarkRows[parseInt(num.closest('[data-ud-row]').getAttribute('data-ud-row'), 10)]; if(ur){ dpUdemySet(ur, parseInt(num.value, 10) || 0); renderSources(); } }
+      if(num){ var ni = parseInt(num.closest('[data-ud-row]').getAttribute('data-ud-row'), 10), ur = bookmarkRows[ni]; if(ur){ dpUdemySet(ur, parseInt(num.value, 10) || 0); setTimeout(function(){ dpRefreshCard(ni); }, 0); } }
     });
   })();
   document.addEventListener('click', function(e){

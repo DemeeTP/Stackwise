@@ -8,7 +8,7 @@
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/drills', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/drills', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';

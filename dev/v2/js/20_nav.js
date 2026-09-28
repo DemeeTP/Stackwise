@@ -43,7 +43,7 @@
         count: csItems + ' lines' + (known ? ' · ' + known + ' known' : ''), desc: 'Every command at a glance, with flashcards, a quick quiz and one-click copy.'},
       {page: 'essay', color: '#8B5CF6', title: 'Essay', icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
         count: essays ? essays + ' written' : '20 prompts', desc: 'Write 200-250 words, get instant feedback, compare with a model answer.'},
-      {page: 'tools', color: '#22C55E', title: 'Command drills', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+      {page: 'tools', color: '#22C55E', title: 'Command gym', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
         count: drills.best ? 'Best round ' + drills.best + '/10' : (DP.drills || []).length + ' drills', desc: 'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'}
     ];
     box.className = 'mega-kinds four';

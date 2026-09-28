@@ -8,7 +8,7 @@ const BANNERS = ["pipeline", "terminal", "circuit", "constellation", "cloudstack
 const PROGRESS_KEY_RE = /^fn-[A-Za-z0-9-]{1,60}$/;
 const PROGRESS_SKIP = new Set(["fn-page", "fn-edit-mode", "fn-edit-undo-stack", "fn-content-overrides", "fn-sync-meta", "fn-channels-v1", "fn-static-version", "fn-avatar-v1", "fn-profile-v1", "fn-profile-banner"]);
 const MAX_VALUE = 300 * 1024;
-const MAX_KEYS = 80;
+const MAX_KEYS = 300;
 const SUMMARY_FIELDS = ["xp", "level", "streak", "bestStreak", "docsRead", "videosWatched", "coursesFinished", "testsPassed", "examsTaken", "bestExam", "badges"];
 
 export async function onRequest(context) {
@@ -27,6 +27,32 @@ export async function onRequest(context) {
     });
   }
   if (!env.DB) return error(503, "Accounts are not set up yet");
+
+  // ---------- support / feedback (works signed in or not) ----------
+  if (path === "feedback" && method === "POST") {
+    if (!env.DB) return error(503, "Support isn't set up yet");
+    const origin = request.headers.get("Origin");
+    if (origin && origin !== url.origin) return error(403, "Cross-site request refused");
+    if (!(request.headers.get("Content-Type") || "").includes("application/json")) return error(403, "Refused");
+    const raw = await request.text();
+    if (raw.length > 20000) return error(413, "Too long");
+    let fb = {};
+    try { fb = JSON.parse(raw) || {}; } catch (e) { return error(400, "Bad JSON"); }
+    const email = clampText(fb.email, 120);
+    const topic = ["bug", "question", "feedback", "content", "account", "other"].includes(fb.topic) ? fb.topic : "other";
+    const message = clampText(fb.message, 3000);
+    if (fb.website) return json({ ok: true });                       // honeypot: bots fill every field
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return error(400, "Enter a valid email so we can reply.");
+    if (message.length < 5) return error(400, "Write a little more about it.");
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    const who = me ? "u" + me.id : "ip" + ip;
+    const since = now() - 3600000;
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM feedback WHERE sender = ? AND created_at > ?").bind(who, since).first();
+    if (recent && recent.n >= 5) return error(429, "You've sent a few messages already. Please wait a bit.");
+    await env.DB.prepare("INSERT INTO feedback (user_id, username, sender, email, topic, message, page, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(me ? me.id : null, me ? me.username : null, who, email, topic, message, clampText(fb.page, 300), clampText(request.headers.get("User-Agent"), 300), now()).run();
+    return json({ ok: true });
+  }
 
   let body = {};
   if (method !== "GET") {
@@ -306,6 +332,8 @@ export async function onRequest(context) {
           try { await db.prepare("DELETE FROM notifications WHERE review_id = ?").bind(id).run(); } catch (e) {}
           return json({ ok: true });
         }
+        if ((seg[2] === "vote" || seg[2] === "replies") && method === "POST" && !String(review.body || "").trim())
+          return error(400, "Only written reviews can be liked or replied to.");
         if (seg[2] === "vote" && method === "POST") {
           const v = Number(body.value);
           if (review.user_id === me.id) return error(400, "You can't vote on your own review.");

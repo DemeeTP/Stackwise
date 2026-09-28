@@ -5,7 +5,6 @@
           <span class="avatar avatar-xl" id="profileAvatar"></span>
           <div class="profile-ident">
             <h1 id="profileName"></h1>
-            <div class="handle" id="profileHandle"></div>
             <p class="profile-bio" id="profileBio"></p>
             <div class="profile-meta" id="profileMeta"></div>
           </div>
@@ -27,10 +26,6 @@
         <div class="badges" id="profileBadges"></div>
       </div>
       <div id="profileSocial"></div>
-      <div class="panel">
-        <h3><span>Recent XP</span></h3>
-        <div class="activity-list" id="profileActivity"></div>
-      </div>
     </section>
 
     <section id="user" class="page">
@@ -38,12 +33,10 @@
     </section>
 
     <section id="settings" class="page">
-      <div class="section-head"><div><h2 style="font-size:1.9rem">Settings</h2><p>Your profile, how the site looks, your data and your account.</p></div></div>
+      <div class="section-head"><div><h2 style="font-size:1.9rem">Settings</h2><p>Your profile and your account.</p></div></div>
       <div class="settings-layout">
         <nav class="settings-nav" aria-label="Settings sections">
           <button type="button" class="on" data-jump="setProfile">Profile details</button>
-          <button type="button" data-jump="setAppearance">Appearance</button>
-          <button type="button" data-jump="setData">Your data</button>
           <button type="button" data-jump="setAccount">Account</button>
         </nav>
         <div>
@@ -63,16 +56,10 @@
               <div class="hint" id="avatarStatus"></div>
             </div>
             <form id="profileForm" autocomplete="off">
-              <div class="field-row">
-                <div class="field"><label for="pfUsername">Username*</label><input id="pfUsername" maxlength="30" required><span class="hint" id="pfUsernameHint">Letters, numbers, dots, dashes and underscores.</span></div>
-                <div class="field"><label for="pfName">Name</label><input id="pfName" maxlength="60"></div>
-              </div>
+              <div class="field"><label for="pfUsername">Username*</label><input id="pfUsername" maxlength="30" required><span class="hint" id="pfUsernameHint">Letters, numbers, dots, dashes and underscores.</span></div>
               <div class="field" id="pfEmailRow" hidden><label>Email</label><div class="email-ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="pfEmail"></span><small>Private: only used to sign you in, never shown</small></div></div>
               <div class="field"><label for="pfBio">Bio</label><textarea id="pfBio" rows="3" maxlength="160" placeholder="Share your interests and goals"></textarea><span class="hint" id="pfBioCount">0 / 160</span></div>
-              <div class="field-row">
-                <div class="field"><label for="pfLocation">Location</label><input id="pfLocation" maxlength="60" placeholder="City, Country"></div>
-                <div class="field"><label for="pfWebsite">Personal website</label><input id="pfWebsite" maxlength="120" placeholder="https://"></div>
-              </div>
+              <div class="field"><label for="pfLocation">Location</label><input id="pfLocation" maxlength="60" placeholder="City, Country"></div>
               <div class="field-row">
                 <div class="field"><label for="pfGithub">GitHub username</label><input id="pfGithub" maxlength="39"></div>
                 <div class="field"><label for="pfLinkedin">LinkedIn username</label><input id="pfLinkedin" maxlength="100"></div>
@@ -91,26 +78,6 @@
             </form>
           </div>
 
-          <div class="panel settings-section" id="setAppearance">
-            <h2>Appearance</h2>
-            <p>Pick a theme. System follows your device.</p>
-            <div class="seg" id="themeSeg" role="radiogroup" aria-label="Theme">
-              <button type="button" data-theme-choice="light" role="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
-              <button type="button" data-theme-choice="dark" role="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>Dark</button>
-              <button type="button" data-theme-choice="system" role="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>System</button>
-            </div>
-          </div>
-
-          <div class="panel settings-section" id="setData">
-            <h2>Your data</h2>
-            <p id="dataWhere">Your XP, streak, notes, test scores and history are kept in this browser. Sign in and they're saved to your account too, so they follow you to any device.</p>
-            <div class="setting-row">
-              <div><b>Reset progress</b><small>Clears XP, streak, chapters read, watched videos and courses, test scores and history. Profile, notes and reviews stay.</small></div>
-              <button type="button" class="btn btn-sm btn-danger" id="resetProgressBtn">Reset</button>
-            </div>
-            <div class="hint" id="dataStatus" style="font-size:0.85rem; margin-top:8px;"></div>
-          </div>
-
           <div class="panel settings-section" id="setAccount">
             <h2>Account</h2>
             <div id="accountBody"><p class="stat-sub">Checking…</p></div>
@@ -119,87 +86,192 @@
       </div>
     </section>
 
+    <section id="help" class="page legal help-page">
+      <div class="help-hero">
+        <h1>Help center</h1>
+        <p>Answers to the questions people ask most. Can't find yours? <button type="button" class="linkish" data-action="support">Message support</button>.</p>
+        <div class="help-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="helpSearch" placeholder="Search the help center" aria-label="Search the help center" autocomplete="off"></div>
+      </div>
+      <div class="help-cats" id="helpCats">
+        <button type="button" class="on" data-help-cat="all">All</button>
+        <button type="button" data-help-cat="start">Getting started</button>
+        <button type="button" data-help-cat="account">Account</button>
+        <button type="button" data-help-cat="progress">Progress &amp; XP</button>
+        <button type="button" data-help-cat="learn">Videos &amp; tests</button>
+        <button type="button" data-help-cat="community">Reviews &amp; profiles</button>
+        <button type="button" data-help-cat="trouble">Troubleshooting</button>
+      </div>
+      <div class="help-list" id="helpList">
+        <details data-cat="start"><summary>What is DevOps practice?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and the Command gym, where you type real commands.</p></details>
+        <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
+        <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
+        <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
+        <details data-cat="account"><summary>What's the difference between Sign up and Log in?</summary><p><b>Sign up</b> creates your account the first time: you pick a username and agree to the Terms. <b>Log in</b> is for coming back. If you try to log in with a Google or GitHub account that hasn't signed up yet, you'll be asked to sign up first.</p></details>
+        <details data-cat="account"><summary>How do I change my username or picture?</summary><p>Open your picture in the top right, then Settings. You can change your username, picture, banner, bio, location and GitHub or LinkedIn usernames.</p></details>
+        <details data-cat="account"><summary>How do I log out?</summary><p>Open your picture in the top right and choose Log out. Your progress stays saved in your account; this browser forgets it until you log in again.</p></details>
+        <details data-cat="account"><summary>How do I delete my account?</summary><p>Settings → Account → Delete. You'll be asked to type your username to confirm. This permanently deletes your account, synced progress, notes, reviews and replies. It can't be undone.</p></details>
+        <details data-cat="progress"><summary>How do I earn XP?</summary><p>Reading Docs chapters (+10), watching videos (+15), finishing Udemy lectures (+2 each) and courses (+25), passing tests (+20), exams, essays, Command gym rounds, reviews, and a small bonus for your first visit each day. XP adds up to levels.</p></details>
+        <details data-cat="progress"><summary>When does a Docs chapter count as read?</summary><p>When you reach the end of the chapter (the Previous / Next buttons) and you've been on it for a few seconds, or when you press Next after spending at least 20 seconds on it. A green "Read" tag appears next to the chapter title.</p></details>
+        <details data-cat="progress"><summary>What counts as a finished course?</summary><p>A YouTube course counts when you've watched about 90% of it on the Watch page, or when you press "Mark watched". A Udemy course counts when you track all of its lectures with the + button on its card.</p></details>
+        <details data-cat="progress"><summary>How do streaks work?</summary><p>Do anything that earns XP on a day and that day counts. Study on consecutive days to grow your streak. Missing a day starts it again from 1; your best streak is kept.</p></details>
+        <details data-cat="progress"><summary>Where can I see my achievements?</summary><p>On your Profile, under Achievements. Each badge shows what it takes to earn it, and new ones also appear in your notifications.</p></details>
+        <details data-cat="learn"><summary>How many questions does a video test have?</summary><p>It depends on the video's length: about 3 questions for a short clip, 5–7 for a 20–40 minute video and up to 14 for a multi-hour course. Each retake picks fresh questions first.</p></details>
+        <details data-cat="learn"><summary>What score do I need to pass a test?</summary><p>80% or more. Missed questions link to the exact part of the video that explains the answer.</p></details>
+        <details data-cat="learn"><summary>Do the videos play on this site?</summary><p>Yes, in YouTube's privacy-enhanced player. Your place is saved as you watch, and captions (CC) can be turned on in the player bar.</p></details>
+        <details data-cat="learn"><summary>What is the Command gym?</summary><p>Short rounds where you read what needs doing and type the real command, like on a terminal. It's the fastest way to make common commands stick.</p></details>
+        <details data-cat="learn"><summary>How is the exam built?</summary><p>Every exam pulls a fresh mix of questions from the topics you choose, with a timer. Your history shows your scores over time.</p></details>
+        <details data-cat="community"><summary>Who can see my reviews?</summary><p>Written reviews are public and show your username and picture. A star rating without any words just counts towards the video's score and isn't shown on its own, so it can't be liked or replied to.</p></details>
+        <details data-cat="community"><summary>Can I make my profile private?</summary><p>Yes: Settings → Who can see your profile → Private. Only you will see your stats. Your written reviews still show under the videos you reviewed.</p></details>
+        <details data-cat="community"><summary>How do I report a review?</summary><p>Use Contact support and paste a link to the video. Reviews that break the Terms are removed.</p></details>
+        <details data-cat="trouble"><summary>My progress isn't showing</summary><p>Make sure you're logged in with the same Google or GitHub account you used before. Progress syncs a few seconds after each change; if you just studied on another device, reload the page. Chapters only count as read once you reach their end.</p></details>
+        <details data-cat="trouble"><summary>A video won't play</summary><p>Some creators only allow their videos on YouTube. In that case the player shows a button that opens it there, starting where you left off. Ad blockers and strict privacy extensions can also block the YouTube player.</p></details>
+        <details data-cat="trouble"><summary>Sign in doesn't work</summary><p>Allow cookies for study.demee.cc (the sign-in cookie is needed to keep you logged in) and try again. If it still fails, message support with what you see.</p></details>
+      </div>
+      <p class="help-empty" id="helpEmpty" hidden>Nothing matches that. Try different words or <button type="button" class="linkish" data-action="support">message support</button>.</p>
+      <div class="help-contact">
+        <div><b>Still stuck?</b><span>Send a message and it goes straight to the person who runs the site.</span></div>
+        <button type="button" class="btn btn-grad" data-action="support">Contact support</button>
+      </div>
+    </section>
+
     <section id="privacy" class="page legal">
       <h1>Privacy Policy</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>DevOps practice (study.demee.cc) is a free study site. This page explains what information it handles, where it is kept, and who can see it. The short version: you can use everything without an account; if you sign in, your progress is saved to your account; only your profile (if public) and your reviews are visible to other people; there are no ads and no analytics.</p>
-      <h2>Using the site without an account</h2>
-      <p>Your XP, streak, notes, test and exam scores, essays, watch positions and settings are saved in your browser's local storage on the device you're using. Nothing is sent to the server, and nobody else can see it. You can reset it in <button type="button" class="linkish" data-go="settings">Settings → Your data</button>, or remove it by clearing this site's data in your browser.</p>
-      <h2>Signing in with Google or GitHub</h2>
-      <p>You can sign in with a Google or GitHub account. The site never sees your Google or GitHub password. When you sign in, the site receives and stores:</p>
+      <div class="legal-note"><b>In short:</b> you need an account to use the learning pages. Your account stores your username, email, picture and progress so it follows you across devices. Your email is never shown to anyone. Written reviews and (if you allow it) your profile are public. There are no ads, no tracking cookies and no selling of data.</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#pp-who">Who we are</a><a href="#pp-collect">What we collect</a><a href="#pp-use">How we use it</a><a href="#pp-public">What others can see</a><a href="#pp-store">Where it's stored</a><a href="#pp-keep">How long we keep it</a><a href="#pp-rights">Your rights</a><a href="#pp-third">Third parties</a><a href="#pp-kids">Children</a><a href="#pp-changes">Changes &amp; contact</a>
+      </nav>
+      <h2 id="pp-who">1. Who we are</h2>
+      <p>DevOps practice ("the site", "we") is a free study site at study.demee.cc run by an individual developer. This policy explains what personal information the site handles, why, and the choices you have.</p>
+      <h2 id="pp-collect">2. What we collect</h2>
+      <table class="legal-table">
+        <tr><th>Data</th><th>Where it comes from</th><th>Why</th></tr>
+        <tr><td>Google or GitHub account ID</td><td>The sign-in provider you choose</td><td>So the same person gets the same account next time</td></tr>
+        <tr><td>Email address</td><td>The sign-in provider</td><td>Signing you in and linking Google and GitHub to one account. Never shown publicly</td></tr>
+        <tr><td>Username, picture, banner, bio, location, GitHub and LinkedIn usernames</td><td>You (the picture may start as your provider's picture)</td><td>Your profile and reviews</td></tr>
+        <tr><td>Progress: XP, streaks, chapters read, videos watched, test, exam and essay results, Command gym stats, notes</td><td>Your use of the site</td><td>Saving your progress to your account and showing your stats</td></tr>
+        <tr><td>Reviews, replies and likes</td><td>You</td><td>Showing them to other learners</td></tr>
+        <tr><td>Support messages (the email you enter, topic, message, the page you were on and your browser type)</td><td>You, via Contact support</td><td>Answering you and fixing problems</td></tr>
+        <tr><td>Technical data (IP address, browser, request times)</td><td>Your browser, through our host</td><td>Delivering pages, security and preventing abuse</td></tr>
+      </table>
+      <p>We never receive your Google or GitHub password.</p>
+      <h2 id="pp-use">3. How we use it</h2>
       <ul>
-        <li>your account ID at Google or GitHub (so the same person gets the same account next time),</li>
-        <li>your verified email address (used only to sign you in and to link a Google and a GitHub sign-in to the same account; it is never shown to anyone),</li>
-        <li>your name and profile picture, which you can change or remove in Settings.</li>
+        <li>To provide the site: sign you in, save and sync your progress, and show your profile and reviews (performance of our agreement with you, the Terms of Use).</li>
+        <li>To keep the site safe: rate-limiting posts, removing abuse and investigating problems (our legitimate interest in running a safe service).</li>
+        <li>To answer support messages you send (your request).</li>
       </ul>
-      <p>While you're signed in, the progress kept in your browser (including your Docs notes) is also saved to your account so it follows you to other devices. Your notes are private: they are never shown on your profile or to anyone else.</p>
-      <h2>What other people can see</h2>
+      <p>We don't use your data for advertising, don't build marketing profiles and don't send newsletters.</p>
+      <h2 id="pp-public">4. What other people can see</h2>
       <ul>
-        <li><b>Reviews</b> you post on videos and courses, your likes count on them and your replies are public, shown with your name, username and picture.</li>
-        <li><b>Your profile</b> (name, username, picture, banner, bio, links you add, and summary stats such as XP, level, streak and courses finished) is public by default. Set it to Private in Settings to hide it. Your reviews still appear on the videos you reviewed.</li>
+        <li><b>Written reviews and replies</b> are public, with your username and picture. Star-only ratings are only counted in a video's average score.</li>
+        <li><b>Your profile</b> (username, picture, banner, bio, location, linked usernames and summary stats such as level, XP, streak and courses finished) is public unless you set it to Private in Settings.</li>
+        <li>Your email, notes, detailed progress and support messages are never shown to anyone.</li>
       </ul>
-      <h2>Where it is stored</h2>
-      <p>The site is hosted on Cloudflare Pages, and account data is stored in a Cloudflare D1 database. Like any web host, Cloudflare processes technical data such as your IP address and browser details to deliver pages and protect against abuse. See Cloudflare's privacy policy for how they handle it.</p>
-      <h2>Deleting your data</h2>
-      <p>In <button type="button" class="linkish" data-go="settings">Settings → Account</button> you can delete your account at any time. That permanently removes your account, synced progress and notes, reviews, replies and likes. Logging out removes the progress from that browser; it stays in your account.</p>
-      <h2>Third-party content</h2>
+      <h2 id="pp-store">5. Where it's stored</h2>
+      <p>The site is hosted on Cloudflare Pages and account data is stored in a Cloudflare D1 database. Cloudflare may process data in data centres in several countries, under its own <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a> and data-processing terms. Your browser also keeps a copy of your progress in local storage so the site stays fast; logging out clears it.</p>
+      <h2 id="pp-keep">6. How long we keep it</h2>
       <ul>
-        <li>Videos play in YouTube's embedded player in privacy-enhanced mode (youtube-nocookie.com). YouTube receives the usual technical data when the player loads, and once you press play it may store data in your browser under its own privacy policy.</li>
-        <li>Video thumbnails come from YouTube's image servers (i.ytimg.com), and the site asks YouTube's public oEmbed service for a video's channel link so the Subscribe button knows where to go.</li>
-        <li>Links to YouTube, Udemy and GitHub open those sites, which have their own privacy policies.</li>
-        <li>The page font (Inter) is loaded from Google Fonts.</li>
+        <li>Account data and progress: until you delete your account.</li>
+        <li>Sign-in sessions: 30 days, or until you log out.</li>
+        <li>Support messages: up to 12 months after they're answered.</li>
+        <li>Technical logs kept by our host: for the short periods Cloudflare uses them for security and reliability.</li>
       </ul>
-      <h2>What the site doesn't do</h2>
+      <h2 id="pp-rights">7. Your rights and choices</h2>
       <ul>
-        <li>No analytics, tracking pixels or advertising.</li>
-        <li>No selling or sharing of personal information.</li>
-        <li>No emails. Your address is only used for signing in.</li>
+        <li><b>Correct</b> your profile at any time in Settings.</li>
+        <li><b>Hide</b> your profile by setting it to Private.</li>
+        <li><b>Delete</b> your account and everything linked to it in Settings → Account. This is immediate and permanent.</li>
+        <li><b>Access or export</b> a copy of your data, or object to how it's used: send a request through Contact support. We'll answer within 30 days.</li>
+        <li>If you're in the EU, UK or a similar jurisdiction, you can also complain to your local data protection authority.</li>
       </ul>
-      <h2>Changes</h2>
-      <p>If this policy changes, the date at the top will change with it.</p>
+      <h2 id="pp-third">8. Third parties</h2>
+      <ul>
+        <li><b>Google and GitHub</b> handle the sign-in screen under their own privacy policies.</li>
+        <li><b>YouTube</b>: videos play in YouTube's privacy-enhanced embedded player (youtube-nocookie.com). Once you press play, YouTube may store data in your browser under Google's privacy policy. Thumbnails load from YouTube's image servers.</li>
+        <li><b>Cloudflare</b> hosts the site and may collect cookie-free, aggregated performance measurements of page loads.</li>
+        <li><b>Google Fonts</b> serves the page font, which means your browser contacts Google's font servers.</li>
+        <li>Links to Udemy, GitHub and YouTube open those sites, which have their own policies.</li>
+      </ul>
+      <h2 id="pp-kids">9. Children</h2>
+      <p>The site isn't directed at children under 13, and you must be at least 13 (or the minimum age for online services in your country, if higher) to create an account. If you believe a child has created an account, contact support and we'll delete it.</p>
+      <h2 id="pp-changes">10. Changes and contact</h2>
+      <p>If this policy changes, the date at the top changes too, and significant changes will be announced on the site. For any privacy question or request, use <button type="button" class="linkish" data-action="support">Contact support</button>.</p>
     </section>
 
     <section id="cookies" class="page legal">
       <h1>Cookie Policy</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>This site uses two first-party cookies, and only for signing in. It sets no advertising, analytics or tracking cookies. If you never sign in, it sets no cookies at all. The embedded YouTube player is the one third party, described below.</p>
+      <div class="legal-note"><b>In short:</b> the site uses two strictly necessary cookies to keep you signed in, plus your browser's local storage to save your progress and settings. No advertising or tracking cookies. Because these are all strictly necessary, there's no cookie banner.</div>
+      <h2>Cookies we set</h2>
       <table class="legal-table">
         <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lifetime</th></tr>
-        <tr><td><code>sid</code></td><td>Keeps you signed in. It holds a random session token; the server stores only a hash of it, never your password (the site never has one).</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax.</td><td>30 days, or until you log out</td></tr>
-        <tr><td><code>oauth_state</code></td><td>Protects the sign-in with Google or GitHub against forged requests while you're on their sign-in page.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax, sent only to /auth.</td><td>10 minutes, deleted as soon as you're back</td></tr>
+        <tr><td><code>sid</code></td><td>Keeps you signed in. Holds a random session token; the server stores only a hash of it.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax</td><td>30 days, or until you log out</td></tr>
+        <tr><td><code>oauth_state</code></td><td>Protects signing in with Google or GitHub against forged requests while you're on their sign-in page.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax, only sent to /auth</td><td>10 minutes</td></tr>
       </table>
-      <h2>YouTube player</h2>
-      <p>Videos on the Watch page play in YouTube's embedded player in privacy-enhanced mode. YouTube doesn't set cookies for the player until you press play; after that, YouTube may use cookies or similar storage under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. This site doesn't control or read them.</p>
       <h2>Local storage</h2>
-      <p>Separately from cookies, the site saves your progress (XP, notes, scores and settings) in your browser's local storage so it works without an account. The <button type="button" class="linkish" data-go="privacy">Privacy Policy</button> explains what's in it and when it is saved to your account.</p>
+      <p>The site saves some things in your browser's local storage (not cookies, and never sent to other sites):</p>
+      <table class="legal-table">
+        <tr><th>What</th><th>Why</th></tr>
+        <tr><td>Progress: XP, streak, chapters read, watch positions, test and exam results, notes</td><td>So pages load instantly and your work isn't lost if the connection drops. Synced to your account while you're logged in.</td></tr>
+        <tr><td>Preferences: dark or light mode, last topic and tab, captions on or off</td><td>So the site remembers how you like it.</td></tr>
+        <tr><td>Sign-in hint and sync bookkeeping</td><td>So the site knows to check your account on load and what still needs saving.</td></tr>
+      </table>
+      <p>Logging out removes your progress from this browser (it stays in your account). Your theme choice is kept.</p>
+      <h2>Third-party cookies</h2>
+      <p>Videos play in YouTube's privacy-enhanced player. YouTube doesn't set cookies for the player until you press play; after that YouTube may use cookies or similar storage under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. Cloudflare, which hosts the site, may set strictly necessary security cookies (for example to stop bots) under its own <a href="https://www.cloudflare.com/cookie-policy/" target="_blank" rel="noopener noreferrer">cookie policy</a>.</p>
       <h2>Managing cookies</h2>
-      <p>Logging out deletes the <code>sid</code> cookie. You can also delete cookies in your browser's settings; blocking them means you can't sign in, but everything else still works.</p>
+      <ul>
+        <li>Logging out deletes the <code>sid</code> cookie.</li>
+        <li>You can delete or block cookies and site data in your browser's settings. Blocking cookies means you can't sign in; clearing site data logs you out and clears the local copy of your progress (your account keeps it).</li>
+      </ul>
+      <h2>Changes</h2>
+      <p>If the cookies we use change, this page and its date will be updated. Questions? <button type="button" class="linkish" data-action="support">Contact support</button>.</p>
     </section>
 
     <section id="terms" class="page legal">
       <h1>Terms of Use</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>By using DevOps practice you agree to these terms.</p>
-      <h2>Accounts</h2>
-      <p>You can sign in with a Google or GitHub account. You're responsible for what's posted from your account. You can delete it at any time in Settings.</p>
-      <h2>Reviews, replies and profiles</h2>
+      <div class="legal-note"><b>In short:</b> it's free to use for learning. Be decent in reviews. The study material is a guide, not professional advice. You can delete your account whenever you like.</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#tos-accept">Agreement</a><a href="#tos-accounts">Accounts</a><a href="#tos-use">Acceptable use</a><a href="#tos-content">Your content</a><a href="#tos-ours">Our content</a><a href="#tos-third">Third-party material</a><a href="#tos-end">Ending</a><a href="#tos-liab">Liability</a><a href="#tos-changes">Changes &amp; contact</a>
+      </nav>
+      <h2 id="tos-accept">1. Agreement</h2>
+      <p>By signing up for or using DevOps practice at study.demee.cc ("the site") you agree to these Terms of Use and to the <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. If you don't agree, please don't use the site.</p>
+      <h2 id="tos-accounts">2. Accounts</h2>
       <ul>
-        <li>Keep reviews and replies about the video or course and helpful to other learners.</li>
-        <li>No harassment, hate, spam, advertising, personal information about other people, or anything illegal.</li>
-        <li>Don't pretend to be someone else, or use a username or picture that does.</li>
-        <li>Reviews, replies and profiles that break these rules may be removed, and accounts that keep breaking them may be deleted.</li>
-        <li>You keep ownership of what you write, and let the site show it to other visitors.</li>
+        <li>You need an account to use the learning pages. You sign up with a Google or GitHub account and pick a username.</li>
+        <li>You must be at least 13 years old, or the minimum age for online services in your country if that is higher.</li>
+        <li>One person, one account. Keep your Google or GitHub account secure: you're responsible for what's done from your account.</li>
+        <li>Usernames must not impersonate someone else, be offensive or mislead people. We may change or remove a username that breaks this.</li>
       </ul>
-      <h2>Content</h2>
+      <h2 id="tos-use">3. Acceptable use</h2>
+      <p>Don't:</p>
       <ul>
-        <li>The Docs, cheat sheets, tests, drills and essay samples are written to be accurate, but they're study material, not professional advice. Always check official documentation before running commands on real systems.</li>
-        <li>Test questions are written from each video's chapter list and the standard facts of the topic, so the timestamp links point to the chapter that covers the idea.</li>
-        <li>Essay scores on this site come from an automatic writing checklist, not a human examiner. Treat them as a guide.</li>
+        <li>post harassment, hate, threats, sexual content, spam, advertising or other people's personal information;</li>
+        <li>post anything illegal, or anything that infringes someone else's rights;</li>
+        <li>try to break, overload, scrape or get around the security or rate limits of the site, or access other people's accounts;</li>
+        <li>use automated tools to create accounts, reviews or votes, or to farm XP;</li>
+        <li>copy and republish the site's Docs, tests or cheat sheets as your own.</li>
       </ul>
-      <h2>Third-party material</h2>
-      <p>Videos, courses and repositories listed in Sources belong to their creators and are only linked or embedded with the creators' own players, never copied. Product names and logos (Linux, Python, Git, Docker, Kubernetes and others) belong to their owners and are used only to label topics.</p>
-      <h2>No warranty</h2>
-      <p>The site is provided as is, without guarantees that it will always be available or error-free.</p>
-      <h2>Changes</h2>
-      <p>These terms may be updated; the date at the top shows the latest version.</p>
+      <h2 id="tos-content">4. Your content</h2>
+      <ul>
+        <li>You keep ownership of the reviews, replies, notes and essays you write.</li>
+        <li>By posting a review or reply you give the site a free, worldwide, non-exclusive licence to show it on the site for as long as it's posted. Deleting it, or your account, ends that.</li>
+        <li>Keep reviews honest and about the video or course. Reviews and replies that break these terms may be removed without notice.</li>
+      </ul>
+      <h2 id="tos-ours">5. Our content</h2>
+      <ul>
+        <li>The Docs, cheat sheets, tests, Command gym rounds, exam questions, design and code of the site belong to DevOps practice. You may use them for your own personal learning.</li>
+        <li>The material is written to be accurate, but it's study material, not professional advice. Always check official documentation before running commands on real systems, especially commands that delete or change things.</li>
+        <li>Essay scores come from an automatic checklist and XP, levels and badges have no monetary value.</li>
+      </ul>
+      <h2 id="tos-third">6. Third-party material</h2>
+      <p>Videos, courses and repositories in Sources belong to their creators. They are linked or embedded with the creators' own players, never copied, and their use is governed by YouTube's, Udemy's and GitHub's own terms. Product names and logos (Linux, Python, Git, Docker, Kubernetes and others) belong to their owners and are used only to name the topics. If you own content listed here and want it removed, contact support.</p>
+      <h2 id="tos-end">7. Ending your use</h2>
+      <p>You can delete your account at any time in Settings → Account. We may suspend or delete accounts that seriously or repeatedly break these terms, and we may change, pause or shut down the site or any feature, giving notice on the site where we reasonably can.</p>
+      <h2 id="tos-liab">8. Warranty and liability</h2>
+      <p>The site is provided free of charge, "as is" and "as available", without warranties of any kind, including that it will be error-free, always available or that your progress will never be lost. To the fullest extent the law allows, DevOps practice is not liable for any indirect or consequential loss, or for any loss arising from following the study material. Nothing in these terms limits liability that can't be limited by law, and if you're a consumer you keep the rights your local law gives you.</p>
+      <h2 id="tos-changes">9. Changes and contact</h2>
+      <p>We may update these terms; the date at the top shows the latest version, and significant changes will be announced on the site. Continuing to use the site after a change means you accept the new terms. Questions? <button type="button" class="linkish" data-action="support">Contact support</button>.</p>
     </section>

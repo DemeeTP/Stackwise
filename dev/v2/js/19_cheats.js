@@ -149,7 +149,7 @@
     var html = '<div class="cs-hero slide-bg-' + topic + '">' +
       '<div class="cs-hero-copy"><span class="cs-eyebrow light">Cheat sheet</span><h1><span class="cs-hero-logo">' + catIcon(topic, 'lg') + '</span><span>' + dpEsc(topic) + '</span></h1><p>' + dpEsc(DP_TOPIC_BLURB[topic] || '') + '</p>' +
         '<div class="cs-hero-pills"><span>' + blocks.length + ' sections</span><span>' + items.length + ' lines</span><span>' + cmdN + ' commands</span></div>' +
-        '<div class="cs-hero-btns"><button type="button" class="btn btn-white" data-cs-act="cards">' + DP_ICONS.cards + 'Flashcards</button><button type="button" class="btn btn-glass" data-cs-act="quiz">' + DP_ICONS.test + 'Quiz me</button><button type="button" class="btn btn-glass" data-cs-act="download">' + DP_ICONS.download + 'Download</button><button type="button" class="btn btn-glass" data-cs-act="print">' + DP_ICONS.printer + 'Print</button></div></div>' +
+        '<div class="cs-hero-btns"><button type="button" class="btn btn-white" data-cs-act="cards">' + DP_ICONS.cards + 'Flashcards</button><button type="button" class="btn btn-glass" data-cs-act="quiz">' + DP_ICONS.test + 'Quiz me</button></div></div>' +
       '<div class="cs-hero-ring"><div class="ring big" style="--p:' + pct + '"><b>' + pct + '%</b></div><span>' + known + ' of ' + items.length + ' known</span><small>Tick the lines you know. Flashcards and the quiz help.</small></div></div>';
     html += '<div class="cs-topic-row" role="tablist" aria-label="Topics">' + topics.map(function(tp){
       var its = dpCsItems(tp), kn = dpCsKnownCount(tp);

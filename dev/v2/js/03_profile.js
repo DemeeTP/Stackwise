@@ -9,7 +9,8 @@
   var dpLoginUser = null;
 
   function dpUsername(){ return dpProfile.username || dpLoginUser || 'learner'; }
-  function dpDisplayName(){ return dpProfile.name || dpProfile.username || dpLoginUser || 'Learner'; }
+  // Only the username is shown anywhere on the site (no separate display name).
+  function dpDisplayName(){ return dpProfile.username || dpLoginUser || 'Learner'; }
   function dpHash(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   // A symmetric 5x5 pixel avatar generated from the username (used until a photo is uploaded).
   function dpIdenticon(seed){
@@ -89,7 +90,7 @@
     var mName = document.getElementById('menuName');
     if(mName) mName.textContent = dpDisplayName();
     var mSub = document.getElementById('menuSub');
-    if(mSub) mSub.textContent = '@' + dpUsername() + ' · Level ' + lv.level;
+    if(mSub) mSub.textContent = 'Level ' + lv.level + ' · ' + dpProg.total + ' XP';
     var themeSwitch = document.getElementById('themeSwitchDot');
     if(themeSwitch) themeSwitch.classList.toggle('on', document.documentElement.getAttribute('data-theme') === 'dark');
     dpFillAvatars();
@@ -142,17 +143,17 @@
       (root || document).querySelectorAll('.bar > i[data-w]').forEach(function(i){ i.style.width = i.getAttribute('data-w') + '%'; });
     }); });
   }
+  function dpTestPassed(r){ return !!r && (r.best || 0) / (r.of || 5) >= 0.8; }
   function dpVideoTestStats(){
     var res = dpLoad('fn-video-tests', {});
     var passed = 0, taken = 0;
-    Object.keys(res).forEach(function(v){ taken++; if(res[v].best >= 4) passed++; });
+    Object.keys(res).forEach(function(v){ taken++; if(dpTestPassed(res[v])) passed++; });
     return {passed: passed, taken: taken, total: Object.keys(dpTestsByVideo).length};
   }
   function dpRenderProfile(){
     var nameEl = document.getElementById('profileName');
     if(!nameEl) return;
-    nameEl.textContent = dpDisplayName();
-    document.getElementById('profileHandle').textContent = '@' + dpUsername();
+    nameEl.textContent = dpUsername();
     var bioEl = document.getElementById('profileBio');
     bioEl.textContent = dpProfile.bio || 'No bio yet. Add one in Settings.';
     bioEl.style.color = dpProfile.bio ? '' : 'var(--ink-soft)';
@@ -160,7 +161,6 @@
     if(dpProfile.location) meta.push('<span>' + DP_ICONS.pin + dpEsc(dpProfile.location) + '</span>');
     if(dpProfile.github) meta.push('<a href="https://github.com/' + encodeURIComponent(dpProfile.github) + '" target="_blank" rel="noopener noreferrer">' + DP_ICONS.repo + 'github.com/' + dpEsc(dpProfile.github) + '</a>');
     if(dpProfile.linkedin) meta.push('<a href="https://www.linkedin.com/in/' + encodeURIComponent(dpProfile.linkedin) + '" target="_blank" rel="noopener noreferrer">' + DP_ICONS.link + 'linkedin.com/in/' + dpEsc(dpProfile.linkedin) + '</a>');
-    if(dpProfile.website && /^https?:\/\//i.test(dpProfile.website)) meta.push('<a href="' + escapeAttr(dpProfile.website) + '" target="_blank" rel="noopener noreferrer">' + DP_ICONS.link + dpEsc(dpProfile.website.replace(/^https?:\/\//i, '').replace(/\/$/, '')) + '</a>');
     meta.push('<span>' + DP_ICONS.cal + 'Joined ' + new Date(dpProg.first).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}) + '</span>');
     meta.push('<span>' + DP_ICONS.clock + 'Last active ' + dpRelTime(dpProg.last || Date.now()) + '</span>');
     document.getElementById('profileMeta').innerHTML = meta.join('');
@@ -181,47 +181,54 @@
       dpStatCard('Level ' + lv.level, DP_ICONS.bolt, dpProg.total + ' XP', dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' XP to level ' + (lv.level + 1), lv.pct) +
       dpStatCard('Streak', DP_ICONS.flame, dpStreak() + (dpStreak() === 1 ? ' day' : ' days'), 'Best: ' + dpBestStreak() + ' · ' + Object.keys(dpProg.days).length + (Object.keys(dpProg.days).length === 1 ? ' day' : ' days') + ' studied') +
       dpStatCard('Docs read', DP_ICONS.book, docs.read + ' / ' + docs.total, 'chapters', docs.total ? Math.round(docs.read / docs.total * 100) : 0) +
-      dpStatCard('Courses', DP_ICONS.course, dpCoursesFinished() + ' / ' + dpCoursesTotal(), 'Udemy courses finished', dpCoursesTotal() ? Math.round(dpCoursesFinished() / dpCoursesTotal() * 100) : 0) +
-      dpStatCard('Video tests', DP_ICONS.test, vt.passed + ' / ' + vt.total, 'passed (4/5 or better) · ' + (dpProg.stats.examsTaken || 0) + ' exams taken', vt.total ? Math.round(vt.passed / vt.total * 100) : 0);
+      dpStatCard('Courses', DP_ICONS.course, dpCourseStats().done + ' / ' + dpCourseStats().total, 'YouTube & Udemy courses finished', dpCourseStats().total ? Math.round(dpCourseStats().done / dpCourseStats().total * 100) : 0) +
+      dpStatCard('Video tests', DP_ICONS.test, vt.passed + ' / ' + vt.total, 'passed (80%+) · ' + vt.taken + ' taken · ' + (dpProg.stats.examsTaken || 0) + ' exams taken', vt.total ? Math.round(vt.passed / vt.total * 100) : 0);
     dpAnimateBars(document.getElementById('profileStats'));
 
-    // heatmap: 18 weeks, columns are weeks (Mon..Sun rows)
-    var cells = '', weeks = 18;
+    // Activity heatmap: from the week the site launched (27 Sep 2026) onwards, at least 26 weeks wide.
+    var cells = '', months = '';
     var today = dpDaysAgo(0);
-    var dow = (today.getDay() + 6) % 7; // Mon=0
-    var start = dpDaysAgo(weeks * 7 - 1 - (6 - dow));
-    var studied = 0;
+    var start = new Date(DP_LAUNCH); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // Monday of launch week
+    var weeksSince = Math.floor((today - start) / (7 * 86400000)) + 1;
+    var weeks = Math.max(26, weeksSince);
+    if(weeksSince > 52) start.setDate(start.getDate() + (weeksSince - 52) * 7), weeks = 52;
+    var studied = 0, lastMonth = -1;
     for(var i = 0; i < weeks * 7; i++){
       var d = new Date(start); d.setDate(start.getDate() + i);
+      if(i % 7 === 0 && d.getMonth() !== lastMonth){ lastMonth = d.getMonth(); months += '<span style="grid-column:' + (i / 7 + 1) + '">' + d.toLocaleDateString(undefined, {month: 'short'}) + '</span>'; }
       var k = dpDayKey(d);
+      var before = d < DP_LAUNCH && dpDayKey(d) !== dpDayKey(DP_LAUNCH);
       var future = d > today;
       var xp = dpProg.dayXp[k] || (dpProg.days[k] ? 1 : 0);
       if(dpProg.days[k] && !future) studied++;
-      var lvl = future ? 'future' : (xp >= 60 ? 'l3' : xp >= 20 ? 'l2' : xp > 0 ? 'l1' : '');
-      cells += '<i class="' + lvl + '" title="' + k + (xp ? ' · ' + xp + ' XP' : '') + '"></i>';
+      var lvl = before ? 'pre' : future ? 'future' : (xp >= 60 ? 'l3' : xp >= 20 ? 'l2' : xp > 0 ? 'l1' : '');
+      cells += '<i class="' + lvl + (k === dpDayKey(today) ? ' today' : '') + '" title="' + (before ? 'Before launch' : d.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'}) + (xp ? ' · ' + xp + ' XP' : future ? '' : ' · no study')) + '"></i>';
     }
-    document.getElementById('profileHeatmap').innerHTML = cells;
-    document.getElementById('profileHeatLabel').textContent = studied + (studied === 1 ? ' day' : ' days') + ' in the last ' + weeks + ' weeks';
+    document.getElementById('profileHeatmap').innerHTML = '<div class="heat-months" style="grid-template-columns:repeat(' + weeks + ', 13px)">' + months + '</div><div class="heat-grid">' + cells + '</div>';
+    document.getElementById('profileHeatLabel').textContent = studied + (studied === 1 ? ' day' : ' days') + ' studied since the site launched on ' + DP_LAUNCH.toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
 
     var badges = dpBadges();
-    document.getElementById('profileBadges').innerHTML = badges.map(function(b){
-      return '<div class="badge' + (b.ok ? ' earned' : '') + '"><span class="medal">' + (b.ok ? DP_ICONS.trophy : DP_ICONS.medal) + '</span><span><b>' + dpEsc(b.name) + '</b>' + dpEsc(b.desc) + '</span></div>';
+    var cats = [];
+    badges.forEach(function(b){ if(cats.indexOf(b.cat) < 0) cats.push(b.cat); });
+    document.getElementById('profileBadges').innerHTML = cats.map(function(cat){
+      var list = badges.filter(function(b){ return b.cat === cat; });
+      return '<div class="badge-group"><h4>' + dpEsc(cat) + '<small>' + list.filter(function(b){ return b.ok; }).length + '/' + list.length + '</small></h4><div class="badge-row">' + list.map(function(b){
+        var pct = b.goal ? Math.round(b.cur / b.goal * 100) : 0;
+        return '<div class="badge' + (b.ok ? ' earned' : '') + '" title="' + escapeAttr(b.desc) + '"><span class="medal">' + (b.ok ? DP_ICONS.trophy : DP_ICONS.medal) + '</span><span><b>' + dpEsc(b.name) + '</b>' + dpEsc(b.desc) +
+          (!b.ok && b.goal > 1 ? '<i class="badge-prog"><i style="width:' + pct + '%"></i></i><em>' + b.cur + ' / ' + b.goal + '</em>' : '') + '</span></div>';
+      }).join('') + '</div></div>';
     }).join('');
     document.getElementById('profileBadgeCount').textContent = badges.filter(function(b){ return b.ok; }).length + ' of ' + badges.length + ' earned';
 
     dpRenderFriendsPanel();
-    var log = dpProg.log.slice(0, 12);
-    document.getElementById('profileActivity').innerHTML = log.length ? log.map(function(l){
-      return '<div class="activity-row"><span class="amt">+' + l.n + ' XP</span><span>' + dpEsc(l.why) + '</span><span class="when">' + dpRelTime(l.ts) + '</span></div>';
-    }).join('') : '<p class="stat-sub">No XP yet. Read a chapter or take a test to earn some.</p>';
   }
 
   // ---------- Settings ----------
   function dpFillProfileForm(){
     var f = function(id, v){ var el = document.getElementById(id); if(el) el.value = v || ''; };
     f('pfUsername', dpProfile.username || dpLoginUser || '');
-    f('pfName', dpProfile.name); f('pfBio', dpProfile.bio); f('pfLocation', dpProfile.location);
-    f('pfWebsite', dpProfile.website); f('pfGithub', dpProfile.github); f('pfLinkedin', dpProfile.linkedin);
+    f('pfBio', dpProfile.bio); f('pfLocation', dpProfile.location);
+    f('pfGithub', dpProfile.github); f('pfLinkedin', dpProfile.linkedin);
     var bio = document.getElementById('pfBio');
     var cnt = document.getElementById('pfBioCount');
     if(bio && cnt) cnt.textContent = bio.value.length + ' / 160';
@@ -255,11 +262,9 @@
       }
       hint.textContent = 'Letters, numbers, dots, dashes and underscores.';
       hint.style.color = '';
-      var website = val('pfWebsite');
-      if(website && !/^https?:\/\//i.test(website)) website = 'https://' + website;
       var next = {
-        username: username, name: val('pfName'), bio: val('pfBio').slice(0, 160), location: val('pfLocation'),
-        website: website, github: val('pfGithub').replace(/^@/, '').replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/.*$/, ''),
+        username: username, name: '', bio: val('pfBio').slice(0, 160), location: val('pfLocation'),
+        website: '', github: val('pfGithub').replace(/^@/, '').replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/.*$/, ''),
         linkedin: val('pfLinkedin').replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//i, '').replace(/\/.*$/, '')
       };
       var st = document.getElementById('profileSaveStatus');

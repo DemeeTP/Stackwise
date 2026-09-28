@@ -1,9 +1,5 @@
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <button type="button" class="brand" data-go="home" id="footerBrand"></button>
-        <p>Docs, videos, tests and an exam for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. Built to be studied a little every day.</p>
-      </div>
       <div class="footer-col">
         <h4>Learn</h4>
         <a data-go="learn">Docs</a>
@@ -14,7 +10,7 @@
         <h4>Practice</h4>
         <a data-go="exam">Exam</a>
         <a data-go="essay">Essay</a>
-        <a data-go="tools">Command drills</a>
+        <a data-go="tools">Command gym</a>
       </div>
       <div class="footer-col">
         <h4>Topics</h4>
@@ -33,17 +29,33 @@
         <a data-go="settings">Settings</a>
         <button type="button" data-action="logout" id="footerAuth">Log out</button>
       </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a data-go="help">Help center</a>
+        <button type="button" data-action="support">Contact support</button>
+      </div>
+    </div>
+    <div class="footer-brand-row">
+      <button type="button" class="brand" data-go="home" id="footerBrand"></button>
     </div>
     <div class="footer-bottom">
       <div class="footer-legal">
         <a data-go="privacy">Privacy Policy</a><span>|</span>
         <a data-go="cookies">Cookie Policy</a><span>|</span>
-        <a data-go="terms">Terms of Use</a>
+        <a data-go="terms">Terms of Use</a><span>|</span>
+        <a data-go="help">Help center</a>
       </div>
-      <div>© 2026 DevOps practice · study.demee.cc</div>
+      <div>© 2026 DevOps practice. All rights reserved.</div>
     </div>
   </footer>
 
+  <div class="support-wrap">
+    <div class="support-panel" id="supportPanel" role="dialog" aria-label="Contact support" hidden></div>
+    <button type="button" class="support-btn" id="supportBtn" aria-label="Contact support" aria-expanded="false" title="Help &amp; support">
+      <svg class="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+      <svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
   <div class="modal-backdrop" id="appModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
       <button type="button" class="icon-btn modal-close" id="appModalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>

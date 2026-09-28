@@ -266,6 +266,334 @@
       "level": "intermediate"
     },
     {
+      "url": "https://www.youtube.com/watch?v=X48VuDVv0do",
+      "title": "Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]",
+      "creator": "TechWorld with Nana",
+      "duration": "3h 37m",
+      "topic": "Kubernetes",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=PziYflu8cB8",
+      "title": "Kubernetes Explained in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "Kubernetes",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7bA0gTroJjw",
+      "title": "you need to learn Kubernetes RIGHT NOW!!",
+      "creator": "NetworkChuck",
+      "duration": "30m",
+      "topic": "Kubernetes",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=d6WC5n9G_sM",
+      "title": "Kubernetes Course - Full Beginners Tutorial (Containerize Your Apps!)",
+      "creator": "freeCodeCamp.org",
+      "duration": "2h 58m",
+      "topic": "Kubernetes",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kTp5xUtcalw",
+      "title": "Docker Containers and Kubernetes Fundamentals – Full Hands-On Course",
+      "creator": "freeCodeCamp.org",
+      "duration": "5h 57m",
+      "topic": "Kubernetes",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+      "creator": "TechWorld with Nana",
+      "duration": "2h 46m",
+      "topic": "Docker",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fqMOX6JJhGo",
+      "title": "Docker Tutorial for Beginners - A Full DevOps Course on How to Run Applications in Containers",
+      "creator": "freeCodeCamp.org",
+      "duration": "2h 10m",
+      "topic": "Docker",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+      "title": "Docker in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "Docker",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eGz9DS-aIeY",
+      "title": "you need to learn Docker RIGHT NOW!! // Docker Containers 101",
+      "creator": "NetworkChuck",
+      "duration": "23m",
+      "topic": "Docker",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SXwC9fSwct8",
+      "title": "Ultimate Docker Compose Tutorial",
+      "creator": "TechWorld with Nana",
+      "duration": "1h 3m",
+      "topic": "Docker",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9zUHg7xjIqQ",
+      "title": "Learn Docker - DevOps with Node.js & Express",
+      "creator": "freeCodeCamp.org",
+      "duration": "5h 22m",
+      "topic": "Docker",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0yWAtQ6wYNM",
+      "title": "What is DevOps? REALLY understand it | DevOps vs SRE",
+      "creator": "TechWorld with Nana",
+      "duration": "36m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=scEDHsr3APg",
+      "title": "DevOps CI/CD Explained in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Wvf0mBNGjXY",
+      "title": "DevOps Prerequisites Course - Getting started with DevOps",
+      "creator": "freeCodeCamp.org",
+      "duration": "2h 46m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7xngnjfIlK4",
+      "title": "Complete Terraform Course - From BEGINNER to PRO! (Learn Infrastructure as Code)",
+      "creator": "DevOps Directive",
+      "duration": "2h 38m",
+      "topic": "DevOps",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tomUWcQ0P3k",
+      "title": "Terraform in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=l5k1ai_GBDE",
+      "title": "Terraform explained in 15 mins | Terraform Tutorial for Beginners",
+      "creator": "TechWorld with Nana",
+      "duration": "18m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xRMPKQweySE",
+      "title": "Ansible in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "3m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1id6ERvfozo",
+      "title": "What is Ansible | Ansible Playbook explained | Ansible Tutorial for Beginners",
+      "creator": "TechWorld with Nana",
+      "duration": "17m",
+      "topic": "DevOps",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=f4idgaq2VqA",
+      "title": "Jenkins Tutorial – How to Deploy a Test Server with Docker + Linux (Full Course)",
+      "creator": "freeCodeCamp.org",
+      "duration": "1h 3m",
+      "topic": "DevOps",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=h4Sl21AKiDg",
+      "title": "How Prometheus Monitoring works | Prometheus Architecture explained",
+      "creator": "TechWorld with Nana",
+      "duration": "22m",
+      "topic": "DevOps",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3hLmDS179YE",
+      "title": "AWS Certified Cloud Practitioner Training 2020 - Full Course",
+      "creator": "freeCodeCamp.org",
+      "duration": "3h 58m",
+      "topic": "Cloud",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=NKEFWyqJ5XA",
+      "title": "Microsoft Azure Fundamentals Certification Course (AZ-900) - Pass the exam in 3 hours!",
+      "creator": "freeCodeCamp.org",
+      "duration": "3h 10m",
+      "topic": "Cloud",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jpno8FSqpc8",
+      "title": "Google Cloud Associate Cloud Engineer Course - Pass the Exam!",
+      "creator": "freeCodeCamp.org",
+      "duration": "20h 3m",
+      "topic": "Cloud",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=M988_fsOSWo",
+      "title": "Cloud Computing In 6 Minutes | What Is Cloud Computing?",
+      "creator": "Simplilearn",
+      "duration": "6m",
+      "topic": "Cloud",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "creator": "freeCodeCamp.org",
+      "duration": "6h 8m",
+      "topic": "Linux",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "title": "Linux in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "3m",
+      "topic": "Linux",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZtqBQ68cfJc",
+      "title": "The 50 Most Popular Linux & Terminal Commands - Full Course for Beginners",
+      "creator": "freeCodeCamp.org",
+      "duration": "5h",
+      "topic": "Linux",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tK9Oc6AEnR4",
+      "title": "Bash Scripting Tutorial for Beginners",
+      "creator": "freeCodeCamp.org",
+      "duration": "48m",
+      "topic": "Linux",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+      "title": "Git and GitHub for Beginners - Crash Course",
+      "creator": "freeCodeCamp.org",
+      "duration": "1h 8m",
+      "topic": "Git",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hwP7WQkmECE",
+      "title": "Git Explained in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "Git",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HVsySz-h9r4",
+      "title": "Git Tutorial for Beginners: Command-Line Fundamentals",
+      "creator": "Corey Schafer",
+      "duration": "31m",
+      "topic": "Git",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+      "title": "Learn Python - Full Course for Beginners [Tutorial]",
+      "creator": "freeCodeCamp.org",
+      "duration": "4h 27m",
+      "topic": "Python",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=x7X9w_GIm1s",
+      "title": "Python in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "Python",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kqtD5dpn9C8",
+      "title": "Python for Beginners - Learn Coding with Python in 1 Hour",
+      "creator": "Programming with Mosh",
+      "duration": "1h",
+      "topic": "Python",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8DvywoWv6fI",
+      "title": "Python for Everybody - Full University Python Course",
+      "creator": "freeCodeCamp.org",
+      "duration": "13h 40m",
+      "topic": "Python",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qiQR5rTSshw",
+      "title": "Computer Networking Course - Network Engineering [CompTIA Network+ Exam Prep]",
+      "creator": "freeCodeCamp.org",
+      "duration": "9h 25m",
+      "topic": "Networking",
+      "level": "intermediate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IPvYjXCsTg8",
+      "title": "Computer Networking Full Course - OSI Model Deep Dive with Real Life Examples",
+      "creator": "Kunal Kushwaha",
+      "duration": "4h 7m",
+      "topic": "Networking",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=72snZctFFtA",
+      "title": "DNS Explained",
+      "creator": "DNS Made Easy Videos",
+      "duration": "6m",
+      "topic": "Networking",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=S7MNX_UD7vY",
+      "title": "FREE CCNA // What is a Network? // Day 0",
+      "creator": "NetworkChuck",
+      "duration": "10m",
+      "topic": "Networking",
+      "level": "beginner"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JKxlsvZXG7c",
+      "title": "NGINX Explained in 100 Seconds",
+      "creator": "Fireship",
+      "duration": "2m",
+      "topic": "Networking",
+      "level": "intermediate"
+    },
+    {
       "url": "https://github.com/jlevy/the-art-of-command-line",
       "title": "The Art of Command Line: master the command line, in one page",
       "creator": "jlevy",

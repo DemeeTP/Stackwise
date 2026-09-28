@@ -4,7 +4,12 @@
   (DP.tests || []).forEach(function(q){ (dpTestsByVideo[q.v] = dpTestsByVideo[q.v] || []).push(q); });
   var TEST_RES_KEY = 'fn-video-tests';
   var TEST_SEEN_KEY = 'fn-video-test-seen';
-  var TEST_LEN = 5;
+  // Longer videos get longer tests: 3 questions for a 5-minute clip, up to 14 for a multi-hour course.
+  function dpTestLen(vid, poolSize){
+    var d = (typeof dpVideoDuration === 'function' && dpVideoDuration(vid)) || 0, m = d / 60, n;
+    n = !d ? 5 : m < 10 ? 3 : m < 20 ? 5 : m < 40 ? 7 : m < 70 ? 9 : m < 120 ? 11 : 14;
+    return Math.max(1, Math.min(n, poolSize));
+  }
   function dpTestResults(){ return dpLoad(TEST_RES_KEY, {}); }
   function dpVideoMeta(vid){
     var v = DP.videos[vid] || {};
@@ -33,7 +38,7 @@
     // Fresh questions first: anything not in your last attempt, then the rest.
     var fresh = dpShuffle(pool.filter(function(q){ return recent.indexOf(q.id) < 0; }));
     var stale = dpShuffle(pool.filter(function(q){ return recent.indexOf(q.id) > -1; }));
-    var picked = fresh.concat(stale).slice(0, Math.min(TEST_LEN, pool.length));
+    var picked = fresh.concat(stale).slice(0, dpTestLen(vid, pool.length));
     picked = picked.map(function(q){
       var o = Object.assign({}, q);
       if(q.type !== 'text'){
@@ -45,8 +50,21 @@
     seen[vid] = picked.map(function(q){ return q.id; });
     dpSave(TEST_SEEN_KEY, seen);
     dpTest = {vid: vid, qs: picked, i: 0, res: [], answered: false};
-    dpOpenModal('<div id="testRoot"></div>', {wide: false, onClose: function(){ dpTest = null; if(dpCurrentPage === 'resources') renderSources(); }});
+    dpOpenModal('<div id="testRoot"></div>', {wide: false, onClose: function(){ var v = dpTest && dpTest.vid; dpTest = null; if(v) dpRefreshTestButtons(v); }});
     dpRenderTest();
+  }
+  // After a test, update just that video's buttons in place (no page re-render).
+  function dpRefreshTestButtons(vid){
+    var tr = dpTestResults()[vid];
+    if(!tr) return;
+    document.querySelectorAll('[data-test-video="' + vid + '"]').forEach(function(b){
+      if(b.closest('#homeLast')) return;
+      var passed = dpTestPassed(tr);
+      b.classList.toggle('is-passed', passed);
+      var label = b.querySelector('span') || b;
+      var txt = 'Retake · best ' + tr.best + '/' + (tr.of || 5);
+      if(label === b) b.innerHTML = DP_ICONS.test + txt; else label.textContent = txt;
+    });
   }
   function dpRenderTest(){
     var root = document.getElementById('testRoot');

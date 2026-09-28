@@ -94,14 +94,33 @@
   function dpYtUrl(id, t){ return 'https://www.youtube.com/watch?v=' + id + (t ? '&t=' + t + 's' : ''); }
 
   // ---------- Toasts ----------
+  // At most 2 on screen; the same message again just stays up longer; in the first few seconds
+  // after a page load (sign in, sign out, sync) only one shows, so you don't get a pile of them.
+  var DP_TOAST_MAX = 2, dpToastBoot = Date.now(), dpToastBootShown = 0;
+  function dpToastDismiss(el){
+    if(!el || el._gone) return;
+    el._gone = true; clearTimeout(el._t);
+    el.style.height = el.offsetHeight + 'px';
+    el.classList.add('out');
+    setTimeout(function(){ el.style.height = '0px'; el.style.marginTop = '-8px'; el.style.paddingTop = el.style.paddingBottom = '0px'; }, 180);
+    setTimeout(function(){ el.remove(); }, 480);
+  }
   function dpToast(html, ms){
     var stack = document.getElementById('toastStack');
     if(!stack) return;
+    if(Date.now() - dpToastBoot < 4000){ if(dpToastBootShown >= 1) return; dpToastBootShown++; }
+    var live = Array.prototype.filter.call(stack.children, function(t){ return !t._gone; });
+    for(var i = 0; i < live.length; i++){
+      if(live[i]._html === html){ clearTimeout(live[i]._t); live[i]._t = setTimeout(function(t){ return function(){ dpToastDismiss(t); }; }(live[i]), ms || 2600); return; }
+    }
+    while(live.length >= DP_TOAST_MAX) dpToastDismiss(live.shift());
     var el = document.createElement('div');
     el.className = 'toast';
     el.innerHTML = html;
+    el._html = html;
+    el.addEventListener('click', function(){ dpToastDismiss(el); });
     stack.appendChild(el);
-    setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.remove(); }, 320); }, ms || 2600);
+    el._t = setTimeout(function(){ dpToastDismiss(el); }, ms || 2600);
   }
 
   // ---------- Modal ----------

@@ -19,7 +19,8 @@
     }
     dpUpgradeSources(contentEl);
     dpAnnotateCode(contentEl);
-    // Count the chapter as read once its end has been on screen and you've spent 15s+ on it.
+    // Count the chapter as read once its end has been on screen and you've spent 8s+ on it,
+    // or when you move on with Next after 20s+ on it.
     if(dpReadObserver){ dpReadObserver.disconnect(); dpReadObserver = null; }
     if(dpReadTimer){ clearTimeout(dpReadTimer); dpReadTimer = null; }
     if(!ch || dpIsRead(topic, idx)) return;
@@ -30,7 +31,7 @@
       if(!visible || dpCurrentPage !== 'learn') return;
       var cur = dpLoad('fn-learn-state', {});
       if(cur.topic !== topic || cur.chapter !== idx) return;
-      var left = 15000 - (Date.now() - started);
+      var left = 8000 - (Date.now() - started);
       if(left > 0){ dpReadTimer = setTimeout(tryMark, left + 50); return; }
       if(dpMarkRead(topic, idx, ch.title)){
         if(crumb && !crumb.querySelector('.docs-read-pill')) crumb.insertAdjacentHTML('beforeend', '<span class="docs-read-pill">' + DP_ICONS.check + 'Read</span>');
@@ -44,6 +45,10 @@
       if(visible) tryMark();
     }, {threshold: 0.2});
     dpReadObserver.observe(endEl);
+    endEl.addEventListener('click', function(e){
+      if(!e.target.closest('button, a') || Date.now() - started < 20000 || dpIsRead(topic, idx)) return;
+      dpMarkRead(topic, idx, ch.title);
+    }, true);
   }
 
   function dpUpgradeSources(root){

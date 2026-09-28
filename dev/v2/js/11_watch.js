@@ -104,7 +104,7 @@
       w.done = true;
       var row = dpVideoRow(vid);
       if(row && !row.watched){
-        row.watched = true;
+        row.watched = true; row.watchedAt = Date.now();
         saveBookmarks();
         var key = dpRowKey(row);
         if(!dpProg.once['watched:' + key]) dpStat('videosWatched');

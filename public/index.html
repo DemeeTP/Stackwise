@@ -2748,6 +2748,218 @@
     .site-search.focus .ss-icon{margin-left:12px;}
     .search-results{position:fixed; left:12px; right:12px; top:56px; width:auto;}
   }
+  /* v131: hero headline — one colour, stable width, typed over after 10s */
+  .ht-word{min-width:0; transition:opacity .2s ease, filter .2s ease;}
+  .ht-box{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight:700; letter-spacing:-0.04em; justify-content:flex-start; min-width:calc(8.6ch + .7em);}
+  .ht-box .ht-word{background-image:var(--grad);}
+  .ht-box .ht-caret{background:#8B5CF6;}
+  .ht-box.typing .ht-caret{animation:none; opacity:1;}
+  .ht-box.swap .ht-word{opacity:0; filter:blur(3px);}
+  .ht-caret{animation:htBlink 1.05s ease-in-out infinite;}
+  @keyframes htBlink{0%,45%{opacity:1} 55%,100%{opacity:0}}
+  /* hero lead with live level progress */
+  .hero-lead{max-width:34em;}
+  .hero-lead .lead-xp{display:block; margin-top:6px;}
+  .hero-lead .lead-num{font-variant-numeric:tabular-nums; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800;}
+  .hero-lead .lead-lv{color:var(--ink); font-weight:800;}
+  .hero-lead .lead-bar{display:block; width:min(320px, 100%); height:6px; margin-top:10px; border-radius:99px; background:color-mix(in srgb, var(--ink) 10%, transparent); overflow:hidden;}
+  .hero-lead .lead-bar i{display:block; height:100%; border-radius:inherit; background:var(--grad); transition:width 1.1s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 12px color-mix(in srgb, var(--g1) 60%, transparent);}
+  /* smoother terminal */
+  .hero-term-body{white-space:normal; line-height:1.7; height:calc(7 * 1.7em + 26px); transition:opacity .4s ease; -webkit-font-smoothing:antialiased;}
+  .hero-term-body.fade{opacity:0;}
+  .hero-term-body .tl{display:flex; align-items:center; gap:7px; white-space:pre; animation:tlIn .35s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes tlIn{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
+  .hero-term-body .tl.cmd{color:#fff; animation:none;}
+  .hero-term-body .tl.cmd .pr{color:#8B5CF6; font-weight:700;}
+  .hero-term-body .tl.dim{color:#7C89B8;}
+  .hero-term-body .tl.step{color:#A5B4FC;}
+  .hero-term-body .tl.ok, .hero-term-body .tl.out{color:#4ADE80;}
+  .hero-term-body .tl.ok.done{animation:tlPop .3s ease both;}
+  @keyframes tlPop{from{opacity:.5} to{opacity:1}}
+  .hero-term-body .tk{width:13px; height:13px; flex:0 0 auto;}
+  .hero-term-body .spin{width:11px; height:11px; flex:0 0 auto; border-radius:50%; border:2px solid rgba(165,180,252,.25); border-top-color:#A5B4FC; animation:spin .7s linear infinite;}
+  .hero-term-body .cur{display:inline-block; width:7px; height:1.05em; margin-left:1px; background:#D6E1FF; border-radius:1px; animation:htBlink 1s ease-in-out infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* last completed course: one full-width line under the dashboard */
+  .home-last{display:flex; align-items:center; gap:16px; margin:14px 0 0; padding:14px 16px; border-radius:16px; border:1px solid var(--line); background:var(--paper-raised);}
+  .home-last .hl-art{position:relative; width:112px; height:63px; flex:0 0 auto; border-radius:10px; overflow:hidden; background:var(--line); display:grid; place-items:center;}
+  .home-last .hl-art img{width:100%; height:100%; object-fit:cover;}
+  .home-last .hl-art i{position:absolute; right:5px; bottom:5px; width:20px; height:20px; border-radius:50%; background:#22C55E; color:#fff; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.3);}
+  .home-last .hl-art i svg{width:12px; height:12px;}
+  .home-last .hl-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .home-last .hl-txt small{font-size:0.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#22C55E;}
+  .home-last .hl-txt b{font-size:1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .home-last .hl-txt em{font-style:normal; font-size:0.82rem; color:var(--ink-soft);}
+  .home-last .hl-acts{display:flex; gap:8px; flex:0 0 auto;}
+  @media (max-width:700px){ .home-last{flex-wrap:wrap;} .home-last .hl-acts{width:100%;} }
+
+  /* v131: smoother toasts */
+  .toast{animation:toastIn .42s cubic-bezier(.2,.9,.25,1.15) both; overflow:hidden; transition:height .28s ease, margin .28s ease, padding .28s ease; cursor:pointer; backdrop-filter:blur(8px); max-width:min(380px, calc(100vw - 36px));}
+  .toast.out{animation:toastOut .26s ease both;}
+  @keyframes toastIn{from{opacity:0; transform:translateX(24px) scale(.97);} to{opacity:1; transform:none;}}
+  @keyframes toastOut{to{opacity:0; transform:translateX(18px);}}
+  .src-card.no-anim{animation:none !important;}
+  .btn-test.is-passed{color:#22C55E; border-color:color-mix(in srgb, #22C55E 45%, var(--line));}
+  /* v131: reviews — 3 at a time, star-only ratings just counted */
+  .rev-more{display:flex; justify-content:center; padding:10px 0 4px;}
+  .rev-more small{color:var(--ink-soft); font-weight:600;}
+  .rev-staronly{display:flex; align-items:center; justify-content:center; gap:6px; margin:10px 0 0; font-size:0.82rem; color:var(--ink-soft);}
+  .rev-staronly svg{width:14px; height:14px; color:var(--gold);}
+  /* v131: footer — columns, then the brand, then legal + rights */
+  .footer-inner{grid-template-columns:repeat(5, minmax(0,1fr));}
+  @media (max-width:900px){ .footer-inner{grid-template-columns:1fr 1fr;} }
+  .footer-brand-row{max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,64px) 14px;}
+  .footer-brand-row .brand{background:none; border:0; padding:0; cursor:pointer;}
+  /* v131: Sign up / Log in */
+  .signin-wrap{gap:8px; align-items:center;}
+  .login-btn{background:transparent; border:1px solid var(--line); color:var(--ink);}
+  .login-btn:hover{border-color:var(--ink-soft);}
+  .si-tabs{position:relative; display:grid; grid-template-columns:1fr 1fr; padding:4px; margin:-6px -6px 18px; border-radius:12px; background:color-mix(in srgb, var(--ink) 6%, transparent);}
+  .si-tabs button{position:relative; z-index:1; border:0; background:transparent; padding:9px 0; border-radius:9px; font:inherit; font-weight:700; font-size:0.9rem; color:var(--ink-soft); cursor:pointer; transition:color .2s;}
+  .si-tabs button.on{color:var(--ink);}
+  .si-tabs .si-tab-ink{position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:9px; background:var(--paper); box-shadow:0 1px 3px rgba(0,0,0,.15); transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+  .si-tabs button:nth-child(2).on ~ .si-tab-ink{transform:translateX(100%);}
+  .si-notice{display:flex; gap:9px; align-items:flex-start; margin:-6px -6px 16px; padding:11px 12px; border-radius:12px; background:color-mix(in srgb, #F59E0B 14%, transparent); color:var(--ink); font-size:0.85rem; line-height:1.45; font-weight:600;}
+  .si-notice svg{width:16px; height:16px; flex:0 0 auto; margin-top:1px; color:#F59E0B;}
+  .si-switch{text-align:center; font-size:0.86rem; color:var(--ink-soft); margin:14px 0 6px;}
+  body.guest .site-search{opacity:.62; cursor:pointer;}
+  body.guest .site-search input{pointer-events:none;}
+  body.guest .site-search .ss-kbd{display:none;}
+  /* v131: support bubble */
+  .support-wrap{position:fixed; right:20px; bottom:20px; z-index:150; display:flex; flex-direction:column; align-items:flex-end; gap:12px;}
+  .support-btn{width:52px; height:52px; border-radius:50%; border:0; background:var(--grad); color:#fff; display:grid; place-items:center; cursor:pointer; box-shadow:0 10px 28px rgba(99,102,241,.45); transition:transform .2s cubic-bezier(.2,.8,.2,1.3), box-shadow .2s;}
+  .support-btn:hover{transform:translateY(-2px) scale(1.05); box-shadow:0 14px 34px rgba(99,102,241,.55);}
+  .support-btn svg{width:22px; height:22px; grid-area:1/1; transition:transform .25s ease, opacity .2s ease;}
+  .support-btn .i-x{opacity:0; transform:rotate(-90deg) scale(.6);}
+  .support-btn.on .i-chat{opacity:0; transform:rotate(90deg) scale(.6);}
+  .support-btn.on .i-x{opacity:1; transform:none;}
+  .support-panel{width:min(360px, calc(100vw - 32px)); border-radius:18px; border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow-2); overflow:hidden; transform-origin:bottom right; animation:spIn .24s cubic-bezier(.2,.9,.25,1.1) both;}
+  @keyframes spIn{from{opacity:0; transform:translateY(10px) scale(.96)} to{opacity:1; transform:none}}
+  .sp-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:16px 18px; background:var(--grad); color:#fff;}
+  .sp-head b{display:block; font-size:1rem;} .sp-head small{opacity:.85; font-size:0.8rem;}
+  .sp-x{border:0; background:rgba(255,255,255,.18); color:#fff; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; cursor:pointer; padding:0;}
+  .sp-x svg{width:13px; height:13px;}
+  .sp-form{display:flex; flex-direction:column; gap:12px; padding:16px 18px 18px;}
+  .sp-field{display:flex; flex-direction:column; gap:6px; font-size:0.8rem; font-weight:700; color:var(--ink-soft);}
+  .sp-field input, .sp-field select, .sp-field textarea{font:inherit; font-size:0.9rem; font-weight:500; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line); border-radius:10px; padding:10px 12px; resize:vertical;}
+  .sp-field input:focus, .sp-field select:focus, .sp-field textarea:focus{outline:none; border-color:var(--g1); box-shadow:0 0 0 3px color-mix(in srgb, var(--g1) 20%, transparent);}
+  .sp-hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
+  .sp-foot{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .sp-status{font-size:0.8rem; color:var(--ink-soft);} .sp-status.bad{color:var(--warn);}
+  .sp-done{display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:28px 20px 22px;}
+  .sp-done p{margin:0 0 8px; color:var(--ink-soft); font-size:0.88rem;}
+  .sp-ok{width:48px; height:48px; border-radius:50%; background:#22C55E; color:#fff; display:grid; place-items:center; animation:spIn .3s ease both;}
+  .sp-ok svg{width:24px; height:24px;}
+  .toast-stack{bottom:86px;}
+  @media (max-width:560px){ .support-wrap{right:14px; bottom:14px;} .support-btn{width:46px; height:46px;} }
+  /* help center */
+  .help-page{max-width:820px;}
+  .help-hero{padding:28px 28px 24px; border-radius:20px; background:linear-gradient(135deg, color-mix(in srgb, var(--g1) 16%, transparent), color-mix(in srgb, #14B8A6 12%, transparent)); border:1px solid var(--line); margin-bottom:18px;}
+  .help-hero h1{margin:0 0 6px;}
+  .help-hero p{margin:0 0 16px; color:var(--ink-soft);}
+  .help-search{display:flex; align-items:center; gap:10px; padding:0 14px; height:46px; border-radius:12px; background:var(--paper); border:1px solid var(--line);}
+  .help-search:focus-within{border-color:var(--g1); box-shadow:0 0 0 3px color-mix(in srgb, var(--g1) 20%, transparent);}
+  .help-search svg{width:18px; height:18px; color:var(--ink-soft);}
+  .help-search input{flex:1; border:0; outline:0; background:transparent; font:inherit; color:var(--ink);}
+  .help-cats{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px;}
+  .help-cats button{border:1px solid var(--line); background:var(--paper-raised); color:var(--ink-soft); font:inherit; font-size:0.84rem; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer;}
+  .help-cats button.on{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .help-list{display:flex; flex-direction:column; gap:8px;}
+  .help-list details{border:1px solid var(--line); border-radius:14px; background:var(--paper-raised); padding:0 16px; transition:border-color .2s;}
+  .help-list details[open]{border-color:color-mix(in srgb, var(--g1) 45%, var(--line));}
+  .help-list summary{cursor:pointer; list-style:none; padding:15px 0; font-weight:700; display:flex; justify-content:space-between; gap:12px;}
+  .help-list summary::-webkit-details-marker{display:none;}
+  .help-list summary::after{content:'+'; font-size:1.2rem; line-height:1; color:var(--ink-soft); transition:transform .2s;}
+  .help-list details[open] summary::after{transform:rotate(45deg);}
+  .help-list details p{margin:0 0 16px; color:var(--ink-soft);}
+  .help-empty{text-align:center; color:var(--ink-soft);}
+  .help-contact{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:22px; padding:18px 20px; border-radius:16px; border:1px solid var(--line); background:var(--paper-raised);}
+  .help-contact b{display:block;} .help-contact span{color:var(--ink-soft); font-size:0.88rem;}
+  .legal-toc{display:flex; flex-wrap:wrap; gap:6px 14px; margin:16px 0 8px; padding:12px 16px; border-radius:12px; border:1px solid var(--line); font-size:0.85rem;}
+  .legal-toc a{color:var(--g1); text-decoration:none; font-weight:600;}
+  .legal-toc a:hover{text-decoration:underline;}
+  .legal h2[id]{scroll-margin-top:84px;}
+  /* v131: grab-and-swipe topic slider */
+  #homeSlides{touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;}
+  #homeSlides.dragging{cursor:grabbing;}
+  #homeSlides.dragging .slide{pointer-events:none;}
+  #homeSlides img{-webkit-user-drag:none; user-drag:none;}
+  .slides-track{transition:transform .55s cubic-bezier(.2,.8,.2,1);}
+  /* v131: watched / finished cards stand out */
+  .src-card.is-watched{border-color:color-mix(in srgb, #22C55E 55%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, #22C55E 35%, transparent), 0 12px 30px -12px rgba(34,197,94,.35);}
+  .src-card.is-watched .src-thumb img{filter:saturate(.55) brightness(.7);}
+  .src-card.is-watched .src-play{display:none;}
+  .src-done-veil{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:#fff; background:linear-gradient(180deg, rgba(22,163,74,.18), rgba(5,46,22,.55)); pointer-events:none;}
+  .src-done-veil b{font-size:0.82rem; letter-spacing:.08em; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,.4);}
+  .src-done-badge{width:46px; height:46px; border-radius:50%; background:#22C55E; display:grid; place-items:center; box-shadow:0 0 0 6px rgba(34,197,94,.25), 0 8px 20px rgba(0,0,0,.35); animation:doneBadge .5s cubic-bezier(.2,.9,.25,1.4) both;}
+  .src-done-badge svg{width:24px; height:24px; color:#fff;}
+  @keyframes doneBadge{from{transform:scale(.4); opacity:0} to{transform:none; opacity:1}}
+  .src-card.is-watched .src-title::after{content:''; display:inline-block; width:8px; height:8px; margin-left:8px; border-radius:50%; background:#22C55E; vertical-align:middle;}
+  .src-card.is-watched:hover .src-done-veil{background:linear-gradient(180deg, rgba(22,163,74,.08), rgba(5,46,22,.4));}
+  /* v131: activity since launch + grouped achievements */
+  .heatmap{display:block; overflow-x:auto; padding-bottom:4px;}
+  .heat-months{display:grid; gap:0 4px; font-size:0.7rem; color:var(--ink-soft); margin-bottom:6px; height:14px;}
+  .heat-months span{white-space:nowrap;}
+  .heat-grid{display:grid; grid-auto-flow:column; grid-template-rows:repeat(7, 13px); grid-auto-columns:13px; gap:4px;}
+  .heat-grid i{width:13px; height:13px; border-radius:3px; background:var(--paper-raised); border:1px solid var(--line); display:block;}
+  .heat-grid i.l1{background:color-mix(in srgb, var(--g3) 35%, var(--paper)); border-color:transparent;}
+  .heat-grid i.l2{background:color-mix(in srgb, var(--g3) 65%, var(--paper)); border-color:transparent;}
+  .heat-grid i.l3{background:var(--g3); border-color:transparent;}
+  .heat-grid i.future{opacity:.35;}
+  .heat-grid i.pre{visibility:hidden;}
+  .heat-grid i.today{outline:2px solid var(--g1); outline-offset:1px;}
+  .badges{display:flex; flex-direction:column; gap:18px;}
+  .badge-group h4{display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:0.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);}
+  .badge-group h4 small{font-weight:700; color:var(--g1); letter-spacing:0;}
+  .badge-row{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px;}
+  .badge .badge-prog{display:block; height:4px; margin:7px 0 3px; border-radius:99px; background:var(--line); overflow:hidden;}
+  .badge .badge-prog i{display:block; height:100%; background:var(--grad); border-radius:inherit;}
+  .badge em{font-style:normal; font-size:0.72rem; color:var(--ink-soft); font-weight:700;}
+  /* v131: essay writing desk */
+  .essay-hero{display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 30px; margin-bottom:20px; border-radius:22px; border:1px solid var(--line); background:linear-gradient(120deg, color-mix(in srgb, #6366F1 14%, var(--paper)), color-mix(in srgb, #14B8A6 10%, var(--paper)) 70%); overflow:hidden;}
+  .essay-hero h2{margin:6px 0 8px; font-size:clamp(1.5rem, 2.6vw, 2rem); border:0; padding:0;}
+  .essay-hero p{margin:0; color:var(--ink-soft); max-width:34em; line-height:1.6;}
+  .eh-kicker{display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--g1);}
+  .eh-kicker svg{width:14px; height:14px;}
+  .eh-art{width:230px; flex:0 0 auto;}
+  .eh-blob{animation:ehFloat 7s ease-in-out infinite;} .eh-blob.b2{animation-delay:-3s;}
+  .eh-pen{animation:ehPen 2.4s ease-in-out infinite; transform-origin:196px 58px;}
+  .eh-typing line{stroke-dasharray:100; stroke-dashoffset:100; animation:ehType 6s ease-in-out infinite;}
+  .eh-typing line:nth-child(2){animation-delay:.9s;} .eh-typing line:nth-child(3){animation-delay:1.8s;}
+  .eh-spark path{animation:ehTwinkle 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center;}
+  .eh-spark path:nth-child(2){animation-delay:-1.3s;}
+  @keyframes ehFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}}
+  @keyframes ehPen{0%,100%{transform:rotate(0) translate(0,0)} 50%{transform:rotate(-6deg) translate(-4px,3px)}}
+  @keyframes ehType{0%{stroke-dashoffset:100} 40%,70%{stroke-dashoffset:0} 100%{stroke-dashoffset:0; opacity:0}}
+  @keyframes ehTwinkle{0%,100%{transform:scale(.6); opacity:.4} 50%{transform:scale(1.1); opacity:1}}
+  #essay .essay-textarea{background-image:repeating-linear-gradient(transparent, transparent 31px, color-mix(in srgb, var(--g1) 12%, transparent) 31px, color-mix(in srgb, var(--g1) 12%, transparent) 32px); background-attachment:local; line-height:32px; padding-top:6px; border-radius:16px; transition:border-color .2s, box-shadow .2s;}
+  #essay .essay-textarea:focus{border-color:var(--g1); box-shadow:0 0 0 4px color-mix(in srgb, var(--g1) 16%, transparent);}
+  .essay-helper{display:flex; align-items:center; gap:16px; margin:12px 0 4px; flex-wrap:wrap;}
+  .eh-ring{position:relative; width:52px; height:52px; flex:0 0 auto;}
+  .eh-ring svg{width:100%; height:100%; transform:rotate(-90deg);}
+  .eh-ring circle{fill:none; stroke-width:4;}
+  .eh-ring .bg{stroke:var(--line);} .eh-ring .fg{stroke:var(--g1); stroke-linecap:round; transition:stroke-dashoffset .35s ease, stroke .3s;}
+  .eh-ring.good .fg{stroke:#22C55E;} .eh-ring.over .fg{stroke:#F59E0B;}
+  .eh-ring b{position:absolute; inset:0; display:grid; place-items:center; font-size:0.8rem; font-variant-numeric:tabular-nums;}
+  .eh-checks{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0;}
+  .eh-checks li{display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; border:1px dashed var(--line); font-size:0.78rem; font-weight:700; color:var(--ink-soft); transition:all .25s;}
+  .eh-checks li::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--line); transition:background .25s;}
+  .eh-checks li.on{border-style:solid; border-color:color-mix(in srgb, #22C55E 50%, var(--line)); color:var(--ink); background:color-mix(in srgb, #22C55E 10%, transparent);}
+  .eh-checks li.on::before{background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.2);}
+  @media (max-width:700px){ .eh-art{display:none;} .essay-hero{padding:22px;} }
+  /* v131: side rails in the empty space on wide screens (decorative) */
+  .side-rail{position:fixed; top:90px; bottom:30px; width:120px; z-index:0; pointer-events:none; display:none; color:var(--g1);}
+  .side-rail.left{left:max(0px, calc((100vw - 1500px) / 2 - 120px));}
+  .side-rail.right{right:max(0px, calc((100vw - 1500px) / 2 - 120px));}
+  @media (min-width:1560px){ .side-rail{display:block;} }
+  .side-rail .rail-line{position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(transparent, color-mix(in srgb, var(--g1) 35%, transparent) 20%, color-mix(in srgb, #14B8A6 30%, transparent) 80%, transparent); opacity:.6;}
+  .side-rail .rail-ic{position:absolute; left:calc(50% - 14px + var(--x)); top:calc(var(--i) * 14% + 2%); width:28px; height:28px; opacity:.16; animation:railDrift var(--d) ease-in-out infinite; animation-delay:calc(var(--i) * -2.3s);}
+  .side-rail.right .rail-ic{color:#14B8A6;}
+  @keyframes railDrift{0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-22px) rotate(8deg)}}
+  @media (prefers-reduced-motion: reduce){ .side-rail .rail-ic, .eh-blob, .eh-pen, .eh-typing line, .eh-spark path{animation:none;} }
+  main, .site-footer{position:relative; z-index:1;}
+  .heatmap .heat-grid i.future{visibility:visible; opacity:.35;}
+  .toast .xp{white-space:nowrap; flex:0 0 auto;}
 
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
@@ -2781,7 +2993,8 @@
         <div class="notif-panel" id="notifPanel" hidden></div>
       </div>
       <div class="signin-wrap">
-        <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" hidden aria-haspopup="dialog" aria-expanded="false">Sign in</button>
+        <button type="button" class="btn btn-sm btn-ghost login-btn" id="logInBtn" data-signin-mode="login" hidden aria-haspopup="dialog" aria-expanded="false">Log in</button>
+        <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" data-signin-mode="signup" hidden aria-haspopup="dialog" aria-expanded="false">Sign up</button>
         <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
       </div>
       <div class="profile-wrap">
@@ -2793,6 +3006,7 @@
           <button type="button" class="menu-item" role="menuitem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</button>
           <button type="button" class="menu-item" role="menuitem" data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
           <button type="button" class="menu-item" role="menuitem" id="themeToggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>Dark mode<span class="switch" id="themeSwitchDot"></span></button>
+          <button type="button" class="menu-item" role="menuitem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help center</button>
           <div class="menu-sep"></div>
           <button type="button" class="menu-item" role="menuitem" data-action="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log out</button>
         </div>
@@ -2828,7 +3042,7 @@
           <span class="mega-card-desc">Write 200-250 words on a tech topic, get instant feedback, and compare with a model answer.</span>
         </button>
         <button type="button" class="mega-card" data-open-page="tools">
-          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="mega-card-title">Command drills</span></span>
+          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="mega-card-title">Command gym</span></span>
           <span class="mega-card-desc">Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.</span>
         </button>
       </div>
@@ -2848,7 +3062,7 @@
         <div class="hero-copy">
           <span class="hero-eyebrow"><span class="dot"></span><span id="heroEyebrow">Your DevOps study space</span></span>
           <h1 class="hero-type" aria-label="Learn it. Run it. Ship it."><span class="ht-box" aria-hidden="true"><span id="heroType" class="ht-word ht-0">Learn it.</span><i class="ht-caret"></i></span></h1>
-          <p class="lead">Docs that explain how things really work, videos with a test under each one, and an exam that pulls fresh questions every time. Earn XP, keep your streak, and watch your progress stack up.</p>
+          <p class="lead hero-lead" id="heroLead">Real explanations. Videos with tests. Fresh exams every time. <span class="lead-xp" id="heroLeadXp">Keep the streak alive and watch the XP stack up.</span></p>
           <div class="hero-ctas">
             <button type="button" class="btn btn-grad btn-lg" id="heroContinueBtn" data-src-kind="youtube">
               <span id="heroContinueLabel">Check out all the courses</span>
@@ -2893,6 +3107,7 @@
       </div>
 
       <div class="home-stats member-only" id="homeStats"></div>
+      <div class="home-last member-only" id="homeLast" hidden></div>
 
       <div class="home-block">
         <div class="section-head">
@@ -4293,7 +4508,7 @@
     <section id="tools" class="page">
       <div class="section-head">
         <div>
-          <h2 style="font-size:1.9rem">Command drills</h2>
+          <h2 style="font-size:1.9rem">Command gym</h2>
           <p>Real tasks, typed as real commands. Rounds of 10, picked from 120 drills, with the ones you miss coming back more often.</p>
         </div>
       </div>
@@ -4390,7 +4605,6 @@
           <span class="avatar avatar-xl" id="profileAvatar"></span>
           <div class="profile-ident">
             <h1 id="profileName"></h1>
-            <div class="handle" id="profileHandle"></div>
             <p class="profile-bio" id="profileBio"></p>
             <div class="profile-meta" id="profileMeta"></div>
           </div>
@@ -4412,10 +4626,6 @@
         <div class="badges" id="profileBadges"></div>
       </div>
       <div id="profileSocial"></div>
-      <div class="panel">
-        <h3><span>Recent XP</span></h3>
-        <div class="activity-list" id="profileActivity"></div>
-      </div>
     </section>
 
     <section id="user" class="page">
@@ -4423,12 +4633,10 @@
     </section>
 
     <section id="settings" class="page">
-      <div class="section-head"><div><h2 style="font-size:1.9rem">Settings</h2><p>Your profile, how the site looks, your data and your account.</p></div></div>
+      <div class="section-head"><div><h2 style="font-size:1.9rem">Settings</h2><p>Your profile and your account.</p></div></div>
       <div class="settings-layout">
         <nav class="settings-nav" aria-label="Settings sections">
           <button type="button" class="on" data-jump="setProfile">Profile details</button>
-          <button type="button" data-jump="setAppearance">Appearance</button>
-          <button type="button" data-jump="setData">Your data</button>
           <button type="button" data-jump="setAccount">Account</button>
         </nav>
         <div>
@@ -4448,16 +4656,10 @@
               <div class="hint" id="avatarStatus"></div>
             </div>
             <form id="profileForm" autocomplete="off">
-              <div class="field-row">
-                <div class="field"><label for="pfUsername">Username*</label><input id="pfUsername" maxlength="30" required><span class="hint" id="pfUsernameHint">Letters, numbers, dots, dashes and underscores.</span></div>
-                <div class="field"><label for="pfName">Name</label><input id="pfName" maxlength="60"></div>
-              </div>
+              <div class="field"><label for="pfUsername">Username*</label><input id="pfUsername" maxlength="30" required><span class="hint" id="pfUsernameHint">Letters, numbers, dots, dashes and underscores.</span></div>
               <div class="field" id="pfEmailRow" hidden><label>Email</label><div class="email-ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="pfEmail"></span><small>Private: only used to sign you in, never shown</small></div></div>
               <div class="field"><label for="pfBio">Bio</label><textarea id="pfBio" rows="3" maxlength="160" placeholder="Share your interests and goals"></textarea><span class="hint" id="pfBioCount">0 / 160</span></div>
-              <div class="field-row">
-                <div class="field"><label for="pfLocation">Location</label><input id="pfLocation" maxlength="60" placeholder="City, Country"></div>
-                <div class="field"><label for="pfWebsite">Personal website</label><input id="pfWebsite" maxlength="120" placeholder="https://"></div>
-              </div>
+              <div class="field"><label for="pfLocation">Location</label><input id="pfLocation" maxlength="60" placeholder="City, Country"></div>
               <div class="field-row">
                 <div class="field"><label for="pfGithub">GitHub username</label><input id="pfGithub" maxlength="39"></div>
                 <div class="field"><label for="pfLinkedin">LinkedIn username</label><input id="pfLinkedin" maxlength="100"></div>
@@ -4476,26 +4678,6 @@
             </form>
           </div>
 
-          <div class="panel settings-section" id="setAppearance">
-            <h2>Appearance</h2>
-            <p>Pick a theme. System follows your device.</p>
-            <div class="seg" id="themeSeg" role="radiogroup" aria-label="Theme">
-              <button type="button" data-theme-choice="light" role="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
-              <button type="button" data-theme-choice="dark" role="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>Dark</button>
-              <button type="button" data-theme-choice="system" role="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>System</button>
-            </div>
-          </div>
-
-          <div class="panel settings-section" id="setData">
-            <h2>Your data</h2>
-            <p id="dataWhere">Your XP, streak, notes, test scores and history are kept in this browser. Sign in and they're saved to your account too, so they follow you to any device.</p>
-            <div class="setting-row">
-              <div><b>Reset progress</b><small>Clears XP, streak, chapters read, watched videos and courses, test scores and history. Profile, notes and reviews stay.</small></div>
-              <button type="button" class="btn btn-sm btn-danger" id="resetProgressBtn">Reset</button>
-            </div>
-            <div class="hint" id="dataStatus" style="font-size:0.85rem; margin-top:8px;"></div>
-          </div>
-
           <div class="panel settings-section" id="setAccount">
             <h2>Account</h2>
             <div id="accountBody"><p class="stat-sub">Checking…</p></div>
@@ -4504,97 +4686,198 @@
       </div>
     </section>
 
+    <section id="help" class="page legal help-page">
+      <div class="help-hero">
+        <h1>Help center</h1>
+        <p>Answers to the questions people ask most. Can't find yours? <button type="button" class="linkish" data-action="support">Message support</button>.</p>
+        <div class="help-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="helpSearch" placeholder="Search the help center" aria-label="Search the help center" autocomplete="off"></div>
+      </div>
+      <div class="help-cats" id="helpCats">
+        <button type="button" class="on" data-help-cat="all">All</button>
+        <button type="button" data-help-cat="start">Getting started</button>
+        <button type="button" data-help-cat="account">Account</button>
+        <button type="button" data-help-cat="progress">Progress &amp; XP</button>
+        <button type="button" data-help-cat="learn">Videos &amp; tests</button>
+        <button type="button" data-help-cat="community">Reviews &amp; profiles</button>
+        <button type="button" data-help-cat="trouble">Troubleshooting</button>
+      </div>
+      <div class="help-list" id="helpList">
+        <details data-cat="start"><summary>What is DevOps practice?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and the Command gym, where you type real commands.</p></details>
+        <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
+        <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
+        <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
+        <details data-cat="account"><summary>What's the difference between Sign up and Log in?</summary><p><b>Sign up</b> creates your account the first time: you pick a username and agree to the Terms. <b>Log in</b> is for coming back. If you try to log in with a Google or GitHub account that hasn't signed up yet, you'll be asked to sign up first.</p></details>
+        <details data-cat="account"><summary>How do I change my username or picture?</summary><p>Open your picture in the top right, then Settings. You can change your username, picture, banner, bio, location and GitHub or LinkedIn usernames.</p></details>
+        <details data-cat="account"><summary>How do I log out?</summary><p>Open your picture in the top right and choose Log out. Your progress stays saved in your account; this browser forgets it until you log in again.</p></details>
+        <details data-cat="account"><summary>How do I delete my account?</summary><p>Settings → Account → Delete. You'll be asked to type your username to confirm. This permanently deletes your account, synced progress, notes, reviews and replies. It can't be undone.</p></details>
+        <details data-cat="progress"><summary>How do I earn XP?</summary><p>Reading Docs chapters (+10), watching videos (+15), finishing Udemy lectures (+2 each) and courses (+25), passing tests (+20), exams, essays, Command gym rounds, reviews, and a small bonus for your first visit each day. XP adds up to levels.</p></details>
+        <details data-cat="progress"><summary>When does a Docs chapter count as read?</summary><p>When you reach the end of the chapter (the Previous / Next buttons) and you've been on it for a few seconds, or when you press Next after spending at least 20 seconds on it. A green "Read" tag appears next to the chapter title.</p></details>
+        <details data-cat="progress"><summary>What counts as a finished course?</summary><p>A YouTube course counts when you've watched about 90% of it on the Watch page, or when you press "Mark watched". A Udemy course counts when you track all of its lectures with the + button on its card.</p></details>
+        <details data-cat="progress"><summary>How do streaks work?</summary><p>Do anything that earns XP on a day and that day counts. Study on consecutive days to grow your streak. Missing a day starts it again from 1; your best streak is kept.</p></details>
+        <details data-cat="progress"><summary>Where can I see my achievements?</summary><p>On your Profile, under Achievements. Each badge shows what it takes to earn it, and new ones also appear in your notifications.</p></details>
+        <details data-cat="learn"><summary>How many questions does a video test have?</summary><p>It depends on the video's length: about 3 questions for a short clip, 5–7 for a 20–40 minute video and up to 14 for a multi-hour course. Each retake picks fresh questions first.</p></details>
+        <details data-cat="learn"><summary>What score do I need to pass a test?</summary><p>80% or more. Missed questions link to the exact part of the video that explains the answer.</p></details>
+        <details data-cat="learn"><summary>Do the videos play on this site?</summary><p>Yes, in YouTube's privacy-enhanced player. Your place is saved as you watch, and captions (CC) can be turned on in the player bar.</p></details>
+        <details data-cat="learn"><summary>What is the Command gym?</summary><p>Short rounds where you read what needs doing and type the real command, like on a terminal. It's the fastest way to make common commands stick.</p></details>
+        <details data-cat="learn"><summary>How is the exam built?</summary><p>Every exam pulls a fresh mix of questions from the topics you choose, with a timer. Your history shows your scores over time.</p></details>
+        <details data-cat="community"><summary>Who can see my reviews?</summary><p>Written reviews are public and show your username and picture. A star rating without any words just counts towards the video's score and isn't shown on its own, so it can't be liked or replied to.</p></details>
+        <details data-cat="community"><summary>Can I make my profile private?</summary><p>Yes: Settings → Who can see your profile → Private. Only you will see your stats. Your written reviews still show under the videos you reviewed.</p></details>
+        <details data-cat="community"><summary>How do I report a review?</summary><p>Use Contact support and paste a link to the video. Reviews that break the Terms are removed.</p></details>
+        <details data-cat="trouble"><summary>My progress isn't showing</summary><p>Make sure you're logged in with the same Google or GitHub account you used before. Progress syncs a few seconds after each change; if you just studied on another device, reload the page. Chapters only count as read once you reach their end.</p></details>
+        <details data-cat="trouble"><summary>A video won't play</summary><p>Some creators only allow their videos on YouTube. In that case the player shows a button that opens it there, starting where you left off. Ad blockers and strict privacy extensions can also block the YouTube player.</p></details>
+        <details data-cat="trouble"><summary>Sign in doesn't work</summary><p>Allow cookies for study.demee.cc (the sign-in cookie is needed to keep you logged in) and try again. If it still fails, message support with what you see.</p></details>
+      </div>
+      <p class="help-empty" id="helpEmpty" hidden>Nothing matches that. Try different words or <button type="button" class="linkish" data-action="support">message support</button>.</p>
+      <div class="help-contact">
+        <div><b>Still stuck?</b><span>Send a message and it goes straight to the person who runs the site.</span></div>
+        <button type="button" class="btn btn-grad" data-action="support">Contact support</button>
+      </div>
+    </section>
+
     <section id="privacy" class="page legal">
       <h1>Privacy Policy</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>DevOps practice (study.demee.cc) is a free study site. This page explains what information it handles, where it is kept, and who can see it. The short version: you can use everything without an account; if you sign in, your progress is saved to your account; only your profile (if public) and your reviews are visible to other people; there are no ads and no analytics.</p>
-      <h2>Using the site without an account</h2>
-      <p>Your XP, streak, notes, test and exam scores, essays, watch positions and settings are saved in your browser's local storage on the device you're using. Nothing is sent to the server, and nobody else can see it. You can reset it in <button type="button" class="linkish" data-go="settings">Settings → Your data</button>, or remove it by clearing this site's data in your browser.</p>
-      <h2>Signing in with Google or GitHub</h2>
-      <p>You can sign in with a Google or GitHub account. The site never sees your Google or GitHub password. When you sign in, the site receives and stores:</p>
+      <div class="legal-note"><b>In short:</b> you need an account to use the learning pages. Your account stores your username, email, picture and progress so it follows you across devices. Your email is never shown to anyone. Written reviews and (if you allow it) your profile are public. There are no ads, no tracking cookies and no selling of data.</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#pp-who">Who we are</a><a href="#pp-collect">What we collect</a><a href="#pp-use">How we use it</a><a href="#pp-public">What others can see</a><a href="#pp-store">Where it's stored</a><a href="#pp-keep">How long we keep it</a><a href="#pp-rights">Your rights</a><a href="#pp-third">Third parties</a><a href="#pp-kids">Children</a><a href="#pp-changes">Changes &amp; contact</a>
+      </nav>
+      <h2 id="pp-who">1. Who we are</h2>
+      <p>DevOps practice ("the site", "we") is a free study site at study.demee.cc run by an individual developer. This policy explains what personal information the site handles, why, and the choices you have.</p>
+      <h2 id="pp-collect">2. What we collect</h2>
+      <table class="legal-table">
+        <tr><th>Data</th><th>Where it comes from</th><th>Why</th></tr>
+        <tr><td>Google or GitHub account ID</td><td>The sign-in provider you choose</td><td>So the same person gets the same account next time</td></tr>
+        <tr><td>Email address</td><td>The sign-in provider</td><td>Signing you in and linking Google and GitHub to one account. Never shown publicly</td></tr>
+        <tr><td>Username, picture, banner, bio, location, GitHub and LinkedIn usernames</td><td>You (the picture may start as your provider's picture)</td><td>Your profile and reviews</td></tr>
+        <tr><td>Progress: XP, streaks, chapters read, videos watched, test, exam and essay results, Command gym stats, notes</td><td>Your use of the site</td><td>Saving your progress to your account and showing your stats</td></tr>
+        <tr><td>Reviews, replies and likes</td><td>You</td><td>Showing them to other learners</td></tr>
+        <tr><td>Support messages (the email you enter, topic, message, the page you were on and your browser type)</td><td>You, via Contact support</td><td>Answering you and fixing problems</td></tr>
+        <tr><td>Technical data (IP address, browser, request times)</td><td>Your browser, through our host</td><td>Delivering pages, security and preventing abuse</td></tr>
+      </table>
+      <p>We never receive your Google or GitHub password.</p>
+      <h2 id="pp-use">3. How we use it</h2>
       <ul>
-        <li>your account ID at Google or GitHub (so the same person gets the same account next time),</li>
-        <li>your verified email address (used only to sign you in and to link a Google and a GitHub sign-in to the same account; it is never shown to anyone),</li>
-        <li>your name and profile picture, which you can change or remove in Settings.</li>
+        <li>To provide the site: sign you in, save and sync your progress, and show your profile and reviews (performance of our agreement with you, the Terms of Use).</li>
+        <li>To keep the site safe: rate-limiting posts, removing abuse and investigating problems (our legitimate interest in running a safe service).</li>
+        <li>To answer support messages you send (your request).</li>
       </ul>
-      <p>While you're signed in, the progress kept in your browser (including your Docs notes) is also saved to your account so it follows you to other devices. Your notes are private: they are never shown on your profile or to anyone else.</p>
-      <h2>What other people can see</h2>
+      <p>We don't use your data for advertising, don't build marketing profiles and don't send newsletters.</p>
+      <h2 id="pp-public">4. What other people can see</h2>
       <ul>
-        <li><b>Reviews</b> you post on videos and courses, your likes count on them and your replies are public, shown with your name, username and picture.</li>
-        <li><b>Your profile</b> (name, username, picture, banner, bio, links you add, and summary stats such as XP, level, streak and courses finished) is public by default. Set it to Private in Settings to hide it. Your reviews still appear on the videos you reviewed.</li>
+        <li><b>Written reviews and replies</b> are public, with your username and picture. Star-only ratings are only counted in a video's average score.</li>
+        <li><b>Your profile</b> (username, picture, banner, bio, location, linked usernames and summary stats such as level, XP, streak and courses finished) is public unless you set it to Private in Settings.</li>
+        <li>Your email, notes, detailed progress and support messages are never shown to anyone.</li>
       </ul>
-      <h2>Where it is stored</h2>
-      <p>The site is hosted on Cloudflare Pages, and account data is stored in a Cloudflare D1 database. Like any web host, Cloudflare processes technical data such as your IP address and browser details to deliver pages and protect against abuse. See Cloudflare's privacy policy for how they handle it.</p>
-      <h2>Deleting your data</h2>
-      <p>In <button type="button" class="linkish" data-go="settings">Settings → Account</button> you can delete your account at any time. That permanently removes your account, synced progress and notes, reviews, replies and likes. Logging out removes the progress from that browser; it stays in your account.</p>
-      <h2>Third-party content</h2>
+      <h2 id="pp-store">5. Where it's stored</h2>
+      <p>The site is hosted on Cloudflare Pages and account data is stored in a Cloudflare D1 database. Cloudflare may process data in data centres in several countries, under its own <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a> and data-processing terms. Your browser also keeps a copy of your progress in local storage so the site stays fast; logging out clears it.</p>
+      <h2 id="pp-keep">6. How long we keep it</h2>
       <ul>
-        <li>Videos play in YouTube's embedded player in privacy-enhanced mode (youtube-nocookie.com). YouTube receives the usual technical data when the player loads, and once you press play it may store data in your browser under its own privacy policy.</li>
-        <li>Video thumbnails come from YouTube's image servers (i.ytimg.com), and the site asks YouTube's public oEmbed service for a video's channel link so the Subscribe button knows where to go.</li>
-        <li>Links to YouTube, Udemy and GitHub open those sites, which have their own privacy policies.</li>
-        <li>The page font (Inter) is loaded from Google Fonts.</li>
+        <li>Account data and progress: until you delete your account.</li>
+        <li>Sign-in sessions: 30 days, or until you log out.</li>
+        <li>Support messages: up to 12 months after they're answered.</li>
+        <li>Technical logs kept by our host: for the short periods Cloudflare uses them for security and reliability.</li>
       </ul>
-      <h2>What the site doesn't do</h2>
+      <h2 id="pp-rights">7. Your rights and choices</h2>
       <ul>
-        <li>No analytics, tracking pixels or advertising.</li>
-        <li>No selling or sharing of personal information.</li>
-        <li>No emails. Your address is only used for signing in.</li>
+        <li><b>Correct</b> your profile at any time in Settings.</li>
+        <li><b>Hide</b> your profile by setting it to Private.</li>
+        <li><b>Delete</b> your account and everything linked to it in Settings → Account. This is immediate and permanent.</li>
+        <li><b>Access or export</b> a copy of your data, or object to how it's used: send a request through Contact support. We'll answer within 30 days.</li>
+        <li>If you're in the EU, UK or a similar jurisdiction, you can also complain to your local data protection authority.</li>
       </ul>
-      <h2>Changes</h2>
-      <p>If this policy changes, the date at the top will change with it.</p>
+      <h2 id="pp-third">8. Third parties</h2>
+      <ul>
+        <li><b>Google and GitHub</b> handle the sign-in screen under their own privacy policies.</li>
+        <li><b>YouTube</b>: videos play in YouTube's privacy-enhanced embedded player (youtube-nocookie.com). Once you press play, YouTube may store data in your browser under Google's privacy policy. Thumbnails load from YouTube's image servers.</li>
+        <li><b>Cloudflare</b> hosts the site and may collect cookie-free, aggregated performance measurements of page loads.</li>
+        <li><b>Google Fonts</b> serves the page font, which means your browser contacts Google's font servers.</li>
+        <li>Links to Udemy, GitHub and YouTube open those sites, which have their own policies.</li>
+      </ul>
+      <h2 id="pp-kids">9. Children</h2>
+      <p>The site isn't directed at children under 13, and you must be at least 13 (or the minimum age for online services in your country, if higher) to create an account. If you believe a child has created an account, contact support and we'll delete it.</p>
+      <h2 id="pp-changes">10. Changes and contact</h2>
+      <p>If this policy changes, the date at the top changes too, and significant changes will be announced on the site. For any privacy question or request, use <button type="button" class="linkish" data-action="support">Contact support</button>.</p>
     </section>
 
     <section id="cookies" class="page legal">
       <h1>Cookie Policy</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>This site uses two first-party cookies, and only for signing in. It sets no advertising, analytics or tracking cookies. If you never sign in, it sets no cookies at all. The embedded YouTube player is the one third party, described below.</p>
+      <div class="legal-note"><b>In short:</b> the site uses two strictly necessary cookies to keep you signed in, plus your browser's local storage to save your progress and settings. No advertising or tracking cookies. Because these are all strictly necessary, there's no cookie banner.</div>
+      <h2>Cookies we set</h2>
       <table class="legal-table">
         <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lifetime</th></tr>
-        <tr><td><code>sid</code></td><td>Keeps you signed in. It holds a random session token; the server stores only a hash of it, never your password (the site never has one).</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax.</td><td>30 days, or until you log out</td></tr>
-        <tr><td><code>oauth_state</code></td><td>Protects the sign-in with Google or GitHub against forged requests while you're on their sign-in page.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax, sent only to /auth.</td><td>10 minutes, deleted as soon as you're back</td></tr>
+        <tr><td><code>sid</code></td><td>Keeps you signed in. Holds a random session token; the server stores only a hash of it.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax</td><td>30 days, or until you log out</td></tr>
+        <tr><td><code>oauth_state</code></td><td>Protects signing in with Google or GitHub against forged requests while you're on their sign-in page.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax, only sent to /auth</td><td>10 minutes</td></tr>
       </table>
-      <h2>YouTube player</h2>
-      <p>Videos on the Watch page play in YouTube's embedded player in privacy-enhanced mode. YouTube doesn't set cookies for the player until you press play; after that, YouTube may use cookies or similar storage under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. This site doesn't control or read them.</p>
       <h2>Local storage</h2>
-      <p>Separately from cookies, the site saves your progress (XP, notes, scores and settings) in your browser's local storage so it works without an account. The <button type="button" class="linkish" data-go="privacy">Privacy Policy</button> explains what's in it and when it is saved to your account.</p>
+      <p>The site saves some things in your browser's local storage (not cookies, and never sent to other sites):</p>
+      <table class="legal-table">
+        <tr><th>What</th><th>Why</th></tr>
+        <tr><td>Progress: XP, streak, chapters read, watch positions, test and exam results, notes</td><td>So pages load instantly and your work isn't lost if the connection drops. Synced to your account while you're logged in.</td></tr>
+        <tr><td>Preferences: dark or light mode, last topic and tab, captions on or off</td><td>So the site remembers how you like it.</td></tr>
+        <tr><td>Sign-in hint and sync bookkeeping</td><td>So the site knows to check your account on load and what still needs saving.</td></tr>
+      </table>
+      <p>Logging out removes your progress from this browser (it stays in your account). Your theme choice is kept.</p>
+      <h2>Third-party cookies</h2>
+      <p>Videos play in YouTube's privacy-enhanced player. YouTube doesn't set cookies for the player until you press play; after that YouTube may use cookies or similar storage under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. Cloudflare, which hosts the site, may set strictly necessary security cookies (for example to stop bots) under its own <a href="https://www.cloudflare.com/cookie-policy/" target="_blank" rel="noopener noreferrer">cookie policy</a>.</p>
       <h2>Managing cookies</h2>
-      <p>Logging out deletes the <code>sid</code> cookie. You can also delete cookies in your browser's settings; blocking them means you can't sign in, but everything else still works.</p>
+      <ul>
+        <li>Logging out deletes the <code>sid</code> cookie.</li>
+        <li>You can delete or block cookies and site data in your browser's settings. Blocking cookies means you can't sign in; clearing site data logs you out and clears the local copy of your progress (your account keeps it).</li>
+      </ul>
+      <h2>Changes</h2>
+      <p>If the cookies we use change, this page and its date will be updated. Questions? <button type="button" class="linkish" data-action="support">Contact support</button>.</p>
     </section>
 
     <section id="terms" class="page legal">
       <h1>Terms of Use</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>By using DevOps practice you agree to these terms.</p>
-      <h2>Accounts</h2>
-      <p>You can sign in with a Google or GitHub account. You're responsible for what's posted from your account. You can delete it at any time in Settings.</p>
-      <h2>Reviews, replies and profiles</h2>
+      <div class="legal-note"><b>In short:</b> it's free to use for learning. Be decent in reviews. The study material is a guide, not professional advice. You can delete your account whenever you like.</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#tos-accept">Agreement</a><a href="#tos-accounts">Accounts</a><a href="#tos-use">Acceptable use</a><a href="#tos-content">Your content</a><a href="#tos-ours">Our content</a><a href="#tos-third">Third-party material</a><a href="#tos-end">Ending</a><a href="#tos-liab">Liability</a><a href="#tos-changes">Changes &amp; contact</a>
+      </nav>
+      <h2 id="tos-accept">1. Agreement</h2>
+      <p>By signing up for or using DevOps practice at study.demee.cc ("the site") you agree to these Terms of Use and to the <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. If you don't agree, please don't use the site.</p>
+      <h2 id="tos-accounts">2. Accounts</h2>
       <ul>
-        <li>Keep reviews and replies about the video or course and helpful to other learners.</li>
-        <li>No harassment, hate, spam, advertising, personal information about other people, or anything illegal.</li>
-        <li>Don't pretend to be someone else, or use a username or picture that does.</li>
-        <li>Reviews, replies and profiles that break these rules may be removed, and accounts that keep breaking them may be deleted.</li>
-        <li>You keep ownership of what you write, and let the site show it to other visitors.</li>
+        <li>You need an account to use the learning pages. You sign up with a Google or GitHub account and pick a username.</li>
+        <li>You must be at least 13 years old, or the minimum age for online services in your country if that is higher.</li>
+        <li>One person, one account. Keep your Google or GitHub account secure: you're responsible for what's done from your account.</li>
+        <li>Usernames must not impersonate someone else, be offensive or mislead people. We may change or remove a username that breaks this.</li>
       </ul>
-      <h2>Content</h2>
+      <h2 id="tos-use">3. Acceptable use</h2>
+      <p>Don't:</p>
       <ul>
-        <li>The Docs, cheat sheets, tests, drills and essay samples are written to be accurate, but they're study material, not professional advice. Always check official documentation before running commands on real systems.</li>
-        <li>Test questions are written from each video's chapter list and the standard facts of the topic, so the timestamp links point to the chapter that covers the idea.</li>
-        <li>Essay scores on this site come from an automatic writing checklist, not a human examiner. Treat them as a guide.</li>
+        <li>post harassment, hate, threats, sexual content, spam, advertising or other people's personal information;</li>
+        <li>post anything illegal, or anything that infringes someone else's rights;</li>
+        <li>try to break, overload, scrape or get around the security or rate limits of the site, or access other people's accounts;</li>
+        <li>use automated tools to create accounts, reviews or votes, or to farm XP;</li>
+        <li>copy and republish the site's Docs, tests or cheat sheets as your own.</li>
       </ul>
-      <h2>Third-party material</h2>
-      <p>Videos, courses and repositories listed in Sources belong to their creators and are only linked or embedded with the creators' own players, never copied. Product names and logos (Linux, Python, Git, Docker, Kubernetes and others) belong to their owners and are used only to label topics.</p>
-      <h2>No warranty</h2>
-      <p>The site is provided as is, without guarantees that it will always be available or error-free.</p>
-      <h2>Changes</h2>
-      <p>These terms may be updated; the date at the top shows the latest version.</p>
+      <h2 id="tos-content">4. Your content</h2>
+      <ul>
+        <li>You keep ownership of the reviews, replies, notes and essays you write.</li>
+        <li>By posting a review or reply you give the site a free, worldwide, non-exclusive licence to show it on the site for as long as it's posted. Deleting it, or your account, ends that.</li>
+        <li>Keep reviews honest and about the video or course. Reviews and replies that break these terms may be removed without notice.</li>
+      </ul>
+      <h2 id="tos-ours">5. Our content</h2>
+      <ul>
+        <li>The Docs, cheat sheets, tests, Command gym rounds, exam questions, design and code of the site belong to DevOps practice. You may use them for your own personal learning.</li>
+        <li>The material is written to be accurate, but it's study material, not professional advice. Always check official documentation before running commands on real systems, especially commands that delete or change things.</li>
+        <li>Essay scores come from an automatic checklist and XP, levels and badges have no monetary value.</li>
+      </ul>
+      <h2 id="tos-third">6. Third-party material</h2>
+      <p>Videos, courses and repositories in Sources belong to their creators. They are linked or embedded with the creators' own players, never copied, and their use is governed by YouTube's, Udemy's and GitHub's own terms. Product names and logos (Linux, Python, Git, Docker, Kubernetes and others) belong to their owners and are used only to name the topics. If you own content listed here and want it removed, contact support.</p>
+      <h2 id="tos-end">7. Ending your use</h2>
+      <p>You can delete your account at any time in Settings → Account. We may suspend or delete accounts that seriously or repeatedly break these terms, and we may change, pause or shut down the site or any feature, giving notice on the site where we reasonably can.</p>
+      <h2 id="tos-liab">8. Warranty and liability</h2>
+      <p>The site is provided free of charge, "as is" and "as available", without warranties of any kind, including that it will be error-free, always available or that your progress will never be lost. To the fullest extent the law allows, DevOps practice is not liable for any indirect or consequential loss, or for any loss arising from following the study material. Nothing in these terms limits liability that can't be limited by law, and if you're a consumer you keep the rights your local law gives you.</p>
+      <h2 id="tos-changes">9. Changes and contact</h2>
+      <p>We may update these terms; the date at the top shows the latest version, and significant changes will be announced on the site. Continuing to use the site after a change means you accept the new terms. Questions? <button type="button" class="linkish" data-action="support">Contact support</button>.</p>
     </section>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <button type="button" class="brand" data-go="home" id="footerBrand"></button>
-        <p>Docs, videos, tests and an exam for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. Built to be studied a little every day.</p>
-      </div>
       <div class="footer-col">
         <h4>Learn</h4>
         <a data-go="learn">Docs</a>
@@ -4605,7 +4888,7 @@
         <h4>Practice</h4>
         <a data-go="exam">Exam</a>
         <a data-go="essay">Essay</a>
-        <a data-go="tools">Command drills</a>
+        <a data-go="tools">Command gym</a>
       </div>
       <div class="footer-col">
         <h4>Topics</h4>
@@ -4624,17 +4907,33 @@
         <a data-go="settings">Settings</a>
         <button type="button" data-action="logout" id="footerAuth">Log out</button>
       </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a data-go="help">Help center</a>
+        <button type="button" data-action="support">Contact support</button>
+      </div>
+    </div>
+    <div class="footer-brand-row">
+      <button type="button" class="brand" data-go="home" id="footerBrand"></button>
     </div>
     <div class="footer-bottom">
       <div class="footer-legal">
         <a data-go="privacy">Privacy Policy</a><span>|</span>
         <a data-go="cookies">Cookie Policy</a><span>|</span>
-        <a data-go="terms">Terms of Use</a>
+        <a data-go="terms">Terms of Use</a><span>|</span>
+        <a data-go="help">Help center</a>
       </div>
-      <div>© 2026 DevOps practice · study.demee.cc</div>
+      <div>© 2026 DevOps practice. All rights reserved.</div>
     </div>
   </footer>
 
+  <div class="support-wrap">
+    <div class="support-panel" id="supportPanel" role="dialog" aria-label="Contact support" hidden></div>
+    <button type="button" class="support-btn" id="supportBtn" aria-label="Contact support" aria-expanded="false" title="Help &amp; support">
+      <svg class="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+      <svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
   <div class="modal-backdrop" id="appModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
       <button type="button" class="icon-btn modal-close" id="appModalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
@@ -13807,14 +14106,33 @@ function pyRunSource(source, globalsEnv, printFn){
   function dpYtUrl(id, t){ return 'https://www.youtube.com/watch?v=' + id + (t ? '&t=' + t + 's' : ''); }
 
   // ---------- Toasts ----------
+  // At most 2 on screen; the same message again just stays up longer; in the first few seconds
+  // after a page load (sign in, sign out, sync) only one shows, so you don't get a pile of them.
+  var DP_TOAST_MAX = 2, dpToastBoot = Date.now(), dpToastBootShown = 0;
+  function dpToastDismiss(el){
+    if(!el || el._gone) return;
+    el._gone = true; clearTimeout(el._t);
+    el.style.height = el.offsetHeight + 'px';
+    el.classList.add('out');
+    setTimeout(function(){ el.style.height = '0px'; el.style.marginTop = '-8px'; el.style.paddingTop = el.style.paddingBottom = '0px'; }, 180);
+    setTimeout(function(){ el.remove(); }, 480);
+  }
   function dpToast(html, ms){
     var stack = document.getElementById('toastStack');
     if(!stack) return;
+    if(Date.now() - dpToastBoot < 4000){ if(dpToastBootShown >= 1) return; dpToastBootShown++; }
+    var live = Array.prototype.filter.call(stack.children, function(t){ return !t._gone; });
+    for(var i = 0; i < live.length; i++){
+      if(live[i]._html === html){ clearTimeout(live[i]._t); live[i]._t = setTimeout(function(t){ return function(){ dpToastDismiss(t); }; }(live[i]), ms || 2600); return; }
+    }
+    while(live.length >= DP_TOAST_MAX) dpToastDismiss(live.shift());
     var el = document.createElement('div');
     el.className = 'toast';
     el.innerHTML = html;
+    el._html = html;
+    el.addEventListener('click', function(){ dpToastDismiss(el); });
     stack.appendChild(el);
-    setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.remove(); }, 320); }, ms || 2600);
+    el._t = setTimeout(function(){ dpToastDismiss(el); }, ms || 2600);
   }
 
   // ---------- Modal ----------
@@ -13966,24 +14284,61 @@ function pyRunSource(source, globalsEnv, printFn){
   }
 
   // Badges are computed from what's already tracked, so they can never drift out of sync.
+  // Counting badges carry cur/goal so the profile can show how close you are.
+  var DP_LAUNCH = new Date('2026-09-27T00:00:00');
   function dpBadges(){
     var st = dpProg.stats;
     var read = dpReadChapters().length;
+    var L = currentLearn(), totalCh = 0, topicsTouched = 0, topicDone = false;
+    DP_TOPICS.forEach(function(tp){
+      var td = L[tp]; if(!td) return;
+      var n = td.chapters.length, r = 0;
+      td.chapters.forEach(function(c, i){ if(dpIsRead(tp, i)) r++; });
+      totalCh += n; if(r) topicsTouched++; if(n && r === n) topicDone = true;
+    });
+    var vt = typeof dpVideoTestStats === 'function' ? dpVideoTestStats() : {passed: 0};
+    var cs = typeof dpCourseStats === 'function' ? dpCourseStats() : {done: 0};
+    var lv = dpLevelInfo(dpProg.total).level, best = dpBestStreak();
+    var hours = (dpProg.log || []).map(function(l){ return new Date(l.ts).getHours(); });
+    var firstMonth = Object.keys(dpProg.days).some(function(k){ var d = new Date(k + 'T12:00:00'); return d >= DP_LAUNCH && d - DP_LAUNCH < 31 * 86400000; });
+    var c = function(id, cat, name, desc, cur, goal){ return {id: id, cat: cat, name: name, desc: desc, ok: cur >= goal, cur: Math.min(cur, goal), goal: goal}; };
     return [
-      {id: 'first-chapter', name: 'First chapter', desc: 'Read a Docs chapter', ok: read >= 1},
-      {id: 'ten-chapters', name: 'Bookworm', desc: 'Read 10 chapters', ok: read >= 10},
-      {id: 'first-test', name: 'Tested', desc: 'Finish a video test', ok: (st.testsTaken || 0) >= 1},
-      {id: 'perfect-test', name: 'Flawless', desc: 'Score 5/5 on a test', ok: (st.perfectTests || 0) >= 1},
-      {id: 'first-exam', name: 'Exam day', desc: 'Submit an exam', ok: (st.examsTaken || 0) >= 1},
-      {id: 'exam-80', name: 'Top marks', desc: 'Score 80%+ on an exam', ok: (st.bestExamPct || 0) >= 80},
-      {id: 'streak-3', name: 'On a roll', desc: '3-day streak', ok: dpBestStreak() >= 3},
-      {id: 'streak-7', name: 'Week warrior', desc: '7-day streak', ok: dpBestStreak() >= 7},
-      {id: 'videos-5', name: 'Binge learner', desc: 'Watch 5 videos', ok: (st.videosWatched || 0) >= 5},
-      {id: 'essay', name: 'Wordsmith', desc: 'Submit an essay', ok: (st.essays || 0) >= 1},
-      {id: 'drills-50', name: 'Terminal native', desc: 'Solve 50 command drills', ok: (st.drillsCorrect || 0) >= 50},
-      {id: 'course', name: 'Course finisher', desc: 'Finish a Udemy course', ok: dpCoursesFinished() >= 1},
-      {id: 'reviewer', name: 'Reviewer', desc: 'Review a video or course', ok: (st.reviews || 0) >= 1},
-      {id: 'level-5', name: 'Rising', desc: 'Reach level 5', ok: dpLevelInfo(dpProg.total).level >= 5}
+      c('first-chapter', 'Docs', 'First chapter', 'Read a Docs chapter', read, 1),
+      c('ten-chapters', 'Docs', 'Bookworm', 'Read 10 chapters', read, 10),
+      c('chapters-25', 'Docs', 'Scholar', 'Read 25 chapters', read, 25),
+      c('topic-master', 'Docs', 'Topic master', 'Read every chapter of one topic', topicDone ? 1 : 0, 1),
+      c('explorer', 'Docs', 'Explorer', 'Read a chapter in all ' + DP_TOPICS.length + ' topics', topicsTouched, DP_TOPICS.length),
+      c('librarian', 'Docs', 'Librarian', 'Read all ' + totalCh + ' chapters', read, totalCh || 1),
+      c('first-video', 'Videos', 'Press play', 'Watch a video to the end', st.videosWatched || 0, 1),
+      c('videos-5', 'Videos', 'Binge learner', 'Watch 5 videos', st.videosWatched || 0, 5),
+      c('videos-15', 'Videos', 'Marathon', 'Watch 15 videos', st.videosWatched || 0, 15),
+      c('course', 'Videos', 'Course finisher', 'Finish a course', cs.done, 1),
+      c('courses-5', 'Videos', 'Collector', 'Finish 5 courses', cs.done, 5),
+      c('first-test', 'Tests', 'Tested', 'Finish a video test', st.testsTaken || 0, 1),
+      c('perfect-test', 'Tests', 'Flawless', 'Get every question right on a test', st.perfectTests || 0, 1),
+      c('tests-5', 'Tests', 'Quiz whiz', 'Pass 5 video tests', vt.passed, 5),
+      c('tests-15', 'Tests', 'Test machine', 'Pass 15 video tests', vt.passed, 15),
+      c('first-exam', 'Exam', 'Exam day', 'Submit an exam', st.examsTaken || 0, 1),
+      c('exam-80', 'Exam', 'Top marks', 'Score 80%+ on an exam', (st.bestExamPct || 0) >= 80 ? 1 : 0, 1),
+      c('exam-100', 'Exam', 'Perfectionist', 'Score 100% on an exam', (st.bestExamPct || 0) >= 100 ? 1 : 0, 1),
+      c('exams-5', 'Exam', 'Exam veteran', 'Submit 5 exams', st.examsTaken || 0, 5),
+      c('essay', 'Writing', 'Wordsmith', 'Submit an essay', st.essays || 0, 1),
+      c('essays-5', 'Writing', 'Author', 'Submit 5 essays', st.essays || 0, 5),
+      c('drills-10', 'Command gym', 'Warm-up', 'Get 10 Command gym reps right', st.drillsCorrect || 0, 10),
+      c('drills-50', 'Command gym', 'Terminal native', 'Get 50 Command gym reps right', st.drillsCorrect || 0, 50),
+      c('drills-200', 'Command gym', 'Shell wizard', 'Get 200 Command gym reps right', st.drillsCorrect || 0, 200),
+      c('streak-3', 'Streaks', 'On a roll', '3-day streak', best, 3),
+      c('streak-7', 'Streaks', 'Week warrior', '7-day streak', best, 7),
+      c('streak-14', 'Streaks', 'Fortnight', '14-day streak', best, 14),
+      c('streak-30', 'Streaks', 'Unstoppable', '30-day streak', best, 30),
+      c('level-3', 'Levels', 'Getting serious', 'Reach level 3', lv, 3),
+      c('level-5', 'Levels', 'Rising', 'Reach level 5', lv, 5),
+      c('level-10', 'Levels', 'Legend', 'Reach level 10', lv, 10),
+      c('reviewer', 'Community', 'Reviewer', 'Review a video or course', st.reviews || 0, 1),
+      c('reviews-5', 'Community', 'Critic', 'Review 5 videos or courses', st.reviews || 0, 5),
+      c('night-owl', 'Fun', 'Night owl', 'Study between midnight and 5am', hours.some(function(h){ return h < 5; }) ? 1 : 0, 1),
+      c('early-bird', 'Fun', 'Early bird', 'Study between 5am and 8am', hours.some(function(h){ return h >= 5 && h < 8; }) ? 1 : 0, 1),
+      c('founder', 'Fun', 'Founding learner', 'Study in the site\'s first month', firstMonth ? 1 : 0, 1)
     ];
   }
 
@@ -14021,7 +14376,8 @@ function pyRunSource(source, globalsEnv, printFn){
   var dpLoginUser = null;
 
   function dpUsername(){ return dpProfile.username || dpLoginUser || 'learner'; }
-  function dpDisplayName(){ return dpProfile.name || dpProfile.username || dpLoginUser || 'Learner'; }
+  // Only the username is shown anywhere on the site (no separate display name).
+  function dpDisplayName(){ return dpProfile.username || dpLoginUser || 'Learner'; }
   function dpHash(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   // A symmetric 5x5 pixel avatar generated from the username (used until a photo is uploaded).
   function dpIdenticon(seed){
@@ -14101,7 +14457,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var mName = document.getElementById('menuName');
     if(mName) mName.textContent = dpDisplayName();
     var mSub = document.getElementById('menuSub');
-    if(mSub) mSub.textContent = '@' + dpUsername() + ' · Level ' + lv.level;
+    if(mSub) mSub.textContent = 'Level ' + lv.level + ' · ' + dpProg.total + ' XP';
     var themeSwitch = document.getElementById('themeSwitchDot');
     if(themeSwitch) themeSwitch.classList.toggle('on', document.documentElement.getAttribute('data-theme') === 'dark');
     dpFillAvatars();
@@ -14154,17 +14510,17 @@ function pyRunSource(source, globalsEnv, printFn){
       (root || document).querySelectorAll('.bar > i[data-w]').forEach(function(i){ i.style.width = i.getAttribute('data-w') + '%'; });
     }); });
   }
+  function dpTestPassed(r){ return !!r && (r.best || 0) / (r.of || 5) >= 0.8; }
   function dpVideoTestStats(){
     var res = dpLoad('fn-video-tests', {});
     var passed = 0, taken = 0;
-    Object.keys(res).forEach(function(v){ taken++; if(res[v].best >= 4) passed++; });
+    Object.keys(res).forEach(function(v){ taken++; if(dpTestPassed(res[v])) passed++; });
     return {passed: passed, taken: taken, total: Object.keys(dpTestsByVideo).length};
   }
   function dpRenderProfile(){
     var nameEl = document.getElementById('profileName');
     if(!nameEl) return;
-    nameEl.textContent = dpDisplayName();
-    document.getElementById('profileHandle').textContent = '@' + dpUsername();
+    nameEl.textContent = dpUsername();
     var bioEl = document.getElementById('profileBio');
     bioEl.textContent = dpProfile.bio || 'No bio yet. Add one in Settings.';
     bioEl.style.color = dpProfile.bio ? '' : 'var(--ink-soft)';
@@ -14172,7 +14528,6 @@ function pyRunSource(source, globalsEnv, printFn){
     if(dpProfile.location) meta.push('<span>' + DP_ICONS.pin + dpEsc(dpProfile.location) + '</span>');
     if(dpProfile.github) meta.push('<a href="https://github.com/' + encodeURIComponent(dpProfile.github) + '" target="_blank" rel="noopener noreferrer">' + DP_ICONS.repo + 'github.com/' + dpEsc(dpProfile.github) + '</a>');
     if(dpProfile.linkedin) meta.push('<a href="https://www.linkedin.com/in/' + encodeURIComponent(dpProfile.linkedin) + '" target="_blank" rel="noopener noreferrer">' + DP_ICONS.link + 'linkedin.com/in/' + dpEsc(dpProfile.linkedin) + '</a>');
-    if(dpProfile.website && /^https?:\/\//i.test(dpProfile.website)) meta.push('<a href="' + escapeAttr(dpProfile.website) + '" target="_blank" rel="noopener noreferrer">' + DP_ICONS.link + dpEsc(dpProfile.website.replace(/^https?:\/\//i, '').replace(/\/$/, '')) + '</a>');
     meta.push('<span>' + DP_ICONS.cal + 'Joined ' + new Date(dpProg.first).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}) + '</span>');
     meta.push('<span>' + DP_ICONS.clock + 'Last active ' + dpRelTime(dpProg.last || Date.now()) + '</span>');
     document.getElementById('profileMeta').innerHTML = meta.join('');
@@ -14193,47 +14548,54 @@ function pyRunSource(source, globalsEnv, printFn){
       dpStatCard('Level ' + lv.level, DP_ICONS.bolt, dpProg.total + ' XP', dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' XP to level ' + (lv.level + 1), lv.pct) +
       dpStatCard('Streak', DP_ICONS.flame, dpStreak() + (dpStreak() === 1 ? ' day' : ' days'), 'Best: ' + dpBestStreak() + ' · ' + Object.keys(dpProg.days).length + (Object.keys(dpProg.days).length === 1 ? ' day' : ' days') + ' studied') +
       dpStatCard('Docs read', DP_ICONS.book, docs.read + ' / ' + docs.total, 'chapters', docs.total ? Math.round(docs.read / docs.total * 100) : 0) +
-      dpStatCard('Courses', DP_ICONS.course, dpCoursesFinished() + ' / ' + dpCoursesTotal(), 'Udemy courses finished', dpCoursesTotal() ? Math.round(dpCoursesFinished() / dpCoursesTotal() * 100) : 0) +
-      dpStatCard('Video tests', DP_ICONS.test, vt.passed + ' / ' + vt.total, 'passed (4/5 or better) · ' + (dpProg.stats.examsTaken || 0) + ' exams taken', vt.total ? Math.round(vt.passed / vt.total * 100) : 0);
+      dpStatCard('Courses', DP_ICONS.course, dpCourseStats().done + ' / ' + dpCourseStats().total, 'YouTube & Udemy courses finished', dpCourseStats().total ? Math.round(dpCourseStats().done / dpCourseStats().total * 100) : 0) +
+      dpStatCard('Video tests', DP_ICONS.test, vt.passed + ' / ' + vt.total, 'passed (80%+) · ' + vt.taken + ' taken · ' + (dpProg.stats.examsTaken || 0) + ' exams taken', vt.total ? Math.round(vt.passed / vt.total * 100) : 0);
     dpAnimateBars(document.getElementById('profileStats'));
 
-    // heatmap: 18 weeks, columns are weeks (Mon..Sun rows)
-    var cells = '', weeks = 18;
+    // Activity heatmap: from the week the site launched (27 Sep 2026) onwards, at least 26 weeks wide.
+    var cells = '', months = '';
     var today = dpDaysAgo(0);
-    var dow = (today.getDay() + 6) % 7; // Mon=0
-    var start = dpDaysAgo(weeks * 7 - 1 - (6 - dow));
-    var studied = 0;
+    var start = new Date(DP_LAUNCH); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // Monday of launch week
+    var weeksSince = Math.floor((today - start) / (7 * 86400000)) + 1;
+    var weeks = Math.max(26, weeksSince);
+    if(weeksSince > 52) start.setDate(start.getDate() + (weeksSince - 52) * 7), weeks = 52;
+    var studied = 0, lastMonth = -1;
     for(var i = 0; i < weeks * 7; i++){
       var d = new Date(start); d.setDate(start.getDate() + i);
+      if(i % 7 === 0 && d.getMonth() !== lastMonth){ lastMonth = d.getMonth(); months += '<span style="grid-column:' + (i / 7 + 1) + '">' + d.toLocaleDateString(undefined, {month: 'short'}) + '</span>'; }
       var k = dpDayKey(d);
+      var before = d < DP_LAUNCH && dpDayKey(d) !== dpDayKey(DP_LAUNCH);
       var future = d > today;
       var xp = dpProg.dayXp[k] || (dpProg.days[k] ? 1 : 0);
       if(dpProg.days[k] && !future) studied++;
-      var lvl = future ? 'future' : (xp >= 60 ? 'l3' : xp >= 20 ? 'l2' : xp > 0 ? 'l1' : '');
-      cells += '<i class="' + lvl + '" title="' + k + (xp ? ' · ' + xp + ' XP' : '') + '"></i>';
+      var lvl = before ? 'pre' : future ? 'future' : (xp >= 60 ? 'l3' : xp >= 20 ? 'l2' : xp > 0 ? 'l1' : '');
+      cells += '<i class="' + lvl + (k === dpDayKey(today) ? ' today' : '') + '" title="' + (before ? 'Before launch' : d.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'}) + (xp ? ' · ' + xp + ' XP' : future ? '' : ' · no study')) + '"></i>';
     }
-    document.getElementById('profileHeatmap').innerHTML = cells;
-    document.getElementById('profileHeatLabel').textContent = studied + (studied === 1 ? ' day' : ' days') + ' in the last ' + weeks + ' weeks';
+    document.getElementById('profileHeatmap').innerHTML = '<div class="heat-months" style="grid-template-columns:repeat(' + weeks + ', 13px)">' + months + '</div><div class="heat-grid">' + cells + '</div>';
+    document.getElementById('profileHeatLabel').textContent = studied + (studied === 1 ? ' day' : ' days') + ' studied since the site launched on ' + DP_LAUNCH.toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
 
     var badges = dpBadges();
-    document.getElementById('profileBadges').innerHTML = badges.map(function(b){
-      return '<div class="badge' + (b.ok ? ' earned' : '') + '"><span class="medal">' + (b.ok ? DP_ICONS.trophy : DP_ICONS.medal) + '</span><span><b>' + dpEsc(b.name) + '</b>' + dpEsc(b.desc) + '</span></div>';
+    var cats = [];
+    badges.forEach(function(b){ if(cats.indexOf(b.cat) < 0) cats.push(b.cat); });
+    document.getElementById('profileBadges').innerHTML = cats.map(function(cat){
+      var list = badges.filter(function(b){ return b.cat === cat; });
+      return '<div class="badge-group"><h4>' + dpEsc(cat) + '<small>' + list.filter(function(b){ return b.ok; }).length + '/' + list.length + '</small></h4><div class="badge-row">' + list.map(function(b){
+        var pct = b.goal ? Math.round(b.cur / b.goal * 100) : 0;
+        return '<div class="badge' + (b.ok ? ' earned' : '') + '" title="' + escapeAttr(b.desc) + '"><span class="medal">' + (b.ok ? DP_ICONS.trophy : DP_ICONS.medal) + '</span><span><b>' + dpEsc(b.name) + '</b>' + dpEsc(b.desc) +
+          (!b.ok && b.goal > 1 ? '<i class="badge-prog"><i style="width:' + pct + '%"></i></i><em>' + b.cur + ' / ' + b.goal + '</em>' : '') + '</span></div>';
+      }).join('') + '</div></div>';
     }).join('');
     document.getElementById('profileBadgeCount').textContent = badges.filter(function(b){ return b.ok; }).length + ' of ' + badges.length + ' earned';
 
     dpRenderFriendsPanel();
-    var log = dpProg.log.slice(0, 12);
-    document.getElementById('profileActivity').innerHTML = log.length ? log.map(function(l){
-      return '<div class="activity-row"><span class="amt">+' + l.n + ' XP</span><span>' + dpEsc(l.why) + '</span><span class="when">' + dpRelTime(l.ts) + '</span></div>';
-    }).join('') : '<p class="stat-sub">No XP yet. Read a chapter or take a test to earn some.</p>';
   }
 
   // ---------- Settings ----------
   function dpFillProfileForm(){
     var f = function(id, v){ var el = document.getElementById(id); if(el) el.value = v || ''; };
     f('pfUsername', dpProfile.username || dpLoginUser || '');
-    f('pfName', dpProfile.name); f('pfBio', dpProfile.bio); f('pfLocation', dpProfile.location);
-    f('pfWebsite', dpProfile.website); f('pfGithub', dpProfile.github); f('pfLinkedin', dpProfile.linkedin);
+    f('pfBio', dpProfile.bio); f('pfLocation', dpProfile.location);
+    f('pfGithub', dpProfile.github); f('pfLinkedin', dpProfile.linkedin);
     var bio = document.getElementById('pfBio');
     var cnt = document.getElementById('pfBioCount');
     if(bio && cnt) cnt.textContent = bio.value.length + ' / 160';
@@ -14267,11 +14629,9 @@ function pyRunSource(source, globalsEnv, printFn){
       }
       hint.textContent = 'Letters, numbers, dots, dashes and underscores.';
       hint.style.color = '';
-      var website = val('pfWebsite');
-      if(website && !/^https?:\/\//i.test(website)) website = 'https://' + website;
       var next = {
-        username: username, name: val('pfName'), bio: val('pfBio').slice(0, 160), location: val('pfLocation'),
-        website: website, github: val('pfGithub').replace(/^@/, '').replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/.*$/, ''),
+        username: username, name: '', bio: val('pfBio').slice(0, 160), location: val('pfLocation'),
+        website: '', github: val('pfGithub').replace(/^@/, '').replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/.*$/, ''),
         linkedin: val('pfLinkedin').replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//i, '').replace(/\/.*$/, '')
       };
       var st = document.getElementById('profileSaveStatus');
@@ -14386,6 +14746,55 @@ function pyRunSource(source, globalsEnv, printFn){
     if(s && currentLearn()[s.topic] && currentLearn()[s.topic].chapters[s.chapter]) return s;
     return null;
   }
+  // Courses on the dashboard: every YouTube course watched + every Udemy course finished.
+  function dpCourseStats(){
+    var done = 0, total = 0;
+    bookmarkRows.forEach(function(r){
+      var k = dpKindOf(r);
+      if(k !== 'youtube' && k !== 'udemy') return;
+      if(k === 'udemy' && !dpLibRow(r)) return;
+      total++; if(r.watched) done++;
+    });
+    return {done: done, total: total};
+  }
+  function dpCountTo(el, from, to, ms){
+    if(!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || from === to){ el.textContent = to; return; }
+    var t0 = null;
+    requestAnimationFrame(function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if(p < 1) requestAnimationFrame(step);
+    });
+  }
+  // "Last completed course": a full-width line under the dashboard.
+  function dpLastCompletedRow(){
+    var wd = dpLoad('fn-watch-v1', {}) || {}, best = null, bestTs = 0;
+    bookmarkRows.forEach(function(r){
+      if(!r.watched) return;
+      var k = dpKindOf(r); if(k !== 'youtube' && k !== 'udemy') return;
+      var vid = k === 'youtube' ? youTubeId(r.resource) : null;
+      var ts = r.watchedAt || (vid && wd[vid] && wd[vid].ts) || (k === 'udemy' && ((dpUdemy[dpUdemySlug(r)] || {}).ts)) || 1;
+      if(ts > bestTs){ bestTs = ts; best = r; }
+    });
+    return best ? {row: best, ts: bestTs} : null;
+  }
+  function dpPaintLastCompleted(){
+    var el = document.getElementById('homeLast');
+    if(!el) return;
+    var lc = dpLastCompletedRow();
+    if(!lc){ el.hidden = true; el.innerHTML = ''; return; }
+    var r = lc.row, k = dpKindOf(r), vid = k === 'youtube' ? youTubeId(r.resource) : null;
+    var when = lc.ts > 1 ? dpRelTime(lc.ts) : '';
+    var hasTest = vid && dpTestsByVideo[vid] && dpTestsByVideo[vid].length >= 3;
+    el.hidden = false;
+    el.innerHTML = '<span class="hl-art">' + (vid ? '<img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg" onerror="this.remove()">' : catIcon(normalizeBookmarkTopic(r.topic))) + '<i>' + DP_ICONS.check + '</i></span>' +
+      '<span class="hl-txt"><small>Last completed course' + (when ? ' · ' + dpEsc(when) : '') + '</small><b>' + dpEsc(r.title || r.resource) + '</b><em>' + dpEsc((r.creator ? r.creator + ' · ' : '') + normalizeBookmarkTopic(r.topic)) + '</em></span>' +
+      '<span class="hl-acts">' + (hasTest ? '<button type="button" class="btn btn-sm" data-test-video="' + vid + '">' + DP_ICONS.test + 'Take the test</button>' : '') +
+      (vid ? '<button type="button" class="btn btn-sm btn-grad" data-play="' + vid + '">' + DP_ICONS.play + 'Watch again</button>' : '<a class="btn btn-sm btn-grad" target="_blank" rel="noopener noreferrer" href="' + escapeAttr(dpHref(r)) + '">Open course ' + DP_ICONS.ext + '</a>') + '</span>';
+  }
   function dpNextVideo(){
     var topic = bookmarksTopicState;
     var rows = bookmarkRows.filter(function(r){ return dpKindOf(r) === 'youtube' && !r.watched; });
@@ -14408,8 +14817,23 @@ function pyRunSource(source, globalsEnv, printFn){
       var art = document.getElementById('guestCtaArt');
       if(art && !art.firstChild) art.innerHTML = dpBannerSvg('constellation') + '<span class="mock-win mock-doc"><span class="mock-bar"><i></i><i></i><i></i><em>linux / ch-1</em></span><span class="mock-doc-body"><span class="mock-doc-side"><i class="on"></i><i></i><i></i><i></i></span><span class="mock-doc-main"><b class="mock-h"></b><i></i><i></i><i class="s"></i><span class="mock-code"><em class="c1"></em><em class="c2"></em><em class="c3"></em></span></span></span></span>';
     }
+    // Lead line: where you are on the way to the next level, counted up so it feels alive.
+    var leadXp = document.getElementById('heroLeadXp');
+    if(leadXp){
+      if(dpGuestNow || !dpMe && dpAuth.available) leadXp.innerHTML = 'Start at Level 1 — keep the streak alive and watch the XP stack up.';
+      else {
+        var prevPct = parseInt(leadXp.getAttribute('data-pct') || '0', 10);
+        leadXp.setAttribute('data-pct', lv.pct);
+        leadXp.innerHTML = 'You\'re <b class="lead-num"><span id="heroLeadPct">' + prevPct + '</span>%</b> to <b class="lead-lv">Level ' + (lv.level + 1) + '</b> — keep the streak alive and watch the XP stack up.' +
+          '<span class="lead-bar" aria-hidden="true"><i style="width:' + prevPct + '%"></i></span>';
+        var pctEl = document.getElementById('heroLeadPct'), barEl = leadXp.querySelector('.lead-bar i');
+        requestAnimationFrame(function(){ barEl.style.width = lv.pct + '%'; });
+        dpCountTo(pctEl, prevPct, lv.pct, 1100);
+      }
+    }
+    dpPaintLastCompleted();
     var mini = document.getElementById('heroMini');
-    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> command drills</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
+    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> gym commands</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
 
     var badge = document.getElementById('heroBadge');
     if(badge){
@@ -14427,13 +14851,14 @@ function pyRunSource(source, globalsEnv, printFn){
       dots += '<span><i class="' + (dpProg.days[k] ? 'on' : '') + (i === dow ? ' today' : '') + '"></i>' + names[i] + '</span>';
     }
     var stats = document.getElementById('homeStats');
+    var cs = dpCourseStats();
     if(stats){
       stats.innerHTML =
         '<div class="stat-card"><div class="stat-label" style="color:var(--g1)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label" style="color:var(--flame)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.book + 'Docs</div><div class="stat-value">' + docs.read + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + docs.total + '</span></div><div class="stat-sub">chapters read</div><div class="bar"><i data-w="' + (docs.total ? Math.round(docs.read / docs.total * 100) : 0) + '"></i></div></div>' +
-        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + dpCoursesFinished() + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + dpCoursesTotal() + '</span></div><div class="stat-sub">Udemy courses finished</div><div class="bar"><i data-w="' + (dpCoursesTotal() ? Math.round(dpCoursesFinished() / dpCoursesTotal() * 100) : 0) + '"></i></div></div>' +
-        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">video tests passed</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
+        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + cs.done + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + cs.total + '</span></div><div class="stat-sub">YouTube &amp; Udemy courses finished</div><div class="bar"><i data-w="' + (cs.total ? Math.round(cs.done / cs.total * 100) : 0) + '"></i></div></div>' +
+        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">passed' + (vt.taken ? ' · ' + vt.taken + ' taken' : ' (80%+ to pass)') + '</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
       dpAnimateBars(stats);
     }
 
@@ -14511,7 +14936,7 @@ function pyRunSource(source, globalsEnv, printFn){
         cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
           '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> docker ps -a</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> git log --oneline<i class="caret"></i></span></span></span>' +
           '<span class="jb-chip">' + (DP.drills || []).length + ' drills</span></span>' +
-          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Command drills</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Command gym</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
           '<span class="muted">Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
       }
       cont.innerHTML = cards.slice(0, 4).join('');
@@ -14583,13 +15008,48 @@ function pyRunSource(source, globalsEnv, printFn){
       if(e.key === 'ArrowLeft'){ dpShowSlide(dpSlideIdx - 1); }
       if(e.key === 'ArrowRight'){ dpShowSlide(dpSlideIdx + 1); }
     });
-    var sx = null;
-    slides.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
-    slides.addEventListener('touchend', function(e){
-      if(sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if(Math.abs(dx) > 40){ dpShowSlide(dpSlideIdx + (dx < 0 ? 1 : -1)); dpSlideAuto(true); }
+    // Grab and drag (mouse, pen or finger): the box follows you, then snaps to the next or
+    // previous topic once you've pulled far enough (or flicked it), otherwise back into place.
+    var track = document.getElementById('homeSlidesTrack');
+    var drag = null, moved = false;
+    slides.addEventListener('pointerdown', function(e){
+      if(e.button > 0 || e.target.closest('button, a, input, .slides-nav')) return;
+      drag = {x: e.clientX, y: e.clientY, t: Date.now(), w: slides.clientWidth || 1, id: e.pointerId, on: false};
+      moved = false;
     });
+    slides.addEventListener('pointermove', function(e){
+      if(!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(!drag.on){
+        if(Math.abs(dx) < 6) return;
+        if(Math.abs(dy) > Math.abs(dx)){ drag = null; return; }   // vertical: let the page scroll
+        drag.on = true; moved = true;
+        try { slides.setPointerCapture(e.pointerId); } catch(err){}
+        track.style.transition = 'none';
+        slides.classList.add('dragging');
+        dpSlideAuto(false);
+      }
+      var edge = (dpSlideIdx === 0 && dx > 0) || (dpSlideIdx === DP_TOPICS.length - 1 && dx < 0);
+      var off = edge ? dx / 3 : dx;
+      track.style.transform = 'translateX(calc(' + (-100 * dpSlideIdx) + '% + ' + off + 'px))';
+    });
+    function endDrag(e){
+      if(!drag) return;
+      var d = drag; drag = null;
+      if(!d.on) return;
+      slides.classList.remove('dragging');
+      track.style.transition = '';
+      var dx = e.clientX - d.x, v = Math.abs(dx) / Math.max(1, Date.now() - d.t);
+      var go = Math.abs(dx) > d.w * 0.18 || (v > 0.5 && Math.abs(dx) > 30) ? (dx < 0 ? 1 : -1) : 0;
+      var target = dpSlideIdx + go;
+      if(target < 0 || target >= DP_TOPICS.length) target = dpSlideIdx;
+      dpShowSlide(target);
+      dpSlideAuto(true);
+    }
+    slides.addEventListener('pointerup', endDrag);
+    slides.addEventListener('pointercancel', endDrag);
+    slides.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    slides.addEventListener('dragstart', function(e){ e.preventDefault(); });
   })();
   document.addEventListener('click', function(e){
     var cs = e.target.closest('[data-cs-topic]');
@@ -14599,35 +15059,45 @@ function pyRunSource(source, globalsEnv, printFn){
   // ---------- Hero animation: lit loop nodes + typing terminal ----------
   var dpHeroTimers = [];
   function dpHeroStop(){ dpHeroTimers.forEach(clearTimeout); dpHeroTimers = []; }
-  // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it.", each in its own colour.
+  // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it." in one colour.
+  // Each phrase is typed, held for 10 seconds, then the next one is typed over it (no slow delete).
   var DP_HERO_WORDS = ['Learn it.', 'Run it.', 'Ship it.'];
+  var dpHeroTypeGen = 0;
   function dpHeroTypeStart(){
     var el = document.getElementById('heroType');
     if(!el) return;
+    var gen = ++dpHeroTypeGen;                       // any older loop still queued stops itself
+    var box = el.parentNode;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce){ el.textContent = 'Learn it. Run it. Ship it.'; el.className = 'ht-word ht-1'; return; }
-    var w = 0, n = 0, deleting = false;
-    el.textContent = ''; el.className = 'ht-word ht-0';
-    function tick(){
-      if(dpCurrentPage !== 'home') return;
-      var word = DP_HERO_WORDS[w];
-      if(!deleting){
+    el.className = 'ht-word ht-1';
+    if(reduce){ el.textContent = DP_HERO_WORDS[0]; return; }
+    var w = 0;
+    function alive(){ return gen === dpHeroTypeGen && dpCurrentPage === 'home'; }
+    function typeWord(){
+      if(!alive()) return;
+      var word = DP_HERO_WORDS[w], n = 0;
+      box.classList.add('typing');
+      el.textContent = '';
+      (function next(){
+        if(!alive()) return;
         n++;
         el.textContent = word.slice(0, n);
-        if(n < word.length){ dpHeroTimers.push(setTimeout(tick, 95 + Math.random() * 60)); return; }
-        deleting = true;
-        dpHeroTimers.push(setTimeout(tick, 5000));
-        return;
-      }
-      n--;
-      el.textContent = word.slice(0, n);
-      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 90)); return; }
-      deleting = false;
-      w = (w + 1) % DP_HERO_WORDS.length;
-      el.className = 'ht-word ht-' + w;
-      dpHeroTimers.push(setTimeout(tick, 350));
+        if(n < word.length){ dpHeroTimers.push(setTimeout(next, 85 + Math.random() * 55)); return; }
+        box.classList.remove('typing');
+        dpHeroTimers.push(setTimeout(function(){
+          if(!alive()) return;
+          box.classList.add('swap');                   // quick fade, then type the next phrase
+          dpHeroTimers.push(setTimeout(function(){
+            if(!alive()) return;
+            box.classList.remove('swap');
+            w = (w + 1) % DP_HERO_WORDS.length;
+            typeWord();
+          }, 220));
+        }, 10000));
+      })();
     }
-    dpHeroTimers.push(setTimeout(tick, 400));
+    el.textContent = '';
+    dpHeroTimers.push(setTimeout(typeWord, 350));
   }
   function dpHeroStart(){
     dpHeroStop();
@@ -14641,44 +15111,61 @@ function pyRunSource(source, globalsEnv, printFn){
       if(!reduce) dpHeroTimers.push(setTimeout(lightNext, 1125));
     }
     if(nodes.length) lightNext();
+    dpHeroTermStart(reduce);
+  }
+
+  // The little terminal: typed commands, steps that spin then tick, lines that glide in,
+  // and a soft fade before it loops.
+  var DP_TERM_SCRIPT = [
+    ['cmd', 'git push origin main'],
+    ['dim', 'Running pipeline #1428'],
+    ['step', 'lint & unit tests', 'lint & unit tests passed (42)'],
+    ['step', 'build image', 'built image devops/app:1.4'],
+    ['step', 'deploy', 'deployed to production'],
+    ['cmd', 'kubectl get pods'],
+    ['out', 'web-7f9c   1/1   Running']
+  ];
+  var dpTermGen = 0;
+  function dpHeroTermStart(reduce){
     var term = document.getElementById('heroTerm');
     if(!term) return;
-    var script = [
-      ['cmd', 'git push origin main'],
-      ['dim', 'Running pipeline #1428…'],
-      ['ok', '✓ lint & unit tests passed (42)'],
-      ['ok', '✓ built image devops/app:1.4'],
-      ['ok', '✓ deployed to production'],
-      ['dim', 'kubectl get pods'],
-      ['ok', 'web-7f9c  1/1  Running']
-    ];
+    var gen = ++dpTermGen;
+    function alive(){ return gen === dpTermGen && dpCurrentPage === 'home'; }
+    function line(cls, html){ var d = document.createElement('div'); d.className = 'tl ' + cls; d.innerHTML = html; term.appendChild(d); return d; }
+    var TICK = '<svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     if(reduce){
-      term.innerHTML = script.map(function(l){ return '<span class="' + l[0] + '">' + (l[0] === 'cmd' ? '$ ' : '') + dpEsc(l[1]) + '</span>'; }).join('\n');
+      term.innerHTML = '';
+      DP_TERM_SCRIPT.forEach(function(l){ line(l[0] === 'step' ? 'ok' : l[0], l[0] === 'cmd' ? '<span class="pr">$</span> ' + dpEsc(l[1]) : l[0] === 'step' ? TICK + dpEsc(l[2]) : dpEsc(l[1])); });
       return;
     }
-    var line = 0, ch = 0, html = '';
-    function step(){
-      if(dpCurrentPage !== 'home'){ return; }
-      if(line >= script.length){
-        dpHeroTimers.push(setTimeout(function(){ line = 0; ch = 0; html = ''; step(); }, 2600));
+    var i = 0;
+    function wait(ms, fn){ dpHeroTimers.push(setTimeout(function(){ if(alive()) fn(); }, ms)); }
+    function next(){
+      if(!alive()) return;
+      if(i >= DP_TERM_SCRIPT.length){
+        wait(2800, function(){ term.classList.add('fade'); wait(450, function(){ term.innerHTML = ''; term.classList.remove('fade'); i = 0; wait(250, next); }); });
         return;
       }
-      var cur = script[line];
-      if(cur[0] === 'cmd'){
-        ch++;
-        term.innerHTML = html + '<span class="cmd">$ ' + dpEsc(cur[1].slice(0, ch)) + '</span><span class="caret"></span>';
-        if(ch < cur[1].length){ dpHeroTimers.push(setTimeout(step, 38 + Math.random() * 45)); return; }
-        html += '<span class="cmd">$ ' + dpEsc(cur[1]) + '</span>\n';
-        line++; ch = 0;
-        dpHeroTimers.push(setTimeout(step, 420));
+      var l = DP_TERM_SCRIPT[i++];
+      if(l[0] === 'cmd'){
+        var d = line('cmd', '<span class="pr">$</span> <span class="tx"></span><i class="cur"></i>'), tx = d.querySelector('.tx'), n = 0;
+        (function type(){
+          if(!alive()) return;
+          tx.textContent = l[1].slice(0, ++n);
+          if(n < l[1].length){ dpHeroTimers.push(setTimeout(type, 42 + Math.random() * 38)); return; }
+          wait(380, function(){ var c = d.querySelector('.cur'); if(c) c.remove(); next(); });
+        })();
+      } else if(l[0] === 'step'){
+        var s = line('step', '<i class="spin"></i><span>' + dpEsc(l[1]) + '…</span>');
+        wait(650 + Math.random() * 350, function(){ s.className = 'tl ok done'; s.innerHTML = TICK + '<span>' + dpEsc(l[2]) + '</span>'; wait(160, next); });
       } else {
-        html += '<span class="' + cur[0] + '">' + dpEsc(cur[1]) + '</span>\n';
-        term.innerHTML = html + '<span class="caret"></span>';
-        line++;
-        dpHeroTimers.push(setTimeout(step, cur[0] === 'ok' ? 520 : 700));
+        line(l[0], dpEsc(l[1]));
+        wait(l[0] === 'dim' ? 520 : 380, next);
       }
     }
-    step();
+    term.innerHTML = '';
+    term.classList.remove('fade');
+    wait(300, next);
   }
 
   // The DevOps loop on the hero: each stage opens the Docs chapter for it (Enter/Space too).
@@ -14880,7 +15367,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var key = dpRowKey(row);
     for(var k = prev + 1; k <= n && k <= prev + 50; k++) dpAwardXp(2, 'Lecture ' + k + ' of ' + (row.title || 'a course'), 'lec:' + slug + ':' + k, true);
     if(total && n >= total && !row.watched){
-      row.watched = true; saveBookmarks();
+      row.watched = true; row.watchedAt = Date.now(); saveBookmarks();
       if(!dpProg.once['watched:' + key]) dpStat('coursesFinished');
       dpAwardXp(25, 'Finished ' + (row.title || 'a course'), 'watched:' + key);
       dpToast('<span class="xp">' + DP_ICONS.trophy + '</span><span>Course finished! Leave a review for others?</span>', 3600);
@@ -14911,7 +15398,7 @@ function pyRunSource(source, globalsEnv, printFn){
         (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' : '') +
         '<span class="src-play">' + DP_ICONS.play + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
-        (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Watched</span>' : '') +
+        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Watched</b></span>' : '') +
         (vid ? dpThumbBarHtml(vid) : '') +
       '</a>';
     } else if(kind === 'udemy'){
@@ -14924,7 +15411,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '<span class="src-course-logo">' + catIcon(tp0, 'lg') + '</span>' +
         '<span class="src-course-name"><small>' + dpEsc(tp0) + ' course</small>' + (total ? total + ' lectures' : '') + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
-        (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Finished</span>' : '') +
+        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Finished</b></span>' : '') +
         (upct ? '<span class="thumb-progress"><i style="width:' + upct + '%"></i></span>' : '') +
       '</a>';
     } else if(kind === 'github'){
@@ -14945,7 +15432,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '<input class="ud-num" type="number" min="0" max="' + tt + '" value="' + dn + '" aria-label="Lectures done" inputmode="numeric"><span class="ud-of">/ ' + tt + '</span>' +
         '<button type="button" class="ud-btn" data-ud-step="1" aria-label="One more lecture done"' + (dn >= tt ? ' disabled' : '') + '>' + DP_ICONS.plus + '</button></div>';
     }
-    return '<article class="src-card kind-' + kind + '" data-row="' + i + '"' + delay + '>' + top +
+    return '<article class="src-card kind-' + kind + (row.watched ? ' is-watched' : '') + '" data-row="' + i + '"' + delay + '>' + top +
       '<div class="src-body">' +
         '<div class="src-tags">' + dpLevelPill(row) + (item ? dpRatingChip(item) : '') + score + '</div>' +
         '<div class="src-title" title="' + escapeAttr(title) + '">' + dpEsc(title) + '</div>' +
@@ -14955,7 +15442,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '<div class="src-actions">' +
           (vid ? '<a class="btn-open" href="' + escapeAttr(href) + '" data-play="' + vid + '"><span>' + (dpResumeAt(vid) && !row.watched ? 'Resume' : 'Watch') + '</span>' + DP_ICONS.play + '</a>' :
             href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>' + (kind === 'udemy' ? (dpUdemyDone(row) && !row.watched ? 'Continue on Udemy' : 'Open course') : 'Open') + '</span>' + DP_ICONS.ext + '</a>' : '') +
-          (hasTest ? '<button type="button" class="btn-test" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>Take a test</span></button>' : '') +
+          (hasTest ? '<button type="button" class="btn-test' + (tr && dpTestPassed(tr) ? ' is-passed' : '') + '" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>' + (tr ? 'Retake · best ' + tr.best + '/' + (tr.of || 5) : 'Take a test') + '</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
           (kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
@@ -14966,14 +15453,27 @@ function pyRunSource(source, globalsEnv, printFn){
 
   function dpToggleWatched(i){
     var row = bookmarkRows[i]; if(!row) return;
-    row.watched = !row.watched;
+    row.watched = !row.watched; if(row.watched) row.watchedAt = Date.now();
     saveBookmarks();
     if(row.watched){
       var key = dpRowKey(row);
       if(!dpProg.once['watched:' + key]) dpStat('videosWatched');
       dpAwardXp(15, (dpKindOf(row) === 'github' ? 'Explored ' : 'Watched ') + (row.title || 'a source'), 'watched:' + key);
     }
-    renderSources();
+    dpRefreshCard(i);
+  }
+  // Redraw one card in place (no full re-render, no fade-in replay, focus kept).
+  function dpRefreshCard(i, focusSel){
+    var el = document.querySelector('#srcGrid .src-card[data-row="' + i + '"]');
+    if(!el || !bookmarkRows[i]){ if(dpCurrentPage === 'resources') renderSources(); return; }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = dpCardHtml(bookmarkRows[i], i, 0);
+    var n = tmp.firstElementChild;
+    n.classList.add('no-anim');
+    n.removeAttribute('style');
+    if(!el.isConnected) return;
+    try { el.replaceWith(n); } catch(e){ return; }
+    if(focusSel){ var f = n.querySelector(focusSel); if(f && !f.disabled) try { f.focus({preventScroll: true}); } catch(e){} }
   }
 
   (function(){
@@ -15000,7 +15500,8 @@ function pyRunSource(source, globalsEnv, printFn){
       if((t0 = e.target.closest('[data-src-quick]'))){ dpSrcSort = t0.getAttribute('data-src-quick'); try { localStorage.setItem(SRC_SORT_KEY, dpSrcSort); } catch(err){} renderSources(); dpToast('<span>' + (dpSrcSort === 'short' ? 'Shortest' : 'Longest') + ' first</span>', 1400); return; }
       if((t0 = e.target.closest('[data-ud-step]'))){
         var ur = bookmarkRows[parseInt(t0.closest('[data-ud-row]').getAttribute('data-ud-row'), 10)];
-        if(ur){ dpUdemySet(ur, dpUdemyDone(ur) + parseInt(t0.getAttribute('data-ud-step'), 10)); renderSources(); }
+        var ui = parseInt(t0.closest('[data-ud-row]').getAttribute('data-ud-row'), 10), stp = t0.getAttribute('data-ud-step');
+        if(ur){ dpUdemySet(ur, dpUdemyDone(ur) + parseInt(stp, 10)); dpRefreshCard(ui, '[data-ud-step="' + stp + '"]'); }
         return;
       }
       if((t0 = e.target.closest('[data-open-row]'))){
@@ -15011,7 +15512,7 @@ function pyRunSource(source, globalsEnv, printFn){
     sec.addEventListener('change', function(e){
       if(e.target.id === 'srcSort'){ dpSrcSort = e.target.value; try { localStorage.setItem(SRC_SORT_KEY, dpSrcSort); } catch(err){} renderSources(); return; }
       var num = e.target.closest('.ud-num');
-      if(num){ var ur = bookmarkRows[parseInt(num.closest('[data-ud-row]').getAttribute('data-ud-row'), 10)]; if(ur){ dpUdemySet(ur, parseInt(num.value, 10) || 0); renderSources(); } }
+      if(num){ var ni = parseInt(num.closest('[data-ud-row]').getAttribute('data-ud-row'), 10), ur = bookmarkRows[ni]; if(ur){ dpUdemySet(ur, parseInt(num.value, 10) || 0); setTimeout(function(){ dpRefreshCard(ni); }, 0); } }
     });
   })();
   document.addEventListener('click', function(e){
@@ -15068,7 +15569,12 @@ function pyRunSource(source, globalsEnv, printFn){
   (DP.tests || []).forEach(function(q){ (dpTestsByVideo[q.v] = dpTestsByVideo[q.v] || []).push(q); });
   var TEST_RES_KEY = 'fn-video-tests';
   var TEST_SEEN_KEY = 'fn-video-test-seen';
-  var TEST_LEN = 5;
+  // Longer videos get longer tests: 3 questions for a 5-minute clip, up to 14 for a multi-hour course.
+  function dpTestLen(vid, poolSize){
+    var d = (typeof dpVideoDuration === 'function' && dpVideoDuration(vid)) || 0, m = d / 60, n;
+    n = !d ? 5 : m < 10 ? 3 : m < 20 ? 5 : m < 40 ? 7 : m < 70 ? 9 : m < 120 ? 11 : 14;
+    return Math.max(1, Math.min(n, poolSize));
+  }
   function dpTestResults(){ return dpLoad(TEST_RES_KEY, {}); }
   function dpVideoMeta(vid){
     var v = DP.videos[vid] || {};
@@ -15097,7 +15603,7 @@ function pyRunSource(source, globalsEnv, printFn){
     // Fresh questions first: anything not in your last attempt, then the rest.
     var fresh = dpShuffle(pool.filter(function(q){ return recent.indexOf(q.id) < 0; }));
     var stale = dpShuffle(pool.filter(function(q){ return recent.indexOf(q.id) > -1; }));
-    var picked = fresh.concat(stale).slice(0, Math.min(TEST_LEN, pool.length));
+    var picked = fresh.concat(stale).slice(0, dpTestLen(vid, pool.length));
     picked = picked.map(function(q){
       var o = Object.assign({}, q);
       if(q.type !== 'text'){
@@ -15109,8 +15615,21 @@ function pyRunSource(source, globalsEnv, printFn){
     seen[vid] = picked.map(function(q){ return q.id; });
     dpSave(TEST_SEEN_KEY, seen);
     dpTest = {vid: vid, qs: picked, i: 0, res: [], answered: false};
-    dpOpenModal('<div id="testRoot"></div>', {wide: false, onClose: function(){ dpTest = null; if(dpCurrentPage === 'resources') renderSources(); }});
+    dpOpenModal('<div id="testRoot"></div>', {wide: false, onClose: function(){ var v = dpTest && dpTest.vid; dpTest = null; if(v) dpRefreshTestButtons(v); }});
     dpRenderTest();
+  }
+  // After a test, update just that video's buttons in place (no page re-render).
+  function dpRefreshTestButtons(vid){
+    var tr = dpTestResults()[vid];
+    if(!tr) return;
+    document.querySelectorAll('[data-test-video="' + vid + '"]').forEach(function(b){
+      if(b.closest('#homeLast')) return;
+      var passed = dpTestPassed(tr);
+      b.classList.toggle('is-passed', passed);
+      var label = b.querySelector('span') || b;
+      var txt = 'Retake · best ' + tr.best + '/' + (tr.of || 5);
+      if(label === b) b.innerHTML = DP_ICONS.test + txt; else label.textContent = txt;
+    });
   }
   function dpRenderTest(){
     var root = document.getElementById('testRoot');
@@ -15250,7 +15769,8 @@ function pyRunSource(source, globalsEnv, printFn){
     }
     dpUpgradeSources(contentEl);
     dpAnnotateCode(contentEl);
-    // Count the chapter as read once its end has been on screen and you've spent 15s+ on it.
+    // Count the chapter as read once its end has been on screen and you've spent 8s+ on it,
+    // or when you move on with Next after 20s+ on it.
     if(dpReadObserver){ dpReadObserver.disconnect(); dpReadObserver = null; }
     if(dpReadTimer){ clearTimeout(dpReadTimer); dpReadTimer = null; }
     if(!ch || dpIsRead(topic, idx)) return;
@@ -15261,7 +15781,7 @@ function pyRunSource(source, globalsEnv, printFn){
       if(!visible || dpCurrentPage !== 'learn') return;
       var cur = dpLoad('fn-learn-state', {});
       if(cur.topic !== topic || cur.chapter !== idx) return;
-      var left = 15000 - (Date.now() - started);
+      var left = 8000 - (Date.now() - started);
       if(left > 0){ dpReadTimer = setTimeout(tryMark, left + 50); return; }
       if(dpMarkRead(topic, idx, ch.title)){
         if(crumb && !crumb.querySelector('.docs-read-pill')) crumb.insertAdjacentHTML('beforeend', '<span class="docs-read-pill">' + DP_ICONS.check + 'Read</span>');
@@ -15275,6 +15795,10 @@ function pyRunSource(source, globalsEnv, printFn){
       if(visible) tryMark();
     }, {threshold: 0.2});
     dpReadObserver.observe(endEl);
+    endEl.addEventListener('click', function(e){
+      if(!e.target.closest('button, a') || Date.now() - started < 20000 || dpIsRead(topic, idx)) return;
+      dpMarkRead(topic, idx, ch.title);
+    }, true);
   }
 
   function dpUpgradeSources(root){
@@ -15900,7 +16424,7 @@ function pyRunSource(source, globalsEnv, printFn){
       w.done = true;
       var row = dpVideoRow(vid);
       if(row && !row.watched){
-        row.watched = true;
+        row.watched = true; row.watchedAt = Date.now();
         saveBookmarks();
         var key = dpRowKey(row);
         if(!dpProg.once['watched:' + key]) dpStat('videosWatched');
@@ -16263,7 +16787,7 @@ function pyRunSource(source, globalsEnv, printFn){
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/drills', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/drills', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';
@@ -17084,8 +17608,9 @@ function pyRunSource(source, globalsEnv, printFn){
   }
 
   function dpPaintAuthUi(){
-    var btn = document.getElementById('signInBtn');
-    if(btn) btn.hidden = !(dpAuth.available && !dpMe);
+    var showAuth = dpAuth.available && !dpMe;
+    ['signInBtn', 'logInBtn'].forEach(function(id){ var b = document.getElementById(id); if(b) b.hidden = !showAuth; });
+    if(dpMe) try { localStorage.setItem('fn-was-member', '1'); } catch(e){}
     var item = document.querySelector('#profileMenu [data-action="logout"], #profileMenu [data-action="signin"]');
     if(item){
       if(!dpAuth.available){ item.hidden = true; }
@@ -17108,13 +17633,17 @@ function pyRunSource(source, globalsEnv, printFn){
     google: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>'
   };
+  // Sign up (creates the account) and Log in (only for accounts that exist) are separate.
+  var dpSignInMode = (function(){ try { return localStorage.getItem('fn-was-member') === '1' ? 'login' : 'signup'; } catch(e){ return 'signup'; } })();
+  var dpSignInNotice = '';
   function dpSignInButtonsHtml(){
     var next = dpSignInNext || (DP_ROUTING ? dpCurrentPath() : '/');
     if(/^\/signin/.test(next)) next = '/';
+    var mode = dpSignInMode === 'login' ? 'login' : 'signup';
     return ['google', 'github'].map(function(p){
       var ready = !!dpAuth.providers[p];
-      var label = p === 'google' ? 'Continue with Google' : 'Continue with GitHub';
-      return ready ? '<a class="oauth-btn oauth-' + p + '" href="/auth/' + p + '?next=' + encodeURIComponent(next) + '">' + DP_PROVIDER_ICON[p] + '<span>' + label + '</span></a>'
+      var label = (mode === 'login' ? 'Log in with ' : 'Sign up with ') + (p === 'google' ? 'Google' : 'GitHub');
+      return ready ? '<a class="oauth-btn oauth-' + p + '" href="/auth/' + p + '?mode=' + mode + '&next=' + encodeURIComponent(next) + '">' + DP_PROVIDER_ICON[p] + '<span>' + label + '</span></a>'
         : '<span class="oauth-btn oauth-' + p + ' off" title="Not set up on the server yet">' + DP_PROVIDER_ICON[p] + '<span>' + label + '</span><small>not set up yet</small></span>';
     }).join('');
   }
@@ -17127,7 +17656,7 @@ function pyRunSource(source, globalsEnv, printFn){
   }
   function dpClearLocalData(){
     try {
-      var keep = {'fn-theme': 1};
+      var keep = {'fn-theme': 1, 'fn-was-member': 1};
       var keys = [];
       for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf('fn-') === 0 && !keep[k]) keys.push(k); }
       keys.forEach(function(k){ localStorage.removeItem(k); });
@@ -17135,7 +17664,6 @@ function pyRunSource(source, globalsEnv, printFn){
   }
   function dpLogout(){
     if(!dpMe){ dpOpenSignIn(); return; }
-    dpToast('<span>Saving and signing out…</span>', 1600);
     var flush = typeof dpSyncFlush === 'function' ? dpSyncFlush() : Promise.resolve();
     flush.then(function(){ return dpApi('POST', '/auth/logout', {}); }).then(function(){
       // The account keeps everything; this browser forgets it so the next person starts clean.
@@ -17164,18 +17692,27 @@ function pyRunSource(source, globalsEnv, printFn){
   }
 
   document.addEventListener('click', function(e){
-    var s = e.target.closest('[data-action="signin"], #signInBtn');
+    var s = e.target.closest('[data-action="signin"], #signInBtn, #logInBtn');
     if(!s) return;
     e.preventDefault(); dpCloseProfileMenu();
-    if(s.id === 'signInBtn' && dpSignInOpen()){ dpHideSignIn(); return; }
+    var want = s.getAttribute('data-signin-mode') || 'signup';
+    var topBtn = s.id === 'signInBtn' || s.id === 'logInBtn';
+    if(topBtn && dpSignInOpen() && dpSignInMode === want){ dpHideSignIn(); return; }
+    dpSignInMode = want; dpSignInNotice = '';
     dpSignInFor = '';
-    dpOpenSignIn('', s.id !== 'signInBtn');
+    dpOpenSignIn('', !topBtn);
   });
 
   // ?signin=... after a sign-in that didn't work
   (function(){
     var m = /[?&]signin=(\w+)/.exec(location.search);
     if(!m) return;
+    if(m[1] === 'nosignup'){
+      dpSignInMode = 'signup';
+      dpSignInNotice = 'There\'s no account for that Google or GitHub account yet. Sign up first — it takes one click.';
+      var tries = 0;
+      (function open(){ if(dpAuth.checked){ if(dpAuth.available && !dpMe) dpOpenSignIn('', true); return; } if(++tries < 40) setTimeout(open, 250); })();
+    }
     var msg = {setup: 'Sign-in isn\'t set up on the server yet.', cancelled: 'Sign-in was cancelled.', state: 'That sign-in link expired. Please try again.', failed: 'Couldn\'t sign you in. Please try again.'}[m[1]];
     if(msg) setTimeout(function(){ dpToast('<span>' + dpEsc(msg) + '</span>', 4200); }, 400);
     try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])signin=\w+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(e){}
@@ -17195,7 +17732,7 @@ function pyRunSource(source, globalsEnv, printFn){
   var DP_SYNC_SKIP = {'fn-page': 1, 'fn-edit-mode': 1, 'fn-edit-undo-stack': 1, 'fn-content-overrides': 1, 'fn-sync-meta': 1, 'fn-channels-v1': 1,
     'fn-static-version': 1, 'fn-avatar-v1': 1, 'fn-profile-v1': 1, 'fn-profile-banner': 1, 'fn-theme': 1, 'fn-src-kind': 1, 'fn-src-all': 1,
     'fn-src-level': 1, 'fn-src-sort': 1, 'fn-exam-history-open': 1, 'fn-essay-history-open': 1, 'fn-learn-content-version': 1,
-    'fn-bookmarks-dismissed': 1, 'fn-auth-hint': 1, 'fn-sync-owner': 1, 'fn-cs-view': 1};
+    'fn-bookmarks-dismissed': 1, 'fn-auth-hint': 1, 'fn-was-member': 1, 'fn-sync-owner': 1, 'fn-cs-view': 1};
   function dpSyncable(k){
     if(typeof k !== 'string' || k.indexOf('fn-') !== 0 || DP_SYNC_SKIP[k]) return false;
     if(k.indexOf('fn-content-overrides') === 0 || k.indexOf('fn-reviews-uploaded') === 0 || k.indexOf('fn-edit') === 0) return false;
@@ -17347,7 +17884,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var badges = dpBadges();
     return {
       xp: dpProg.total, level: dpLevelInfo(dpProg.total).level, streak: dpStreak(), bestStreak: dpBestStreak(),
-      docsRead: dpReadChapters().length, videosWatched: yt, coursesFinished: ud,
+      docsRead: dpReadChapters().length, videosWatched: yt, coursesFinished: yt + ud,
       testsPassed: dpVideoTestStats().passed, examsTaken: dpProg.stats.examsTaken || 0, bestExam: dpProg.stats.bestExamPct || 0,
       badges: badges.filter(function(b){ return b.ok; }).length
     };
@@ -17431,7 +17968,6 @@ function pyRunSource(source, globalsEnv, printFn){
   document.addEventListener('visibilitychange', function(){ if(document.hidden) dpSyncFlush(); });
   (function(){
     var t0 = null; try { t0 = sessionStorage.getItem('dp-sync-toast'); sessionStorage.removeItem('dp-sync-toast'); } catch(e){}
-    if(t0) setTimeout(function(){ dpToast('<span>' + DP_ICONS.check + ' Your progress is loaded from your account</span>', 3200); }, 600);
   })();
 
   // ---------- Social: public reviews (likes, dislikes, replies), profiles and friends ----------
@@ -17519,11 +18055,21 @@ function pyRunSource(source, globalsEnv, printFn){
         '<div class="rev-compose-actions"><span class="hint" id="revStatus"></span>' + (mine ? '<button type="button" class="btn btn-ghost btn-sm" data-rev-del="' + mine.id + '">Delete</button>' : '') +
         '<button type="button" class="btn btn-grad btn-sm" id="revPost">' + (mine ? 'Update' : 'Post review') + '</button></div></div>';
     }
+    // Only reviews with words in them are shown (and can be liked or replied to). Star-only
+    // ratings just count towards the score. Newest first, 3 at a time.
+    var written = list.filter(function(x){ return x.body && String(x.body).trim(); })
+      .sort(function(a, b){ return (b.updated || b.created || 0) - (a.updated || a.created || 0); });
+    var starOnly = n - written.length;
+    var showN = st.showN || 3;
     var body;
     if(st.loading) body = '<div class="rev-loading"><i></i><i></i><i></i></div>';
-    else if(!list.length && !st.err) body = '<div class="rev-empty">' + DP_ICONS.chat + '<b>No reviews yet</b><span>Be the first to say what it helped you with.</span></div>';
-    else body = list.map(dpReviewHtml).join('');
+    else if(!written.length && !st.err) body = '<div class="rev-empty">' + DP_ICONS.chat + '<b>' + (n ? 'No written reviews yet' : 'No reviews yet') + '</b><span>' + (n ? n + ' rating' + (n === 1 ? '' : 's') + ' so far. Be the first to say what it helped you with.' : 'Be the first to say what it helped you with.') + '</span></div>';
+    else body = written.slice(0, showN).map(dpReviewHtml).join('') +
+      (written.length > showN ? '<div class="rev-more"><button type="button" class="btn btn-sm" data-rev-more="1">See more <small>(' + (written.length - showN) + ')</small></button></div>' : '') +
+      (starOnly > 0 ? '<p class="rev-staronly">' + DP_ICONS.star + starOnly + ' more rating' + (starOnly === 1 ? '' : 's') + ' without a written review</p>' : '');
+    var scroller = el.closest('.modal-backdrop'), keep = scroller ? scroller.scrollTop : 0;
     el.innerHTML = head + (n ? summary : '') + composer + '<div class="rev-list">' + body + '</div>';
+    if(scroller) scroller.scrollTop = keep;
     dpWireReviewModal();
   }
   function dpReviewHtml(r){
@@ -17533,7 +18079,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var open = st && st.openReply === r.id;
     return '<article class="rev-item" data-rid="' + r.id + '">' +
       '<div class="rev-item-head">' + dpUserLink(who, dpUserAvatarHtml(who, 'avatar-md')) +
-        '<div class="rev-who">' + dpUserLink(who, '<b>' + dpEsc(who.name || who.username) + '</b>') + '<small>@' + dpEsc(who.username) + ' · ' + dpRelTime(r.updated || r.created) + (r.updated && r.updated - r.created > 60000 ? ' · edited' : '') + '</small></div>' +
+        '<div class="rev-who">' + dpUserLink(who, '<b>' + dpEsc(who.username) + '</b>') + '<small>' + dpRelTime(r.updated || r.created) + (r.updated && r.updated - r.created > 60000 ? ' · edited' : '') + '</small></div>' +
         dpStarsRow(r.stars) + '</div>' +
       (r.body ? '<p class="rev-body">' + dpEsc(r.body) + '</p>' : '') +
       '<div class="rev-actions">' +
@@ -17545,7 +18091,7 @@ function pyRunSource(source, globalsEnv, printFn){
       '</div>' +
       (r.replies.length || open ? '<div class="rev-replies">' + r.replies.map(function(p){
         var pw = p.author || {};
-        return '<div class="rev-reply">' + dpUserLink(pw, dpUserAvatarHtml(pw, 'avatar-sm')) + '<div><div class="rev-reply-head">' + dpUserLink(pw, '<b>' + dpEsc(pw.name || pw.username) + '</b>') + '<small>' + dpRelTime(p.created) + '</small>' +
+        return '<div class="rev-reply">' + dpUserLink(pw, dpUserAvatarHtml(pw, 'avatar-sm')) + '<div><div class="rev-reply-head">' + dpUserLink(pw, '<b>' + dpEsc(pw.username) + '</b>') + '<small>' + dpRelTime(p.created) + '</small>' +
           ((p.mine || admin) ? '<button type="button" class="rev-link danger" data-reply-del="' + p.id + '">Delete</button>' : '') + '</div><p>' + dpEsc(p.body) + '</p></div></div>';
       }).join('') +
       (open ? '<div class="rev-reply-form"><textarea rows="2" maxlength="600" id="revReplyText" aria-label="Your reply"></textarea><div><button type="button" class="btn btn-sm" data-reply-cancel="1">Cancel</button><button type="button" class="btn btn-sm btn-primary" data-reply-send="' + r.id + '">Reply</button></div></div>' : '') +
@@ -17589,16 +18135,26 @@ function pyRunSource(source, globalsEnv, printFn){
     var st = dpRevState;
     if(!st || !e.target.closest('#revModal')) return;
     var t0;
+    if(e.target.closest('[data-rev-more]')){ st.showN = (st.showN || 3) + 5; dpPaintReviews(); return; }
     if((t0 = e.target.closest('[data-vote]'))){
+      // Updated in place right away (no repaint), and clicks while one is on its way are ignored.
       var item = t0.closest('.rev-item'), rid = parseInt(item.getAttribute('data-rid'), 10);
       var rev = st.data.reviews.filter(function(x){ return x.id === rid; })[0];
-      if(!rev) return;
+      if(!rev || rev._busy) return;
       var v = parseInt(t0.getAttribute('data-vote'), 10);
-      var next = rev.myVote === v ? 0 : v;
+      var next = rev.myVote === v ? 0 : v, before = {up: rev.up || 0, down: rev.down || 0, myVote: rev.myVote || 0};
+      var paintVote = function(){
+        var up = item.querySelector('.rev-vote.up'), dn = item.querySelector('.rev-vote.down');
+        if(up){ up.classList.toggle('on', rev.myVote === 1); up.querySelector('span').textContent = rev.up || 0; }
+        if(dn){ dn.classList.toggle('on', rev.myVote === -1); dn.querySelector('span').textContent = rev.down || 0; }
+      };
+      rev.up = before.up - (before.myVote === 1 ? 1 : 0) + (next === 1 ? 1 : 0);
+      rev.down = before.down - (before.myVote === -1 ? 1 : 0) + (next === -1 ? 1 : 0);
+      rev.myVote = next; rev._busy = true; paintVote();
       dpApi('POST', '/api/reviews/' + rid + '/vote', {value: next}).then(function(r){
-        if(!r.ok){ dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not vote.') + '</span>'); return; }
-        rev.up = r.data.up; rev.down = r.data.down; rev.myVote = r.data.myVote;
-        dpPaintReviews();
+        rev._busy = false;
+        if(!r.ok){ rev.up = before.up; rev.down = before.down; rev.myVote = before.myVote; paintVote(); dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not vote.') + '</span>'); return; }
+        rev.up = r.data.up; rev.down = r.data.down; rev.myVote = r.data.myVote; paintVote();
       });
       return;
     }
@@ -17701,6 +18257,7 @@ function pyRunSource(source, globalsEnv, printFn){
       card(DP_ICONS.course, 'Courses', s.coursesFinished || 0, 'Udemy courses finished') +
       card(DP_ICONS.test, 'Tests', s.testsPassed || 0, 'passed · ' + (s.examsTaken || 0) + ' exams, best ' + (s.bestExam || 0) + '%');
   }
+  function dpWritten(list){ return (list || []).filter(function(r){ return r.body && String(r.body).trim(); }); }
   function dpReviewCardsHtml(reviews, emptyText){
     if(!reviews || !reviews.length) return '<p class="stat-sub">' + dpEsc(emptyText) + '</p>';
     return '<div class="my-reviews">' + reviews.map(function(r){
@@ -17727,7 +18284,7 @@ function pyRunSource(source, globalsEnv, printFn){
     if(!list || !list.length) return '<p class="stat-sub">' + dpEsc(empty) + '</p>';
     return '<div class="people">' + list.map(function(u){
       var s = u.summary || {};
-      return dpUserLink(u, '<span class="person">' + dpUserAvatarHtml(u, 'avatar-md') + '<span><b>' + dpEsc(u.name || u.username) + '</b><small>@' + dpEsc(u.username) + ' · Level ' + (s.level || 1) + ' · ' + (s.xp || 0) + ' XP</small></span></span>');
+      return dpUserLink(u, '<span class="person">' + dpUserAvatarHtml(u, 'avatar-md') + '<span><b>' + dpEsc(u.username) + '</b><small>Level ' + (s.level || 1) + ' · ' + (s.xp || 0) + ' XP</small></span></span>');
     }).join('') + '</div>';
   }
 
@@ -17750,22 +18307,20 @@ function pyRunSource(source, globalsEnv, printFn){
         if(u.location) meta.push('<span>' + DP_ICONS.pin + dpEsc(u.location) + '</span>');
         if(u.github) meta.push('<a href="https://github.com/' + encodeURIComponent(u.github) + '" target="_blank" rel="noopener noreferrer nofollow">' + DP_ICONS.repo + 'github.com/' + dpEsc(u.github) + '</a>');
         if(u.linkedin) meta.push('<a href="https://www.linkedin.com/in/' + encodeURIComponent(u.linkedin) + '" target="_blank" rel="noopener noreferrer nofollow">' + DP_ICONS.link + 'linkedin.com/in/' + dpEsc(u.linkedin) + '</a>');
-        if(u.website && /^https?:\/\//i.test(u.website)) meta.push('<a href="' + escapeAttr(u.website) + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + DP_ICONS.link + dpEsc(u.website.replace(/^https?:\/\//i, '').replace(/\/$/, '')) + '</a>');
         if(u.joined) meta.push('<span>' + DP_ICONS.cal + 'Joined ' + new Date(u.joined).toLocaleDateString(undefined, {month: 'short', year: 'numeric'}) + '</span>');
         if(u.lastActive) meta.push('<span>' + DP_ICONS.clock + 'Active ' + dpRelTime(u.lastActive) + '</span>');
       }
       var hero = '<div class="profile-hero"><div class="profile-banner">' + dpBannerSvg(u.banner) + '</div><div class="profile-body">' +
-        dpUserAvatarHtml(u, 'avatar-xl') + '<div class="profile-ident"><h1>' + dpEsc(u.name || u.username) + '</h1><div class="handle">@' + dpEsc(u.username) +
-        (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</div>' +
+        dpUserAvatarHtml(u, 'avatar-xl') + '<div class="profile-ident"><h1>' + dpEsc(u.username) + (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</h1>' +
         (d.canSee && u.bio ? '<p class="profile-bio">' + dpEsc(u.bio) + '</p>' : '') + (meta.length ? '<div class="profile-meta">' + meta.join('') + '</div>' : '') + '</div>' +
         '</div></div>';
       if(!d.canSee){
-        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.name || u.username) + ' keeps their profile private. Their reviews still show under the videos they reviewed.</p></div>';
+        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.username) + ' keeps their profile private. Their reviews still show under the videos they reviewed.</p></div>';
         return;
       }
       box.innerHTML = hero +
         '<div class="profile-grid six">' + dpSummaryCards(u.summary) + '</div>' +
-        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + (d.reviews || []).length + '</small></h3>' + dpReviewCardsHtml(d.reviews, (u.name || u.username) + ' hasn\'t reviewed anything yet.') + '</div>';
+        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + dpWritten(d.reviews).length + '</small></h3>' + dpReviewCardsHtml(dpWritten(d.reviews), u.username + ' hasn\'t reviewed anything yet.') + '</div>';
     });
   }
 
@@ -17934,7 +18489,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var html = '<div class="cs-hero slide-bg-' + topic + '">' +
       '<div class="cs-hero-copy"><span class="cs-eyebrow light">Cheat sheet</span><h1><span class="cs-hero-logo">' + catIcon(topic, 'lg') + '</span><span>' + dpEsc(topic) + '</span></h1><p>' + dpEsc(DP_TOPIC_BLURB[topic] || '') + '</p>' +
         '<div class="cs-hero-pills"><span>' + blocks.length + ' sections</span><span>' + items.length + ' lines</span><span>' + cmdN + ' commands</span></div>' +
-        '<div class="cs-hero-btns"><button type="button" class="btn btn-white" data-cs-act="cards">' + DP_ICONS.cards + 'Flashcards</button><button type="button" class="btn btn-glass" data-cs-act="quiz">' + DP_ICONS.test + 'Quiz me</button><button type="button" class="btn btn-glass" data-cs-act="download">' + DP_ICONS.download + 'Download</button><button type="button" class="btn btn-glass" data-cs-act="print">' + DP_ICONS.printer + 'Print</button></div></div>' +
+        '<div class="cs-hero-btns"><button type="button" class="btn btn-white" data-cs-act="cards">' + DP_ICONS.cards + 'Flashcards</button><button type="button" class="btn btn-glass" data-cs-act="quiz">' + DP_ICONS.test + 'Quiz me</button></div></div>' +
       '<div class="cs-hero-ring"><div class="ring big" style="--p:' + pct + '"><b>' + pct + '%</b></div><span>' + known + ' of ' + items.length + ' known</span><small>Tick the lines you know. Flashcards and the quiz help.</small></div></div>';
     html += '<div class="cs-topic-row" role="tablist" aria-label="Topics">' + topics.map(function(tp){
       var its = dpCsItems(tp), kn = dpCsKnownCount(tp);
@@ -18195,7 +18750,7 @@ function pyRunSource(source, globalsEnv, printFn){
         count: csItems + ' lines' + (known ? ' · ' + known + ' known' : ''), desc: 'Every command at a glance, with flashcards, a quick quiz and one-click copy.'},
       {page: 'essay', color: '#8B5CF6', title: 'Essay', icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
         count: essays ? essays + ' written' : '20 prompts', desc: 'Write 200-250 words, get instant feedback, compare with a model answer.'},
-      {page: 'tools', color: '#22C55E', title: 'Command drills', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+      {page: 'tools', color: '#22C55E', title: 'Command gym', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
         count: drills.best ? 'Best round ' + drills.best + '/10' : (DP.drills || []).length + ' drills', desc: 'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'}
     ];
     box.className = 'mega-kinds four';
@@ -18217,7 +18772,7 @@ function pyRunSource(source, globalsEnv, printFn){
   // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
   var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1};
-  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'command drills', profile: 'your profile', settings: 'Settings'};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Command gym', profile: 'your profile', settings: 'Settings'};
   var dpSignInNext = '', dpSignInFor = '';
   var AUTH_HINT_KEY = 'fn-auth-hint';
   function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
@@ -18358,8 +18913,10 @@ function pyRunSource(source, globalsEnv, printFn){
   function dpCheckMilestones(){
     var earned = dpBadges().filter(function(b){ return b.ok; });
     var streak = dpStreak();
-    if(!dpLocalNotifs.seen){
-      dpLocalNotifs.seen = {};
+    // First run (or a new set of badges): what you already have is marked as seen, quietly.
+    if(!dpLocalNotifs.seen || dpLocalNotifs.seenV !== 2){
+      dpLocalNotifs.seen = dpLocalNotifs.seen || {};
+      dpLocalNotifs.seenV = 2;
       earned.forEach(function(b){ dpLocalNotifs.seen['badge:' + b.id] = 1; });
       [3, 7, 14, 30, 60, 100, 365].forEach(function(n){ if(streak >= n) dpLocalNotifs.seen['streak:' + n] = 1; });
       dpSave(NOTIF_KEY, dpLocalNotifs);
@@ -18416,7 +18973,7 @@ function pyRunSource(source, globalsEnv, printFn){
     level: ['#F59E0B', DP_ICONS.bolt], badge: ['#F59E0B', DP_ICONS.trophy], streak: ['#F97316', DP_ICONS.flame], course: ['#A435F0', DP_ICONS.course]
   };
   function dpNotifText(n){
-    var who = n.actor ? '<b>' + dpEsc(n.actor.name || n.actor.username) + '</b>' : 'Someone';
+    var who = n.actor ? '<b>' + dpEsc(n.actor.username) + '</b>' : 'Someone';
     var row = n.item ? dpRowByItem(n.item) : null;
     var what = row ? '<b>' + dpEsc(row.title) + '</b>' : 'a video';
     var quote = n.body ? '<q>' + dpEsc(n.body) + '</q>' : '';
@@ -18507,28 +19064,41 @@ function pyRunSource(source, globalsEnv, printFn){
   function dpRenderSignIn(){
     var box = document.getElementById('signinDrop');
     if(!box) return;
-    var logo = document.querySelector('#brandHomeBtn img');
+    var up = dpSignInMode !== 'login';
     box.innerHTML = '<div class="si-card">' +
-      (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
-      '<h2>Start learning for free</h2>' +
-      '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
+      '<div class="si-tabs" role="tablist"><button type="button" role="tab" data-si-mode="signup" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '">Sign up</button><button type="button" role="tab" data-si-mode="login" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '">Log in</button><i class="si-tab-ink"></i></div>' +
+      (dpSignInNotice ? '<div class="si-notice">' + DP_ICONS.lock + '<span>' + dpEsc(dpSignInNotice) + '</span></div>' :
+        dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>' + (up ? 'Sign up' : 'Log in') + ' to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
+      '<h2>' + (up ? 'Create your free account' : 'Welcome back') + '</h2>' +
+      '<p class="si-sub">' + (up ? 'One click with Google or GitHub. Then pick your username.' : 'Log in to the account you signed up with.') + '</p>' +
       (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
-      '<div class="si-divider"><span>Free, forever</span></div>' +
+      (up ? '<div class="si-divider"><span>Free, forever</span></div>' +
       '<ul class="si-perks">' +
         '<li>' + DP_ICONS.book + '<span><b>' + dpDocsTotals().total + ' Docs chapters</b> from Linux to Kubernetes</span></li>' +
         '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
-        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and command drills</span></li>' +
+        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and the Command gym</span></li>' +
         '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
-      '</ul>' +
-      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
+      '</ul>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
+      '<p class="si-legal">' + (up ? 'By signing up you agree to the ' : 'By continuing you agree to the ') + '<button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
+    var b1 = document.getElementById('signInBtn'), b2 = document.getElementById('logInBtn');
+    if(b1) b1.setAttribute('aria-expanded', up ? 'true' : 'false');
+    if(b2) b2.setAttribute('aria-expanded', up ? 'false' : 'true');
   }
+  // Switching tabs inside the dropdown
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('#signinDrop [data-si-mode]');
+    if(!t) return;
+    e.preventDefault();
+    dpSignInMode = t.getAttribute('data-si-mode');
+    dpSignInNotice = '';
+    dpRenderSignIn();
+  });
   function dpSignInOpen(){ var d = document.getElementById('signinDrop'); return d && !d.hidden; }
   function dpShowSignIn(highlight){
     var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
     if(!d) return;
     dpRenderSignIn();
     d.hidden = false;
-    if(b) b.setAttribute('aria-expanded', 'true');
     // The top bar is sticky, so the dropdown is always in view: no scrolling the page.
     if(highlight){
       var g = d.querySelector('.oauth-google');
@@ -18539,12 +19109,13 @@ function pyRunSource(source, globalsEnv, printFn){
     var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
     if(d) d.hidden = true;
     if(b) b.setAttribute('aria-expanded', 'false');
+    var b2 = document.getElementById('logInBtn'); if(b2) b2.setAttribute('aria-expanded', 'false');
     dpSignInFor = ''; dpSignInNext = '';
   }
   document.addEventListener('click', function(e){
     if(!dpSignInOpen()) return;
     if(e.target.closest('#signinDrop')){ if(e.target.closest('[data-go]')) dpHideSignIn(); return; }
-    if(e.target.closest('#signInBtn, [data-action="signin"]')) return;
+    if(e.target.closest('#signInBtn, #logInBtn, [data-action="signin"], #siteSearch')) return;
     dpHideSignIn();
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpSignInOpen()) dpHideSignIn(); });
@@ -18565,7 +19136,6 @@ function pyRunSource(source, globalsEnv, printFn){
       '<h3 id="appModalTitle">Welcome' + (name ? ', ' + dpEsc(String(name).split(' ')[0]) : '') + '!</h3>' +
       '<p class="modal-sub">Pick the name people will see on your reviews and profile.</p>' +
       '<div class="field"><label for="wlUser">Username</label><div class="handle-input"><span>@</span><input id="wlUser" maxlength="30" autocomplete="off" value="' + escapeAttr(suggest) + '"></div><span class="hint" id="wlHint">Letters, numbers, dots, dashes and underscores. You can change it later in Settings.</span></div>' +
-      '<div class="field"><label for="wlName">Display name</label><input id="wlName" maxlength="60" value="' + escapeAttr(name) + '"></div>' +
       '<div class="field"><label>Email</label><div class="email-ro">' + DP_ICONS.lock + '<span>' + dpEsc(dpMe.email || 'no email shared') + '</span><small>Private: only used to sign you in</small></div></div>' +
       '<div class="modal-actions"><button type="button" class="btn btn-grad" id="wlSave">Let\'s go ' + DP_ICONS.arrow + '</button></div></div>');
     var save = document.getElementById('wlSave');
@@ -18574,7 +19144,7 @@ function pyRunSource(source, globalsEnv, printFn){
       var hint = document.getElementById('wlHint');
       if(!/^[A-Za-z0-9._-]{2,30}$/.test(u)){ hint.textContent = 'Use 2-30 letters, numbers, dots, dashes or underscores.'; hint.style.color = 'var(--warn)'; return; }
       save.disabled = true;
-      dpApi('PUT', '/api/profile', {username: u, name: document.getElementById('wlName').value.trim()}).then(function(r){
+      dpApi('PUT', '/api/profile', {username: u, name: ''}).then(function(r){
         save.disabled = false;
         if(!r.ok){ hint.textContent = (r.data && r.data.error) || 'Could not save that.'; hint.style.color = 'var(--warn)'; return; }
         dpApplyServerUser(r.data.user);
@@ -18592,7 +19162,7 @@ function pyRunSource(source, globalsEnv, printFn){
   var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
   var DP_SEARCH_PAGES = [
     ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
-    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Command drills', 'Type the command'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Command gym', 'Type the command'],
     ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
     ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
   ];
@@ -18715,6 +19285,17 @@ function pyRunSource(source, globalsEnv, printFn){
     var wrap = document.getElementById('siteSearch'), inp = document.getElementById('siteSearchInput'), box = document.getElementById('searchResults');
     if(!wrap || !inp || !box) return;
     var t = null;
+    // Guests can't search (every result needs an account): the box just opens Sign up.
+    var guestBlock = function(e){
+      if(!dpIsGuestWalled()) return false;
+      if(e) e.preventDefault();
+      inp.blur(); dpCloseSearch(true);
+      dpSignInMode = 'signup'; dpSignInNotice = ''; dpSignInFor = '';
+      dpOpenSignIn('', true);
+      return true;
+    };
+    wrap.addEventListener('mousedown', function(e){ if(dpIsGuestWalled()){ guestBlock(e); e.stopImmediatePropagation(); } }, true);
+    inp.addEventListener('focus', function(){ if(dpIsGuestWalled()) guestBlock(); });
     inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(dpRunSearch, 60); });
     inp.addEventListener('focus', function(){ wrap.classList.add('focus'); if(inp.value.trim()) dpRunSearch(); });
     inp.addEventListener('blur', function(){ wrap.classList.remove('focus'); });
@@ -18754,13 +19335,177 @@ function pyRunSource(source, globalsEnv, printFn){
       if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
       if((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
         if(dpCurrentPage === 'watch' && e.key === '/') return;
-        e.preventDefault(); inp.focus(); inp.select();
+        e.preventDefault(); if(dpIsGuestWalled()){ guestBlock(); return; } inp.focus(); inp.select();
       }
     });
   })();
 
+  // ---------- Help center: search, categories, table-of-contents links ----------
+  (function(){
+    var list = document.getElementById('helpList'), q = document.getElementById('helpSearch'), cats = document.getElementById('helpCats'), empty = document.getElementById('helpEmpty');
+    if(!list) return;
+    var cat = 'all';
+    function filter(){
+      var words = (q && q.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+      list.querySelectorAll('details').forEach(function(d){
+        var txt = d.textContent.toLowerCase();
+        var ok = (cat === 'all' || d.getAttribute('data-cat') === cat) && words.every(function(w){ return txt.indexOf(w) > -1; });
+        d.hidden = !ok; if(ok) shown++;
+        if(words.length && ok) d.open = true;
+      });
+      if(empty) empty.hidden = shown > 0;
+    }
+    if(q) q.addEventListener('input', filter);
+    if(cats) cats.addEventListener('click', function(e){
+      var b = e.target.closest('[data-help-cat]'); if(!b) return;
+      cat = b.getAttribute('data-help-cat');
+      cats.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      filter();
+    });
+  })();
+  // "On this page" links in the legal pages scroll smoothly instead of touching the URL.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('.legal-toc a[href^="#"]');
+    if(!a) return;
+    e.preventDefault();
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if(t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+
+  // ---------- Support: the bubble in the bottom-right corner ----------
+  // Messages are saved on the server (D1 table "feedback"); nothing is emailed.
+  var DP_SUPPORT_TOPICS = [['bug', 'Something is broken'], ['question', 'I have a question'], ['feedback', 'Idea or feedback'], ['content', 'Wrong or missing content'], ['account', 'Account or sign-in'], ['other', 'Something else']];
+  function dpSupportEl(){ return document.getElementById('supportPanel'); }
+  function dpSupportOpen(){ var p = dpSupportEl(); return p && !p.hidden; }
+  function dpRenderSupport(){
+    var p = dpSupportEl(); if(!p) return;
+    var email = (dpMe && dpMe.email) || '';
+    p.innerHTML = '<div class="sp-head"><div><b>Contact support</b><small>We usually reply within a day or two.</small></div><button type="button" class="sp-x" data-support-close aria-label="Close">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>' +
+      '<form class="sp-form" id="supportForm" novalidate>' +
+        '<label class="sp-field"><span>Your email</span><input type="email" id="spEmail" required maxlength="120" autocomplete="email" placeholder="you@gmail.com" value="' + escapeAttr(email) + '"></label>' +
+        '<label class="sp-field"><span>What is it about?</span><select id="spTopic">' + DP_SUPPORT_TOPICS.map(function(t){ return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('') + '</select></label>' +
+        '<label class="sp-field"><span>Tell us more</span><textarea id="spMsg" rows="4" maxlength="3000" required placeholder="What happened, and where? The more detail, the faster it gets fixed."></textarea></label>' +
+        '<input type="text" id="spWebsite" tabindex="-1" autocomplete="off" class="sp-hp" aria-hidden="true">' +
+        '<div class="sp-foot"><span class="sp-status" id="spStatus" role="status"></span><button type="submit" class="btn btn-grad btn-sm" id="spSend">Send message</button></div>' +
+      '</form>';
+  }
+  function dpToggleSupport(open){
+    var p = dpSupportEl(), b = document.getElementById('supportBtn');
+    if(!p) return;
+    if(open === undefined) open = p.hidden;
+    if(open && (!p.firstChild || p.querySelector('.sp-done'))) dpRenderSupport();
+    p.hidden = !open;
+    if(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.classList.toggle('on', open); }
+    if(open){ var f = document.getElementById(dpMe && dpMe.email ? 'spMsg' : 'spEmail'); setTimeout(function(){ if(f) f.focus(); }, 60); }
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('#supportBtn')){ dpToggleSupport(); return; }
+    if(e.target.closest('[data-action="support"]')){ e.preventDefault(); dpToggleSupport(true); return; }
+    if(e.target.closest('[data-support-close]')){ dpToggleSupport(false); return; }
+    if(dpSupportOpen() && !e.target.closest('#supportPanel')) dpToggleSupport(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpSupportOpen()) dpToggleSupport(false); });
+  document.addEventListener('submit', function(e){
+    if(e.target.id !== 'supportForm') return;
+    e.preventDefault();
+    var email = document.getElementById('spEmail').value.trim(), msg = document.getElementById('spMsg').value.trim();
+    var st = document.getElementById('spStatus'), send = document.getElementById('spSend');
+    var bad = function(t, id){ st.textContent = t; st.className = 'sp-status bad'; var f = document.getElementById(id); if(f) f.focus(); };
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('Enter your email so we can reply.', 'spEmail');
+    if(msg.length < 5) return bad('Write a little more about it.', 'spMsg');
+    if(!dpAuth.available){ return bad('Support messages work on study.demee.cc.', 'spMsg'); }
+    send.disabled = true; st.textContent = 'Sending…'; st.className = 'sp-status';
+    dpApi('POST', '/api/feedback', {email: email, topic: document.getElementById('spTopic').value, message: msg, page: location.pathname, website: document.getElementById('spWebsite').value}).then(function(r){
+      send.disabled = false;
+      if(!r.ok){ bad((r.data && r.data.error) || 'Couldn\'t send it. Please try again.', 'spMsg'); return; }
+      var p = dpSupportEl();
+      p.innerHTML = '<div class="sp-done"><span class="sp-ok">' + DP_ICONS.check + '</span><b>Message sent</b><p>Thanks! We\'ll reply to ' + dpEsc(email) + '.</p><button type="button" class="btn btn-sm" data-support-close>Close</button></div>';
+    });
+  });
+
+  // ---------- Essay page: a writing desk ----------
+  // A drawn header, a live word ring, and a structure checklist that ticks itself as you write.
+  (function(){
+    var sec = document.getElementById('essay'), input = document.getElementById('essayInput');
+    if(!sec || !input) return;
+    var h2 = sec.querySelector(':scope > h2');
+    var hero = document.createElement('div');
+    hero.className = 'essay-hero';
+    hero.innerHTML =
+      '<div class="eh-copy"><span class="eh-kicker">' + DP_ICONS.chat + 'Essay practice</span><h2>Write it in your own words</h2>' +
+        '<p>Pick a topic, write 200–250 words, and get instant feedback on content, structure, vocabulary and grammar. Explaining something is the fastest way to find out if you really understand it.</p></div>' +
+      '<svg class="eh-art" viewBox="0 0 260 170" aria-hidden="true">' +
+        '<defs><linearGradient id="ehG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs>' +
+        '<circle class="eh-blob" cx="200" cy="40" r="34" fill="url(#ehG)" opacity=".18"/><circle class="eh-blob b2" cx="40" cy="140" r="26" fill="#EC4899" opacity=".14"/>' +
+        '<g class="eh-paper"><rect x="58" y="22" width="130" height="128" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>' +
+          '<rect x="74" y="40" width="70" height="8" rx="4" fill="url(#ehG)"/>' +
+          '<g class="eh-lines" stroke="var(--line)" stroke-width="5" stroke-linecap="round"><line x1="74" y1="64" x2="172" y2="64"/><line x1="74" y1="80" x2="160" y2="80"/><line x1="74" y1="96" x2="170" y2="96"/><line x1="74" y1="112" x2="138" y2="112"/><line x1="74" y1="128" x2="150" y2="128"/></g>' +
+          '<g class="eh-typing" stroke="url(#ehG)" stroke-width="5" stroke-linecap="round"><line x1="74" y1="64" x2="172" y2="64"/><line x1="74" y1="80" x2="160" y2="80"/><line x1="74" y1="96" x2="170" y2="96"/></g></g>' +
+        '<g class="eh-pen"><path d="M196 58 l22 -22 l12 12 l-22 22 z" fill="#F59E0B"/><path d="M196 58 l12 12 l-16 5 z" fill="#FDE68A"/><path d="M218 36 l6 -6 l12 12 l-6 6 z" fill="#EC4899"/></g>' +
+        '<g class="eh-spark" fill="#FACC15"><path d="M30 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/><path d="M236 118 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"/></g>' +
+      '</svg>';
+    if(h2) h2.replaceWith(hero); else sec.insertBefore(hero, sec.firstChild);
+
+    // Live helpers under the writing box
+    var meta = sec.querySelector('.essay-meta-row');
+    var helper = document.createElement('div');
+    helper.className = 'essay-helper';
+    helper.innerHTML = '<div class="eh-ring" id="essayRing"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg" id="essayRingFg"/></svg><b id="essayRingN">0</b></div>' +
+      '<ul class="eh-checks" id="essayChecks">' +
+        '<li data-k="intro">Introduction</li><li data-k="one">On the one hand…</li><li data-k="two">On the other hand…</li><li data-k="ex">An example</li><li data-k="concl">In conclusion…</li>' +
+      '</ul>';
+    if(meta) meta.parentNode.insertBefore(helper, meta);
+    var fg = document.getElementById('essayRingFg'), nEl = document.getElementById('essayRingN'), ring = document.getElementById('essayRing');
+    var C = 2 * Math.PI * 19;
+    fg.style.strokeDasharray = C;
+    function paint(){
+      var t = input.value, words = (t.trim().match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
+      var paras = t.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+      var starts = function(s){ return paras.some(function(p){ return p.indexOf(s) === 0 && p.length > s.length + 20; }); };
+      var intro = paras.length && !/^(On the one hand|On the other hand|In conclusion)/.test(paras[0]) && (paras[0].match(/\S+/g) || []).length >= 15;
+      var got = {intro: !!intro, one: starts('On the one hand'), two: starts('On the other hand'), ex: /\b(for example|for instance|such as|e\.g\.)/i.test(t), concl: starts('In conclusion')};
+      document.querySelectorAll('#essayChecks li').forEach(function(li){ li.classList.toggle('on', !!got[li.getAttribute('data-k')]); });
+      var p = Math.min(1, words / 250);
+      fg.style.strokeDashoffset = C * (1 - p);
+      nEl.textContent = words;
+      ring.className = 'eh-ring' + (words > 250 ? ' over' : words >= 200 ? ' good' : '');
+    }
+    input.addEventListener('input', paint);
+    setTimeout(paint, 300);
+    var respin = document.getElementById('essayRespinBtn');
+    if(respin) respin.addEventListener('click', function(){ setTimeout(paint, 50); });
+  })();
+
+  // ---------- Side rails: quiet, drifting DevOps shapes in the empty space on wide screens ----------
+  (function(){
+    var G = {
+      git: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10 5"/>',
+      box: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+      cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>',
+      term: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+      gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+      wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M5.6 18.4l5-5M13.4 10.6l5-5"/>',
+      braces: '<path d="M8 3c-2 0-3 1-3 3v3c0 1.5-1 3-2 3 1 0 2 1.5 2 3v3c0 2 1 3 3 3M16 3c2 0 3 1 3 3v3c0 1.5 1 3 2 3-1 0-2 1.5-2 3v3c0 2-1 3-3 3"/>',
+      py: '<path d="M12 3c-4 0-4 2-4 3v2h4v1H6c-2 0-3 1.5-3 4s1 4 3 4h1v-3c0-1.5 1-2.5 2.5-2.5h5c1.5 0 2.5-1 2.5-2.5V6c0-1.5-1.5-3-5-3z"/><circle cx="10" cy="5.5" r=".6"/>'
+    };
+    var keys = Object.keys(G);
+    ['left', 'right'].forEach(function(side, s){
+      var rail = document.createElement('div');
+      rail.className = 'side-rail ' + side;
+      rail.setAttribute('aria-hidden', 'true');
+      var html = '<i class="rail-line"></i>';
+      for(var i = 0; i < 7; i++){
+        var k = keys[(i * 3 + s * 5) % keys.length];
+        html += '<svg class="rail-ic" style="--i:' + i + '; --x:' + (((i * 37 + s * 13) % 60) - 30) + 'px; --d:' + (18 + (i * 7) % 14) + 's" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + G[k] + '</svg>';
+      }
+      rail.innerHTML = html;
+      document.body.appendChild(rail);
+    });
+  })();
+
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Command drills · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps'};
+  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Command gym · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;

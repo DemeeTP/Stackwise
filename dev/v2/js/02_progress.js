@@ -87,24 +87,61 @@
   }
 
   // Badges are computed from what's already tracked, so they can never drift out of sync.
+  // Counting badges carry cur/goal so the profile can show how close you are.
+  var DP_LAUNCH = new Date('2026-09-27T00:00:00');
   function dpBadges(){
     var st = dpProg.stats;
     var read = dpReadChapters().length;
+    var L = currentLearn(), totalCh = 0, topicsTouched = 0, topicDone = false;
+    DP_TOPICS.forEach(function(tp){
+      var td = L[tp]; if(!td) return;
+      var n = td.chapters.length, r = 0;
+      td.chapters.forEach(function(c, i){ if(dpIsRead(tp, i)) r++; });
+      totalCh += n; if(r) topicsTouched++; if(n && r === n) topicDone = true;
+    });
+    var vt = typeof dpVideoTestStats === 'function' ? dpVideoTestStats() : {passed: 0};
+    var cs = typeof dpCourseStats === 'function' ? dpCourseStats() : {done: 0};
+    var lv = dpLevelInfo(dpProg.total).level, best = dpBestStreak();
+    var hours = (dpProg.log || []).map(function(l){ return new Date(l.ts).getHours(); });
+    var firstMonth = Object.keys(dpProg.days).some(function(k){ var d = new Date(k + 'T12:00:00'); return d >= DP_LAUNCH && d - DP_LAUNCH < 31 * 86400000; });
+    var c = function(id, cat, name, desc, cur, goal){ return {id: id, cat: cat, name: name, desc: desc, ok: cur >= goal, cur: Math.min(cur, goal), goal: goal}; };
     return [
-      {id: 'first-chapter', name: 'First chapter', desc: 'Read a Docs chapter', ok: read >= 1},
-      {id: 'ten-chapters', name: 'Bookworm', desc: 'Read 10 chapters', ok: read >= 10},
-      {id: 'first-test', name: 'Tested', desc: 'Finish a video test', ok: (st.testsTaken || 0) >= 1},
-      {id: 'perfect-test', name: 'Flawless', desc: 'Score 5/5 on a test', ok: (st.perfectTests || 0) >= 1},
-      {id: 'first-exam', name: 'Exam day', desc: 'Submit an exam', ok: (st.examsTaken || 0) >= 1},
-      {id: 'exam-80', name: 'Top marks', desc: 'Score 80%+ on an exam', ok: (st.bestExamPct || 0) >= 80},
-      {id: 'streak-3', name: 'On a roll', desc: '3-day streak', ok: dpBestStreak() >= 3},
-      {id: 'streak-7', name: 'Week warrior', desc: '7-day streak', ok: dpBestStreak() >= 7},
-      {id: 'videos-5', name: 'Binge learner', desc: 'Watch 5 videos', ok: (st.videosWatched || 0) >= 5},
-      {id: 'essay', name: 'Wordsmith', desc: 'Submit an essay', ok: (st.essays || 0) >= 1},
-      {id: 'drills-50', name: 'Terminal native', desc: 'Solve 50 command drills', ok: (st.drillsCorrect || 0) >= 50},
-      {id: 'course', name: 'Course finisher', desc: 'Finish a Udemy course', ok: dpCoursesFinished() >= 1},
-      {id: 'reviewer', name: 'Reviewer', desc: 'Review a video or course', ok: (st.reviews || 0) >= 1},
-      {id: 'level-5', name: 'Rising', desc: 'Reach level 5', ok: dpLevelInfo(dpProg.total).level >= 5}
+      c('first-chapter', 'Docs', 'First chapter', 'Read a Docs chapter', read, 1),
+      c('ten-chapters', 'Docs', 'Bookworm', 'Read 10 chapters', read, 10),
+      c('chapters-25', 'Docs', 'Scholar', 'Read 25 chapters', read, 25),
+      c('topic-master', 'Docs', 'Topic master', 'Read every chapter of one topic', topicDone ? 1 : 0, 1),
+      c('explorer', 'Docs', 'Explorer', 'Read a chapter in all ' + DP_TOPICS.length + ' topics', topicsTouched, DP_TOPICS.length),
+      c('librarian', 'Docs', 'Librarian', 'Read all ' + totalCh + ' chapters', read, totalCh || 1),
+      c('first-video', 'Videos', 'Press play', 'Watch a video to the end', st.videosWatched || 0, 1),
+      c('videos-5', 'Videos', 'Binge learner', 'Watch 5 videos', st.videosWatched || 0, 5),
+      c('videos-15', 'Videos', 'Marathon', 'Watch 15 videos', st.videosWatched || 0, 15),
+      c('course', 'Videos', 'Course finisher', 'Finish a course', cs.done, 1),
+      c('courses-5', 'Videos', 'Collector', 'Finish 5 courses', cs.done, 5),
+      c('first-test', 'Tests', 'Tested', 'Finish a video test', st.testsTaken || 0, 1),
+      c('perfect-test', 'Tests', 'Flawless', 'Get every question right on a test', st.perfectTests || 0, 1),
+      c('tests-5', 'Tests', 'Quiz whiz', 'Pass 5 video tests', vt.passed, 5),
+      c('tests-15', 'Tests', 'Test machine', 'Pass 15 video tests', vt.passed, 15),
+      c('first-exam', 'Exam', 'Exam day', 'Submit an exam', st.examsTaken || 0, 1),
+      c('exam-80', 'Exam', 'Top marks', 'Score 80%+ on an exam', (st.bestExamPct || 0) >= 80 ? 1 : 0, 1),
+      c('exam-100', 'Exam', 'Perfectionist', 'Score 100% on an exam', (st.bestExamPct || 0) >= 100 ? 1 : 0, 1),
+      c('exams-5', 'Exam', 'Exam veteran', 'Submit 5 exams', st.examsTaken || 0, 5),
+      c('essay', 'Writing', 'Wordsmith', 'Submit an essay', st.essays || 0, 1),
+      c('essays-5', 'Writing', 'Author', 'Submit 5 essays', st.essays || 0, 5),
+      c('drills-10', 'Command gym', 'Warm-up', 'Get 10 Command gym reps right', st.drillsCorrect || 0, 10),
+      c('drills-50', 'Command gym', 'Terminal native', 'Get 50 Command gym reps right', st.drillsCorrect || 0, 50),
+      c('drills-200', 'Command gym', 'Shell wizard', 'Get 200 Command gym reps right', st.drillsCorrect || 0, 200),
+      c('streak-3', 'Streaks', 'On a roll', '3-day streak', best, 3),
+      c('streak-7', 'Streaks', 'Week warrior', '7-day streak', best, 7),
+      c('streak-14', 'Streaks', 'Fortnight', '14-day streak', best, 14),
+      c('streak-30', 'Streaks', 'Unstoppable', '30-day streak', best, 30),
+      c('level-3', 'Levels', 'Getting serious', 'Reach level 3', lv, 3),
+      c('level-5', 'Levels', 'Rising', 'Reach level 5', lv, 5),
+      c('level-10', 'Levels', 'Legend', 'Reach level 10', lv, 10),
+      c('reviewer', 'Community', 'Reviewer', 'Review a video or course', st.reviews || 0, 1),
+      c('reviews-5', 'Community', 'Critic', 'Review 5 videos or courses', st.reviews || 0, 5),
+      c('night-owl', 'Fun', 'Night owl', 'Study between midnight and 5am', hours.some(function(h){ return h < 5; }) ? 1 : 0, 1),
+      c('early-bird', 'Fun', 'Early bird', 'Study between 5am and 8am', hours.some(function(h){ return h >= 5 && h < 8; }) ? 1 : 0, 1),
+      c('founder', 'Fun', 'Founding learner', 'Study in the site\'s first month', firstMonth ? 1 : 0, 1)
     ];
   }
 

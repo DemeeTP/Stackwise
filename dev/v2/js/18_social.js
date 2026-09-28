@@ -84,11 +84,21 @@
         '<div class="rev-compose-actions"><span class="hint" id="revStatus"></span>' + (mine ? '<button type="button" class="btn btn-ghost btn-sm" data-rev-del="' + mine.id + '">Delete</button>' : '') +
         '<button type="button" class="btn btn-grad btn-sm" id="revPost">' + (mine ? 'Update' : 'Post review') + '</button></div></div>';
     }
+    // Only reviews with words in them are shown (and can be liked or replied to). Star-only
+    // ratings just count towards the score. Newest first, 3 at a time.
+    var written = list.filter(function(x){ return x.body && String(x.body).trim(); })
+      .sort(function(a, b){ return (b.updated || b.created || 0) - (a.updated || a.created || 0); });
+    var starOnly = n - written.length;
+    var showN = st.showN || 3;
     var body;
     if(st.loading) body = '<div class="rev-loading"><i></i><i></i><i></i></div>';
-    else if(!list.length && !st.err) body = '<div class="rev-empty">' + DP_ICONS.chat + '<b>No reviews yet</b><span>Be the first to say what it helped you with.</span></div>';
-    else body = list.map(dpReviewHtml).join('');
+    else if(!written.length && !st.err) body = '<div class="rev-empty">' + DP_ICONS.chat + '<b>' + (n ? 'No written reviews yet' : 'No reviews yet') + '</b><span>' + (n ? n + ' rating' + (n === 1 ? '' : 's') + ' so far. Be the first to say what it helped you with.' : 'Be the first to say what it helped you with.') + '</span></div>';
+    else body = written.slice(0, showN).map(dpReviewHtml).join('') +
+      (written.length > showN ? '<div class="rev-more"><button type="button" class="btn btn-sm" data-rev-more="1">See more <small>(' + (written.length - showN) + ')</small></button></div>' : '') +
+      (starOnly > 0 ? '<p class="rev-staronly">' + DP_ICONS.star + starOnly + ' more rating' + (starOnly === 1 ? '' : 's') + ' without a written review</p>' : '');
+    var scroller = el.closest('.modal-backdrop'), keep = scroller ? scroller.scrollTop : 0;
     el.innerHTML = head + (n ? summary : '') + composer + '<div class="rev-list">' + body + '</div>';
+    if(scroller) scroller.scrollTop = keep;
     dpWireReviewModal();
   }
   function dpReviewHtml(r){
@@ -98,7 +108,7 @@
     var open = st && st.openReply === r.id;
     return '<article class="rev-item" data-rid="' + r.id + '">' +
       '<div class="rev-item-head">' + dpUserLink(who, dpUserAvatarHtml(who, 'avatar-md')) +
-        '<div class="rev-who">' + dpUserLink(who, '<b>' + dpEsc(who.name || who.username) + '</b>') + '<small>@' + dpEsc(who.username) + ' · ' + dpRelTime(r.updated || r.created) + (r.updated && r.updated - r.created > 60000 ? ' · edited' : '') + '</small></div>' +
+        '<div class="rev-who">' + dpUserLink(who, '<b>' + dpEsc(who.username) + '</b>') + '<small>' + dpRelTime(r.updated || r.created) + (r.updated && r.updated - r.created > 60000 ? ' · edited' : '') + '</small></div>' +
         dpStarsRow(r.stars) + '</div>' +
       (r.body ? '<p class="rev-body">' + dpEsc(r.body) + '</p>' : '') +
       '<div class="rev-actions">' +
@@ -110,7 +120,7 @@
       '</div>' +
       (r.replies.length || open ? '<div class="rev-replies">' + r.replies.map(function(p){
         var pw = p.author || {};
-        return '<div class="rev-reply">' + dpUserLink(pw, dpUserAvatarHtml(pw, 'avatar-sm')) + '<div><div class="rev-reply-head">' + dpUserLink(pw, '<b>' + dpEsc(pw.name || pw.username) + '</b>') + '<small>' + dpRelTime(p.created) + '</small>' +
+        return '<div class="rev-reply">' + dpUserLink(pw, dpUserAvatarHtml(pw, 'avatar-sm')) + '<div><div class="rev-reply-head">' + dpUserLink(pw, '<b>' + dpEsc(pw.username) + '</b>') + '<small>' + dpRelTime(p.created) + '</small>' +
           ((p.mine || admin) ? '<button type="button" class="rev-link danger" data-reply-del="' + p.id + '">Delete</button>' : '') + '</div><p>' + dpEsc(p.body) + '</p></div></div>';
       }).join('') +
       (open ? '<div class="rev-reply-form"><textarea rows="2" maxlength="600" id="revReplyText" aria-label="Your reply"></textarea><div><button type="button" class="btn btn-sm" data-reply-cancel="1">Cancel</button><button type="button" class="btn btn-sm btn-primary" data-reply-send="' + r.id + '">Reply</button></div></div>' : '') +
@@ -154,16 +164,26 @@
     var st = dpRevState;
     if(!st || !e.target.closest('#revModal')) return;
     var t0;
+    if(e.target.closest('[data-rev-more]')){ st.showN = (st.showN || 3) + 5; dpPaintReviews(); return; }
     if((t0 = e.target.closest('[data-vote]'))){
+      // Updated in place right away (no repaint), and clicks while one is on its way are ignored.
       var item = t0.closest('.rev-item'), rid = parseInt(item.getAttribute('data-rid'), 10);
       var rev = st.data.reviews.filter(function(x){ return x.id === rid; })[0];
-      if(!rev) return;
+      if(!rev || rev._busy) return;
       var v = parseInt(t0.getAttribute('data-vote'), 10);
-      var next = rev.myVote === v ? 0 : v;
+      var next = rev.myVote === v ? 0 : v, before = {up: rev.up || 0, down: rev.down || 0, myVote: rev.myVote || 0};
+      var paintVote = function(){
+        var up = item.querySelector('.rev-vote.up'), dn = item.querySelector('.rev-vote.down');
+        if(up){ up.classList.toggle('on', rev.myVote === 1); up.querySelector('span').textContent = rev.up || 0; }
+        if(dn){ dn.classList.toggle('on', rev.myVote === -1); dn.querySelector('span').textContent = rev.down || 0; }
+      };
+      rev.up = before.up - (before.myVote === 1 ? 1 : 0) + (next === 1 ? 1 : 0);
+      rev.down = before.down - (before.myVote === -1 ? 1 : 0) + (next === -1 ? 1 : 0);
+      rev.myVote = next; rev._busy = true; paintVote();
       dpApi('POST', '/api/reviews/' + rid + '/vote', {value: next}).then(function(r){
-        if(!r.ok){ dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not vote.') + '</span>'); return; }
-        rev.up = r.data.up; rev.down = r.data.down; rev.myVote = r.data.myVote;
-        dpPaintReviews();
+        rev._busy = false;
+        if(!r.ok){ rev.up = before.up; rev.down = before.down; rev.myVote = before.myVote; paintVote(); dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not vote.') + '</span>'); return; }
+        rev.up = r.data.up; rev.down = r.data.down; rev.myVote = r.data.myVote; paintVote();
       });
       return;
     }
@@ -266,6 +286,7 @@
       card(DP_ICONS.course, 'Courses', s.coursesFinished || 0, 'Udemy courses finished') +
       card(DP_ICONS.test, 'Tests', s.testsPassed || 0, 'passed · ' + (s.examsTaken || 0) + ' exams, best ' + (s.bestExam || 0) + '%');
   }
+  function dpWritten(list){ return (list || []).filter(function(r){ return r.body && String(r.body).trim(); }); }
   function dpReviewCardsHtml(reviews, emptyText){
     if(!reviews || !reviews.length) return '<p class="stat-sub">' + dpEsc(emptyText) + '</p>';
     return '<div class="my-reviews">' + reviews.map(function(r){
@@ -292,7 +313,7 @@
     if(!list || !list.length) return '<p class="stat-sub">' + dpEsc(empty) + '</p>';
     return '<div class="people">' + list.map(function(u){
       var s = u.summary || {};
-      return dpUserLink(u, '<span class="person">' + dpUserAvatarHtml(u, 'avatar-md') + '<span><b>' + dpEsc(u.name || u.username) + '</b><small>@' + dpEsc(u.username) + ' · Level ' + (s.level || 1) + ' · ' + (s.xp || 0) + ' XP</small></span></span>');
+      return dpUserLink(u, '<span class="person">' + dpUserAvatarHtml(u, 'avatar-md') + '<span><b>' + dpEsc(u.username) + '</b><small>Level ' + (s.level || 1) + ' · ' + (s.xp || 0) + ' XP</small></span></span>');
     }).join('') + '</div>';
   }
 
@@ -315,22 +336,20 @@
         if(u.location) meta.push('<span>' + DP_ICONS.pin + dpEsc(u.location) + '</span>');
         if(u.github) meta.push('<a href="https://github.com/' + encodeURIComponent(u.github) + '" target="_blank" rel="noopener noreferrer nofollow">' + DP_ICONS.repo + 'github.com/' + dpEsc(u.github) + '</a>');
         if(u.linkedin) meta.push('<a href="https://www.linkedin.com/in/' + encodeURIComponent(u.linkedin) + '" target="_blank" rel="noopener noreferrer nofollow">' + DP_ICONS.link + 'linkedin.com/in/' + dpEsc(u.linkedin) + '</a>');
-        if(u.website && /^https?:\/\//i.test(u.website)) meta.push('<a href="' + escapeAttr(u.website) + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + DP_ICONS.link + dpEsc(u.website.replace(/^https?:\/\//i, '').replace(/\/$/, '')) + '</a>');
         if(u.joined) meta.push('<span>' + DP_ICONS.cal + 'Joined ' + new Date(u.joined).toLocaleDateString(undefined, {month: 'short', year: 'numeric'}) + '</span>');
         if(u.lastActive) meta.push('<span>' + DP_ICONS.clock + 'Active ' + dpRelTime(u.lastActive) + '</span>');
       }
       var hero = '<div class="profile-hero"><div class="profile-banner">' + dpBannerSvg(u.banner) + '</div><div class="profile-body">' +
-        dpUserAvatarHtml(u, 'avatar-xl') + '<div class="profile-ident"><h1>' + dpEsc(u.name || u.username) + '</h1><div class="handle">@' + dpEsc(u.username) +
-        (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</div>' +
+        dpUserAvatarHtml(u, 'avatar-xl') + '<div class="profile-ident"><h1>' + dpEsc(u.username) + (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</h1>' +
         (d.canSee && u.bio ? '<p class="profile-bio">' + dpEsc(u.bio) + '</p>' : '') + (meta.length ? '<div class="profile-meta">' + meta.join('') + '</div>' : '') + '</div>' +
         '</div></div>';
       if(!d.canSee){
-        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.name || u.username) + ' keeps their profile private. Their reviews still show under the videos they reviewed.</p></div>';
+        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.username) + ' keeps their profile private. Their reviews still show under the videos they reviewed.</p></div>';
         return;
       }
       box.innerHTML = hero +
         '<div class="profile-grid six">' + dpSummaryCards(u.summary) + '</div>' +
-        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + (d.reviews || []).length + '</small></h3>' + dpReviewCardsHtml(d.reviews, (u.name || u.username) + ' hasn\'t reviewed anything yet.') + '</div>';
+        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + dpWritten(d.reviews).length + '</small></h3>' + dpReviewCardsHtml(dpWritten(d.reviews), u.username + ' hasn\'t reviewed anything yet.') + '</div>';
     });
   }
 

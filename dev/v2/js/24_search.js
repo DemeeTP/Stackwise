@@ -6,7 +6,7 @@
   var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
   var DP_SEARCH_PAGES = [
     ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
-    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Command drills', 'Type the command'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Command gym', 'Type the command'],
     ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
     ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
   ];
@@ -129,6 +129,17 @@
     var wrap = document.getElementById('siteSearch'), inp = document.getElementById('siteSearchInput'), box = document.getElementById('searchResults');
     if(!wrap || !inp || !box) return;
     var t = null;
+    // Guests can't search (every result needs an account): the box just opens Sign up.
+    var guestBlock = function(e){
+      if(!dpIsGuestWalled()) return false;
+      if(e) e.preventDefault();
+      inp.blur(); dpCloseSearch(true);
+      dpSignInMode = 'signup'; dpSignInNotice = ''; dpSignInFor = '';
+      dpOpenSignIn('', true);
+      return true;
+    };
+    wrap.addEventListener('mousedown', function(e){ if(dpIsGuestWalled()){ guestBlock(e); e.stopImmediatePropagation(); } }, true);
+    inp.addEventListener('focus', function(){ if(dpIsGuestWalled()) guestBlock(); });
     inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(dpRunSearch, 60); });
     inp.addEventListener('focus', function(){ wrap.classList.add('focus'); if(inp.value.trim()) dpRunSearch(); });
     inp.addEventListener('blur', function(){ wrap.classList.remove('focus'); });
@@ -168,7 +179,7 @@
       if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
       if((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
         if(dpCurrentPage === 'watch' && e.key === '/') return;
-        e.preventDefault(); inp.focus(); inp.select();
+        e.preventDefault(); if(dpIsGuestWalled()){ guestBlock(); return; } inp.focus(); inp.select();
       }
     });
   })();

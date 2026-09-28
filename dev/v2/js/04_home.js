@@ -9,6 +9,55 @@
     if(s && currentLearn()[s.topic] && currentLearn()[s.topic].chapters[s.chapter]) return s;
     return null;
   }
+  // Courses on the dashboard: every YouTube course watched + every Udemy course finished.
+  function dpCourseStats(){
+    var done = 0, total = 0;
+    bookmarkRows.forEach(function(r){
+      var k = dpKindOf(r);
+      if(k !== 'youtube' && k !== 'udemy') return;
+      if(k === 'udemy' && !dpLibRow(r)) return;
+      total++; if(r.watched) done++;
+    });
+    return {done: done, total: total};
+  }
+  function dpCountTo(el, from, to, ms){
+    if(!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || from === to){ el.textContent = to; return; }
+    var t0 = null;
+    requestAnimationFrame(function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if(p < 1) requestAnimationFrame(step);
+    });
+  }
+  // "Last completed course": a full-width line under the dashboard.
+  function dpLastCompletedRow(){
+    var wd = dpLoad('fn-watch-v1', {}) || {}, best = null, bestTs = 0;
+    bookmarkRows.forEach(function(r){
+      if(!r.watched) return;
+      var k = dpKindOf(r); if(k !== 'youtube' && k !== 'udemy') return;
+      var vid = k === 'youtube' ? youTubeId(r.resource) : null;
+      var ts = r.watchedAt || (vid && wd[vid] && wd[vid].ts) || (k === 'udemy' && ((dpUdemy[dpUdemySlug(r)] || {}).ts)) || 1;
+      if(ts > bestTs){ bestTs = ts; best = r; }
+    });
+    return best ? {row: best, ts: bestTs} : null;
+  }
+  function dpPaintLastCompleted(){
+    var el = document.getElementById('homeLast');
+    if(!el) return;
+    var lc = dpLastCompletedRow();
+    if(!lc){ el.hidden = true; el.innerHTML = ''; return; }
+    var r = lc.row, k = dpKindOf(r), vid = k === 'youtube' ? youTubeId(r.resource) : null;
+    var when = lc.ts > 1 ? dpRelTime(lc.ts) : '';
+    var hasTest = vid && dpTestsByVideo[vid] && dpTestsByVideo[vid].length >= 3;
+    el.hidden = false;
+    el.innerHTML = '<span class="hl-art">' + (vid ? '<img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg" onerror="this.remove()">' : catIcon(normalizeBookmarkTopic(r.topic))) + '<i>' + DP_ICONS.check + '</i></span>' +
+      '<span class="hl-txt"><small>Last completed course' + (when ? ' · ' + dpEsc(when) : '') + '</small><b>' + dpEsc(r.title || r.resource) + '</b><em>' + dpEsc((r.creator ? r.creator + ' · ' : '') + normalizeBookmarkTopic(r.topic)) + '</em></span>' +
+      '<span class="hl-acts">' + (hasTest ? '<button type="button" class="btn btn-sm" data-test-video="' + vid + '">' + DP_ICONS.test + 'Take the test</button>' : '') +
+      (vid ? '<button type="button" class="btn btn-sm btn-grad" data-play="' + vid + '">' + DP_ICONS.play + 'Watch again</button>' : '<a class="btn btn-sm btn-grad" target="_blank" rel="noopener noreferrer" href="' + escapeAttr(dpHref(r)) + '">Open course ' + DP_ICONS.ext + '</a>') + '</span>';
+  }
   function dpNextVideo(){
     var topic = bookmarksTopicState;
     var rows = bookmarkRows.filter(function(r){ return dpKindOf(r) === 'youtube' && !r.watched; });
@@ -31,8 +80,23 @@
       var art = document.getElementById('guestCtaArt');
       if(art && !art.firstChild) art.innerHTML = dpBannerSvg('constellation') + '<span class="mock-win mock-doc"><span class="mock-bar"><i></i><i></i><i></i><em>linux / ch-1</em></span><span class="mock-doc-body"><span class="mock-doc-side"><i class="on"></i><i></i><i></i><i></i></span><span class="mock-doc-main"><b class="mock-h"></b><i></i><i></i><i class="s"></i><span class="mock-code"><em class="c1"></em><em class="c2"></em><em class="c3"></em></span></span></span></span>';
     }
+    // Lead line: where you are on the way to the next level, counted up so it feels alive.
+    var leadXp = document.getElementById('heroLeadXp');
+    if(leadXp){
+      if(dpGuestNow || !dpMe && dpAuth.available) leadXp.innerHTML = 'Start at Level 1 — keep the streak alive and watch the XP stack up.';
+      else {
+        var prevPct = parseInt(leadXp.getAttribute('data-pct') || '0', 10);
+        leadXp.setAttribute('data-pct', lv.pct);
+        leadXp.innerHTML = 'You\'re <b class="lead-num"><span id="heroLeadPct">' + prevPct + '</span>%</b> to <b class="lead-lv">Level ' + (lv.level + 1) + '</b> — keep the streak alive and watch the XP stack up.' +
+          '<span class="lead-bar" aria-hidden="true"><i style="width:' + prevPct + '%"></i></span>';
+        var pctEl = document.getElementById('heroLeadPct'), barEl = leadXp.querySelector('.lead-bar i');
+        requestAnimationFrame(function(){ barEl.style.width = lv.pct + '%'; });
+        dpCountTo(pctEl, prevPct, lv.pct, 1100);
+      }
+    }
+    dpPaintLastCompleted();
     var mini = document.getElementById('heroMini');
-    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> command drills</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
+    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> gym commands</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
 
     var badge = document.getElementById('heroBadge');
     if(badge){
@@ -50,13 +114,14 @@
       dots += '<span><i class="' + (dpProg.days[k] ? 'on' : '') + (i === dow ? ' today' : '') + '"></i>' + names[i] + '</span>';
     }
     var stats = document.getElementById('homeStats');
+    var cs = dpCourseStats();
     if(stats){
       stats.innerHTML =
         '<div class="stat-card"><div class="stat-label" style="color:var(--g1)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label" style="color:var(--flame)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.book + 'Docs</div><div class="stat-value">' + docs.read + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + docs.total + '</span></div><div class="stat-sub">chapters read</div><div class="bar"><i data-w="' + (docs.total ? Math.round(docs.read / docs.total * 100) : 0) + '"></i></div></div>' +
-        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + dpCoursesFinished() + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + dpCoursesTotal() + '</span></div><div class="stat-sub">Udemy courses finished</div><div class="bar"><i data-w="' + (dpCoursesTotal() ? Math.round(dpCoursesFinished() / dpCoursesTotal() * 100) : 0) + '"></i></div></div>' +
-        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">video tests passed</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
+        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + cs.done + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + cs.total + '</span></div><div class="stat-sub">YouTube &amp; Udemy courses finished</div><div class="bar"><i data-w="' + (cs.total ? Math.round(cs.done / cs.total * 100) : 0) + '"></i></div></div>' +
+        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">passed' + (vt.taken ? ' · ' + vt.taken + ' taken' : ' (80%+ to pass)') + '</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
       dpAnimateBars(stats);
     }
 
@@ -134,7 +199,7 @@
         cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
           '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> docker ps -a</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> git log --oneline<i class="caret"></i></span></span></span>' +
           '<span class="jb-chip">' + (DP.drills || []).length + ' drills</span></span>' +
-          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Command drills</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Command gym</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
           '<span class="muted">Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
       }
       cont.innerHTML = cards.slice(0, 4).join('');
@@ -206,13 +271,48 @@
       if(e.key === 'ArrowLeft'){ dpShowSlide(dpSlideIdx - 1); }
       if(e.key === 'ArrowRight'){ dpShowSlide(dpSlideIdx + 1); }
     });
-    var sx = null;
-    slides.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
-    slides.addEventListener('touchend', function(e){
-      if(sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if(Math.abs(dx) > 40){ dpShowSlide(dpSlideIdx + (dx < 0 ? 1 : -1)); dpSlideAuto(true); }
+    // Grab and drag (mouse, pen or finger): the box follows you, then snaps to the next or
+    // previous topic once you've pulled far enough (or flicked it), otherwise back into place.
+    var track = document.getElementById('homeSlidesTrack');
+    var drag = null, moved = false;
+    slides.addEventListener('pointerdown', function(e){
+      if(e.button > 0 || e.target.closest('button, a, input, .slides-nav')) return;
+      drag = {x: e.clientX, y: e.clientY, t: Date.now(), w: slides.clientWidth || 1, id: e.pointerId, on: false};
+      moved = false;
     });
+    slides.addEventListener('pointermove', function(e){
+      if(!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(!drag.on){
+        if(Math.abs(dx) < 6) return;
+        if(Math.abs(dy) > Math.abs(dx)){ drag = null; return; }   // vertical: let the page scroll
+        drag.on = true; moved = true;
+        try { slides.setPointerCapture(e.pointerId); } catch(err){}
+        track.style.transition = 'none';
+        slides.classList.add('dragging');
+        dpSlideAuto(false);
+      }
+      var edge = (dpSlideIdx === 0 && dx > 0) || (dpSlideIdx === DP_TOPICS.length - 1 && dx < 0);
+      var off = edge ? dx / 3 : dx;
+      track.style.transform = 'translateX(calc(' + (-100 * dpSlideIdx) + '% + ' + off + 'px))';
+    });
+    function endDrag(e){
+      if(!drag) return;
+      var d = drag; drag = null;
+      if(!d.on) return;
+      slides.classList.remove('dragging');
+      track.style.transition = '';
+      var dx = e.clientX - d.x, v = Math.abs(dx) / Math.max(1, Date.now() - d.t);
+      var go = Math.abs(dx) > d.w * 0.18 || (v > 0.5 && Math.abs(dx) > 30) ? (dx < 0 ? 1 : -1) : 0;
+      var target = dpSlideIdx + go;
+      if(target < 0 || target >= DP_TOPICS.length) target = dpSlideIdx;
+      dpShowSlide(target);
+      dpSlideAuto(true);
+    }
+    slides.addEventListener('pointerup', endDrag);
+    slides.addEventListener('pointercancel', endDrag);
+    slides.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    slides.addEventListener('dragstart', function(e){ e.preventDefault(); });
   })();
   document.addEventListener('click', function(e){
     var cs = e.target.closest('[data-cs-topic]');
@@ -222,35 +322,45 @@
   // ---------- Hero animation: lit loop nodes + typing terminal ----------
   var dpHeroTimers = [];
   function dpHeroStop(){ dpHeroTimers.forEach(clearTimeout); dpHeroTimers = []; }
-  // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it.", each in its own colour.
+  // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it." in one colour.
+  // Each phrase is typed, held for 10 seconds, then the next one is typed over it (no slow delete).
   var DP_HERO_WORDS = ['Learn it.', 'Run it.', 'Ship it.'];
+  var dpHeroTypeGen = 0;
   function dpHeroTypeStart(){
     var el = document.getElementById('heroType');
     if(!el) return;
+    var gen = ++dpHeroTypeGen;                       // any older loop still queued stops itself
+    var box = el.parentNode;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce){ el.textContent = 'Learn it. Run it. Ship it.'; el.className = 'ht-word ht-1'; return; }
-    var w = 0, n = 0, deleting = false;
-    el.textContent = ''; el.className = 'ht-word ht-0';
-    function tick(){
-      if(dpCurrentPage !== 'home') return;
-      var word = DP_HERO_WORDS[w];
-      if(!deleting){
+    el.className = 'ht-word ht-1';
+    if(reduce){ el.textContent = DP_HERO_WORDS[0]; return; }
+    var w = 0;
+    function alive(){ return gen === dpHeroTypeGen && dpCurrentPage === 'home'; }
+    function typeWord(){
+      if(!alive()) return;
+      var word = DP_HERO_WORDS[w], n = 0;
+      box.classList.add('typing');
+      el.textContent = '';
+      (function next(){
+        if(!alive()) return;
         n++;
         el.textContent = word.slice(0, n);
-        if(n < word.length){ dpHeroTimers.push(setTimeout(tick, 95 + Math.random() * 60)); return; }
-        deleting = true;
-        dpHeroTimers.push(setTimeout(tick, 5000));
-        return;
-      }
-      n--;
-      el.textContent = word.slice(0, n);
-      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 90)); return; }
-      deleting = false;
-      w = (w + 1) % DP_HERO_WORDS.length;
-      el.className = 'ht-word ht-' + w;
-      dpHeroTimers.push(setTimeout(tick, 350));
+        if(n < word.length){ dpHeroTimers.push(setTimeout(next, 85 + Math.random() * 55)); return; }
+        box.classList.remove('typing');
+        dpHeroTimers.push(setTimeout(function(){
+          if(!alive()) return;
+          box.classList.add('swap');                   // quick fade, then type the next phrase
+          dpHeroTimers.push(setTimeout(function(){
+            if(!alive()) return;
+            box.classList.remove('swap');
+            w = (w + 1) % DP_HERO_WORDS.length;
+            typeWord();
+          }, 220));
+        }, 10000));
+      })();
     }
-    dpHeroTimers.push(setTimeout(tick, 400));
+    el.textContent = '';
+    dpHeroTimers.push(setTimeout(typeWord, 350));
   }
   function dpHeroStart(){
     dpHeroStop();
@@ -264,44 +374,61 @@
       if(!reduce) dpHeroTimers.push(setTimeout(lightNext, 1125));
     }
     if(nodes.length) lightNext();
+    dpHeroTermStart(reduce);
+  }
+
+  // The little terminal: typed commands, steps that spin then tick, lines that glide in,
+  // and a soft fade before it loops.
+  var DP_TERM_SCRIPT = [
+    ['cmd', 'git push origin main'],
+    ['dim', 'Running pipeline #1428'],
+    ['step', 'lint & unit tests', 'lint & unit tests passed (42)'],
+    ['step', 'build image', 'built image devops/app:1.4'],
+    ['step', 'deploy', 'deployed to production'],
+    ['cmd', 'kubectl get pods'],
+    ['out', 'web-7f9c   1/1   Running']
+  ];
+  var dpTermGen = 0;
+  function dpHeroTermStart(reduce){
     var term = document.getElementById('heroTerm');
     if(!term) return;
-    var script = [
-      ['cmd', 'git push origin main'],
-      ['dim', 'Running pipeline #1428…'],
-      ['ok', '✓ lint & unit tests passed (42)'],
-      ['ok', '✓ built image devops/app:1.4'],
-      ['ok', '✓ deployed to production'],
-      ['dim', 'kubectl get pods'],
-      ['ok', 'web-7f9c  1/1  Running']
-    ];
+    var gen = ++dpTermGen;
+    function alive(){ return gen === dpTermGen && dpCurrentPage === 'home'; }
+    function line(cls, html){ var d = document.createElement('div'); d.className = 'tl ' + cls; d.innerHTML = html; term.appendChild(d); return d; }
+    var TICK = '<svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     if(reduce){
-      term.innerHTML = script.map(function(l){ return '<span class="' + l[0] + '">' + (l[0] === 'cmd' ? '$ ' : '') + dpEsc(l[1]) + '</span>'; }).join('\n');
+      term.innerHTML = '';
+      DP_TERM_SCRIPT.forEach(function(l){ line(l[0] === 'step' ? 'ok' : l[0], l[0] === 'cmd' ? '<span class="pr">$</span> ' + dpEsc(l[1]) : l[0] === 'step' ? TICK + dpEsc(l[2]) : dpEsc(l[1])); });
       return;
     }
-    var line = 0, ch = 0, html = '';
-    function step(){
-      if(dpCurrentPage !== 'home'){ return; }
-      if(line >= script.length){
-        dpHeroTimers.push(setTimeout(function(){ line = 0; ch = 0; html = ''; step(); }, 2600));
+    var i = 0;
+    function wait(ms, fn){ dpHeroTimers.push(setTimeout(function(){ if(alive()) fn(); }, ms)); }
+    function next(){
+      if(!alive()) return;
+      if(i >= DP_TERM_SCRIPT.length){
+        wait(2800, function(){ term.classList.add('fade'); wait(450, function(){ term.innerHTML = ''; term.classList.remove('fade'); i = 0; wait(250, next); }); });
         return;
       }
-      var cur = script[line];
-      if(cur[0] === 'cmd'){
-        ch++;
-        term.innerHTML = html + '<span class="cmd">$ ' + dpEsc(cur[1].slice(0, ch)) + '</span><span class="caret"></span>';
-        if(ch < cur[1].length){ dpHeroTimers.push(setTimeout(step, 38 + Math.random() * 45)); return; }
-        html += '<span class="cmd">$ ' + dpEsc(cur[1]) + '</span>\n';
-        line++; ch = 0;
-        dpHeroTimers.push(setTimeout(step, 420));
+      var l = DP_TERM_SCRIPT[i++];
+      if(l[0] === 'cmd'){
+        var d = line('cmd', '<span class="pr">$</span> <span class="tx"></span><i class="cur"></i>'), tx = d.querySelector('.tx'), n = 0;
+        (function type(){
+          if(!alive()) return;
+          tx.textContent = l[1].slice(0, ++n);
+          if(n < l[1].length){ dpHeroTimers.push(setTimeout(type, 42 + Math.random() * 38)); return; }
+          wait(380, function(){ var c = d.querySelector('.cur'); if(c) c.remove(); next(); });
+        })();
+      } else if(l[0] === 'step'){
+        var s = line('step', '<i class="spin"></i><span>' + dpEsc(l[1]) + '…</span>');
+        wait(650 + Math.random() * 350, function(){ s.className = 'tl ok done'; s.innerHTML = TICK + '<span>' + dpEsc(l[2]) + '</span>'; wait(160, next); });
       } else {
-        html += '<span class="' + cur[0] + '">' + dpEsc(cur[1]) + '</span>\n';
-        term.innerHTML = html + '<span class="caret"></span>';
-        line++;
-        dpHeroTimers.push(setTimeout(step, cur[0] === 'ok' ? 520 : 700));
+        line(l[0], dpEsc(l[1]));
+        wait(l[0] === 'dim' ? 520 : 380, next);
       }
     }
-    step();
+    term.innerHTML = '';
+    term.classList.remove('fade');
+    wait(300, next);
   }
 
   // The DevOps loop on the hero: each stage opens the Docs chapter for it (Enter/Space too).

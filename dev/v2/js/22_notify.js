@@ -19,8 +19,10 @@
   function dpCheckMilestones(){
     var earned = dpBadges().filter(function(b){ return b.ok; });
     var streak = dpStreak();
-    if(!dpLocalNotifs.seen){
-      dpLocalNotifs.seen = {};
+    // First run (or a new set of badges): what you already have is marked as seen, quietly.
+    if(!dpLocalNotifs.seen || dpLocalNotifs.seenV !== 2){
+      dpLocalNotifs.seen = dpLocalNotifs.seen || {};
+      dpLocalNotifs.seenV = 2;
       earned.forEach(function(b){ dpLocalNotifs.seen['badge:' + b.id] = 1; });
       [3, 7, 14, 30, 60, 100, 365].forEach(function(n){ if(streak >= n) dpLocalNotifs.seen['streak:' + n] = 1; });
       dpSave(NOTIF_KEY, dpLocalNotifs);
@@ -77,7 +79,7 @@
     level: ['#F59E0B', DP_ICONS.bolt], badge: ['#F59E0B', DP_ICONS.trophy], streak: ['#F97316', DP_ICONS.flame], course: ['#A435F0', DP_ICONS.course]
   };
   function dpNotifText(n){
-    var who = n.actor ? '<b>' + dpEsc(n.actor.name || n.actor.username) + '</b>' : 'Someone';
+    var who = n.actor ? '<b>' + dpEsc(n.actor.username) + '</b>' : 'Someone';
     var row = n.item ? dpRowByItem(n.item) : null;
     var what = row ? '<b>' + dpEsc(row.title) + '</b>' : 'a video';
     var quote = n.body ? '<q>' + dpEsc(n.body) + '</q>' : '';

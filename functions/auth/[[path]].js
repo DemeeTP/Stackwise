@@ -100,7 +100,8 @@ export async function onRequest(context) {
   if (provider === "dev") {
     if (!localTest || !env.DB) return error(404, "Not found");
     const handle = (url.searchParams.get("user") || "tester").replace(/[^a-z0-9]/gi, "").slice(0, 20) || "tester";
-    const r = await findOrCreateUser(env, "dev", handle, { email: url.searchParams.get("email") || (handle + "@example.test"), name: handle, avatar: "", handle });
+    const r = await findOrCreateUser(env, "dev", handle, { email: url.searchParams.get("email") || (handle + "@example.test"), name: handle, avatar: "", handle }, url.searchParams.get("mode") !== "login");
+    if (!r.id) return redirectHome("nosignup");
     return new Response(null, { status: 303, headers: { Location: withWelcome(safeNext(url.searchParams.get("next")), r.isNew), "Set-Cookie": await createSession(env, r.id) } });
   }
 
@@ -113,7 +114,8 @@ export async function onRequest(context) {
     const state = randomToken(18);
     const verifier = randomToken(32);
     const challenge = await sha256(verifier);
-    const payload = btoa(JSON.stringify({ s: state, v: verifier, n: safeNext(url.searchParams.get("next")), p: provider }));
+    const mode = url.searchParams.get("mode") === "login" ? "login" : "signup";
+    const payload = btoa(JSON.stringify({ s: state, v: verifier, n: safeNext(url.searchParams.get("next")), p: provider, m: mode }));
     return new Response(null, {
       status: 302,
       headers: {
@@ -133,7 +135,9 @@ export async function onRequest(context) {
   if (!saved || saved.p !== provider || !code || saved.s !== url.searchParams.get("state")) return redirectHome("state", clearState);
   try {
     const prof = await p.profile(env, code, redirectUri, saved.v);
-    const r = await findOrCreateUser(env, provider, prof.id, prof);
+    // "Log in" never creates an account: someone who hasn't signed up is sent back to sign up first.
+    const r = await findOrCreateUser(env, provider, prof.id, prof, saved.m !== "login");
+    if (!r.id) return redirectHome("nosignup", clearState);
     const headers = new Headers({ Location: withWelcome(safeNext(saved.n), r.isNew), "Cache-Control": "no-store" });
     headers.append("Set-Cookie", clearState);
     headers.append("Set-Cookie", await createSession(env, r.id));
@@ -157,7 +161,7 @@ function redirectHome(reason, setCookie) {
 
 // Same person signing in again -> same account. A verified email already on an account
 // (e.g. first Google, then GitHub) links to that account instead of making a second one.
-async function findOrCreateUser(env, provider, providerId, prof) {
+async function findOrCreateUser(env, provider, providerId, prof, allowCreate = true) {
   const db = env.DB;
   const ident = await db.prepare("SELECT user_id FROM identities WHERE provider = ? AND provider_id = ?").bind(provider, providerId).first();
   if (ident) return { id: ident.user_id, isNew: false };
@@ -166,6 +170,7 @@ async function findOrCreateUser(env, provider, providerId, prof) {
     const byEmail = await db.prepare("SELECT id FROM users WHERE email = ?").bind(prof.email).first();
     if (byEmail) userId = byEmail.id;
   }
+  if (!userId && !allowCreate) return { id: null, isNew: false };
   if (!userId) {
     const username = await freeUsername(db, prof.handle || prof.name || "learner");
     const t = now();

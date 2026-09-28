@@ -8,7 +8,7 @@
   var DP_SYNC_SKIP = {'fn-page': 1, 'fn-edit-mode': 1, 'fn-edit-undo-stack': 1, 'fn-content-overrides': 1, 'fn-sync-meta': 1, 'fn-channels-v1': 1,
     'fn-static-version': 1, 'fn-avatar-v1': 1, 'fn-profile-v1': 1, 'fn-profile-banner': 1, 'fn-theme': 1, 'fn-src-kind': 1, 'fn-src-all': 1,
     'fn-src-level': 1, 'fn-src-sort': 1, 'fn-exam-history-open': 1, 'fn-essay-history-open': 1, 'fn-learn-content-version': 1,
-    'fn-bookmarks-dismissed': 1, 'fn-auth-hint': 1, 'fn-sync-owner': 1, 'fn-cs-view': 1};
+    'fn-bookmarks-dismissed': 1, 'fn-auth-hint': 1, 'fn-was-member': 1, 'fn-sync-owner': 1, 'fn-cs-view': 1};
   function dpSyncable(k){
     if(typeof k !== 'string' || k.indexOf('fn-') !== 0 || DP_SYNC_SKIP[k]) return false;
     if(k.indexOf('fn-content-overrides') === 0 || k.indexOf('fn-reviews-uploaded') === 0 || k.indexOf('fn-edit') === 0) return false;
@@ -160,7 +160,7 @@
     var badges = dpBadges();
     return {
       xp: dpProg.total, level: dpLevelInfo(dpProg.total).level, streak: dpStreak(), bestStreak: dpBestStreak(),
-      docsRead: dpReadChapters().length, videosWatched: yt, coursesFinished: ud,
+      docsRead: dpReadChapters().length, videosWatched: yt, coursesFinished: yt + ud,
       testsPassed: dpVideoTestStats().passed, examsTaken: dpProg.stats.examsTaken || 0, bestExam: dpProg.stats.bestExamPct || 0,
       badges: badges.filter(function(b){ return b.ok; }).length
     };
@@ -244,5 +244,4 @@
   document.addEventListener('visibilitychange', function(){ if(document.hidden) dpSyncFlush(); });
   (function(){
     var t0 = null; try { t0 = sessionStorage.getItem('dp-sync-toast'); sessionStorage.removeItem('dp-sync-toast'); } catch(e){}
-    if(t0) setTimeout(function(){ dpToast('<span>' + DP_ICONS.check + ' Your progress is loaded from your account</span>', 3200); }, 600);
   })();

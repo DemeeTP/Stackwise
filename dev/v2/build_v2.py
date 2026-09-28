@@ -83,7 +83,8 @@ right = '''    <div class="topbar-right">
         <div class="notif-panel" id="notifPanel" hidden></div>
       </div>
       <div class="signin-wrap">
-        <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" hidden aria-haspopup="dialog" aria-expanded="false">Sign in</button>
+        <button type="button" class="btn btn-sm btn-ghost login-btn" id="logInBtn" data-signin-mode="login" hidden aria-haspopup="dialog" aria-expanded="false">Log in</button>
+        <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" data-signin-mode="signup" hidden aria-haspopup="dialog" aria-expanded="false">Sign up</button>
         <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
       </div>
       <div class="profile-wrap">
@@ -95,6 +96,7 @@ right = '''    <div class="topbar-right">
           <button type="button" class="menu-item" role="menuitem" data-go="profile">''' + ICON('user') + '''Profile</button>
           <button type="button" class="menu-item" role="menuitem" data-go="settings">''' + ICON('gear') + '''Settings</button>
           <button type="button" class="menu-item" role="menuitem" id="themeToggle" aria-pressed="false">''' + ICON('moon') + '''Dark mode<span class="switch" id="themeSwitchDot"></span></button>
+          <button type="button" class="menu-item" role="menuitem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help center</button>
           <div class="menu-sep"></div>
           <button type="button" class="menu-item" role="menuitem" data-action="logout">''' + ICON('logout') + '''Log out</button>
         </div>
@@ -107,7 +109,7 @@ m = re.search(r'  <button type="button" id="editModeToggle" class="edit-mode-btn
 assert m
 s = s[:m.start()] + s[m.end():]
 
-# Practice tools cards: Exam, Cheat sheets, Essay, Command drills
+# Practice tools cards: Exam, Cheat sheets, Essay, Command gym
 a = s.index('      <div class="mega-cards" id="megaCards-practice">')
 b = s.index('      </div>\n    </div>\n', a)
 cards_old = s[a:b]
@@ -123,7 +125,7 @@ cards_new = ('      <div class="mega-cards" id="megaCards-practice">\n' +
          'Every command and term in one line. Search a topic or download it for later.') +
     card('essay', 'Essay', '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
          'Write 200-250 words on a tech topic, get instant feedback, and compare with a model answer.') +
-    card('tools', 'Command drills', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+    card('tools', 'Command gym', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
          'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'))
 s = s[:a] + cards_new + s[b:]
 rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs: drill questions, skim the one-liners, explain a topic in your own words, and sort the tools.</p>',
