@@ -187,6 +187,69 @@
     Community: ['#14B8A6', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
     Fun: ['#A855F7', '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>']
   };
+  var DP_BADGE_TIERS = {bronze: 'Bronze', silver: 'Silver', gold: 'Gold', legend: 'Legendary'};
+  var DP_BADGE_ART = {
+    'first-chapter': ['bronze', '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
+    'ten-chapters': ['silver', '<rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.5 5.2l3.6-1 3.4 14.6-3.6 1z"/>'],
+    'chapters-25': ['gold', '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>'],
+    'topic-master': ['gold', '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'],
+    'explorer': ['gold', '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>'],
+    'librarian': ['legend', '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-7 10 7z"/>'],
+    'first-video': ['bronze', '<polygon points="7 4 20 12 7 20 7 4"/>'],
+    'videos-5': ['silver', '<rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/>'],
+    'videos-15': ['gold', '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M2 12h20"/>'],
+    'course': ['silver', '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4.5L17 13H4"/>'],
+    'courses-5': ['gold', '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'],
+    'first-test': ['bronze', '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/>'],
+    'perfect-test': ['gold', '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'],
+    'tests-5': ['silver', '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'],
+    'tests-15': ['gold', '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'],
+    'first-exam': ['bronze', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'],
+    'exam-80': ['silver', '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/>'],
+    'exam-100': ['legend', '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/>'],
+    'exams-5': ['silver', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'],
+    'essay': ['bronze', '<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>'],
+    'essays-5': ['silver', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/>'],
+    'drills-10': ['bronze', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'],
+    'drills-50': ['silver', '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/>'],
+    'drills-200': ['legend', '<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>'],
+    'streak-3': ['bronze', '<path d="M12 2c1 3.5 4.5 5.5 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8C7.5 9 10 8 12 2z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-3-4-3-4s-3 2-3 4a3 3 0 0 0 3 3z"/>'],
+    'streak-7': ['silver', '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/>'],
+    'streak-14': ['gold', '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>'],
+    'streak-30': ['legend', '<path d="M8 3l4 8 5-5 5 15H2z"/>'],
+    'level-3': ['bronze', '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'],
+    'level-5': ['silver', '<polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.3 5.8 21 7.2 14 2 9.3 8.9 8.6 12 2"/>'],
+    'level-10': ['legend', '<path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 3h12v7a6 6 0 0 1-12 0z"/><path d="M9 21h6M12 16v5"/>'],
+    'reviewer': ['bronze', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 6.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4L12 12l-2.2 1.1.5-2.4-1.8-1.7 2.4-.3z"/>'],
+    'reviews-5': ['silver', '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'],
+    'night-owl': ['bronze', '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'],
+    'early-bird': ['bronze', '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.2" y1="10.2" x2="5.6" y2="11.6"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.4" y1="11.6" x2="19.8" y2="10.2"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="8 6 12 2 16 6"/>'],
+    'founder': ['gold', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>']
+  };
+  var DP_HEX_OUT = '32,3.5 56.7,17.75 56.7,46.25 32,60.5 7.3,46.25 7.3,17.75', DP_HEX_IN = '32,10 51,21 51,43 32,54 13,43 13,21';
+  var DP_BADGE_DEFS = '<svg class="bdg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+    '<linearGradient id="bdgT-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAD2B0"/><stop offset=".45" stop-color="#C77A43"/><stop offset="1" stop-color="#7C4220"/></linearGradient>' +
+    '<linearGradient id="bdgT-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3CCD8"/><stop offset="1" stop-color="#6B7686"/></linearGradient>' +
+    '<linearGradient id="bdgT-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".45" stop-color="#F5B91E"/><stop offset="1" stop-color="#9A5B0B"/></linearGradient>' +
+    '<linearGradient id="bdgT-legend" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset=".35" stop-color="#67E8F9"/><stop offset=".7" stop-color="#A78BFA"/><stop offset="1" stop-color="#DB2777"/></linearGradient>' +
+    '<linearGradient id="bdgGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>' +
+    '</defs></svg>';
+  function dpBadgeHtml(b){
+    var st = DP_BADGE_STYLE[b.cat] || DP_BADGE_STYLE.Fun;
+    var art = DP_BADGE_ART[b.id] || ['bronze', st[1]];
+    var tier = art[0], pct = b.goal ? Math.round(b.cur / b.goal * 100) : 0;
+    var icon = '<g class="bdg-glyph" transform="translate(19.4 19.4) scale(1.05)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + art[1] + '</g>';
+    var svg = b.ok
+      ? '<polygon class="rim" points="' + DP_HEX_OUT + '" fill="url(#bdgT-' + tier + ')" stroke="url(#bdgT-' + tier + ')"/>' +
+        '<polygon class="face" points="' + DP_HEX_IN + '"/><polygon points="' + DP_HEX_IN + '" fill="url(#bdgGloss)"/>' + icon
+      : '<polygon class="rim" points="' + DP_HEX_OUT + '"/>' +
+        (pct > 0 ? '<polygon class="prog" points="' + DP_HEX_OUT + '" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' : '') +
+        '<polygon class="face" points="' + DP_HEX_IN + '"/>' + icon;
+    return '<button type="button" class="bdg t-' + tier + (b.ok ? ' earned' : '') + '" style="--c:' + st[0] + '" aria-label="' + escapeAttr(b.name + ': ' + b.desc + (b.ok ? ' (earned, ' + DP_BADGE_TIERS[tier] + ')' : ' (' + b.cur + ' of ' + b.goal + ')')) + '">' +
+      '<svg class="bdg-art" viewBox="0 0 64 64" aria-hidden="true">' + svg + '</svg>' + (b.ok ? '<i class="bdg-shine" aria-hidden="true"></i>' : '') +
+      '<span class="bdg-tip" role="tooltip"><span class="bdg-tier">' + DP_BADGE_TIERS[tier] + ' · ' + dpEsc(b.cat) + '</span><b>' + dpEsc(b.name) + '</b><span>' + dpEsc(b.desc) + '</span>' +
+      (b.ok ? '<em>' + DP_ICONS.check + 'Earned</em>' : '<em>' + (b.goal > 1 ? b.cur + ' / ' + b.goal : 'Not yet') + '</em>' + (b.goal > 1 ? '<i class="bdg-bar"><i style="width:' + pct + '%"></i></i>' : '')) + '</span></button>';
+  }
   function dpRenderProfile(){
     var nameEl = document.getElementById('profileName');
     if(!nameEl) return;
@@ -266,17 +329,9 @@
     document.getElementById('profileHeatLabel').textContent = studied + (studied === 1 ? ' day' : ' days') + ' studied';
 
     var badges = dpBadges();
-    // Achievements: just the icons; hover (or focus) one to see what it is and how close you are.
-    document.getElementById('profileBadges').innerHTML = badges.map(function(b){
-      var st = DP_BADGE_STYLE[b.cat] || DP_BADGE_STYLE.Fun;
-      var pct = b.goal ? Math.round(b.cur / b.goal * 100) : 0;
-      var C = 2 * Math.PI * 25;
-      return '<button type="button" class="bdg' + (b.ok ? ' earned' : '') + '" style="--c:' + st[0] + '" aria-label="' + escapeAttr(b.name + ': ' + b.desc + (b.ok ? ' (earned)' : ' (' + b.cur + ' of ' + b.goal + ')')) + '">' +
-        '<svg class="bdg-ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><circle class="fg" cx="28" cy="28" r="25" style="stroke-dasharray:' + C.toFixed(1) + '; stroke-dashoffset:' + (C * (1 - (b.ok ? 1 : pct / 100))).toFixed(1) + '"/></svg>' +
-        '<span class="bdg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + st[1] + '</svg></span>' +
-        (b.ok ? '<i class="bdg-ok">' + DP_ICONS.check + '</i>' : '') +
-        '<span class="bdg-tip" role="tooltip"><b>' + dpEsc(b.name) + '</b><span>' + dpEsc(b.desc) + '</span><em>' + (b.ok ? 'Earned' : b.goal > 1 ? b.cur + ' / ' + b.goal : 'Not yet') + '</em></span></button>';
-    }).join('');
+    // Achievements: hexagon emblems. The metal rim shows the tier (bronze to legendary), the face the
+    // category; locked ones are dark with their progress traced around the rim. Hover for details.
+    document.getElementById('profileBadges').innerHTML = DP_BADGE_DEFS + badges.map(dpBadgeHtml).join('');
     document.getElementById('profileBadgeCount').textContent = badges.filter(function(b){ return b.ok; }).length + ' of ' + badges.length + ' earned';
 
     dpRenderFriendsPanel();

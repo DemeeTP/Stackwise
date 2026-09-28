@@ -112,6 +112,30 @@ export async function onRequest(context) {
           })),
         });
       }
+      // ---------- news: what shows in everyone's bell ----------
+      if (seg[1] === "news" && seg.length === 2 && method === "GET") {
+        try {
+          const rows = await db.prepare("SELECT n.id, n.title, n.body, n.link, n.created_at, (SELECT COUNT(*) FROM news_reads r WHERE r.news_id = n.id) AS reads FROM news n ORDER BY n.created_at DESC LIMIT 100").all();
+          return json({ ready: true, items: rows.results.map((r) => ({ id: r.id, title: r.title, body: r.body, link: r.link || "", created: r.created_at, reads: r.reads || 0 })) });
+        } catch (e) { return json({ ready: false, items: [] }); }
+      }
+      if (seg[1] === "news" && seg.length === 2 && method === "POST") {
+        const title = clampText(body.title, 120), text = clampText(body.body, 1000);
+        let link = clampText(body.link, 300);
+        if (title.length < 3) return error(400, "Give it a title.");
+        if (link && !/^\/[^\/\\]/.test(link) && !/^https:\/\/[^\s]+$/.test(link)) return error(400, "Links must start with / (a page on the site) or https://");
+        try {
+          await db.prepare("INSERT INTO news (title, body, link, created_at, author_id) VALUES (?, ?, ?, ?, ?)").bind(title, text, link, now(), me.id).run();
+        } catch (e) { return error(503, "Run the news SQL in the D1 console first (see SETUP-ACCOUNTS.md)."); }
+        return json({ ok: true });
+      }
+      const nid = parseInt(seg[2], 10);
+      if (seg[1] === "news" && seg.length === 3 && nid > 0 && method === "DELETE") {
+        try {
+          await db.batch([db.prepare("DELETE FROM news_reads WHERE news_id = ?").bind(nid), db.prepare("DELETE FROM news WHERE id = ?").bind(nid)]);
+        } catch (e) {}
+        return json({ ok: true });
+      }
       const fid = parseInt(seg[2], 10);
       if (seg[1] === "feedback" && seg.length === 3 && fid > 0) {
         if (method === "POST") {
@@ -215,6 +239,7 @@ export async function onRequest(context) {
         db.prepare("DELETE FROM users WHERE id = ?").bind(id),
       ]);
       try { await db.prepare("DELETE FROM notifications WHERE user_id = ? OR actor_id = ?").bind(id, id).run(); } catch (e) {}
+      try { await db.prepare("DELETE FROM news_reads WHERE user_id = ?").bind(id).run(); } catch (e) {}
       return json({ ok: true }, 200, { "Set-Cookie": "sid=; Path=/; Secure; SameSite=Lax; HttpOnly; Max-Age=0" });
     }
 
@@ -222,25 +247,41 @@ export async function onRequest(context) {
     if (path === "notifications") {
       if (!me) return error(401, "Sign in first");
       if (method === "GET") {
+        // The bell is for news from the site team. Social events (likes, replies, friends) come back
+        // separately so the page can show them once as a pop-up and mark them read.
+        let news = [], social = [];
+        try {
+          const rows = await db.prepare(
+            "SELECT n.id, n.title, n.body, n.link, n.created_at, (SELECT 1 FROM news_reads r WHERE r.news_id = n.id AND r.user_id = ?) AS seen " +
+            "FROM news n WHERE n.created_at > ? ORDER BY n.created_at DESC LIMIT 30").bind(me.id, Math.min(me.created_at || now(), now()) - 30 * 86400000).all();
+          news = rows.results.map((r) => ({ id: "n" + r.id, title: r.title, body: r.body, link: r.link || "", created: r.created_at, read: !!r.seen }));
+        } catch (e) { news = []; }
         try {
           const rows = await db.prepare(
             "SELECT n.id, n.kind, n.item, n.review_id, n.body, n.created_at, n.read, u.username, u.name, u.avatar FROM notifications n " +
-            "LEFT JOIN users u ON u.id = n.actor_id WHERE n.user_id = ? ORDER BY n.created_at DESC LIMIT 60").bind(me.id).all();
-          const unread = await db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND read = 0").bind(me.id).first();
-          return json({
-            unread: unread.n,
-            items: rows.results.map((r) => ({
-              id: r.id, kind: r.kind, item: r.item, reviewId: r.review_id, body: r.body, created: r.created_at, read: !!r.read,
-              actor: r.username ? { username: r.username, name: r.name || r.username, avatar: r.avatar } : null,
-            })),
-          });
-        } catch (e) { return json({ unread: 0, items: [], setup: false }); }
+            "LEFT JOIN users u ON u.id = n.actor_id WHERE n.user_id = ? AND n.read = 0 ORDER BY n.created_at DESC LIMIT 30").bind(me.id).all();
+          social = rows.results.map((r) => ({
+            id: r.id, kind: r.kind, item: r.item, reviewId: r.review_id, body: r.body, created: r.created_at,
+            actor: r.username ? { username: r.username, name: r.name || r.username, avatar: r.avatar } : null,
+          }));
+        } catch (e) { social = []; }
+        return json({ unread: news.filter((n) => !n.read).length, items: news, social });
       }
       if (method === "POST") {
+        const raw = Array.isArray(body.ids) ? body.ids.slice(0, 100).map(String) : null;
         try {
-          const ids = Array.isArray(body.ids) ? body.ids.map((x) => parseInt(x, 10)).filter((x) => x > 0).slice(0, 100) : null;
+          // news ids look like "n12"
+          const newsIds = raw ? raw.filter((x) => /^n\d+$/.test(x)).map((x) => parseInt(x.slice(1), 10)) : null;
+          if (newsIds === null) {
+            await db.prepare("INSERT OR IGNORE INTO news_reads (user_id, news_id) SELECT ?, id FROM news WHERE created_at > ?").bind(me.id, now() - 400 * 86400000).run();
+          } else if (newsIds.length) {
+            await db.batch(newsIds.map((id) => db.prepare("INSERT OR IGNORE INTO news_reads (user_id, news_id) VALUES (?, ?)").bind(me.id, id)));
+          }
+        } catch (e) {}
+        try {
+          const ids = raw ? raw.filter((x) => /^\d+$/.test(x)).map(Number) : null;
           if (ids && ids.length) await db.prepare("UPDATE notifications SET read = 1 WHERE user_id = ? AND id IN (" + ids.map(() => "?").join(",") + ")").bind(me.id, ...ids).run();
-          else await db.prepare("UPDATE notifications SET read = 1 WHERE user_id = ?").bind(me.id).run();
+          else if (body.social === "all") await db.prepare("UPDATE notifications SET read = 1 WHERE user_id = ?").bind(me.id).run();
           // keep the table small: anything older than 90 days goes
           await db.prepare("DELETE FROM notifications WHERE user_id = ? AND created_at < ?").bind(me.id, now() - 90 * 86400000).run();
         } catch (e) {}

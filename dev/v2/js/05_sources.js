@@ -193,7 +193,6 @@
       if(!dpProg.once['watched:' + key]) dpStat('coursesFinished');
       dpAwardXp(25, 'Finished ' + (row.title || 'a course'), 'watched:' + key);
       dpToast('<span class="xp">' + DP_ICONS.trophy + '</span><span>Course finished! Leave a review for others?</span>', 3600);
-      if(typeof dpLocalNotify === 'function') dpLocalNotify('course', 'You finished ' + (row.title || 'a course') + '. Nice work!', {go: 'profile'});
     } else if(n < total && row.watched){ row.watched = false; saveBookmarks(); }
     dpRefreshChrome();
   }

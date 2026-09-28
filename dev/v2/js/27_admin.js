@@ -2,7 +2,7 @@
   // ---------- Owner dashboard (/admin) ----------
   // Only for emails in ADMIN_EMAILS (the server checks every request; the page just hides the menu item).
   // Data comes from GET /api/admin/overview; messages and reviews can be handled right here.
-  var dpAdm = {data: null, loading: false, err: '', range: 30, mode: 'new', q: '', sort: 'joined', shown: 25, fbTab: 'open', revShown: 8, confirm: '', confirmTimer: null};
+  var dpAdm = {data: null, loading: false, err: '', range: 30, mode: 'new', q: '', sort: 'joined', shown: 25, fbTab: 'open', revShown: 8, confirm: '', confirmTimer: null, news: null, newsReady: true, sending: false};
   var DP_ADM_DAY = 86400000;
   var DP_ADM_PROVIDERS = {google: ['Google', '#6366F1'], github: ['GitHub', '#64748B'], dev: ['Test login', '#14B8A6']};
   var DP_ADM_TOPICS = {bug: 'Bug', question: 'Question', feedback: 'Idea', account: 'Account', content: 'Content', other: 'Other'};
@@ -66,6 +66,7 @@
       dpAdm.err = '';
       dpAdm.data = r.data;
       dpAdm.data.loadedAt = Date.now();
+      dpAdmLoadNews();
       if(dpCurrentPage === 'admin') dpAdmPaint();
     });
   }
@@ -93,13 +94,20 @@
           '<div class="adm-toggles"><label class="adm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="admUserQ" placeholder="Search name or email" autocomplete="off" aria-label="Search users"></label>' +
           '<div class="adm-seg" id="admSort" role="group" aria-label="Sort users"><button type="button" data-adm-sort="joined">Newest</button><button type="button" data-adm-sort="active">Recently active</button><button type="button" data-adm-sort="xp">Most XP</button></div></div></div>' +
           '<div id="admUsers"></div></div>' +
+        '<div class="panel adm-news-panel" id="admNewsPanel"><div class="adm-panel-head"><h3>News for everyone</h3><small class="stat-sub">Shows up in every signed-in user\'s bell</small></div>' +
+          '<div class="adm-news-grid"><form class="adm-news-form" id="admNewsForm" novalidate>' +
+            '<label class="adm-field"><span>Title</span><input type="text" id="admNewsTitle" maxlength="120" placeholder="New: Kubernetes chapters are live" autocomplete="off"></label>' +
+            '<label class="adm-field"><span>Message <em>optional</em></span><textarea id="admNewsBody" maxlength="1000" rows="3" placeholder="A line or two about what changed."></textarea></label>' +
+            '<label class="adm-field"><span>Link <em>optional</em></span><input type="text" id="admNewsLink" maxlength="300" placeholder="/docs/kubernetes/1 or https://…" autocomplete="off"></label>' +
+            '<div class="adm-news-foot"><span class="sp-status" id="admNewsStatus" role="status"></span><button type="submit" class="btn btn-grad btn-sm" id="admNewsSend">Send to everyone</button></div>' +
+          '</form><div class="adm-news-list" id="admNews"></div></div></div>' +
         '<div class="adm-row adm-row-2">' +
           '<div class="panel" id="admInboxPanel"><div class="adm-panel-head"><h3>Support messages</h3><div class="adm-seg" id="admFbTabs" role="group" aria-label="Filter messages"></div></div><div id="admInbox"></div></div>' +
           '<div class="panel"><div class="adm-panel-head"><h3>Latest reviews</h3><small class="stat-sub" id="admRevSub"></small></div><div id="admReviews"></div></div>' +
         '</div>';
       dpAdmEl('admUserQ').value = dpAdm.q;
     }
-    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews();
+    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
     dpAdmPaintUpdated();
   }
   function dpAdmPaintUpdated(){
@@ -319,11 +327,55 @@
     }).join('') + '</ul>' + (rv.length > dpAdm.revShown ? '<button type="button" class="btn btn-sm adm-more" data-adm-more="reviews">Show more</button>' : '');
   }
 
+  // ---------- news ----------
+  function dpAdmLoadNews(){
+    return dpApi('GET', '/api/admin/news').then(function(r){
+      if(!r.ok || !r.data) return;
+      dpAdm.news = r.data.items || []; dpAdm.newsReady = r.data.ready !== false;
+      if(dpCurrentPage === 'admin') dpAdmPaintNews();
+    });
+  }
+  function dpAdmPaintNews(){
+    var el = dpAdmEl('admNews'); if(!el) return;
+    if(!dpAdm.newsReady){ el.innerHTML = '<p class="adm-empty">News needs two new tables. Run the news SQL from SETUP-ACCOUNTS.md in the D1 console, then refresh.</p>'; return; }
+    var list = dpAdm.news;
+    if(!list){ el.innerHTML = '<p class="adm-empty">Loading…</p>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="adm-empty adm-empty-big">' + DP_NEWS_ICON + '<span>Nothing sent yet. Your first post will show up in everyone\'s bell.</span></div>'; return; }
+    var users = dpAdm.data ? dpAdm.data.counts.users : 0;
+    el.innerHTML = '<ul class="adm-news-items">' + list.map(function(n){
+      var confirming = dpAdm.confirm === 'nw' + n.id;
+      return '<li><div class="adm-news-top"><b>' + dpEsc(n.title) + '</b><time title="' + escapeAttr(dpAdmDate(n.created, true)) + '">' + dpRelTime(n.created) + '</time></div>' +
+        (n.body ? '<p>' + dpEsc(n.body) + '</p>' : '') +
+        '<div class="adm-rev-foot"><small class="adm-muted">Seen by ' + n.reads + (users ? ' of ' + users : '') + (n.link ? ' · <span class="adm-news-link">' + dpEsc(n.link) + '</span>' : '') + '</small>' +
+        '<button type="button" class="btn btn-xs adm-del' + (confirming ? ' confirm' : '') + '" data-adm-delnews="' + n.id + '">' + (confirming ? 'Delete for good?' : 'Delete') + '</button></div></li>';
+    }).join('') + '</ul>';
+  }
+  document.addEventListener('submit', function(e){
+    if(e.target.id !== 'admNewsForm') return;
+    e.preventDefault();
+    if(dpAdm.sending) return;
+    var t = dpAdmEl('admNewsTitle'), b = dpAdmEl('admNewsBody'), l = dpAdmEl('admNewsLink'), st = dpAdmEl('admNewsStatus'), btn = dpAdmEl('admNewsSend');
+    var bad = function(msg, f){ st.textContent = msg; st.className = 'sp-status bad'; if(f) f.focus(); };
+    if(t.value.trim().length < 3) return bad('Give it a title.', t);
+    var link = l.value.trim();
+    if(link && !/^\/[^\/\\]/.test(link) && !/^https:\/\/\S+$/.test(link)) return bad('Links start with / (a page here) or https://', l);
+    dpAdm.sending = true; btn.disabled = true; st.textContent = 'Sending…'; st.className = 'sp-status';
+    dpApi('POST', '/api/admin/news', {title: t.value.trim(), body: b.value.trim(), link: link}).then(function(r){
+      dpAdm.sending = false; btn.disabled = false;
+      if(!r.ok){ bad((r.data && r.data.error) || 'Couldn\'t send it.'); return; }
+      t.value = ''; b.value = ''; l.value = '';
+      st.textContent = 'Sent. It\'s in everyone\'s bell now.'; st.className = 'sp-status ok';
+      setTimeout(function(){ if(st.className === 'sp-status ok') st.textContent = ''; }, 4000);
+      dpAdmLoadNews();
+      if(typeof dpLoadNotifs === 'function') dpLoadNotifs();
+    });
+  });
+
   // ---------- interaction ----------
   function dpAdmArm(key){
     dpAdm.confirm = key;
     clearTimeout(dpAdm.confirmTimer);
-    dpAdm.confirmTimer = setTimeout(function(){ dpAdm.confirm = ''; if(dpAdm.data && dpCurrentPage === 'admin'){ dpAdmPaintInbox(); dpAdmPaintReviews(); } }, 4000);
+    dpAdm.confirmTimer = setTimeout(function(){ dpAdm.confirm = ''; if(dpAdm.data && dpCurrentPage === 'admin'){ dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews(); } }, 4000);
   }
   document.addEventListener('click', function(e){
     if(!e.target.closest || !e.target.closest('#admin')) return;
@@ -370,6 +422,19 @@
         dpAdm.data.feedback = dpAdm.data.feedback.filter(function(x){ return x.id !== fid; });
         dpAdm.data.counts.feedback--; if(gone && !gone.handled) dpAdm.data.counts.openFeedback--;
         dpAdmPaintInbox(); dpAdmPaintKpis();
+      });
+      return;
+    }
+    if((b = e.target.closest('[data-adm-delnews]'))){
+      var nid = parseInt(b.getAttribute('data-adm-delnews'), 10);
+      if(dpAdm.confirm !== 'nw' + nid){ dpAdmArm('nw' + nid); dpAdmPaintNews(); return; }
+      dpAdm.confirm = '';
+      b.disabled = true;
+      dpApi('DELETE', '/api/admin/news/' + nid).then(function(r){
+        if(!r.ok){ b.disabled = false; dpToast('<span>Couldn\'t delete that post.</span>'); return; }
+        dpAdm.news = (dpAdm.news || []).filter(function(x){ return x.id !== nid; });
+        dpAdmPaintNews();
+        if(typeof dpLoadNotifs === 'function') dpLoadNotifs();
       });
       return;
     }

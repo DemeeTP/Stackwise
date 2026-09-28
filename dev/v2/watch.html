@@ -36,9 +36,22 @@
           </div>
         </div>
         <aside class="watch-side">
-          <div class="panel watch-panel">
-            <div class="watch-panel-head"><h3>Chapters</h3><span id="watchChapCount"></span></div>
+          <div class="panel watch-panel watch-chap-panel">
+            <div class="watch-panel-head"><h3>Chapters <span id="watchChapCount"></span></h3>
+              <div class="wch-nav" id="wchNav"><button type="button" data-wch-scroll="-1" aria-label="Earlier chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button type="button" data-wch-scroll="1" aria-label="Later chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+            </div>
             <ol class="watch-chapters" id="watchChapters"></ol>
+          </div>
+          <div class="panel watch-panel watch-notes-panel">
+            <div class="watch-panel-head"><h3>Notes</h3><span class="wn-saved" id="watchNotesSaved"></span></div>
+            <p class="wn-lead">Write down the important stuff from this video.</p>
+            <textarea id="watchNotes" class="wn-text" maxlength="5000" placeholder="Key commands, ideas, things to try later…" aria-label="Your notes for this video"></textarea>
+            <div class="wn-foot">
+              <button type="button" class="wn-stamp" id="watchNoteStamp" title="Add the current time of the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Add timestamp</span></button>
+              <span class="wn-count" id="watchNoteCount">0 / 5000</span>
+            </div>
+            <div class="wn-jumps" id="watchNoteJumps" hidden></div>
+            <p class="wn-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="watchNotesWhere">Private. Only you can see your notes.</span></p>
           </div>
         </aside>
       </div>

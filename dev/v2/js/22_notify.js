@@ -1,21 +1,31 @@
 
-  // ---------- Notifications: the bell in the top bar ----------
-  // Social ones come from the server (friend requests, likes, replies, welcome); progress ones
-  // (level ups, badges, streaks, finished courses) are made here and kept in fn-notifs-v1.
+  // ---------- Notifications ----------
+  // The bell only carries news from the site team (sent from the /admin dashboard).
+  // Everything personal (XP, level ups, badges, streaks, finished courses, likes and replies)
+  // is a short pop-up in the bottom-right corner instead, shown once.
   var NOTIF_KEY = 'fn-notifs-v1';
   var dpLocalNotifs = dpLoad(NOTIF_KEY, null);
-  if(!dpLocalNotifs || typeof dpLocalNotifs !== 'object' || !Array.isArray(dpLocalNotifs.items)) dpLocalNotifs = {items: [], seen: null};
+  if(!dpLocalNotifs || typeof dpLocalNotifs !== 'object') dpLocalNotifs = {};
+  dpLocalNotifs.items = [];                                   // the old in-bell list is gone
   var dpServerNotifs = {items: [], unread: 0};
-  var dpNotifFilter = 'all', dpNotifTimer = null;
+  var dpNotifTimer = null, dpSocialToasted = {};
 
-  function dpLocalNotify(kind, text, extra){
-    dpLocalNotifs.items.unshift({id: 'l' + Date.now() + Math.floor(Math.random() * 1000), kind: kind, text: text, ts: Date.now(), read: false, go: (extra && extra.go) || ''});
-    if(dpLocalNotifs.items.length > 60) dpLocalNotifs.items.length = 60;
-    dpSave(NOTIF_KEY, dpLocalNotifs);
-    dpPaintNotifBadge();
-    if(dpNotifOpen()) dpPaintNotifPanel();
+  var DP_NOTIF_ICON = {
+    friend_request: ['#0EA5E9', DP_ICONS.userPlus], friend_accept: ['#22C55E', DP_ICONS.check],
+    review_like: ['#EC4899', DP_ICONS.thumbUp], review_reply: ['#8B5CF6', DP_ICONS.chat], thread_reply: ['#8B5CF6', DP_ICONS.chat],
+    level: ['#F59E0B', DP_ICONS.bolt], badge: ['#F59E0B', DP_ICONS.trophy], streak: ['#F97316', DP_ICONS.flame], course: ['#A435F0', DP_ICONS.course]
+  };
+  var DP_NEWS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+  // A pop-up with a coloured icon, a bold line and an optional second line.
+  function dpToastNote(kind, title, sub, ms){
+    var ic = DP_NOTIF_ICON[kind] || ['#6366F1', DP_ICONS.bolt];
+    dpToast('<span class="toast-icon note" style="--c:' + ic[0] + '">' + ic[1] + '</span><span class="toast-text"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>', ms || 3800);
   }
-  // Badges and streak milestones: notify the first time each one shows up.
+  // Kept for older callers: a personal event is a pop-up now, never a bell item.
+  function dpLocalNotify(kind, text){ dpToastNote(kind, dpEsc(text)); }
+
+  // Badges and streak milestones: a pop-up the first time each one shows up.
   function dpCheckMilestones(){
     if(typeof dpSyncSettling !== 'undefined' && dpSyncSettling) return;
     var earned = dpBadges().filter(function(b){ return b.ok; });
@@ -29,41 +39,71 @@
       dpSave(NOTIF_KEY, dpLocalNotifs);
       return;
     }
+    var fresh = [];
     earned.forEach(function(b){
       if(dpLocalNotifs.seen['badge:' + b.id]) return;
       dpLocalNotifs.seen['badge:' + b.id] = 1;
-      dpLocalNotify('badge', 'New badge: ' + b.name + ' (' + b.desc + ')', {go: 'profile'});
+      fresh.push(b);
     });
     [3, 7, 14, 30, 60, 100, 365].forEach(function(n){
-      if(streak >= n && !dpLocalNotifs.seen['streak:' + n]){ dpLocalNotifs.seen['streak:' + n] = 1; dpLocalNotify('streak', n + '-day streak! Keep it going.', {go: 'profile'}); }
+      if(streak >= n && !dpLocalNotifs.seen['streak:' + n]){ dpLocalNotifs.seen['streak:' + n] = 1; dpToastNote('streak', n + '-day streak!', 'Keep it going.'); }
     });
+    if(fresh.length){
+      dpSave(NOTIF_KEY, dpLocalNotifs);
+      if(fresh.length === 1) dpToastNote('badge', 'Achievement unlocked: ' + dpEsc(fresh[0].name), dpEsc(fresh[0].desc), 4200);
+      else dpToastNote('badge', fresh.length + ' achievements unlocked', dpEsc(fresh.map(function(b){ return b.name; }).join(', ')), 4200);
+    } else dpSave(NOTIF_KEY, dpLocalNotifs);
   }
   (function(){
     var award = dpAwardXp;
     dpAwardXp = function(amount, why, onceKey, quiet){
-      var before = dpLevelInfo(dpProg.total).level;
       var got = award(amount, why, onceKey, quiet);
-      var after = dpLevelInfo(dpProg.total);
-      if(got && after.level > before) dpLocalNotify('level', 'You reached level ' + after.level + ': ' + after.name + '.', {go: 'profile'});
       if(got) dpCheckMilestones();
       return got;
     };
   })();
 
+  // ---------- server: news for the bell, social events for pop-ups ----------
   function dpLoadNotifs(){
     if(!dpMe) return Promise.resolve();
     return dpApi('GET', '/api/notifications').then(function(r){
-      if(r.ok && r.data && Array.isArray(r.data.items)) dpServerNotifs = r.data;
+      if(!r.ok || !r.data) return;
+      dpServerNotifs = {items: Array.isArray(r.data.items) ? r.data.items : [], unread: r.data.unread || 0};
       dpPaintNotifBadge();
       if(dpNotifOpen()) dpPaintNotifPanel();
+      dpToastSocial(Array.isArray(r.data.social) ? r.data.social : []);
     });
   }
-  function dpAllNotifs(){
-    var srv = (dpServerNotifs.items || []).map(function(n){ return {id: n.id, srv: true, kind: n.kind, ts: n.created, read: n.read, actor: n.actor, item: n.item, body: n.body}; });
-    return srv.concat(dpLocalNotifs.items.map(function(n){ return {id: n.id, kind: n.kind, ts: n.ts, read: n.read, text: n.text, go: n.go}; }))
-      .sort(function(a, b){ return b.ts - a.ts; });
+  function dpSocialLine(n){
+    var who = n.actor ? '<b>' + dpEsc(n.actor.username) + '</b>' : 'Someone';
+    var row = n.item ? dpRowByItem(n.item) : null;
+    var what = row ? dpEsc(row.title) : 'a video';
+    switch(n.kind){
+      case 'friend_request': return [who + ' sent you a friend request', 'Open their profile to accept.'];
+      case 'friend_accept': return [who + ' accepted your friend request', ''];
+      case 'review_like': return [who + ' liked your review', what];
+      case 'review_reply': return [who + ' replied to your review', n.body ? '“' + dpEsc(n.body.slice(0, 90)) + '”' : what];
+      case 'thread_reply': return [who + ' also replied', n.body ? '“' + dpEsc(n.body.slice(0, 90)) + '”' : what];
+      default: return null;
+    }
   }
-  function dpUnreadCount(){ return dpAllNotifs().filter(function(n){ return !n.read; }).length; }
+  function dpToastSocial(list){
+    var ids = [], show = [];
+    list.forEach(function(n){
+      if(dpSocialToasted[n.id]) return;
+      dpSocialToasted[n.id] = 1; ids.push(n.id);
+      if(n.kind !== 'welcome' && dpSocialLine(n)) show.push(n);
+    });
+    if(!ids.length) return;
+    dpApi('POST', '/api/notifications', {ids: ids});
+    if(!show.length) return;
+    if(show.length === 1){ var t = dpSocialLine(show[0]); dpToastNote(show[0].kind, t[0], t[1], 4200); return; }
+    var likes = show.filter(function(n){ return n.kind === 'review_like'; }).length, rest = show.length - likes;
+    dpToastNote(rest ? 'review_reply' : 'review_like', show.length + ' new things on your reviews and profile',
+      [likes ? likes + ' like' + (likes === 1 ? '' : 's') : '', rest ? rest + ' repl' + (rest === 1 ? 'y' : 'ies') + ' or friend update' + (rest === 1 ? '' : 's') : ''].filter(Boolean).join(' · '), 4200);
+  }
+
+  function dpUnreadCount(){ return (dpServerNotifs.items || []).filter(function(n){ return !n.read; }).length; }
   function dpPaintNotifBadge(){
     var wrap = document.getElementById('notifWrap');
     if(!wrap) return;
@@ -71,53 +111,27 @@
     var n = dpUnreadCount(), c = document.getElementById('notifCount');
     if(c){ c.hidden = !n; c.textContent = n > 9 ? '9+' : String(n); }
     var btn = document.getElementById('notifBtn');
-    if(btn) btn.setAttribute('aria-label', n ? n + ' unread notifications' : 'Notifications');
+    if(btn) btn.setAttribute('aria-label', n ? n + ' unread news' : 'News');
   }
   function dpNotifOpen(){ var p = document.getElementById('notifPanel'); return p && !p.hidden; }
-  var DP_NOTIF_ICON = {
-    welcome: ['#6366F1', DP_ICONS.bolt], friend_request: ['#0EA5E9', DP_ICONS.userPlus], friend_accept: ['#22C55E', DP_ICONS.check],
-    review_like: ['#EC4899', DP_ICONS.thumbUp], review_reply: ['#8B5CF6', DP_ICONS.chat], thread_reply: ['#8B5CF6', DP_ICONS.chat],
-    level: ['#F59E0B', DP_ICONS.bolt], badge: ['#F59E0B', DP_ICONS.trophy], streak: ['#F97316', DP_ICONS.flame], course: ['#A435F0', DP_ICONS.course]
-  };
-  function dpNotifText(n){
-    var who = n.actor ? '<b>' + dpEsc(n.actor.username) + '</b>' : 'Someone';
-    var row = n.item ? dpRowByItem(n.item) : null;
-    var what = row ? '<b>' + dpEsc(row.title) + '</b>' : 'a video';
-    var quote = n.body ? '<q>' + dpEsc(n.body) + '</q>' : '';
-    switch(n.kind){
-      case 'welcome': return '<b>Welcome to DevOps practice!</b> Start with the Docs, a video, or try the exam.';
-      case 'friend_request': return who + ' sent you a friend request.';
-      case 'friend_accept': return who + ' accepted your friend request.';
-      case 'review_like': return who + ' liked your review of ' + what + '.';
-      case 'review_reply': return who + ' replied to your review of ' + what + '. ' + quote;
-      case 'thread_reply': return who + ' also replied on ' + what + '. ' + quote;
-      default: return dpEsc(n.text || '');
-    }
-  }
+  function dpNewsLinkLabel(link){ return /^https:/.test(link) ? 'Open link' : 'Take a look'; }
   function dpPaintNotifPanel(){
     var p = document.getElementById('notifPanel');
     if(!p) return;
-    var all = dpAllNotifs();
-    var unread = all.filter(function(n){ return !n.read; });
-    p.innerHTML = '<div class="notif-head"><b>Notifications</b>' + (unread.length ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
-      '<div class="notif-tabs"><button type="button" class="on">All</button></div>' +
-      '<div class="notif-list">' + (unread.length ? unread.map(function(n){
-        var ic = DP_NOTIF_ICON[n.kind] || ['#64748B', DP_ICONS.bolt];
-        var pic = n.actor ? dpUserAvatarHtml(n.actor, 'avatar-md') + '<span class="notif-kind" style="--c:' + ic[0] + '">' + ic[1] + '</span>' : '<span class="notif-icon" style="--c:' + ic[0] + '">' + ic[1] + '</span>';
-        return '<div class="notif-item unread" data-notif-id="' + escapeAttr(String(n.id)) + '" role="button" tabindex="0">' +
-          '<span class="notif-pic">' + pic + '</span><span class="notif-text"><span>' + dpNotifText(n) + '</span><small>' + dpRelTime(n.ts) + '</small></span><i class="notif-dot"></i></div>';
-      }).join('') : '<div class="notif-empty">' + DP_ICONS.check + '<b>You\'re all caught up</b></div>') + '</div>';
+    var all = dpServerNotifs.items || [], unread = all.filter(function(n){ return !n.read; }).length;
+    p.innerHTML = '<div class="notif-head"><b>News</b>' + (unread ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
+      '<div class="notif-list">' + (all.length ? all.map(function(n){
+        return '<div class="notif-item news' + (n.read ? '' : ' unread') + '" data-notif-id="' + escapeAttr(String(n.id)) + '"' + (n.link ? ' role="button" tabindex="0"' : '') + '>' +
+          '<span class="notif-pic"><span class="notif-icon news-ic">' + DP_NEWS_ICON + '</span></span>' +
+          '<span class="notif-text"><b class="news-title">' + dpEsc(n.title) + '</b>' + (n.body ? '<span class="news-body">' + dpEsc(n.body) + '</span>' : '') +
+          '<small>' + dpRelTime(n.created) + (n.link ? ' · <span class="news-go">' + dpNewsLinkLabel(n.link) + ' →</span>' : '') + '</small></span>' +
+          (n.read ? '' : '<i class="notif-dot"></i>') + '</div>';
+      }).join('') : '<div class="notif-empty">' + DP_NEWS_ICON + '<b>No news yet</b><small>Announcements from the DevOps practice team show up here.</small></div>') + '</div>';
   }
   function dpNotifMarkRead(ids){
-    var srvIds = [], changed = false;
-    dpAllNotifs().forEach(function(n){
-      if(n.read || (ids && ids.indexOf(String(n.id)) < 0)) return;
-      if(n.srv) srvIds.push(n.id);
-    });
-    dpLocalNotifs.items.forEach(function(n){ if(!n.read && (!ids || ids.indexOf(String(n.id)) > -1)){ n.read = true; changed = true; } });
-    (dpServerNotifs.items || []).forEach(function(n){ if(!ids || ids.indexOf(String(n.id)) > -1) n.read = true; });
-    if(changed) dpSave(NOTIF_KEY, dpLocalNotifs);
-    if(srvIds.length) dpApi('POST', '/api/notifications', ids ? {ids: srvIds} : {});
+    var changed = [];
+    (dpServerNotifs.items || []).forEach(function(n){ if(!n.read && (!ids || ids.indexOf(String(n.id)) > -1)){ n.read = true; changed.push(String(n.id)); } });
+    if(changed.length) dpApi('POST', '/api/notifications', ids ? {ids: changed} : {});
     dpPaintNotifBadge();
   }
   function dpToggleNotifs(open){
@@ -128,25 +142,29 @@
     if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
     if(open){ closeAllNavDropdowns(); dpCloseProfileMenu(); dpPaintNotifPanel(); dpLoadNotifs(); }
   }
+  function dpOpenNewsLink(link){
+    if(!link) return;
+    if(/^https:\/\//.test(link)){ window.open(link, '_blank', 'noopener'); return; }
+    if(typeof dpApplyPath === 'function' && dpApplyPath(link)){ if(DP_ROUTING) try { history.pushState({dp: 1}, '', dpCurrentPath()); } catch(e){} }
+    else location.href = link;
+  }
   document.addEventListener('click', function(e){
     var t0;
     if(e.target.closest('#notifBtn')){ e.stopPropagation(); dpToggleNotifs(); return; }
-    if(!e.target.closest('#notifPanel')){ if(dpNotifOpen()) dpToggleNotifs(false); return; }
-    if((t0 = e.target.closest('[data-notif-filter]'))){ dpNotifFilter = t0.getAttribute('data-notif-filter'); dpPaintNotifPanel(); return; }
+    if(!e.target.closest('#notifPanel')){ if(dpNotifOpen() && e.target.isConnected) dpToggleNotifs(false); return; }
     if(e.target.closest('#notifReadAll')){ dpNotifMarkRead(null); dpPaintNotifPanel(); return; }
-    if(e.target.closest('[data-friend-act]')){ setTimeout(dpLoadNotifs, 900); return; }
     if((t0 = e.target.closest('[data-notif-id]'))){
       var id = t0.getAttribute('data-notif-id');
-      var n = dpAllNotifs().filter(function(x){ return String(x.id) === id; })[0];
+      var n = (dpServerNotifs.items || []).filter(function(x){ return String(x.id) === id; })[0];
       dpNotifMarkRead([id]);
-      dpToggleNotifs(false);
-      if(!n) return;
-      if(n.item && /review|thread/.test(n.kind)){ var row = dpRowByItem(n.item); dpOpenReviews(n.item, row ? row.title : n.item, row ? row.creator : ''); }
-      else if(n.actor && /friend/.test(n.kind)) dpOpenUser(n.actor.username);
-      else if(n.go) dpGo(n.go);
+      if(n && n.link){ dpToggleNotifs(false); dpOpenNewsLink(n.link); }
+      else dpPaintNotifPanel();
     }
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpNotifOpen()) dpToggleNotifs(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && dpNotifOpen()) dpToggleNotifs(false);
+    if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#notifPanel [data-notif-id]')){ e.preventDefault(); e.target.click(); }
+  });
   function dpStartNotifs(){
     dpCheckMilestones();
     dpPaintNotifBadge();

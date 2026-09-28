@@ -132,22 +132,45 @@ check("can't friend yourself", r.status === 400);
 r = await alice.req('/api/friends/' + bName, { method: 'DELETE', body: {} });
 check('unfriend', r.data.relation === 'none');
 
-// notifications
+// notifications: social events come back as `social` (unread only, shown once as pop-ups); the bell is news
 r = await alice.req('/api/notifications');
-const kinds = r.data.items.map(n => n.kind);
-check('alice has welcome, like and reply notifications', kinds.includes('welcome') && kinds.includes('review_reply') && r.data.unread >= 2);
-check('a like that was taken back is not listed', !r.data.items.some(n => n.kind === 'review_like' && n.actor && n.actor.username === bName));
-check('reply notification names the replier and quotes it', r.data.items.some(n => n.kind === 'review_reply' && n.actor.username === bName && /nginx/.test(n.body)));
+const kinds = r.data.social.map(n => n.kind);
+check('alice has welcome, like and reply events', kinds.includes('welcome') && kinds.includes('review_reply') && r.data.social.length >= 2);
+check('a like that was taken back is not listed', !r.data.social.some(n => n.kind === 'review_like' && n.actor && n.actor.username === bName));
+check('reply event names the replier and quotes it', r.data.social.some(n => n.kind === 'review_reply' && n.actor.username === bName && /nginx/.test(n.body)));
 r = await bob.req('/api/reviews/' + aRev.id + '/vote', { method: 'POST', body: { value: 1 } });
-check('liking notifies the author', (await alice.req('/api/notifications')).data.items.some(n => n.kind === 'review_like' && n.actor.username === bName));
-await alice.req('/api/notifications', { method: 'POST', body: {} });
-check('mark all read', (await alice.req('/api/notifications')).data.unread === 0);
+const likeEv = (await alice.req('/api/notifications')).data.social.find(n => n.kind === 'review_like' && n.actor.username === bName);
+check('liking notifies the author', !!likeEv);
+await alice.req('/api/notifications', { method: 'POST', body: { ids: [likeEv.id] } });
+check('a shown event is not sent again', !(await alice.req('/api/notifications')).data.social.some(n => n.id === likeEv.id));
 check('guests get no notifications', (await guest.req('/api/notifications')).status === 401);
 r = await carol.req('/api/friends/' + aName, { method: 'POST', body: {} });
-check('friend request notifies', (await alice.req('/api/notifications')).data.items.some(n => n.kind === 'friend_request' && n.actor.username === cName && !n.read));
+check('friend request notifies', (await alice.req('/api/notifications')).data.social.some(n => n.kind === 'friend_request' && n.actor.username === cName));
 await alice.req('/api/friends/' + cName, { method: 'POST', body: {} });
-const cn = (await carol.req('/api/notifications')).data.items;
-check('accepting notifies the requester and clears the request', cn.some(n => n.kind === 'friend_accept' && n.actor.username === aName) && !(await alice.req('/api/notifications')).data.items.some(n => n.kind === 'friend_request' && n.actor.username === cName));
+const cn = (await carol.req('/api/notifications')).data.social;
+check('accepting notifies the requester and clears the request', cn.some(n => n.kind === 'friend_accept' && n.actor.username === aName) && !(await alice.req('/api/notifications')).data.social.some(n => n.kind === 'friend_request' && n.actor.username === cName));
+// news (only admins post; everyone signed in sees it in the bell)
+r = await bob.req('/api/admin/news', { method: 'POST', body: { title: 'Hello', body: 'x' } });
+check('only admins can post news', r.status === 403);
+r = await carol.req('/api/admin/news', { method: 'POST', body: { title: 'x' } });
+check('news needs a title', r.status === 400);
+r = await carol.req('/api/admin/news', { method: 'POST', body: { title: 'New chapters' + tag, body: 'Five of them.', link: 'javascript:alert(1)' } });
+check('news links must be / or https', r.status === 400);
+r = await carol.req('/api/admin/news', { method: 'POST', body: { title: 'New chapters' + tag, body: 'Five of them.', link: '/docs/kubernetes/1' } });
+check('admin posts news', r.status === 200);
+r = await alice.req('/api/notifications');
+const post = r.data.items.find(n => n.title === 'New chapters' + tag);
+check('news shows in the bell, unread', post && !post.read && r.data.unread >= 1 && post.link === '/docs/kubernetes/1');
+await alice.req('/api/notifications', { method: 'POST', body: { ids: [post.id] } });
+r = await alice.req('/api/notifications');
+check('news marked read', r.data.items.find(n => n.id === post.id).read === true);
+await bob.req('/api/notifications', { method: 'POST', body: {} });
+check('mark all read (news)', (await bob.req('/api/notifications')).data.unread === 0);
+const adminList = (await carol.req('/api/admin/news')).data.items;
+const mine = adminList.find(n => n.title === 'New chapters' + tag);
+check('admin sees who read it', mine && mine.reads >= 1);
+r = await carol.req('/api/admin/news/' + mine.id, { method: 'DELETE', body: {} });
+check('admin deletes news', r.status === 200 && !(await alice.req('/api/notifications')).data.items.some(n => n.id === post.id));
 
 // logout + account deletion
 r = await carol.req('/auth/logout', { method: 'POST', body: {} });

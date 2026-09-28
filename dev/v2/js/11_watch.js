@@ -256,8 +256,22 @@
     chs.forEach(function(li, k){
       li.classList.toggle('now', k === curIdx);
       li.classList.toggle('seen', parseFloat(li.getAttribute('data-t')) < (w.max || 0) && k !== curIdx);
+      if(k === curIdx){
+        var t0 = parseFloat(li.getAttribute('data-t')), nx = chs[k + 1] ? parseFloat(chs[k + 1].getAttribute('data-t')) : (dpVideoDuration(dpWatchVid) || t0 + 1);
+        li.style.setProperty('--p', Math.max(0, Math.min(100, (cur - t0) / Math.max(1, nx - t0) * 100)).toFixed(1) + '%');
+      }
     });
+    // Keep the playing chapter in view in the sideways strip (unless you're browsing it yourself).
+    if(curIdx !== dpWchLastIdx && chs[curIdx]){
+      dpWchLastIdx = curIdx;
+      var strip = document.getElementById('watchChapters');
+      if(strip && Date.now() - dpWchTouched > 5000){
+        var li0 = chs[curIdx], left = li0.offsetLeft - 8;
+        if(left < strip.scrollLeft || li0.offsetLeft + li0.offsetWidth > strip.scrollLeft + strip.clientWidth) try { strip.scrollTo({left: left, behavior: 'smooth'}); } catch(e){ strip.scrollLeft = left; }
+      }
+    }
   }
+  var dpWchLastIdx = -1, dpWchTouched = 0;
   function dpRenderWatch(mount){
     var vid = dpWatchVid;
     var sec = document.getElementById('watch');
@@ -307,10 +321,14 @@
     // chapters
     var chs = meta.ch || [];
     var chEl = document.getElementById('watchChapters');
-    document.getElementById('watchChapCount').textContent = chs.length ? chs.length + ' parts' : '';
-    chEl.innerHTML = chs.length ? chs.map(function(c, k){
-      return '<li data-t="' + c[0] + '"><button type="button" data-seek="' + c[0] + '"><span class="t">' + dpClock(c[0]) + '</span><span class="n">' + dpEsc(c[1]) + '</span></button></li>';
-    }).join('') : '<li class="empty">This video has no chapters. Your place is still saved as you watch.</li>';
+    document.getElementById('watchChapCount').textContent = chs.length ? chs.length : '';
+    var nav = document.getElementById('wchNav'); if(nav) nav.hidden = chs.length < 3;
+    if(chEl.getAttribute('data-vid') !== vid){
+      chEl.setAttribute('data-vid', vid); dpWchLastIdx = -1; chEl.scrollLeft = 0;
+      chEl.innerHTML = chs.length ? chs.map(function(c, k){
+        return '<li data-t="' + c[0] + '"><button type="button" data-seek="' + c[0] + '" title="' + escapeAttr(c[1]) + '"><span class="t"><b>' + (k + 1) + '</b>' + dpClock(c[0]) + '</span><span class="n">' + dpEsc(c[1]) + '</span><i class="wch-fill"></i></button></li>';
+      }).join('') : '<li class="empty">This video has no chapters. Your place is still saved as you watch.</li>';
+    }
 
     dpPaintWatchProgress();
     if(mount || dpYtPlayerVid !== vid){

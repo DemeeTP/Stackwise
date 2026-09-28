@@ -3309,6 +3309,125 @@
     .search-results{position:fixed; left:12px; right:12px; top:56px; width:auto;}
   }
 
+  /* ---------- v140: hexagon achievements ---------- */
+  #profileBadges.badges{display:grid; grid-template-columns:repeat(auto-fill, 60px); gap:12px 10px; justify-content:start;}
+  .bdg-defs{position:absolute; width:0; height:0; overflow:hidden;}
+  .bdg{position:relative; width:60px; height:60px; border:0; padding:0; background:none; cursor:default; border-radius:14px; outline:none;}
+  .bdg-art{width:100%; height:100%; display:block; overflow:visible; transition:transform .25s cubic-bezier(.2,.8,.2,1.3), filter .25s;}
+  .bdg .rim{stroke-width:3; stroke-linejoin:round;}
+  .bdg .face{stroke-linejoin:round; stroke-width:2;}
+  .bdg .bdg-glyph{stroke:#fff;}
+  /* earned: metal rim by tier, category-coloured face, white glyph */
+  .bdg.earned .face{fill:var(--c); stroke:color-mix(in srgb, var(--c) 70%, #000);}
+  .bdg.earned .bdg-art{filter:drop-shadow(0 3px 6px color-mix(in srgb, var(--c) 40%, transparent));}
+  .bdg.earned .bdg-glyph{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));}
+  .bdg.t-legend.earned .bdg-art{filter:drop-shadow(0 0 8px rgba(167,139,250,.55)) drop-shadow(0 3px 6px color-mix(in srgb, var(--c) 40%, transparent));}
+  /* locked: dark hex, faint glyph, progress traced around the rim in the category colour */
+  .bdg:not(.earned) .rim{fill:var(--paper-raised); stroke:var(--line);}
+  .bdg:not(.earned) .face{fill:var(--paper); stroke:none;}
+  .bdg:not(.earned) .bdg-glyph{stroke:var(--ink-soft); opacity:.45;}
+  .bdg .prog{fill:none; stroke:var(--c); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:.9;}
+  .bdg:hover .bdg-art, .bdg:focus-visible .bdg-art{transform:translateY(-2px) scale(1.08);}
+  .bdg:not(.earned):hover .bdg-glyph{opacity:.8;}
+  /* a light sweep across earned emblems on hover */
+  .bdg-shine{position:absolute; inset:0; pointer-events:none; overflow:hidden; clip-path:polygon(50% 5.5%, 88.6% 27.7%, 88.6% 72.3%, 50% 94.5%, 11.4% 72.3%, 11.4% 27.7%);}
+  .bdg-shine::after{content:''; position:absolute; top:-20%; bottom:-20%; width:40%; left:-60%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform:skewX(-15deg);}
+  .bdg:hover .bdg-shine::after, .bdg:focus-visible .bdg-shine::after{animation:bdgShine .75s ease;}
+  @keyframes bdgShine{to{left:130%;}}
+  .bdg:hover .bdg-shine, .bdg:focus-visible .bdg-shine{transform:translateY(-2px) scale(1.08); transition:transform .25s cubic-bezier(.2,.8,.2,1.3);}
+  /* tooltip */
+  .bdg-tip{width:210px;}
+  .bdg-tip .bdg-tier{display:block; font-size:0.66rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; opacity:.65; margin-bottom:3px;}
+  .bdg.t-bronze .bdg-tier{color:#E8A06A; opacity:1;} .bdg.t-silver .bdg-tier{color:#CBD5E1; opacity:1;} .bdg.t-gold .bdg-tier{color:#FACC15; opacity:1;} .bdg.t-legend .bdg-tier{color:#C4B5FD; opacity:1;}
+  :root:not([data-theme="dark"]) .bdg.t-bronze .bdg-tier{color:#F2B98C;} 
+  .bdg-tip em{display:flex; align-items:center; gap:5px;}
+  .bdg-tip em svg{width:12px; height:12px;}
+  .bdg-bar{display:block; height:4px; margin-top:6px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden;}
+  :root:not([data-theme="dark"]) .bdg-bar{background:rgba(255,255,255,.25);}
+  .bdg-bar i{display:block; height:100%; border-radius:inherit; background:var(--c);}
+
+  /* ---------- v140: pop-ups instead of bell items; the bell is for news ---------- */
+  .toast .toast-icon.note{background:var(--c, #6366F1);}
+  .notif-item.news{cursor:default; align-items:flex-start;}
+  .notif-item.news[role="button"]{cursor:pointer;}
+  .notif-icon.news-ic{background:var(--grad); width:40px; height:40px;}
+  .notif-icon.news-ic svg{width:19px; height:19px;}
+  .notif-item.news:not(.unread){opacity:.72;}
+  .news-title{font-size:0.9rem; color:var(--ink); line-height:1.35;}
+  .news-body{color:var(--ink-soft); font-size:0.84rem; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .news-go{color:var(--g1); font-weight:700;}
+  :root[data-theme="dark"] .news-go{color:#A5B4FC;}
+  .notif-empty small{font-size:0.8rem; max-width:240px;}
+  .notif-empty svg{background:color-mix(in srgb, var(--g1) 14%, transparent); color:var(--g1);}
+
+  /* dashboard: news composer */
+  .adm-news-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start;}
+  .adm-news-form{display:flex; flex-direction:column; gap:12px;}
+  .adm-field{display:flex; flex-direction:column; gap:6px; font-size:0.8rem; font-weight:700; color:var(--ink-soft);}
+  .adm-field em{font-style:normal; font-weight:500; opacity:.8;}
+  .adm-field input, .adm-field textarea{font:inherit; font-size:0.9rem; font-weight:500; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line); border-radius:10px; padding:9px 12px; resize:vertical;}
+  .adm-field input:focus, .adm-field textarea:focus{outline:none; border-color:var(--g2); box-shadow:0 0 0 3px color-mix(in srgb, var(--g2) 20%, transparent);}
+  .adm-news-foot{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .sp-status.ok{color:var(--correct);}
+  .adm-news-items{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; max-height:360px; overflow:auto;}
+  .adm-news-items li{padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--paper-raised); border-left:3px solid var(--g2);}
+  .adm-news-top{display:flex; justify-content:space-between; gap:10px; align-items:baseline;}
+  .adm-news-top time{font-size:0.76rem; color:var(--ink-soft); white-space:nowrap;}
+  .adm-news-items p{margin:6px 0 8px; font-size:0.86rem; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .adm-news-link{font-family:var(--mono); font-size:0.72rem;}
+  .adm-empty-big > svg{width:30px; height:30px;}
+  @media (max-width:980px){ .adm-news-grid{grid-template-columns:minmax(0,1fr);} }
+
+  /* ---------- v140: watch page, sideways chapters + notes ---------- */
+  .watch-side{gap:16px;}
+  .watch-side .watch-panel{margin-bottom:0;}
+  .watch-chap-panel{padding:14px 0 12px;}
+  .watch-chap-panel .watch-panel-head{padding:0 14px; margin-bottom:10px;}
+  .watch-chap-panel h3 span{font-size:0.74rem; font-weight:700; color:var(--ink-soft); margin-left:4px; padding:1px 7px; border-radius:99px; background:var(--paper-raised); border:1px solid var(--line);}
+  .watch-chap-panel h3 span:empty{display:none;}
+  .wch-nav{display:flex; gap:4px;}
+  .wch-nav[hidden]{display:none;}
+  .wch-nav button{width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); display:grid; place-items:center; cursor:pointer; padding:0;}
+  .wch-nav button:hover{color:var(--ink); border-color:var(--ink-soft);}
+  .wch-nav svg{width:14px; height:14px;}
+  .watch-side .watch-chapters{flex-direction:row; gap:8px; max-height:none; overflow-x:auto; overflow-y:hidden; padding:2px 14px 8px; scroll-snap-type:x proximity; scroll-padding:0 14px; scrollbar-width:thin;}
+  .watch-side .watch-chapters li{flex:0 0 148px; scroll-snap-align:start;}
+  .watch-side .watch-chapters li.empty{flex:1 1 auto; padding:2px 0;}
+  .watch-side .watch-chapters li button{position:relative; overflow:hidden; height:100%; min-height:78px; flex-direction:column; align-items:flex-start; gap:6px; padding:10px 11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--paper-raised); font-size:0.82rem; line-height:1.3;}
+  .watch-side .watch-chapters li button:hover{border-color:color-mix(in srgb, var(--g1) 50%, var(--line)); background:var(--paper-raised); transform:translateY(-1px);}
+  .watch-side .watch-chapters .t{flex:none; display:flex; align-items:center; gap:6px; font-size:0.72rem;}
+  .watch-side .watch-chapters .t b{font-family:var(--sans); font-size:0.66rem; min-width:18px; height:18px; padding:0 4px; border-radius:6px; display:grid; place-items:center; background:var(--line); color:var(--ink-soft);}
+  .watch-side .watch-chapters .n{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:600;}
+  .watch-side .watch-chapters li.seen button{opacity:.7;}
+  .watch-side .watch-chapters li.seen .t b{background:color-mix(in srgb, var(--correct) 25%, transparent); color:var(--correct);}
+  .watch-side .watch-chapters li.now button{border-color:var(--g1); background:color-mix(in srgb, var(--g1) 10%, var(--paper-raised)); font-weight:600; opacity:1;}
+  .watch-side .watch-chapters li.now .t b{background:var(--g1); color:#fff;}
+  .wch-fill{position:absolute; left:0; bottom:0; height:3px; width:0; background:var(--grad); border-radius:0 3px 0 0; transition:width .4s linear;}
+  .watch-chapters li.now .wch-fill{width:var(--p, 0%);}
+  .watch-notes-panel{display:flex; flex-direction:column;}
+  .watch-notes-panel .watch-panel-head{margin-bottom:2px;}
+  .wn-saved{font-size:0.74rem; color:var(--ink-soft); transition:color .2s;}
+  .wn-saved.on{color:var(--correct);}
+  .wn-lead{margin:0 0 10px; font-size:0.82rem; color:var(--ink-soft);}
+  .wn-text{width:100%; min-height:230px; box-sizing:border-box; resize:vertical; font:inherit; font-size:0.88rem; line-height:1.6; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line); border-radius:12px; padding:11px 13px;
+    background-image:linear-gradient(transparent calc(1.6em - 1px), color-mix(in srgb, var(--line) 70%, transparent) 1px); background-size:100% 1.6em; background-attachment:local; background-position:0 11px;}
+  .wn-text:focus{outline:none; border-color:var(--g1); box-shadow:0 0 0 3px color-mix(in srgb, var(--g1) 18%, transparent);}
+  .wn-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;}
+  .wn-stamp{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:0.76rem; font-weight:700; cursor:pointer;}
+  .wn-stamp:hover{border-color:var(--g1); color:var(--g1);}
+  :root[data-theme="dark"] .wn-stamp:hover{color:#A5B4FC;}
+  .wn-stamp svg{width:13px; height:13px;}
+  .wn-count{font-size:0.72rem; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+  .wn-count.near{color:var(--warn);}
+  .wn-jumps{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:10px;}
+  .wn-jumps[hidden]{display:none;}
+  .wn-jumps > span{font-size:0.72rem; font-weight:700; color:var(--ink-soft); margin-right:2px;}
+  .wn-jump{font-family:var(--mono); font-size:0.72rem; padding:3px 8px; border-radius:99px; border:1px solid color-mix(in srgb, var(--g1) 35%, var(--line)); background:color-mix(in srgb, var(--g1) 8%, transparent); color:var(--g1); cursor:pointer;}
+  :root[data-theme="dark"] .wn-jump{color:#A5B4FC;}
+  .wn-jump:hover{background:var(--g1); color:#fff;}
+  .wn-private{display:flex; gap:7px; align-items:flex-start; margin:10px 0 0; font-size:0.72rem; color:var(--ink-soft); line-height:1.45;}
+  .wn-private svg{width:12px; height:12px; flex:0 0 auto; margin-top:2px; color:var(--correct);}
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -4943,9 +5062,22 @@
           </div>
         </div>
         <aside class="watch-side">
-          <div class="panel watch-panel">
-            <div class="watch-panel-head"><h3>Chapters</h3><span id="watchChapCount"></span></div>
+          <div class="panel watch-panel watch-chap-panel">
+            <div class="watch-panel-head"><h3>Chapters <span id="watchChapCount"></span></h3>
+              <div class="wch-nav" id="wchNav"><button type="button" data-wch-scroll="-1" aria-label="Earlier chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button type="button" data-wch-scroll="1" aria-label="Later chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+            </div>
             <ol class="watch-chapters" id="watchChapters"></ol>
+          </div>
+          <div class="panel watch-panel watch-notes-panel">
+            <div class="watch-panel-head"><h3>Notes</h3><span class="wn-saved" id="watchNotesSaved"></span></div>
+            <p class="wn-lead">Write down the important stuff from this video.</p>
+            <textarea id="watchNotes" class="wn-text" maxlength="5000" placeholder="Key commands, ideas, things to try later…" aria-label="Your notes for this video"></textarea>
+            <div class="wn-foot">
+              <button type="button" class="wn-stamp" id="watchNoteStamp" title="Add the current time of the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Add timestamp</span></button>
+              <span class="wn-count" id="watchNoteCount">0 / 5000</span>
+            </div>
+            <div class="wn-jumps" id="watchNoteJumps" hidden></div>
+            <p class="wn-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="watchNotesWhere">Private. Only you can see your notes.</span></p>
           </div>
         </aside>
       </div>
@@ -14924,6 +15056,69 @@ function pyRunSource(source, globalsEnv, printFn){
     Community: ['#14B8A6', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
     Fun: ['#A855F7', '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>']
   };
+  var DP_BADGE_TIERS = {bronze: 'Bronze', silver: 'Silver', gold: 'Gold', legend: 'Legendary'};
+  var DP_BADGE_ART = {
+    'first-chapter': ['bronze', '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
+    'ten-chapters': ['silver', '<rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.5 5.2l3.6-1 3.4 14.6-3.6 1z"/>'],
+    'chapters-25': ['gold', '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>'],
+    'topic-master': ['gold', '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'],
+    'explorer': ['gold', '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>'],
+    'librarian': ['legend', '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-7 10 7z"/>'],
+    'first-video': ['bronze', '<polygon points="7 4 20 12 7 20 7 4"/>'],
+    'videos-5': ['silver', '<rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/>'],
+    'videos-15': ['gold', '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M2 12h20"/>'],
+    'course': ['silver', '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4.5L17 13H4"/>'],
+    'courses-5': ['gold', '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'],
+    'first-test': ['bronze', '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/>'],
+    'perfect-test': ['gold', '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'],
+    'tests-5': ['silver', '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'],
+    'tests-15': ['gold', '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'],
+    'first-exam': ['bronze', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'],
+    'exam-80': ['silver', '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/>'],
+    'exam-100': ['legend', '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/>'],
+    'exams-5': ['silver', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'],
+    'essay': ['bronze', '<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>'],
+    'essays-5': ['silver', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/>'],
+    'drills-10': ['bronze', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'],
+    'drills-50': ['silver', '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/>'],
+    'drills-200': ['legend', '<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>'],
+    'streak-3': ['bronze', '<path d="M12 2c1 3.5 4.5 5.5 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8C7.5 9 10 8 12 2z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-3-4-3-4s-3 2-3 4a3 3 0 0 0 3 3z"/>'],
+    'streak-7': ['silver', '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/>'],
+    'streak-14': ['gold', '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>'],
+    'streak-30': ['legend', '<path d="M8 3l4 8 5-5 5 15H2z"/>'],
+    'level-3': ['bronze', '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'],
+    'level-5': ['silver', '<polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.3 5.8 21 7.2 14 2 9.3 8.9 8.6 12 2"/>'],
+    'level-10': ['legend', '<path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 3h12v7a6 6 0 0 1-12 0z"/><path d="M9 21h6M12 16v5"/>'],
+    'reviewer': ['bronze', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 6.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4L12 12l-2.2 1.1.5-2.4-1.8-1.7 2.4-.3z"/>'],
+    'reviews-5': ['silver', '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'],
+    'night-owl': ['bronze', '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'],
+    'early-bird': ['bronze', '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.2" y1="10.2" x2="5.6" y2="11.6"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.4" y1="11.6" x2="19.8" y2="10.2"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="8 6 12 2 16 6"/>'],
+    'founder': ['gold', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>']
+  };
+  var DP_HEX_OUT = '32,3.5 56.7,17.75 56.7,46.25 32,60.5 7.3,46.25 7.3,17.75', DP_HEX_IN = '32,10 51,21 51,43 32,54 13,43 13,21';
+  var DP_BADGE_DEFS = '<svg class="bdg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+    '<linearGradient id="bdgT-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAD2B0"/><stop offset=".45" stop-color="#C77A43"/><stop offset="1" stop-color="#7C4220"/></linearGradient>' +
+    '<linearGradient id="bdgT-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3CCD8"/><stop offset="1" stop-color="#6B7686"/></linearGradient>' +
+    '<linearGradient id="bdgT-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".45" stop-color="#F5B91E"/><stop offset="1" stop-color="#9A5B0B"/></linearGradient>' +
+    '<linearGradient id="bdgT-legend" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset=".35" stop-color="#67E8F9"/><stop offset=".7" stop-color="#A78BFA"/><stop offset="1" stop-color="#DB2777"/></linearGradient>' +
+    '<linearGradient id="bdgGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>' +
+    '</defs></svg>';
+  function dpBadgeHtml(b){
+    var st = DP_BADGE_STYLE[b.cat] || DP_BADGE_STYLE.Fun;
+    var art = DP_BADGE_ART[b.id] || ['bronze', st[1]];
+    var tier = art[0], pct = b.goal ? Math.round(b.cur / b.goal * 100) : 0;
+    var icon = '<g class="bdg-glyph" transform="translate(19.4 19.4) scale(1.05)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + art[1] + '</g>';
+    var svg = b.ok
+      ? '<polygon class="rim" points="' + DP_HEX_OUT + '" fill="url(#bdgT-' + tier + ')" stroke="url(#bdgT-' + tier + ')"/>' +
+        '<polygon class="face" points="' + DP_HEX_IN + '"/><polygon points="' + DP_HEX_IN + '" fill="url(#bdgGloss)"/>' + icon
+      : '<polygon class="rim" points="' + DP_HEX_OUT + '"/>' +
+        (pct > 0 ? '<polygon class="prog" points="' + DP_HEX_OUT + '" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' : '') +
+        '<polygon class="face" points="' + DP_HEX_IN + '"/>' + icon;
+    return '<button type="button" class="bdg t-' + tier + (b.ok ? ' earned' : '') + '" style="--c:' + st[0] + '" aria-label="' + escapeAttr(b.name + ': ' + b.desc + (b.ok ? ' (earned, ' + DP_BADGE_TIERS[tier] + ')' : ' (' + b.cur + ' of ' + b.goal + ')')) + '">' +
+      '<svg class="bdg-art" viewBox="0 0 64 64" aria-hidden="true">' + svg + '</svg>' + (b.ok ? '<i class="bdg-shine" aria-hidden="true"></i>' : '') +
+      '<span class="bdg-tip" role="tooltip"><span class="bdg-tier">' + DP_BADGE_TIERS[tier] + ' · ' + dpEsc(b.cat) + '</span><b>' + dpEsc(b.name) + '</b><span>' + dpEsc(b.desc) + '</span>' +
+      (b.ok ? '<em>' + DP_ICONS.check + 'Earned</em>' : '<em>' + (b.goal > 1 ? b.cur + ' / ' + b.goal : 'Not yet') + '</em>' + (b.goal > 1 ? '<i class="bdg-bar"><i style="width:' + pct + '%"></i></i>' : '')) + '</span></button>';
+  }
   function dpRenderProfile(){
     var nameEl = document.getElementById('profileName');
     if(!nameEl) return;
@@ -15003,17 +15198,9 @@ function pyRunSource(source, globalsEnv, printFn){
     document.getElementById('profileHeatLabel').textContent = studied + (studied === 1 ? ' day' : ' days') + ' studied';
 
     var badges = dpBadges();
-    // Achievements: just the icons; hover (or focus) one to see what it is and how close you are.
-    document.getElementById('profileBadges').innerHTML = badges.map(function(b){
-      var st = DP_BADGE_STYLE[b.cat] || DP_BADGE_STYLE.Fun;
-      var pct = b.goal ? Math.round(b.cur / b.goal * 100) : 0;
-      var C = 2 * Math.PI * 25;
-      return '<button type="button" class="bdg' + (b.ok ? ' earned' : '') + '" style="--c:' + st[0] + '" aria-label="' + escapeAttr(b.name + ': ' + b.desc + (b.ok ? ' (earned)' : ' (' + b.cur + ' of ' + b.goal + ')')) + '">' +
-        '<svg class="bdg-ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><circle class="fg" cx="28" cy="28" r="25" style="stroke-dasharray:' + C.toFixed(1) + '; stroke-dashoffset:' + (C * (1 - (b.ok ? 1 : pct / 100))).toFixed(1) + '"/></svg>' +
-        '<span class="bdg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + st[1] + '</svg></span>' +
-        (b.ok ? '<i class="bdg-ok">' + DP_ICONS.check + '</i>' : '') +
-        '<span class="bdg-tip" role="tooltip"><b>' + dpEsc(b.name) + '</b><span>' + dpEsc(b.desc) + '</span><em>' + (b.ok ? 'Earned' : b.goal > 1 ? b.cur + ' / ' + b.goal : 'Not yet') + '</em></span></button>';
-    }).join('');
+    // Achievements: hexagon emblems. The metal rim shows the tier (bronze to legendary), the face the
+    // category; locked ones are dark with their progress traced around the rim. Hover for details.
+    document.getElementById('profileBadges').innerHTML = DP_BADGE_DEFS + badges.map(dpBadgeHtml).join('');
     document.getElementById('profileBadgeCount').textContent = badges.filter(function(b){ return b.ok; }).length + ' of ' + badges.length + ' earned';
 
     dpRenderFriendsPanel();
@@ -15804,7 +15991,6 @@ function pyRunSource(source, globalsEnv, printFn){
       if(!dpProg.once['watched:' + key]) dpStat('coursesFinished');
       dpAwardXp(25, 'Finished ' + (row.title || 'a course'), 'watched:' + key);
       dpToast('<span class="xp">' + DP_ICONS.trophy + '</span><span>Course finished! Leave a review for others?</span>', 3600);
-      if(typeof dpLocalNotify === 'function') dpLocalNotify('course', 'You finished ' + (row.title || 'a course') + '. Nice work!', {go: 'profile'});
     } else if(n < total && row.watched){ row.watched = false; saveBookmarks(); }
     dpRefreshChrome();
   }
@@ -17025,8 +17211,22 @@ function pyRunSource(source, globalsEnv, printFn){
     chs.forEach(function(li, k){
       li.classList.toggle('now', k === curIdx);
       li.classList.toggle('seen', parseFloat(li.getAttribute('data-t')) < (w.max || 0) && k !== curIdx);
+      if(k === curIdx){
+        var t0 = parseFloat(li.getAttribute('data-t')), nx = chs[k + 1] ? parseFloat(chs[k + 1].getAttribute('data-t')) : (dpVideoDuration(dpWatchVid) || t0 + 1);
+        li.style.setProperty('--p', Math.max(0, Math.min(100, (cur - t0) / Math.max(1, nx - t0) * 100)).toFixed(1) + '%');
+      }
     });
+    // Keep the playing chapter in view in the sideways strip (unless you're browsing it yourself).
+    if(curIdx !== dpWchLastIdx && chs[curIdx]){
+      dpWchLastIdx = curIdx;
+      var strip = document.getElementById('watchChapters');
+      if(strip && Date.now() - dpWchTouched > 5000){
+        var li0 = chs[curIdx], left = li0.offsetLeft - 8;
+        if(left < strip.scrollLeft || li0.offsetLeft + li0.offsetWidth > strip.scrollLeft + strip.clientWidth) try { strip.scrollTo({left: left, behavior: 'smooth'}); } catch(e){ strip.scrollLeft = left; }
+      }
+    }
   }
+  var dpWchLastIdx = -1, dpWchTouched = 0;
   function dpRenderWatch(mount){
     var vid = dpWatchVid;
     var sec = document.getElementById('watch');
@@ -17076,10 +17276,14 @@ function pyRunSource(source, globalsEnv, printFn){
     // chapters
     var chs = meta.ch || [];
     var chEl = document.getElementById('watchChapters');
-    document.getElementById('watchChapCount').textContent = chs.length ? chs.length + ' parts' : '';
-    chEl.innerHTML = chs.length ? chs.map(function(c, k){
-      return '<li data-t="' + c[0] + '"><button type="button" data-seek="' + c[0] + '"><span class="t">' + dpClock(c[0]) + '</span><span class="n">' + dpEsc(c[1]) + '</span></button></li>';
-    }).join('') : '<li class="empty">This video has no chapters. Your place is still saved as you watch.</li>';
+    document.getElementById('watchChapCount').textContent = chs.length ? chs.length : '';
+    var nav = document.getElementById('wchNav'); if(nav) nav.hidden = chs.length < 3;
+    if(chEl.getAttribute('data-vid') !== vid){
+      chEl.setAttribute('data-vid', vid); dpWchLastIdx = -1; chEl.scrollLeft = 0;
+      chEl.innerHTML = chs.length ? chs.map(function(c, k){
+        return '<li data-t="' + c[0] + '"><button type="button" data-seek="' + c[0] + '" title="' + escapeAttr(c[1]) + '"><span class="t"><b>' + (k + 1) + '</b>' + dpClock(c[0]) + '</span><span class="n">' + dpEsc(c[1]) + '</span><i class="wch-fill"></i></button></li>';
+      }).join('') : '<li class="empty">This video has no chapters. Your place is still saved as you watch.</li>';
+    }
 
     dpPaintWatchProgress();
     if(mount || dpYtPlayerVid !== vid){
@@ -19446,23 +19650,33 @@ function pyRunSource(source, globalsEnv, printFn){
     dpLastNavKey = key;
   }, true);
 
-  // ---------- Notifications: the bell in the top bar ----------
-  // Social ones come from the server (friend requests, likes, replies, welcome); progress ones
-  // (level ups, badges, streaks, finished courses) are made here and kept in fn-notifs-v1.
+  // ---------- Notifications ----------
+  // The bell only carries news from the site team (sent from the /admin dashboard).
+  // Everything personal (XP, level ups, badges, streaks, finished courses, likes and replies)
+  // is a short pop-up in the bottom-right corner instead, shown once.
   var NOTIF_KEY = 'fn-notifs-v1';
   var dpLocalNotifs = dpLoad(NOTIF_KEY, null);
-  if(!dpLocalNotifs || typeof dpLocalNotifs !== 'object' || !Array.isArray(dpLocalNotifs.items)) dpLocalNotifs = {items: [], seen: null};
+  if(!dpLocalNotifs || typeof dpLocalNotifs !== 'object') dpLocalNotifs = {};
+  dpLocalNotifs.items = [];                                   // the old in-bell list is gone
   var dpServerNotifs = {items: [], unread: 0};
-  var dpNotifFilter = 'all', dpNotifTimer = null;
+  var dpNotifTimer = null, dpSocialToasted = {};
 
-  function dpLocalNotify(kind, text, extra){
-    dpLocalNotifs.items.unshift({id: 'l' + Date.now() + Math.floor(Math.random() * 1000), kind: kind, text: text, ts: Date.now(), read: false, go: (extra && extra.go) || ''});
-    if(dpLocalNotifs.items.length > 60) dpLocalNotifs.items.length = 60;
-    dpSave(NOTIF_KEY, dpLocalNotifs);
-    dpPaintNotifBadge();
-    if(dpNotifOpen()) dpPaintNotifPanel();
+  var DP_NOTIF_ICON = {
+    friend_request: ['#0EA5E9', DP_ICONS.userPlus], friend_accept: ['#22C55E', DP_ICONS.check],
+    review_like: ['#EC4899', DP_ICONS.thumbUp], review_reply: ['#8B5CF6', DP_ICONS.chat], thread_reply: ['#8B5CF6', DP_ICONS.chat],
+    level: ['#F59E0B', DP_ICONS.bolt], badge: ['#F59E0B', DP_ICONS.trophy], streak: ['#F97316', DP_ICONS.flame], course: ['#A435F0', DP_ICONS.course]
+  };
+  var DP_NEWS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+  // A pop-up with a coloured icon, a bold line and an optional second line.
+  function dpToastNote(kind, title, sub, ms){
+    var ic = DP_NOTIF_ICON[kind] || ['#6366F1', DP_ICONS.bolt];
+    dpToast('<span class="toast-icon note" style="--c:' + ic[0] + '">' + ic[1] + '</span><span class="toast-text"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>', ms || 3800);
   }
-  // Badges and streak milestones: notify the first time each one shows up.
+  // Kept for older callers: a personal event is a pop-up now, never a bell item.
+  function dpLocalNotify(kind, text){ dpToastNote(kind, dpEsc(text)); }
+
+  // Badges and streak milestones: a pop-up the first time each one shows up.
   function dpCheckMilestones(){
     if(typeof dpSyncSettling !== 'undefined' && dpSyncSettling) return;
     var earned = dpBadges().filter(function(b){ return b.ok; });
@@ -19476,41 +19690,71 @@ function pyRunSource(source, globalsEnv, printFn){
       dpSave(NOTIF_KEY, dpLocalNotifs);
       return;
     }
+    var fresh = [];
     earned.forEach(function(b){
       if(dpLocalNotifs.seen['badge:' + b.id]) return;
       dpLocalNotifs.seen['badge:' + b.id] = 1;
-      dpLocalNotify('badge', 'New badge: ' + b.name + ' (' + b.desc + ')', {go: 'profile'});
+      fresh.push(b);
     });
     [3, 7, 14, 30, 60, 100, 365].forEach(function(n){
-      if(streak >= n && !dpLocalNotifs.seen['streak:' + n]){ dpLocalNotifs.seen['streak:' + n] = 1; dpLocalNotify('streak', n + '-day streak! Keep it going.', {go: 'profile'}); }
+      if(streak >= n && !dpLocalNotifs.seen['streak:' + n]){ dpLocalNotifs.seen['streak:' + n] = 1; dpToastNote('streak', n + '-day streak!', 'Keep it going.'); }
     });
+    if(fresh.length){
+      dpSave(NOTIF_KEY, dpLocalNotifs);
+      if(fresh.length === 1) dpToastNote('badge', 'Achievement unlocked: ' + dpEsc(fresh[0].name), dpEsc(fresh[0].desc), 4200);
+      else dpToastNote('badge', fresh.length + ' achievements unlocked', dpEsc(fresh.map(function(b){ return b.name; }).join(', ')), 4200);
+    } else dpSave(NOTIF_KEY, dpLocalNotifs);
   }
   (function(){
     var award = dpAwardXp;
     dpAwardXp = function(amount, why, onceKey, quiet){
-      var before = dpLevelInfo(dpProg.total).level;
       var got = award(amount, why, onceKey, quiet);
-      var after = dpLevelInfo(dpProg.total);
-      if(got && after.level > before) dpLocalNotify('level', 'You reached level ' + after.level + ': ' + after.name + '.', {go: 'profile'});
       if(got) dpCheckMilestones();
       return got;
     };
   })();
 
+  // ---------- server: news for the bell, social events for pop-ups ----------
   function dpLoadNotifs(){
     if(!dpMe) return Promise.resolve();
     return dpApi('GET', '/api/notifications').then(function(r){
-      if(r.ok && r.data && Array.isArray(r.data.items)) dpServerNotifs = r.data;
+      if(!r.ok || !r.data) return;
+      dpServerNotifs = {items: Array.isArray(r.data.items) ? r.data.items : [], unread: r.data.unread || 0};
       dpPaintNotifBadge();
       if(dpNotifOpen()) dpPaintNotifPanel();
+      dpToastSocial(Array.isArray(r.data.social) ? r.data.social : []);
     });
   }
-  function dpAllNotifs(){
-    var srv = (dpServerNotifs.items || []).map(function(n){ return {id: n.id, srv: true, kind: n.kind, ts: n.created, read: n.read, actor: n.actor, item: n.item, body: n.body}; });
-    return srv.concat(dpLocalNotifs.items.map(function(n){ return {id: n.id, kind: n.kind, ts: n.ts, read: n.read, text: n.text, go: n.go}; }))
-      .sort(function(a, b){ return b.ts - a.ts; });
+  function dpSocialLine(n){
+    var who = n.actor ? '<b>' + dpEsc(n.actor.username) + '</b>' : 'Someone';
+    var row = n.item ? dpRowByItem(n.item) : null;
+    var what = row ? dpEsc(row.title) : 'a video';
+    switch(n.kind){
+      case 'friend_request': return [who + ' sent you a friend request', 'Open their profile to accept.'];
+      case 'friend_accept': return [who + ' accepted your friend request', ''];
+      case 'review_like': return [who + ' liked your review', what];
+      case 'review_reply': return [who + ' replied to your review', n.body ? '“' + dpEsc(n.body.slice(0, 90)) + '”' : what];
+      case 'thread_reply': return [who + ' also replied', n.body ? '“' + dpEsc(n.body.slice(0, 90)) + '”' : what];
+      default: return null;
+    }
   }
-  function dpUnreadCount(){ return dpAllNotifs().filter(function(n){ return !n.read; }).length; }
+  function dpToastSocial(list){
+    var ids = [], show = [];
+    list.forEach(function(n){
+      if(dpSocialToasted[n.id]) return;
+      dpSocialToasted[n.id] = 1; ids.push(n.id);
+      if(n.kind !== 'welcome' && dpSocialLine(n)) show.push(n);
+    });
+    if(!ids.length) return;
+    dpApi('POST', '/api/notifications', {ids: ids});
+    if(!show.length) return;
+    if(show.length === 1){ var t = dpSocialLine(show[0]); dpToastNote(show[0].kind, t[0], t[1], 4200); return; }
+    var likes = show.filter(function(n){ return n.kind === 'review_like'; }).length, rest = show.length - likes;
+    dpToastNote(rest ? 'review_reply' : 'review_like', show.length + ' new things on your reviews and profile',
+      [likes ? likes + ' like' + (likes === 1 ? '' : 's') : '', rest ? rest + ' repl' + (rest === 1 ? 'y' : 'ies') + ' or friend update' + (rest === 1 ? '' : 's') : ''].filter(Boolean).join(' · '), 4200);
+  }
+
+  function dpUnreadCount(){ return (dpServerNotifs.items || []).filter(function(n){ return !n.read; }).length; }
   function dpPaintNotifBadge(){
     var wrap = document.getElementById('notifWrap');
     if(!wrap) return;
@@ -19518,53 +19762,27 @@ function pyRunSource(source, globalsEnv, printFn){
     var n = dpUnreadCount(), c = document.getElementById('notifCount');
     if(c){ c.hidden = !n; c.textContent = n > 9 ? '9+' : String(n); }
     var btn = document.getElementById('notifBtn');
-    if(btn) btn.setAttribute('aria-label', n ? n + ' unread notifications' : 'Notifications');
+    if(btn) btn.setAttribute('aria-label', n ? n + ' unread news' : 'News');
   }
   function dpNotifOpen(){ var p = document.getElementById('notifPanel'); return p && !p.hidden; }
-  var DP_NOTIF_ICON = {
-    welcome: ['#6366F1', DP_ICONS.bolt], friend_request: ['#0EA5E9', DP_ICONS.userPlus], friend_accept: ['#22C55E', DP_ICONS.check],
-    review_like: ['#EC4899', DP_ICONS.thumbUp], review_reply: ['#8B5CF6', DP_ICONS.chat], thread_reply: ['#8B5CF6', DP_ICONS.chat],
-    level: ['#F59E0B', DP_ICONS.bolt], badge: ['#F59E0B', DP_ICONS.trophy], streak: ['#F97316', DP_ICONS.flame], course: ['#A435F0', DP_ICONS.course]
-  };
-  function dpNotifText(n){
-    var who = n.actor ? '<b>' + dpEsc(n.actor.username) + '</b>' : 'Someone';
-    var row = n.item ? dpRowByItem(n.item) : null;
-    var what = row ? '<b>' + dpEsc(row.title) + '</b>' : 'a video';
-    var quote = n.body ? '<q>' + dpEsc(n.body) + '</q>' : '';
-    switch(n.kind){
-      case 'welcome': return '<b>Welcome to DevOps practice!</b> Start with the Docs, a video, or try the exam.';
-      case 'friend_request': return who + ' sent you a friend request.';
-      case 'friend_accept': return who + ' accepted your friend request.';
-      case 'review_like': return who + ' liked your review of ' + what + '.';
-      case 'review_reply': return who + ' replied to your review of ' + what + '. ' + quote;
-      case 'thread_reply': return who + ' also replied on ' + what + '. ' + quote;
-      default: return dpEsc(n.text || '');
-    }
-  }
+  function dpNewsLinkLabel(link){ return /^https:/.test(link) ? 'Open link' : 'Take a look'; }
   function dpPaintNotifPanel(){
     var p = document.getElementById('notifPanel');
     if(!p) return;
-    var all = dpAllNotifs();
-    var unread = all.filter(function(n){ return !n.read; });
-    p.innerHTML = '<div class="notif-head"><b>Notifications</b>' + (unread.length ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
-      '<div class="notif-tabs"><button type="button" class="on">All</button></div>' +
-      '<div class="notif-list">' + (unread.length ? unread.map(function(n){
-        var ic = DP_NOTIF_ICON[n.kind] || ['#64748B', DP_ICONS.bolt];
-        var pic = n.actor ? dpUserAvatarHtml(n.actor, 'avatar-md') + '<span class="notif-kind" style="--c:' + ic[0] + '">' + ic[1] + '</span>' : '<span class="notif-icon" style="--c:' + ic[0] + '">' + ic[1] + '</span>';
-        return '<div class="notif-item unread" data-notif-id="' + escapeAttr(String(n.id)) + '" role="button" tabindex="0">' +
-          '<span class="notif-pic">' + pic + '</span><span class="notif-text"><span>' + dpNotifText(n) + '</span><small>' + dpRelTime(n.ts) + '</small></span><i class="notif-dot"></i></div>';
-      }).join('') : '<div class="notif-empty">' + DP_ICONS.check + '<b>You\'re all caught up</b></div>') + '</div>';
+    var all = dpServerNotifs.items || [], unread = all.filter(function(n){ return !n.read; }).length;
+    p.innerHTML = '<div class="notif-head"><b>News</b>' + (unread ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
+      '<div class="notif-list">' + (all.length ? all.map(function(n){
+        return '<div class="notif-item news' + (n.read ? '' : ' unread') + '" data-notif-id="' + escapeAttr(String(n.id)) + '"' + (n.link ? ' role="button" tabindex="0"' : '') + '>' +
+          '<span class="notif-pic"><span class="notif-icon news-ic">' + DP_NEWS_ICON + '</span></span>' +
+          '<span class="notif-text"><b class="news-title">' + dpEsc(n.title) + '</b>' + (n.body ? '<span class="news-body">' + dpEsc(n.body) + '</span>' : '') +
+          '<small>' + dpRelTime(n.created) + (n.link ? ' · <span class="news-go">' + dpNewsLinkLabel(n.link) + ' →</span>' : '') + '</small></span>' +
+          (n.read ? '' : '<i class="notif-dot"></i>') + '</div>';
+      }).join('') : '<div class="notif-empty">' + DP_NEWS_ICON + '<b>No news yet</b><small>Announcements from the DevOps practice team show up here.</small></div>') + '</div>';
   }
   function dpNotifMarkRead(ids){
-    var srvIds = [], changed = false;
-    dpAllNotifs().forEach(function(n){
-      if(n.read || (ids && ids.indexOf(String(n.id)) < 0)) return;
-      if(n.srv) srvIds.push(n.id);
-    });
-    dpLocalNotifs.items.forEach(function(n){ if(!n.read && (!ids || ids.indexOf(String(n.id)) > -1)){ n.read = true; changed = true; } });
-    (dpServerNotifs.items || []).forEach(function(n){ if(!ids || ids.indexOf(String(n.id)) > -1) n.read = true; });
-    if(changed) dpSave(NOTIF_KEY, dpLocalNotifs);
-    if(srvIds.length) dpApi('POST', '/api/notifications', ids ? {ids: srvIds} : {});
+    var changed = [];
+    (dpServerNotifs.items || []).forEach(function(n){ if(!n.read && (!ids || ids.indexOf(String(n.id)) > -1)){ n.read = true; changed.push(String(n.id)); } });
+    if(changed.length) dpApi('POST', '/api/notifications', ids ? {ids: changed} : {});
     dpPaintNotifBadge();
   }
   function dpToggleNotifs(open){
@@ -19575,25 +19793,29 @@ function pyRunSource(source, globalsEnv, printFn){
     if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
     if(open){ closeAllNavDropdowns(); dpCloseProfileMenu(); dpPaintNotifPanel(); dpLoadNotifs(); }
   }
+  function dpOpenNewsLink(link){
+    if(!link) return;
+    if(/^https:\/\//.test(link)){ window.open(link, '_blank', 'noopener'); return; }
+    if(typeof dpApplyPath === 'function' && dpApplyPath(link)){ if(DP_ROUTING) try { history.pushState({dp: 1}, '', dpCurrentPath()); } catch(e){} }
+    else location.href = link;
+  }
   document.addEventListener('click', function(e){
     var t0;
     if(e.target.closest('#notifBtn')){ e.stopPropagation(); dpToggleNotifs(); return; }
-    if(!e.target.closest('#notifPanel')){ if(dpNotifOpen()) dpToggleNotifs(false); return; }
-    if((t0 = e.target.closest('[data-notif-filter]'))){ dpNotifFilter = t0.getAttribute('data-notif-filter'); dpPaintNotifPanel(); return; }
+    if(!e.target.closest('#notifPanel')){ if(dpNotifOpen() && e.target.isConnected) dpToggleNotifs(false); return; }
     if(e.target.closest('#notifReadAll')){ dpNotifMarkRead(null); dpPaintNotifPanel(); return; }
-    if(e.target.closest('[data-friend-act]')){ setTimeout(dpLoadNotifs, 900); return; }
     if((t0 = e.target.closest('[data-notif-id]'))){
       var id = t0.getAttribute('data-notif-id');
-      var n = dpAllNotifs().filter(function(x){ return String(x.id) === id; })[0];
+      var n = (dpServerNotifs.items || []).filter(function(x){ return String(x.id) === id; })[0];
       dpNotifMarkRead([id]);
-      dpToggleNotifs(false);
-      if(!n) return;
-      if(n.item && /review|thread/.test(n.kind)){ var row = dpRowByItem(n.item); dpOpenReviews(n.item, row ? row.title : n.item, row ? row.creator : ''); }
-      else if(n.actor && /friend/.test(n.kind)) dpOpenUser(n.actor.username);
-      else if(n.go) dpGo(n.go);
+      if(n && n.link){ dpToggleNotifs(false); dpOpenNewsLink(n.link); }
+      else dpPaintNotifPanel();
     }
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpNotifOpen()) dpToggleNotifs(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && dpNotifOpen()) dpToggleNotifs(false);
+    if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#notifPanel [data-notif-id]')){ e.preventDefault(); e.target.click(); }
+  });
   function dpStartNotifs(){
     dpCheckMilestones();
     dpPaintNotifBadge();
@@ -20051,7 +20273,7 @@ function pyRunSource(source, globalsEnv, printFn){
   // ---------- Owner dashboard (/admin) ----------
   // Only for emails in ADMIN_EMAILS (the server checks every request; the page just hides the menu item).
   // Data comes from GET /api/admin/overview; messages and reviews can be handled right here.
-  var dpAdm = {data: null, loading: false, err: '', range: 30, mode: 'new', q: '', sort: 'joined', shown: 25, fbTab: 'open', revShown: 8, confirm: '', confirmTimer: null};
+  var dpAdm = {data: null, loading: false, err: '', range: 30, mode: 'new', q: '', sort: 'joined', shown: 25, fbTab: 'open', revShown: 8, confirm: '', confirmTimer: null, news: null, newsReady: true, sending: false};
   var DP_ADM_DAY = 86400000;
   var DP_ADM_PROVIDERS = {google: ['Google', '#6366F1'], github: ['GitHub', '#64748B'], dev: ['Test login', '#14B8A6']};
   var DP_ADM_TOPICS = {bug: 'Bug', question: 'Question', feedback: 'Idea', account: 'Account', content: 'Content', other: 'Other'};
@@ -20115,6 +20337,7 @@ function pyRunSource(source, globalsEnv, printFn){
       dpAdm.err = '';
       dpAdm.data = r.data;
       dpAdm.data.loadedAt = Date.now();
+      dpAdmLoadNews();
       if(dpCurrentPage === 'admin') dpAdmPaint();
     });
   }
@@ -20142,13 +20365,20 @@ function pyRunSource(source, globalsEnv, printFn){
           '<div class="adm-toggles"><label class="adm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="admUserQ" placeholder="Search name or email" autocomplete="off" aria-label="Search users"></label>' +
           '<div class="adm-seg" id="admSort" role="group" aria-label="Sort users"><button type="button" data-adm-sort="joined">Newest</button><button type="button" data-adm-sort="active">Recently active</button><button type="button" data-adm-sort="xp">Most XP</button></div></div></div>' +
           '<div id="admUsers"></div></div>' +
+        '<div class="panel adm-news-panel" id="admNewsPanel"><div class="adm-panel-head"><h3>News for everyone</h3><small class="stat-sub">Shows up in every signed-in user\'s bell</small></div>' +
+          '<div class="adm-news-grid"><form class="adm-news-form" id="admNewsForm" novalidate>' +
+            '<label class="adm-field"><span>Title</span><input type="text" id="admNewsTitle" maxlength="120" placeholder="New: Kubernetes chapters are live" autocomplete="off"></label>' +
+            '<label class="adm-field"><span>Message <em>optional</em></span><textarea id="admNewsBody" maxlength="1000" rows="3" placeholder="A line or two about what changed."></textarea></label>' +
+            '<label class="adm-field"><span>Link <em>optional</em></span><input type="text" id="admNewsLink" maxlength="300" placeholder="/docs/kubernetes/1 or https://…" autocomplete="off"></label>' +
+            '<div class="adm-news-foot"><span class="sp-status" id="admNewsStatus" role="status"></span><button type="submit" class="btn btn-grad btn-sm" id="admNewsSend">Send to everyone</button></div>' +
+          '</form><div class="adm-news-list" id="admNews"></div></div></div>' +
         '<div class="adm-row adm-row-2">' +
           '<div class="panel" id="admInboxPanel"><div class="adm-panel-head"><h3>Support messages</h3><div class="adm-seg" id="admFbTabs" role="group" aria-label="Filter messages"></div></div><div id="admInbox"></div></div>' +
           '<div class="panel"><div class="adm-panel-head"><h3>Latest reviews</h3><small class="stat-sub" id="admRevSub"></small></div><div id="admReviews"></div></div>' +
         '</div>';
       dpAdmEl('admUserQ').value = dpAdm.q;
     }
-    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews();
+    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
     dpAdmPaintUpdated();
   }
   function dpAdmPaintUpdated(){
@@ -20368,11 +20598,55 @@ function pyRunSource(source, globalsEnv, printFn){
     }).join('') + '</ul>' + (rv.length > dpAdm.revShown ? '<button type="button" class="btn btn-sm adm-more" data-adm-more="reviews">Show more</button>' : '');
   }
 
+  // ---------- news ----------
+  function dpAdmLoadNews(){
+    return dpApi('GET', '/api/admin/news').then(function(r){
+      if(!r.ok || !r.data) return;
+      dpAdm.news = r.data.items || []; dpAdm.newsReady = r.data.ready !== false;
+      if(dpCurrentPage === 'admin') dpAdmPaintNews();
+    });
+  }
+  function dpAdmPaintNews(){
+    var el = dpAdmEl('admNews'); if(!el) return;
+    if(!dpAdm.newsReady){ el.innerHTML = '<p class="adm-empty">News needs two new tables. Run the news SQL from SETUP-ACCOUNTS.md in the D1 console, then refresh.</p>'; return; }
+    var list = dpAdm.news;
+    if(!list){ el.innerHTML = '<p class="adm-empty">Loading…</p>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="adm-empty adm-empty-big">' + DP_NEWS_ICON + '<span>Nothing sent yet. Your first post will show up in everyone\'s bell.</span></div>'; return; }
+    var users = dpAdm.data ? dpAdm.data.counts.users : 0;
+    el.innerHTML = '<ul class="adm-news-items">' + list.map(function(n){
+      var confirming = dpAdm.confirm === 'nw' + n.id;
+      return '<li><div class="adm-news-top"><b>' + dpEsc(n.title) + '</b><time title="' + escapeAttr(dpAdmDate(n.created, true)) + '">' + dpRelTime(n.created) + '</time></div>' +
+        (n.body ? '<p>' + dpEsc(n.body) + '</p>' : '') +
+        '<div class="adm-rev-foot"><small class="adm-muted">Seen by ' + n.reads + (users ? ' of ' + users : '') + (n.link ? ' · <span class="adm-news-link">' + dpEsc(n.link) + '</span>' : '') + '</small>' +
+        '<button type="button" class="btn btn-xs adm-del' + (confirming ? ' confirm' : '') + '" data-adm-delnews="' + n.id + '">' + (confirming ? 'Delete for good?' : 'Delete') + '</button></div></li>';
+    }).join('') + '</ul>';
+  }
+  document.addEventListener('submit', function(e){
+    if(e.target.id !== 'admNewsForm') return;
+    e.preventDefault();
+    if(dpAdm.sending) return;
+    var t = dpAdmEl('admNewsTitle'), b = dpAdmEl('admNewsBody'), l = dpAdmEl('admNewsLink'), st = dpAdmEl('admNewsStatus'), btn = dpAdmEl('admNewsSend');
+    var bad = function(msg, f){ st.textContent = msg; st.className = 'sp-status bad'; if(f) f.focus(); };
+    if(t.value.trim().length < 3) return bad('Give it a title.', t);
+    var link = l.value.trim();
+    if(link && !/^\/[^\/\\]/.test(link) && !/^https:\/\/\S+$/.test(link)) return bad('Links start with / (a page here) or https://', l);
+    dpAdm.sending = true; btn.disabled = true; st.textContent = 'Sending…'; st.className = 'sp-status';
+    dpApi('POST', '/api/admin/news', {title: t.value.trim(), body: b.value.trim(), link: link}).then(function(r){
+      dpAdm.sending = false; btn.disabled = false;
+      if(!r.ok){ bad((r.data && r.data.error) || 'Couldn\'t send it.'); return; }
+      t.value = ''; b.value = ''; l.value = '';
+      st.textContent = 'Sent. It\'s in everyone\'s bell now.'; st.className = 'sp-status ok';
+      setTimeout(function(){ if(st.className === 'sp-status ok') st.textContent = ''; }, 4000);
+      dpAdmLoadNews();
+      if(typeof dpLoadNotifs === 'function') dpLoadNotifs();
+    });
+  });
+
   // ---------- interaction ----------
   function dpAdmArm(key){
     dpAdm.confirm = key;
     clearTimeout(dpAdm.confirmTimer);
-    dpAdm.confirmTimer = setTimeout(function(){ dpAdm.confirm = ''; if(dpAdm.data && dpCurrentPage === 'admin'){ dpAdmPaintInbox(); dpAdmPaintReviews(); } }, 4000);
+    dpAdm.confirmTimer = setTimeout(function(){ dpAdm.confirm = ''; if(dpAdm.data && dpCurrentPage === 'admin'){ dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews(); } }, 4000);
   }
   document.addEventListener('click', function(e){
     if(!e.target.closest || !e.target.closest('#admin')) return;
@@ -20419,6 +20693,19 @@ function pyRunSource(source, globalsEnv, printFn){
         dpAdm.data.feedback = dpAdm.data.feedback.filter(function(x){ return x.id !== fid; });
         dpAdm.data.counts.feedback--; if(gone && !gone.handled) dpAdm.data.counts.openFeedback--;
         dpAdmPaintInbox(); dpAdmPaintKpis();
+      });
+      return;
+    }
+    if((b = e.target.closest('[data-adm-delnews]'))){
+      var nid = parseInt(b.getAttribute('data-adm-delnews'), 10);
+      if(dpAdm.confirm !== 'nw' + nid){ dpAdmArm('nw' + nid); dpAdmPaintNews(); return; }
+      dpAdm.confirm = '';
+      b.disabled = true;
+      dpApi('DELETE', '/api/admin/news/' + nid).then(function(r){
+        if(!r.ok){ b.disabled = false; dpToast('<span>Couldn\'t delete that post.</span>'); return; }
+        dpAdm.news = (dpAdm.news || []).filter(function(x){ return x.id !== nid; });
+        dpAdmPaintNews();
+        if(typeof dpLoadNotifs === 'function') dpLoadNotifs();
       });
       return;
     }
@@ -20476,6 +20763,176 @@ function pyRunSource(source, globalsEnv, printFn){
     if(Date.now() - dpAdm.data.loadedAt > 60000) dpAdmLoad(true);
     else dpAdmPaintUpdated();
   }, 20000);
+
+  // ---------- Watch page: notes per video + sideways chapter strip ----------
+  // Notes live in fn-video-notes-v1 as {videoId: {t, text}} and sync with the account
+  // (two devices editing different videos both keep their notes).
+  var VNOTES_KEY = 'fn-video-notes-v1', VNOTES_MAX = 5000;
+  var dpVNotes = dpLoad(VNOTES_KEY, {});
+  if(!dpVNotes || typeof dpVNotes !== 'object' || Array.isArray(dpVNotes)) dpVNotes = {};
+  var dpVNoteTimer = null, dpVNoteVid = null;
+  DP_MERGERS[VNOTES_KEY] = function(a, b){
+    var o = {};
+    Object.keys(b).concat(Object.keys(a)).forEach(function(k){
+      var x = a[k], y = b[k];
+      o[k] = !x ? y : !y ? x : ((x.t || 0) >= (y.t || 0) ? x : y);
+    });
+    return o;
+  };
+
+  function dpVNoteEls(){ return {ta: document.getElementById('watchNotes'), count: document.getElementById('watchNoteCount'), saved: document.getElementById('watchNotesSaved'), jumps: document.getElementById('watchNoteJumps'), where: document.getElementById('watchNotesWhere')}; }
+  // "12:34" or "1:02:03" anywhere in the notes becomes a jump button under the box.
+  function dpVNoteStamps(text){
+    var out = [], seen = {}, re = /\b(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\b/g, m, dur = dpVideoDuration(dpWatchVid) || 0;
+    while((m = re.exec(text)) && out.length < 14){
+      var s = (parseInt(m[1] || '0', 10) * 3600) + parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+      if(!m[1] && parseInt(m[2], 10) > 59 && !dur) continue;
+      if(dur && s > dur + 1) continue;
+      if(seen[s]) continue;
+      seen[s] = 1; out.push(s);
+    }
+    return out.sort(function(a, b){ return a - b; });
+  }
+  function dpVNotePaintMeta(text){
+    var el = dpVNoteEls();
+    if(el.count){ el.count.textContent = text.length + ' / ' + VNOTES_MAX; el.count.classList.toggle('near', text.length > VNOTES_MAX * 0.9); }
+    var st = dpVNoteStamps(text);
+    if(el.jumps){
+      el.jumps.hidden = !st.length;
+      el.jumps.innerHTML = st.length ? '<span>Jump to</span>' + st.map(function(s){ return '<button type="button" class="wn-jump" data-seek="' + s + '">' + dpClock(s) + '</button>'; }).join('') : '';
+    }
+  }
+  function dpVNotesPaint(){
+    var el = dpVNoteEls();
+    if(!el.ta || !dpWatchVid) return;
+    if(dpVNoteVid !== dpWatchVid || document.activeElement !== el.ta){
+      if(dpVNoteVid && dpVNoteVid !== dpWatchVid) dpVNoteFlush();
+      dpVNoteVid = dpWatchVid;
+      el.ta.value = (dpVNotes[dpWatchVid] && dpVNotes[dpWatchVid].text) || '';
+      if(el.saved){ el.saved.textContent = ''; el.saved.className = 'wn-saved'; }
+    }
+    if(el.where) el.where.textContent = dpMe ? 'Private. Only you can see these; they sync to your account.' : 'Private. Saved in this browser.';
+    dpVNotePaintMeta(el.ta.value);
+  }
+  function dpVNoteFlush(){
+    if(!dpVNoteTimer) return;
+    clearTimeout(dpVNoteTimer); dpVNoteTimer = null;
+    var el = dpVNoteEls();
+    if(!el.ta || !dpVNoteVid) return;
+    var text = el.ta.value.slice(0, VNOTES_MAX);
+    var had = dpVNotes[dpVNoteVid] && dpVNotes[dpVNoteVid].text;
+    if(text.trim()) dpVNotes[dpVNoteVid] = {t: Date.now(), text: text};
+    else if(had) dpVNotes[dpVNoteVid] = {t: Date.now(), text: ''};
+    else return;
+    dpSave(VNOTES_KEY, dpVNotes);
+    if(el.saved){ el.saved.textContent = 'Saved'; el.saved.className = 'wn-saved on'; }
+  }
+  document.addEventListener('input', function(e){
+    if(e.target.id !== 'watchNotes') return;
+    var el = dpVNoteEls();
+    if(el.saved){ el.saved.textContent = 'Saving…'; el.saved.className = 'wn-saved'; }
+    dpVNotePaintMeta(e.target.value);
+    clearTimeout(dpVNoteTimer);
+    dpVNoteTimer = setTimeout(dpVNoteFlush, 600);
+  });
+  document.addEventListener('focusout', function(e){ if(e.target.id === 'watchNotes') dpVNoteFlush(); });
+  window.addEventListener('pagehide', dpVNoteFlush);
+
+  function dpVNoteNow(){
+    var t = 0;
+    try { if(dpYtPlayer && dpYtPlayer.getCurrentTime && dpYtPlayerVid === dpWatchVid) t = dpYtPlayer.getCurrentTime() || 0; } catch(e){}
+    if(!t && dpWatchData[dpWatchVid]) t = dpWatchData[dpWatchVid].pos || 0;
+    return Math.floor(t);
+  }
+  document.addEventListener('click', function(e){
+    var b;
+    if(e.target.closest('#watchNoteStamp')){
+      var ta = document.getElementById('watchNotes'); if(!ta) return;
+      var stamp = dpClock(dpVNoteNow()) + ' ', v = ta.value, at = typeof ta.selectionStart === 'number' && document.activeElement === ta ? ta.selectionStart : v.length;
+      var before = v.slice(0, at), lead = before && !/\n$/.test(before) ? '\n' : '';
+      if(v.length + lead.length + stamp.length > VNOTES_MAX) return;
+      ta.value = before + lead + stamp + v.slice(at);
+      ta.focus();
+      var pos = (before + lead + stamp).length;
+      try { ta.setSelectionRange(pos, pos); } catch(err){}
+      ta.dispatchEvent(new Event('input', {bubbles: true}));
+      return;
+    }
+    if((b = e.target.closest('[data-wch-scroll]'))){
+      var strip = document.getElementById('watchChapters'); if(!strip) return;
+      dpWchTouched = Date.now();
+      var d = parseInt(b.getAttribute('data-wch-scroll'), 10) * Math.max(160, strip.clientWidth * 0.8);
+      try { strip.scrollBy({left: d, behavior: 'smooth'}); } catch(err){ strip.scrollLeft += d; }
+    }
+  });
+  // Scrolling the strip by hand (wheel, drag, touch) pauses the auto-follow for a few seconds.
+  ['wheel', 'pointerdown', 'touchstart'].forEach(function(ev){
+    document.addEventListener(ev, function(e){ if(e.target.closest && e.target.closest('#watchChapters')) dpWchTouched = Date.now(); }, {passive: true});
+  });
+  // A vertical mouse wheel over the strip scrolls it sideways.
+  document.addEventListener('wheel', function(e){
+    var strip = e.target.closest && e.target.closest('#watchChapters');
+    if(!strip || Math.abs(e.deltaX) > Math.abs(e.deltaY) || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollLeft += e.deltaY; e.preventDefault();
+  }, {passive: false});
+
+  (function(){
+    var render = dpRenderWatch;
+    dpRenderWatch = function(mount){ var r = render(mount); dpVNotesPaint(); return r; };
+    var leave = dpLeaveWatch;
+    dpLeaveWatch = function(){ dpVNoteFlush(); return leave.apply(this, arguments); };
+  })();
+
+  // ---------- Calm clicks: no "refresh" feeling when you click (or spam) buttons ----------
+  // 1) A filter/tab that's already selected does nothing when clicked again.
+  // 2) An on/off button clicked again within a blink is ignored, so spamming it flips it once.
+  // 3) Once a page has settled, anything a click re-draws appears instantly instead of replaying
+  //    the page's entrance animations (that replay is what made lists look like they reloaded).
+  var DP_RADIO_SEL = '#srcTopicList .src-topic, #srcTabs .src-tab, [data-src-level], [data-cs-topic2], [data-cs-filter], [data-drill-topic], [data-drill-level], [data-help-cat], [data-adm-mode], [data-adm-range], [data-adm-sort], [data-adm-fb], [data-sp-topic], [data-vis]';
+  var DP_TOGGLE_SEL = '[aria-pressed], [data-watch-row], [data-watch-toggle], [data-cs-know], [data-vote], #themeToggle, #wcCC';
+  var DP_SPAM_MS = 280, dpLastClick = {key: null, at: 0};
+  function dpClickKey(b){
+    var k = '';
+    for(var i = 0; i < b.attributes.length; i++){ var a = b.attributes[i]; if(a.name.indexOf('data-') === 0 || a.name === 'id') k += a.name + '=' + a.value + ';'; }
+    return k || b;
+  }
+  function dpIsSelected(b){
+    return b.classList.contains('on') || b.classList.contains('active') || ['aria-pressed', 'aria-selected', 'aria-current', 'aria-checked'].some(function(a){ return b.getAttribute(a) === 'true'; });
+  }
+  document.addEventListener('click', function(e){
+    if(!e.isTrusted || !e.target.closest) return;
+    var b = e.target.closest('button, [role="button"], [role="tab"], a[data-go], a[data-play]');
+    if(!b || b.closest('input, textarea, select, .wc-bar, .wc-hit')) return;
+    var stop = function(){ e.stopImmediatePropagation(); e.preventDefault(); };
+    if(b.matches(DP_RADIO_SEL) && dpIsSelected(b)) return stop();
+    var q = b.getAttribute('data-src-quick');
+    if(q && typeof dpSrcSort !== 'undefined' && dpSrcSort === q) return stop();
+    // Only on/off buttons get the spam guard; steppers (Next, +1 lecture, arrows) must stay clickable fast.
+    if(!b.matches(DP_TOGGLE_SEL)) return;
+    // Buttons are often re-drawn by their own click, so "the same button" means the same data-* target.
+    var key = dpClickKey(b), now = e.timeStamp || Date.now();
+    if(dpLastClick.key === key && now - dpLastClick.at < DP_SPAM_MS){ dpLastClick.at = now; return stop(); }
+    dpLastClick.key = key; dpLastClick.at = now;
+  }, true);
+
+  var DP_ENTRANCE = {fadeUp: 1, fadeIn: 1, slideIn: 1, pop: 1, tlIn: 1, growW: 1, growH: 1, spIn: 1, dropIn2: 1, fsPop: 1, fsDraw: 1, admGrow: 1, bnPop: 1};
+  var dpCalm = false, dpCalmTimer = null;
+  function dpCalmReset(){ dpCalm = false; clearTimeout(dpCalmTimer); dpCalmTimer = setTimeout(function(){ dpCalm = true; }, 1500); }
+  function dpCalmNode(n){
+    if(n.nodeType !== 1 || !n.closest('section.page.active') || !n.getAnimations) return;
+    try { n.getAnimations({subtree: true}).forEach(function(a){ if(a.animationName && DP_ENTRANCE[a.animationName]) a.finish(); }); } catch(e){}
+  }
+  if(window.MutationObserver){
+    new MutationObserver(function(muts){
+      if(!dpCalm) return;
+      for(var i = 0; i < muts.length; i++){ var add = muts[i].addedNodes; for(var j = 0; j < add.length; j++) dpCalmNode(add[j]); }
+    }).observe(document.querySelector('main') || document.body, {childList: true, subtree: true});
+  }
+  (function(){
+    var onPage = dpOnPage;
+    dpOnPage = function(id){ if(id !== dpCurrentPage) dpCalmReset(); return onPage.apply(this, arguments); };
+  })();
+  dpCalmReset();
 
   // ---------- Page hooks + init ----------
   var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps practice', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Terminal Labs · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps', admin: 'Dashboard · DevOps'};

@@ -44,18 +44,47 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await a.click('#heroContinueBtn'); await a.waitForTimeout(400);
   check('home buttons that lead to learning open sign in', await a.isVisible('#signinDrop'));
   await a.keyboard.press('Escape');
+  // no refresh: page stays put (same scroll, hero not restarted), only the dropdown comes down
+  await a.evaluate(() => { window.scrollTo(0, 600); window.__stay = 1; }); await a.waitForTimeout(300);
+  const heroBefore = await a.locator('#heroType').innerText();
+  await a.locator('#loopNodes .loop-node[aria-label^="Deploy:"]').scrollIntoViewIfNeeded().catch(() => {});
+  const y0 = await a.evaluate(() => window.scrollY);
+  await a.locator('#loopNodes .loop-node[aria-label^="Deploy:"]').click(); await a.waitForTimeout(500);
+  check('guest click on a loop stage: dropdown only, no scroll jump or page change', await a.isVisible('#signinDrop') && await a.evaluate(() => window.scrollY) === y0 && new URL(a.url()).pathname === '/' && await a.evaluate(() => window.__stay) === 1 && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
+  check('...and it remembers where you were headed', /next=%2Fdocs%2Fdevops%2F2/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
+  const box = await a.locator('#signinDrop').boundingBox();
+  check('the dropdown is on screen (sticky top bar)', box && box.y >= 0 && box.y < 200);
+  await a.keyboard.press('Escape');
+  await a.click('#signInBtn'); await a.waitForTimeout(300);
+  check('opening Sign in yourself afterwards has no stale "open the Docs" line', await a.locator('#signinDrop .si-for').count() === 0);
+  await a.keyboard.press('Escape');
   // middle click on the logo opens a new tab
   await a.goto(B + '/privacy'); await a.waitForTimeout(1000);
   const [tab] = await Promise.all([a.context().waitForEvent('page', {timeout: 5000}).catch(() => null), a.click('#brandHomeBtn', {button: 'middle'})]);
   check('middle-clicking the logo opens Home in a new tab', !!tab && /\/$/.test(tab.url()));
   if (tab) await tab.close();
-  // sign in (test-only route): a new account picks its username
+  // Sign up vs Log in: the dropdown has both; Log in never creates an account
+  await a.goto(B + '/'); await a.waitForTimeout(1200);
+  await a.click('#logInBtn'); await a.waitForTimeout(300);
+  check('Log in opens the dropdown on the Log in tab with log-in links', await a.locator('#signinDrop .si-tabs [data-si-mode="login"].on').count() === 1 && /mode=login/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')) && /Log in with Google/.test(await a.locator('#signinDrop .oauth-google').innerText()));
+  await a.click('#signinDrop .si-tabs [data-si-mode="signup"]'); await a.waitForTimeout(200);
+  check('switching to Sign up changes the links and the dropdown stays open', await a.isVisible('#signinDrop') && /mode=signup/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')) && /Sign up with Google/.test(await a.locator('#signinDrop .oauth-google').innerText()));
+  await a.click('#signinDrop .si-tabs [data-si-mode="login"]'); await a.waitForTimeout(200);
+  await a.click('#signinDrop .si-switch [data-si-mode="signup"]'); await a.waitForTimeout(200);
+  check('"Create an account" switches to Sign up and keeps it open', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .si-tabs [data-si-mode="signup"].on').count() === 1);
+  await a.keyboard.press('Escape');
+  await a.goto(B + '/auth/dev?user=ghost&mode=login&next=/'); await a.waitForTimeout(3000);
+  check('logging in with no account: not signed in, told to sign up first', await a.isVisible('#signInBtn') && await a.isVisible('#signinDrop') && /Sign up first/i.test(await a.locator('#signinDrop .si-notice').innerText()) && await a.locator('#signinDrop .si-tabs [data-si-mode="signup"].on').count() === 1);
+  const ghost = await a.evaluate(() => fetch('/api/users/ghost').then(r => r.status));
+  check('...and no account was created', ghost === 404);
+  await a.keyboard.press('Escape');
+  // sign up (test-only route): a new account picks its username
   await a.goto(B + '/auth/dev?user=alice&next=/'); await a.waitForTimeout(3500);
   check('first sign-in asks for a username, prefilled with the one used before', await a.isVisible('.welcome-modal') && await a.inputValue('#wlUser') === 'AliceLocal' && /alice@example\.test/.test(await a.locator('.welcome-modal .email-ro').innerText()));
   await a.screenshot({ path: SH + 'welcome.png' });
   await a.fill('#wlUser', 'alice'); await a.click('#wlSave'); await a.waitForTimeout(900);
   check('signed in: avatar menu back, Sign in hidden, menu says Log out', !(await a.isVisible('#signInBtn')) && await a.isVisible('#profileBtn') && await a.locator('#profileMenu [data-action="logout"]').count() === 1 && await a.isVisible('#notifBtn'));
-  check('the welcome step saved the username and name', (await a.evaluate(() => fetch('/api/me').then(r => r.json()))).user.name === 'Alice Local');
+  check('the welcome step saved the username (no separate name)', (await a.evaluate(() => fetch('/api/me').then(r => r.json()))).user.username === 'alice' && await a.locator('#wlName').count() === 0);
   const prog = await a.evaluate(() => fetch('/api/progress').then(r => r.json()));
   check('local progress was sent to the account', prog.items['fn-docs-read'] && /Linux:0/.test(prog.items['fn-docs-read'].v) && prog.items['fn-learn-notes-Linux'] && prog.items['fn-learn-notes-Linux'].v === 'my private linux note');
   const me = await a.evaluate(() => fetch('/api/users/alice').then(r => r.json()));
@@ -104,15 +133,15 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   check('no friend buttons on profiles', await b.locator('[data-friend-act]').count() === 0);
   await b.screenshot({ path: SH + 'user_page.png' });
 
-  // alice: the bell has everything, and she accepts from it
+  // alice: likes and replies show once as pop-ups; the bell is only for news
   await a.goto(B + '/'); await a.waitForTimeout(2500);
-  check('bell shows unread notifications', await a.isVisible('#notifCount') && parseInt(await a.locator('#notifCount').innerText(), 10) >= 2);
+  const tt = (await a.locator('.toast').allInnerTexts()).join(' | ');
+  check('like/reply arrive as a pop-up (' + tt.replace(/\n/g, ' ') + ')', /bob|new things/.test(tt));
   await a.click('#notifBtn'); await a.waitForTimeout(700);
   const ntxt = await a.locator('#notifPanel').innerText();
-  check('notifications: welcome, like, reply (with the text); only an All tab', /Welcome/.test(ntxt) && /liked your review/.test(ntxt) && /replied to your review/.test(ntxt) && /Same here/.test(ntxt) && await a.locator('.notif-tabs button').count() === 1);
+  check('bell has news only, no tabs', /News/.test(ntxt) && !/liked your review/.test(ntxt) && await a.locator('.notif-tabs').count() === 0);
   await a.screenshot({ path: SH + 'notifications.png' });
-  await a.click('#notifReadAll').catch(() => {}); await a.waitForTimeout(600);
-  check('mark all as read clears the count and just says all caught up', await a.locator('#notifCount').isHidden() && (await a.locator('#notifPanel .notif-list').innerText()).trim() === "You're all caught up");
+  await a.keyboard.press('Escape');
   await a.keyboard.press('Escape');
   await a.goto(B + '/profile'); await a.waitForTimeout(2000);
   check('own profile lists your reviews, no friends panel', /systemd/.test(await a.locator('#myReviewsBody').innerText()) && await a.locator('#friendsBody, #peopleQ').count() === 0);
@@ -146,7 +175,12 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
 
   // log out clears this browser
   await a.goto(B + '/settings'); await a.waitForTimeout(1200);
-  await a.click('#accountBody [data-action="logout"]'); await a.waitForTimeout(3000);
+  check('Settings > Account is just the Delete account row', await a.locator('#accountBody .danger-row #deleteAccountBtn').count() === 1 && await a.locator('#accountBody .acct-card, #accountBody [data-action="logout"]').count() === 0 && !/@/.test(await a.locator('#accountBody').innerText()));
+  await a.click('#deleteAccountBtn'); await a.waitForTimeout(300);
+  check('Delete opens its own confirm message', await a.isVisible('#delConfirm') && await a.locator('#delOk').isDisabled());
+  await a.click('#delCancel'); await a.waitForTimeout(200);
+  await a.click('#profileBtn'); await a.waitForTimeout(200);
+  await a.click('#profileMenu [data-action="logout"]'); await a.waitForTimeout(3000);
   const left = await a.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf('fn-') === 0 && k !== 'fn-theme' && k !== 'fn-xp-v1' && k !== 'fn-bookmarks-rows-v2'));
   check('log out: notes and progress are gone from the browser', !left.includes('fn-learn-notes-Linux') && !left.includes('fn-docs-read'));
   check('log out: Sign in shows again', await a.isVisible('#signInBtn'));

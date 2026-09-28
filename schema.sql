@@ -99,3 +99,18 @@ CREATE TABLE IF NOT EXISTS feedback (
   handled INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_feedback_sender ON feedback(sender, created_at);
+
+CREATE TABLE IF NOT EXISTS news (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL DEFAULT '',
+  link TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  author_id INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_news_created ON news(created_at);
+CREATE TABLE IF NOT EXISTS news_reads (
+  user_id INTEGER NOT NULL,
+  news_id INTEGER NOT NULL,
+  PRIMARY KEY (user_id, news_id)
+);

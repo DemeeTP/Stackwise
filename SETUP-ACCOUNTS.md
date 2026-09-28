@@ -80,3 +80,15 @@ Cloudflare builds in about a minute. New settings only apply to a new deployment
 4. Open any video → **Reviews** → post one. Open https://study.demee.cc/u/your-username in another browser: it shows.
 
 If sign-in sends you back with "Sign-in isn't set up on the server yet", a variable or the `DB` binding is missing, or the site hasn't been redeployed since you added them. "Couldn't sign you in" usually means a redirect URL has a typo (it must match exactly, with https and no trailing slash).
+
+## News in the bell (v140)
+
+The bell in the top bar shows news you post from the dashboard (study.demee.cc/admin → **News for everyone**). It needs two tables. In Cloudflare → D1 → `devops-study` → **Console**, paste this and run it once:
+
+```sql
+CREATE TABLE IF NOT EXISTS news (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, author_id INTEGER);
+CREATE INDEX IF NOT EXISTS idx_news_created ON news(created_at);
+CREATE TABLE IF NOT EXISTS news_reads (user_id INTEGER NOT NULL, news_id INTEGER NOT NULL, PRIMARY KEY (user_id, news_id));
+```
+
+Links in a post can be a page on the site (`/docs/kubernetes/1`) or a full `https://` address. Everything personal (XP, level ups, achievements, likes, replies, friend requests) is a pop-up in the bottom-right corner instead, shown once.
