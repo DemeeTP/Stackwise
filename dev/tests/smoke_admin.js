@@ -8,8 +8,10 @@ let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL '
   const errors = [];
   const mk = async (vp) => { const c = await br.newContext({ viewport: vp || { width: 1440, height: 1000 } }); const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); return p; };
 
-  // guest: wall
+  // guest: wall (and leaves two support messages to work with)
   const g = await mk();
+  await g.goto(B + '/help'); await g.waitForTimeout(800);
+  for (const n of [1, 2]) await g.evaluate(n => fetch('/api/feedback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: 'guest' + n + '@mail.test', topic: 'bug', message: 'Test message number ' + n + ' from the dashboard test.', page: '/watch'})}), n);
   await g.goto(B + '/admin'); await g.waitForTimeout(2500);
   check('guest at /admin gets the sign-in dropdown', await g.locator('#signinDrop').isVisible());
   check('guest never sees the dashboard', !(await g.locator('#admin').isVisible()));
@@ -23,7 +25,12 @@ let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL '
   // admin
   const a = await mk();
   await a.goto(B + '/auth/dev?user=demee&email=admin@example.test&next=/'); await a.waitForTimeout(3000);
+  await a.evaluate(() => fetch('/bookmarks.json').then(r => r.json()).then(d => {
+    const m = d.items.map(i => (i.url.match(/v=([\w-]{11})/) || [])[1]).filter(Boolean)[0];
+    return fetch('/api/reviews', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({item: 'yt:' + m, stars: 5, body: 'Great one.'})});
+  }));
   check('admin: Dashboard in the menu', !(await a.locator('#menuAdmin').evaluate(e => e.hidden)));
+  await a.keyboard.press('Escape'); await a.waitForTimeout(300);   // a brand-new account gets a welcome window first
   await a.click('#profileBtn'); await a.click('#menuAdmin'); await a.waitForTimeout(2000);
   check('menu opens /admin', new URL(a.url()).pathname === '/admin');
   check('6 KPI cards', await a.locator('.adm-kpi').count() === 6);
