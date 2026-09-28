@@ -99,6 +99,7 @@ right = '''    <div class="topbar-right">
           <div class="profile-menu-head"><span class="avatar avatar-md" id="menuAvatar"></span><div><b id="menuName"></b><small id="menuSub"></small></div></div>
           <button type="button" class="menu-item" role="menuitem" data-go="profile">''' + ICON('user') + '''Profile</button>
           <button type="button" class="menu-item" role="menuitem" data-go="settings">''' + ICON('gear') + '''Settings</button>
+          <button type="button" class="menu-item" role="menuitem" data-go="admin" id="menuAdmin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
           <button type="button" class="menu-item" role="menuitem" id="themeToggle" aria-pressed="false">''' + ICON('moon') + '''Dark mode<span class="switch" id="themeSwitchDot"></span></button>
           <button type="button" class="menu-item" role="menuitem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help center</button>
           <div class="menu-sep"></div>

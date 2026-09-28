@@ -68,6 +68,64 @@ export async function onRequest(context) {
   const db = env.DB;
 
   try {
+    // ---------- owner dashboard (ADMIN_EMAILS only) ----------
+    if (seg[0] === "admin") {
+      if (!me) return error(401, "Sign in first");
+      if (!isAdmin(env, me)) return error(403, "This is only for site admins.");
+      if (seg[1] === "overview" && seg.length === 2 && method === "GET") {
+        const t = now(), day = 86400000;
+        const [counts, users, joins, provs, fb, revs, revStats] = await db.batch([
+          db.prepare("SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM sessions WHERE expires_at > ?) AS sessions, " +
+            "(SELECT COUNT(*) FROM feedback WHERE handled = 0) AS openFeedback, (SELECT COUNT(*) FROM feedback) AS feedback, " +
+            "(SELECT COUNT(*) FROM review_replies) AS replies, (SELECT COUNT(*) FROM friendships WHERE status = 'accepted') AS friendships").bind(t),
+          db.prepare("SELECT u.id, u.username, u.name, u.email, u.avatar, u.is_public, u.summary, u.created_at, u.last_active, " +
+            "(SELECT GROUP_CONCAT(i.provider) FROM identities i WHERE i.user_id = u.id) AS providers, " +
+            "(SELECT COUNT(*) FROM reviews r WHERE r.user_id = u.id) AS reviews " +
+            "FROM users u ORDER BY u.created_at DESC LIMIT 1000"),
+          db.prepare("SELECT created_at FROM users WHERE created_at > ? ORDER BY created_at LIMIT 20000").bind(t - 366 * day),
+          db.prepare("SELECT provider, COUNT(DISTINCT user_id) AS n FROM identities GROUP BY provider"),
+          db.prepare("SELECT id, user_id, username, email, topic, message, page, user_agent, created_at, handled FROM feedback ORDER BY created_at DESC LIMIT 300"),
+          db.prepare("SELECT r.id, r.item, r.stars, r.body, r.created_at, r.updated_at, u.username, u.name, u.avatar, " +
+            "(SELECT COUNT(*) FROM review_votes v WHERE v.review_id = r.id AND v.value = 1) AS up, " +
+            "(SELECT COUNT(*) FROM review_replies rp WHERE rp.review_id = r.id) AS replies " +
+            "FROM reviews r JOIN users u ON u.id = r.user_id ORDER BY r.updated_at DESC LIMIT 150"),
+          db.prepare("SELECT COUNT(*) AS n, AVG(stars) AS avg, SUM(CASE WHEN TRIM(body) <> '' THEN 1 ELSE 0 END) AS written FROM reviews"),
+        ]);
+        const c = counts.results[0] || {}, rs = revStats.results[0] || {};
+        return json({
+          at: t,
+          counts: { ...c, reviews: rs.n || 0, writtenReviews: rs.written || 0, avgStars: rs.avg ? Math.round(rs.avg * 10) / 10 : 0 },
+          users: users.results.map((u) => ({
+            id: u.id, username: u.username, name: u.name || "", email: u.email || "", avatar: u.avatar || "", isPublic: !!u.is_public,
+            summary: safeJson(u.summary), created: u.created_at, lastActive: u.last_active,
+            providers: String(u.providers || "").split(",").filter(Boolean), reviews: u.reviews || 0,
+          })),
+          joins: joins.results.map((r) => r.created_at),
+          providers: Object.fromEntries(provs.results.map((r) => [r.provider, r.n])),
+          feedback: fb.results.map((f) => ({
+            id: f.id, username: f.username || "", email: f.email, topic: f.topic, message: f.message, page: f.page,
+            userAgent: f.user_agent, created: f.created_at, handled: !!f.handled,
+          })),
+          reviews: revs.results.map((r) => ({
+            id: r.id, item: r.item, stars: r.stars, body: r.body, created: r.created_at, updated: r.updated_at,
+            author: { username: r.username, name: r.name || r.username, avatar: r.avatar || "" }, up: r.up || 0, replies: r.replies || 0,
+          })),
+        });
+      }
+      const fid = parseInt(seg[2], 10);
+      if (seg[1] === "feedback" && seg.length === 3 && fid > 0) {
+        if (method === "POST") {
+          await db.prepare("UPDATE feedback SET handled = ? WHERE id = ?").bind(body.handled ? 1 : 0, fid).run();
+          return json({ ok: true });
+        }
+        if (method === "DELETE") {
+          await db.prepare("DELETE FROM feedback WHERE id = ?").bind(fid).run();
+          return json({ ok: true });
+        }
+      }
+      return error(404, "Not found");
+    }
+
     // ---------- progress sync ----------
     if (path === "progress") {
       if (!me) return error(401, "Sign in first");
