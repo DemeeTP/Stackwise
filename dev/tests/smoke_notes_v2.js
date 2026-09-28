@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
   console.log('content box:', contentBox);
   const gap = notesBox.x - (contentBox.x + contentBox.width);
   console.log('gap between content right edge and notes left edge (expect small, ~28-40px, not a huge empty gutter):', gap);
-  console.log('notes right edge reaches near viewport edge (fills remaining space):', notesBox.x + notesBox.width > 1500);
+  console.log('notes right edge lines up with the 1400px page column (like every other page):', Math.abs((notesBox.x + notesBox.width) - (1600 - (1600 - 1400) / 2 - 64)) < 4);
 
   // ---- Topic label + placeholder ----
   const topicLabel = await page.locator('#learnNotesTopic').textContent();
