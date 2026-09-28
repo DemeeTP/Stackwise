@@ -60,9 +60,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   // topic switch + download
   await page.click('.cs-topic-card[data-cs-topic2="Docker"]'); await page.waitForTimeout(300);
   check('switching topic updates the URL and sections', /\/cheat-sheets\/docker$/.test(page.url()) && await page.locator('#csBlocks .cs-card').count() === data.Docker.length);
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-cs-act="download"]')]);
-  const txt = fs.readFileSync(await dl.path(), 'utf8');
-  check('download is a readable text sheet', dl.suggestedFilename() === 'docker-cheatsheet.txt' && /Dockerfile/.test(txt) && /docker compose up -d/.test(txt));
+  check('no Download or Print buttons', await page.locator('[data-cs-act="download"], [data-cs-act="print"]').count() === 0);
   // every topic has a diagram and no errors
   for (const tp of Object.keys(data)) {
     await page.click('.cs-topic-card[data-cs-topic2="' + tp + '"]'); await page.waitForTimeout(150);
@@ -74,7 +72,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   // Docs notes say they're private
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.goto(base + 'docs/linux/1'); await page.waitForTimeout(700);
-  check('Docs notes say only you can see them', /Only you can see your notes/.test(await page.locator('.learn-notes-private').innerText()));
+  check('Docs has no terminal/notes column any more', await page.locator('#learn .learn-notes').isHidden());
   await browser.close(); server.close();
   done(errors);
 })();
