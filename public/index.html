@@ -2805,8 +2805,8 @@
           <h1 class="hero-type" aria-label="Learn it. Run it. Ship it."><span class="ht-box" aria-hidden="true"><span id="heroType" class="ht-word ht-0">Learn it.</span><i class="ht-caret"></i></span></h1>
           <p class="lead">Docs that explain how things really work, videos with a test under each one, and an exam that pulls fresh questions every time. Earn XP, keep your streak, and watch your progress stack up.</p>
           <div class="hero-ctas">
-            <button type="button" class="btn btn-grad btn-lg" id="heroContinueBtn">
-              <span id="heroContinueLabel">Start with the Docs</span>
+            <button type="button" class="btn btn-grad btn-lg" id="heroContinueBtn" data-src-kind="youtube">
+              <span id="heroContinueLabel">Check out all the courses</span>
               <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
             </button>
             <button type="button" class="btn btn-lg" data-go="exam">
@@ -14354,9 +14354,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var vt = dpVideoTestStats();
     var last = dpLastDocs();
 
-    var label = document.getElementById('heroContinueLabel');
-var dpGuestNow = document.body.classList.contains('guest');
-    if(label) label.textContent = dpGuestNow ? 'Start learning free' : last ? 'Continue: ' + currentLearn()[last.topic].chapters[last.chapter].title : 'Start with the Docs';
+    var dpGuestNow = document.body.classList.contains('guest');
     var eyebrow = document.getElementById('heroEyebrow');
     if(eyebrow){
       var h = new Date().getHours();
@@ -14483,11 +14481,7 @@ var dpGuestNow = document.body.classList.contains('guest');
     var st = e.target.closest('[data-src-topic]');
     if(st && megaHooks.openSources){ e.preventDefault(); megaHooks.openSources(st.getAttribute('data-src-topic')); }
   });
-  var dpHeroBtn = document.getElementById('heroContinueBtn');
-  if(dpHeroBtn) dpHeroBtn.addEventListener('click', function(){
-    var last = dpLastDocs();
-    if(megaHooks.openDocs) megaHooks.openDocs(last ? last.topic : 'Linux');
-  });
+  // The hero button (#heroContinueBtn, data-src-kind="youtube") opens every YouTube course, same for everyone.
 
   // ---------- Topic slides ----------
   function dpRenderSlides(keepIdx){
@@ -14582,7 +14576,7 @@ var dpGuestNow = document.body.classList.contains('guest');
       }
       n--;
       el.textContent = word.slice(0, n);
-      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 45)); return; }
+      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 90)); return; }
       deleting = false;
       w = (w + 1) % DP_HERO_WORDS.length;
       el.className = 'ht-word ht-' + w;
@@ -18213,10 +18207,9 @@ var dpGuestNow = document.body.classList.contains('guest');
 
   // ---------- Guests: clicking something that leads into a learning page just drops the sign-in down ----------
   // (no page switch, no scroll jump, no re-render). The gate above is only the fallback for typed URLs.
-  var DP_DEST_SEL = '#heroContinueBtn, [data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
+  var DP_DEST_SEL = '[data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
   function dpDestPage(el){
     var t;
-    if(el.id === 'heroContinueBtn') return 'learn';
     if(el.hasAttribute('data-play')) return 'watch';
     if(el.hasAttribute('data-docs-topic')) return 'learn';
     if(el.hasAttribute('data-cs-topic') || el.hasAttribute('data-cs-topic2')) return 'cheatsheets';

@@ -22,9 +22,7 @@
     var vt = dpVideoTestStats();
     var last = dpLastDocs();
 
-    var label = document.getElementById('heroContinueLabel');
-var dpGuestNow = document.body.classList.contains('guest');
-    if(label) label.textContent = dpGuestNow ? 'Start learning free' : last ? 'Continue: ' + currentLearn()[last.topic].chapters[last.chapter].title : 'Start with the Docs';
+    var dpGuestNow = document.body.classList.contains('guest');
     var eyebrow = document.getElementById('heroEyebrow');
     if(eyebrow){
       var h = new Date().getHours();
@@ -151,11 +149,7 @@ var dpGuestNow = document.body.classList.contains('guest');
     var st = e.target.closest('[data-src-topic]');
     if(st && megaHooks.openSources){ e.preventDefault(); megaHooks.openSources(st.getAttribute('data-src-topic')); }
   });
-  var dpHeroBtn = document.getElementById('heroContinueBtn');
-  if(dpHeroBtn) dpHeroBtn.addEventListener('click', function(){
-    var last = dpLastDocs();
-    if(megaHooks.openDocs) megaHooks.openDocs(last ? last.topic : 'Linux');
-  });
+  // The hero button (#heroContinueBtn, data-src-kind="youtube") opens every YouTube course, same for everyone.
 
   // ---------- Topic slides ----------
   function dpRenderSlides(keepIdx){
@@ -250,7 +244,7 @@ var dpGuestNow = document.body.classList.contains('guest');
       }
       n--;
       el.textContent = word.slice(0, n);
-      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 45)); return; }
+      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 90)); return; }
       deleting = false;
       w = (w + 1) % DP_HERO_WORDS.length;
       el.className = 'ht-word ht-' + w;

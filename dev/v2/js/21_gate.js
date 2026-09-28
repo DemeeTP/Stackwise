@@ -36,10 +36,9 @@
 
   // ---------- Guests: clicking something that leads into a learning page just drops the sign-in down ----------
   // (no page switch, no scroll jump, no re-render). The gate above is only the fallback for typed URLs.
-  var DP_DEST_SEL = '#heroContinueBtn, [data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
+  var DP_DEST_SEL = '[data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
   function dpDestPage(el){
     var t;
-    if(el.id === 'heroContinueBtn') return 'learn';
     if(el.hasAttribute('data-play')) return 'watch';
     if(el.hasAttribute('data-docs-topic')) return 'learn';
     if(el.hasAttribute('data-cs-topic') || el.hasAttribute('data-cs-topic2')) return 'cheatsheets';
