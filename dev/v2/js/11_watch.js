@@ -144,6 +144,20 @@
     fb.hidden = false;
     if(box) box.classList.add('failed');
   }
+  var dpYtReady = false, dpYtPending = null;
+  function dpYtIframeLive(){ var f = dpYtPlayer && typeof dpYtPlayer.getIframe === 'function' ? dpYtPlayer.getIframe() : document.getElementById('watchPlayer'); return !!(f && f.tagName === 'IFRAME' && document.body.contains(f)); }
+  function dpYtGo(vid, start, autoplay){
+    if(dpYtPlayerVid === vid){ dpYtPlayer.seekTo(start || 0, true); if(autoplay) dpYtPlayer.playVideo(); }
+    else if(autoplay) dpYtPlayer.loadVideoById({videoId: vid, startSeconds: start || 0});
+    else dpYtPlayer.cueVideoById({videoId: vid, startSeconds: start || 0});
+    dpYtPlayerVid = vid;
+  }
+  // Talk to the iframe directly if the API object isn't wired up yet (so a click never does nothing).
+  function dpYtCmd(func){
+    if(dpYtPlayer && typeof dpYtPlayer[func] === 'function'){ try { dpYtPlayer[func](); return; } catch(e){} }
+    var f = document.getElementById('watchPlayer');
+    if(f && f.tagName === 'IFRAME' && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event: 'command', func: func, args: []}), '*');
+  }
   function dpMountPlayer(vid, start, autoplay){
     var fb = document.getElementById('watchFallback');
     var box = document.getElementById('watchPlayerBox');
@@ -152,25 +166,34 @@
     dpWatchFailed = false;
     dpLoadYtApi().then(function(YT){
       if(dpWatchVid !== vid) return;
-      if(dpYtPlayer && dpYtPlayer.loadVideoById){
+      var live = dpYtPlayer && dpYtIframeLive();
+      // Still booting (a page load often renders the watch page twice): let onReady pick this up
+      // instead of making a second player on the same iframe, which left ours deaf to the video.
+      if(live && !dpYtReady){ dpYtPending = {vid: vid, start: start, autoplay: autoplay}; return; }
+      if(live && dpYtPlayer.loadVideoById){
         try {
-          if(dpYtPlayerVid === vid){ dpYtPlayer.seekTo(start || 0, true); if(autoplay) dpYtPlayer.playVideo(); }
-          else if(autoplay) dpYtPlayer.loadVideoById({videoId: vid, startSeconds: start || 0});
-          else dpYtPlayer.cueVideoById({videoId: vid, startSeconds: start || 0});
-          dpYtPlayerVid = vid;
+          dpYtGo(vid, start, autoplay);
           return;
         } catch(e){ /* rebuild below */ }
       }
+      if(dpYtPlayer){ try { dpYtPlayer.destroy(); } catch(e){} dpYtPlayer = null; }
       var holder = document.getElementById('watchPlayer');
       if(!holder){ holder = document.createElement('div'); holder.id = 'watchPlayer'; box.appendChild(holder); }
-      dpYtPlayerVid = vid;
+      if(holder.tagName === 'IFRAME'){ var fresh = document.createElement('div'); fresh.id = 'watchPlayer'; holder.parentNode.replaceChild(fresh, holder); }
+      dpYtPlayerVid = vid; dpYtReady = false; dpYtPending = null;
       dpYtPlayer = new YT.Player('watchPlayer', {
         host: 'https://www.youtube-nocookie.com',
         videoId: vid,
-        playerVars: {start: Math.floor(start || 0), rel: 0, playsinline: 1, autoplay: autoplay ? 1 : 0, controls: 0, disablekb: 1, iv_load_policy: 3, fs: 0, origin: location.origin},
+        playerVars: {start: Math.floor(start || 0), rel: 0, playsinline: 1, autoplay: autoplay ? 1 : 0, controls: 0, disablekb: 1, iv_load_policy: 3, fs: 0, cc_load_policy: dpCcOn ? 1 : 0, cc_lang_pref: 'en', origin: location.origin},
         events: {
+          onReady: function(){
+            dpYtReady = true;
+            var p = dpYtPending; dpYtPending = null;
+            if(p && p.vid === dpWatchVid && (p.vid !== dpYtPlayerVid || p.autoplay)) try { dpYtGo(p.vid, p.start, p.autoplay); } catch(e){}
+            dpWcPaint();
+          },
           onStateChange: function(e){
-            if(e.data === 1) dpWatchTick();
+            if(e.data === 1){ dpWatchTick(); if(dpCcVid !== dpYtPlayerVid) dpCcApply(); }
             if(e.data === 2 || e.data === 0) dpWatchTick(true);
           },
           onError: function(e){
@@ -355,9 +378,48 @@
     clearTimeout(dpWcHideTimer);
     dpWcHideTimer = setTimeout(function(){ if(dpWcState() === 1) stage.classList.remove('wc-on'); }, 900);
   }
+  // Captions (CC): YouTube's own button is gone with controls:0, so ours drives the captions module.
+  var CC_KEY = 'fn-cc-on', dpCcVid = null;
+  var dpCcOn = (function(){ try { return localStorage.getItem(CC_KEY) === '1'; } catch(e){ return false; } })();
+  function dpCcPaint(){
+    var b = document.getElementById('wcCC');
+    if(!b) return;
+    b.classList.toggle('on', dpCcOn);
+    b.setAttribute('aria-pressed', dpCcOn ? 'true' : 'false');
+  }
+  function dpCcApply(){
+    var p = dpYtPlayer;
+    if(!p) return;
+    dpCcVid = dpYtPlayerVid;
+    try {
+      if(dpCcOn){
+        if(typeof p.loadModule === 'function') p.loadModule('captions');
+        if(typeof p.setOption === 'function'){
+          // Pick English if the video has it (made or auto), otherwise its first track.
+          setTimeout(function(){
+            try {
+              var list = (typeof p.getOption === 'function' && p.getOption('captions', 'tracklist')) || [];
+              var en = list.filter(function(t){ return /^en/.test(t.languageCode || ''); });
+              var pick = en.filter(function(t){ return t.kind !== 'asr'; })[0] || en[0] || list[0];
+              if(pick) p.setOption('captions', 'track', {languageCode: pick.languageCode});
+            } catch(e){}
+          }, 600);
+        }
+      } else {
+        if(typeof p.setOption === 'function') p.setOption('captions', 'track', {});
+        if(typeof p.unloadModule === 'function') p.unloadModule('captions');
+      }
+    } catch(e){}
+  }
+  function dpCcToggle(){
+    dpCcOn = !dpCcOn;
+    try { localStorage.setItem(CC_KEY, dpCcOn ? '1' : '0'); } catch(e){}
+    dpCcPaint();
+    dpCcApply();
+  }
   function dpWcToggle(){
     if(!dpYtPlayer) return;
-    try { if(dpWcState() === 1) dpYtPlayer.pauseVideo(); else dpYtPlayer.playVideo(); } catch(e){}
+    dpYtCmd(dpWcState() === 1 ? 'pauseVideo' : 'playVideo');
     setTimeout(dpWcPaint, 120); dpWcShow();
   }
   (function(){
@@ -382,12 +444,15 @@
       try { if(dpYtPlayer.setPlaybackRate) dpYtPlayer.setPlaybackRate(speeds[si]); } catch(e){}
       this.textContent = speeds[si] + 'x';
     });
+    document.getElementById('wcCC').addEventListener('click', dpCcToggle);
+    dpCcPaint();
     document.getElementById('wcFull').addEventListener('click', function(){
       if(document.fullscreenElement) document.exitFullscreen(); else if(stage.requestFullscreen) stage.requestFullscreen();
     });
     document.addEventListener('keydown', function(e){
       if(dpCurrentPage !== 'watch' || /INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement || {}).tagName || '') || !dpYtPlayer) return;
       if(e.key === ' ' || e.key === 'k'){ e.preventDefault(); dpWcToggle(); }
+      if(e.key === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey){ dpCcToggle(); dpWcShow(); }
       if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ try { dpYtPlayer.seekTo(Math.max(0, dpYtPlayer.getCurrentTime() + (e.key === 'ArrowRight' ? 10 : -10)), true); } catch(err){} dpWcShow(); setTimeout(dpWcPaint, 150); }
     });
     dpWcLoop = setInterval(function(){ if(dpCurrentPage === 'watch' && !document.hidden) dpWcPaint(); }, 400);

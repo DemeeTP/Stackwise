@@ -1714,6 +1714,9 @@
   .wc-btn:hover{background:rgba(255,255,255,.24);}
   .wc-btn svg{width:16px; height:16px;}
   .wc-speed{width:auto; padding:0 10px;}
+  .wc-cc{width:auto; padding:0 9px; font-size:0.74rem; letter-spacing:.04em; position:relative;}
+  .wc-cc::after{content:''; position:absolute; left:8px; right:8px; bottom:5px; height:2.5px; border-radius:2px; background:#EF4444; transform:scaleX(0); transition:transform .15s ease;}
+  .wc-cc.on::after{transform:scaleX(1);}
   .wc-time{font-size:0.8rem; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap;}
   .wc-seek{flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,.28); cursor:pointer; position:relative;}
   .wc-seek:hover{height:8px;}
