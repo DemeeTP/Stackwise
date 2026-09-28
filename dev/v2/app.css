@@ -2457,3 +2457,10 @@
   @supports (-moz-appearance:none){
     html, *{scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 25%, transparent) transparent;}
   }
+
+  /* ---------- v143: Docs topic list: no divider line, scrollbar only while you hover it ---------- */
+  .docs-sidebar, .learn-chapternav{border-right:none !important;}
+  .docs-sidebar::-webkit-scrollbar{width:6px;}
+  .docs-sidebar::-webkit-scrollbar-thumb{background-color:transparent; border:0;}
+  .docs-sidebar:hover::-webkit-scrollbar-thumb{background-color:color-mix(in srgb, var(--ink) 20%, transparent);}
+  @supports (-moz-appearance:none){ .docs-sidebar{scrollbar-color:transparent transparent;} .docs-sidebar:hover{scrollbar-color:color-mix(in srgb, var(--ink) 25%, transparent) transparent;} }
