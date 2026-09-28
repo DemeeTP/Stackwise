@@ -75,3 +75,21 @@
     e.preventDefault(); e.stopImmediatePropagation();
     window.open(href, '_blank', 'noopener');
   }, true);
+
+  // ---------- Clicking the same link again does nothing until you click something else ----------
+  // (spamming a button used to re-render the page every time)
+  var DP_NAV_ONCE = '#brandHomeBtn, #homeNavLink, [data-go], [data-open-page], [data-mega-page], [data-mega-kind], .mega-tile, [data-docs-topic], [data-src-topic], [data-src-kind], [data-cs-topic], [data-cs-topic2], .src-topic, .src-tab, [data-play], .learn-chapter-item, [data-jb-udemy], .path-step';
+  var dpLastNavKey = null;
+  function dpNavKey(el){
+    var k = el.tagName + '|' + (el.id || '');
+    for(var i = 0; i < el.attributes.length; i++){ var a = el.attributes[i]; if(/^data-|^href$/.test(a.name)) k += '|' + a.name + '=' + a.value; }
+    return k + '|' + (el.className.baseVal !== undefined ? '' : String(el.className).replace(/\b(active|on|is-current|current)\b/g, '').trim()) + '|' + el.textContent.trim().slice(0, 40);
+  }
+  document.addEventListener('click', function(e){
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    var el = e.target.closest(DP_NAV_ONCE);
+    if(!el){ dpLastNavKey = null; return; }
+    var key = dpNavKey(el);
+    if(key === dpLastNavKey){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+    dpLastNavKey = key;
+  }, true);

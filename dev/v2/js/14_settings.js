@@ -169,7 +169,7 @@
         if(!r.ok){ dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not change it.') + '</span>'); return; }
         dpApplyServerUser(r.data.user); dpMe.isPublic = r.data.user.isPublic;
         dpFillProfileForm();
-        dpToast('<span class="toast-icon ' + (dpMe.isPublic ? 'pub' : 'priv') + '">' + (dpMe.isPublic ? DP_ICONS.globe : DP_ICONS.lock) + '</span><span class="toast-text"><b>' + (dpMe.isPublic ? 'Your profile is public' : 'Your profile is friends-only') + '</b><small>' + (dpMe.isPublic ? 'Anyone can see your stats and reviews.' : 'Only friends see your stats. Reviews still show on videos.') + '</small></span>', 3400);
+        dpToast('<span class="toast-icon ' + (dpMe.isPublic ? 'pub' : 'priv') + '">' + (dpMe.isPublic ? DP_ICONS.globe : DP_ICONS.lock) + '</span><span class="toast-text"><b>' + (dpMe.isPublic ? 'Your profile is public' : 'Your profile is private') + '</b><small>' + (dpMe.isPublic ? 'Anyone can see your stats and reviews.' : 'Only you see your stats. Reviews still show on videos.') + '</small></span>', 3400);
       });
       return;
     }

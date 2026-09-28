@@ -17,18 +17,17 @@
     var logo = document.querySelector('#brandHomeBtn img');
     box.innerHTML = '<div class="si-card">' +
       (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
-      '<div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div>' +
       '<h2>Start learning for free</h2>' +
       '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
       (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
-      '<div class="si-divider"><span>What you get</span></div>' +
+      '<div class="si-divider"><span>Free, forever</span></div>' +
       '<ul class="si-perks">' +
-        '<li>' + DP_ICONS.check + '<span>Every chapter, video, test, drill and the exam</span></li>' +
-        '<li>' + DP_ICONS.check + '<span>XP, streaks and progress that follow you to any device</span></li>' +
-        '<li>' + DP_ICONS.check + '<span>A profile, reviews and friends to learn with</span></li>' +
-        '<li>' + DP_ICONS.check + '<span>Private notes that only you can see</span></li>' +
+        '<li>' + DP_ICONS.book + '<span><b>' + dpDocsTotals().total + ' Docs chapters</b> from Linux to Kubernetes</span></li>' +
+        '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
+        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and command drills</span></li>' +
+        '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
       '</ul>' +
-      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. We never post anything for you.</p></div>';
+      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
   }
   function dpSignInOpen(){ var d = document.getElementById('signinDrop'); return d && !d.hidden; }
   function dpShowSignIn(highlight){

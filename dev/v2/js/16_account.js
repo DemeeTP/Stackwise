@@ -154,7 +154,7 @@
   }
   function dpDeleteAccount(){
     if(!dpMe) return;
-    dpOpenModal('<h3 id="appModalTitle">Delete your account?</h3><p class="modal-sub">This permanently deletes your account, synced progress and notes, your reviews, replies, votes and friends. It can\'t be undone.</p>' +
+    dpOpenModal('<h3 id="appModalTitle">Delete your account?</h3><p class="modal-sub">This permanently deletes your account, synced progress and notes, your reviews, replies and votes. It can\'t be undone.</p>' +
       '<div class="field"><label for="delConfirm">Type your username, <b>' + dpEsc(dpMe.username) + '</b>, to confirm</label><input id="delConfirm" autocomplete="off"></div>' +
       '<div class="modal-actions"><button type="button" class="btn" id="delCancel">Cancel</button><button type="button" class="btn btn-danger" id="delOk" disabled>Delete account</button></div><p class="hint" id="delStatus"></p>');
     var inp = document.getElementById('delConfirm'), ok = document.getElementById('delOk');

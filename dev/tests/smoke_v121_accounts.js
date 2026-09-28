@@ -101,28 +101,24 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   check('reply shows under the review', /Same here/.test(await b.locator('.rev-replies').innerText()));
   await b.click('.rev-item .user-link'); await b.waitForTimeout(1500);
   check('clicking the author opens their profile at /u/alice', new URL(b.url()).pathname === '/u/alice' && /alice/i.test(await b.locator('#userPage h1').innerText()));
-  await b.click('[data-friend-act="add"]'); await b.waitForTimeout(900);
-  check('friend request sent', /Request sent/.test(await b.locator('#userPage .profile-actions').innerText()));
+  check('no friend buttons on profiles', await b.locator('[data-friend-act]').count() === 0);
   await b.screenshot({ path: SH + 'user_page.png' });
 
   // alice: the bell has everything, and she accepts from it
   await a.goto(B + '/'); await a.waitForTimeout(2500);
-  check('bell shows unread notifications', await a.isVisible('#notifCount') && parseInt(await a.locator('#notifCount').innerText(), 10) >= 3);
+  check('bell shows unread notifications', await a.isVisible('#notifCount') && parseInt(await a.locator('#notifCount').innerText(), 10) >= 2);
   await a.click('#notifBtn'); await a.waitForTimeout(700);
   const ntxt = await a.locator('#notifPanel').innerText();
-  check('notifications: welcome, like, reply (with the text) and friend request', /Welcome/.test(ntxt) && /liked your review/.test(ntxt) && /replied to your review/.test(ntxt) && /Same here/.test(ntxt) && /friend request/.test(ntxt));
+  check('notifications: welcome, like, reply (with the text); only an All tab', /Welcome/.test(ntxt) && /liked your review/.test(ntxt) && /replied to your review/.test(ntxt) && /Same here/.test(ntxt) && await a.locator('.notif-tabs button').count() === 1);
   await a.screenshot({ path: SH + 'notifications.png' });
-  await a.click('#notifPanel [data-friend-act="add"]'); await a.waitForTimeout(1500);
   await a.click('#notifReadAll').catch(() => {}); await a.waitForTimeout(600);
-  check('mark all as read clears the count', await a.locator('#notifCount').isHidden());
+  check('mark all as read clears the count and just says all caught up', await a.locator('#notifCount').isHidden() && (await a.locator('#notifPanel .notif-list').innerText()).trim() === "You're all caught up");
   await a.keyboard.press('Escape');
   await a.goto(B + '/profile'); await a.waitForTimeout(2000);
-  check('accepted from the bell: now friends', /bob/.test(await a.locator('#friendsBody .people').innerText()));
+  check('own profile lists your reviews, no friends panel', /systemd/.test(await a.locator('#myReviewsBody').innerText()) && await a.locator('#friendsBody, #peopleQ').count() === 0);
   check('profile banner is the chosen one', await a.locator('#profileBanner .bn-aurora').count() === 1);
   check('no Copy link button on the profile', await a.locator('#copyProfileLink').count() === 0);
   await a.screenshot({ path: SH + 'profile_in.png', fullPage: true });
-  const bn = await b.evaluate(() => fetch('/api/notifications').then(r => r.json()));
-  check('bob is told alice accepted', bn.items.some(n => n.kind === 'friend_accept'));
 
   // guests can read a public profile's reviews, but not post
   const guest = await newUser();
@@ -134,12 +130,12 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   // private profile: guests can't see, friends can
   await a.goto(B + '/settings'); await a.waitForTimeout(1200);
   await a.click('[data-vis="private"]'); await a.waitForTimeout(900);
-  check('Friends only is picked, with a designed toast', await a.locator('[data-vis="private"].on').count() === 1 && await a.locator('.toast .toast-icon.priv').count() === 1);
+  check('Private is picked, with a designed toast', await a.locator('[data-vis="private"].on').count() === 1 && await a.locator('.toast .toast-icon.priv').count() === 1);
   await a.screenshot({ path: SH + 'vis_private.png' });
   await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
   check('guest sees a private profile, no reviews', await guest.locator('.user-private').count() === 1 && !(/systemd/.test(await guest.locator('#userPage').innerText())));
-  await b.goto(B + '/u/alice'); await b.waitForTimeout(1800);
-  check('friend still sees the reviews', /systemd/.test(await b.locator('#userPage').innerText()));
+  await a.goto(B + '/profile'); await a.waitForTimeout(1500);
+  check('you still see your own private profile', /systemd/.test(await a.locator('#myReviewsBody').innerText()));
 
   // sync across devices: bob marks a chapter read on device 1, device 2 gets it
   await b.evaluate(() => { var r = JSON.parse(localStorage.getItem('fn-docs-read') || '{}'); r['Docker:1'] = Date.now(); localStorage.setItem('fn-docs-read', JSON.stringify(r)); });

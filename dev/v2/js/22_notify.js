@@ -95,18 +95,15 @@
     var p = document.getElementById('notifPanel');
     if(!p) return;
     var all = dpAllNotifs();
-    var social = {friend_request: 1, friend_accept: 1, review_like: 1, review_reply: 1, thread_reply: 1};
-    var list = all.filter(function(n){ return dpNotifFilter === 'all' || (dpNotifFilter === 'social' ? social[n.kind] : !social[n.kind]); });
-    p.innerHTML = '<div class="notif-head"><b>Notifications</b>' + (dpUnreadCount() ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
-      '<div class="notif-tabs">' + [['all', 'All'], ['social', 'Friends & reviews'], ['progress', 'Progress']].map(function(t){ return '<button type="button" class="' + (dpNotifFilter === t[0] ? 'on' : '') + '" data-notif-filter="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="notif-list">' + (list.length ? list.map(function(n){
+    var unread = all.filter(function(n){ return !n.read; });
+    p.innerHTML = '<div class="notif-head"><b>Notifications</b>' + (unread.length ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
+      '<div class="notif-tabs"><button type="button" class="on">All</button></div>' +
+      '<div class="notif-list">' + (unread.length ? unread.map(function(n){
         var ic = DP_NOTIF_ICON[n.kind] || ['#64748B', DP_ICONS.bolt];
         var pic = n.actor ? dpUserAvatarHtml(n.actor, 'avatar-md') + '<span class="notif-kind" style="--c:' + ic[0] + '">' + ic[1] + '</span>' : '<span class="notif-icon" style="--c:' + ic[0] + '">' + ic[1] + '</span>';
-        return '<div class="notif-item' + (n.read ? '' : ' unread') + '" data-notif-id="' + escapeAttr(String(n.id)) + '" role="button" tabindex="0">' +
-          '<span class="notif-pic">' + pic + '</span><span class="notif-text"><span>' + dpNotifText(n) + '</span><small>' + dpRelTime(n.ts) + '</small>' +
-          (n.kind === 'friend_request' && n.actor ? '<span class="notif-actions"><button type="button" class="btn btn-sm btn-grad" data-friend-act="add" data-friend-user="' + escapeAttr(n.actor.username) + '">Accept</button><button type="button" class="btn btn-sm btn-ghost" data-friend-act="remove" data-friend-user="' + escapeAttr(n.actor.username) + '">Decline</button></span>' : '') +
-          '</span>' + (n.read ? '' : '<i class="notif-dot"></i>') + '</div>';
-      }).join('') : '<div class="notif-empty">' + DP_ICONS.check + '<b>You\'re all caught up</b><span>Likes, replies, friend requests and your progress show up here.</span></div>') + '</div>';
+        return '<div class="notif-item unread" data-notif-id="' + escapeAttr(String(n.id)) + '" role="button" tabindex="0">' +
+          '<span class="notif-pic">' + pic + '</span><span class="notif-text"><span>' + dpNotifText(n) + '</span><small>' + dpRelTime(n.ts) + '</small></span><i class="notif-dot"></i></div>';
+      }).join('') : '<div class="notif-empty">' + DP_ICONS.check + '<b>You\'re all caught up</b></div>') + '</div>';
   }
   function dpNotifMarkRead(ids){
     var srvIds = [], changed = false;

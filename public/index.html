@@ -2669,6 +2669,36 @@
   @keyframes siPulse{0%{box-shadow:0 0 0 0 rgba(99,102,241,.7);} 70%{box-shadow:0 0 0 14px rgba(99,102,241,0);} 100%{box-shadow:0 0 0 0 rgba(99,102,241,0);}}
   .oauth-btn.pulse{border-color:var(--g1); animation:siPulse 1.2s ease-out 3;}
   @media (max-width:560px){ .signin-drop{position:fixed; left:8px; right:8px; top:64px; width:auto;} .signin-drop::before{display:none;} }
+  /* v123: typed headline, like a terminal */
+  .hero h1.hero-type{min-height:1.25em; margin:22px 0 22px;}
+  .ht-box{display:inline-flex; align-items:center; gap:6px; padding:.06em .28em .1em; border-radius:14px; background:#0B1020; box-shadow:0 18px 40px rgba(2,6,23,.25);}
+  :root[data-theme="dark"] .ht-box{background:#141A33; box-shadow:0 0 0 1px rgba(255,255,255,.08);}
+  .ht-word{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight:700; letter-spacing:-0.04em; white-space:pre; min-width:.3em; -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .ht-0{background-image:linear-gradient(100deg, #FDBA74, #F97316 60%, #FACC15);}
+  .ht-1{background-image:var(--grad);}
+  .ht-2{background-image:linear-gradient(100deg, #F9A8D4, #EC4899 55%, #F43F5E);}
+  .ht-caret{display:inline-block; width:.09em; height:.95em; background:#F97316; border-radius:2px; animation:blink 1s steps(1) infinite;}
+  .ht-0 + .ht-caret{background:#F97316;} .ht-1 + .ht-caret{background:#8B5CF6;} .ht-2 + .ht-caret{background:#EC4899;}
+  /* channel name is a link */
+  a.watch-chan-name{font-weight:700; font-size:0.96rem; color:var(--ink); text-decoration:none; display:block;}
+  a.watch-chan-name:hover{text-decoration:underline;}
+  a.watch-chan-avatar{text-decoration:none;}
+  /* our own video controls: fade out 0.9s after the mouse stops */
+  .watch-stage .wc-hit{position:absolute; inset:0 0 56px 0; z-index:3; cursor:pointer;}
+  .wc-bar{position:absolute; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; gap:10px; padding:26px 14px 12px; background:linear-gradient(transparent, rgba(0,0,0,.72)); color:#fff; opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease; pointer-events:none;}
+  .watch-stage.wc-on .wc-bar, .watch-stage.wc-paused .wc-bar{opacity:1; transform:none; pointer-events:auto;}
+  .watch-stage:not(.wc-on):not(.wc-paused){cursor:none;}
+  .wc-btn{width:34px; height:34px; border:none; border-radius:9px; background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center; cursor:pointer; font:inherit; font-size:0.8rem; font-weight:800; padding:0;}
+  .wc-btn:hover{background:rgba(255,255,255,.24);}
+  .wc-btn svg{width:16px; height:16px;}
+  .wc-speed{width:auto; padding:0 10px;}
+  .wc-time{font-size:0.8rem; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .wc-seek{flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,.28); cursor:pointer; position:relative;}
+  .wc-seek:hover{height:8px;}
+  .wc-seek i{position:absolute; left:0; top:0; bottom:0; border-radius:inherit; background:#EF4444;}
+  .watch-stage:fullscreen{border-radius:0;}
+  .watch-stage:has(.watch-player.failed) .wc-hit, .watch-stage:has(.watch-player.failed) .wc-bar{display:none;}
+  body.guest .hero-badge{display:none !important;}
 
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
@@ -2761,7 +2791,7 @@
       <div class="hero">
         <div class="hero-copy">
           <span class="hero-eyebrow"><span class="dot"></span><span id="heroEyebrow">Your DevOps study space</span></span>
-          <h1>Learn it. <span class="grad">Run it.</span><br>Ship it.</h1>
+          <h1 class="hero-type" aria-label="Learn it. Run it. Ship it."><span class="ht-box" aria-hidden="true"><span id="heroType" class="ht-word ht-0">Learn it.</span><i class="ht-caret"></i></span></h1>
           <p class="lead">Docs that explain how things really work, videos with a test under each one, and an exam that pulls fresh questions every time. Earn XP, keep your streak, and watch your progress stack up.</p>
           <div class="hero-ctas">
             <button type="button" class="btn btn-grad btn-lg" id="heroContinueBtn">
@@ -4261,6 +4291,14 @@
           <div class="watch-stage">
             <div class="watch-player" id="watchPlayerBox"><div id="watchPlayer"></div></div>
             <div class="watch-fallback" id="watchFallback" hidden></div>
+            <div class="wc-hit" id="wcHit" aria-hidden="true"></div>
+            <div class="wc-bar" id="wcBar">
+              <button type="button" class="wc-btn" id="wcPlay" aria-label="Play"></button>
+              <span class="wc-time" id="wcTime">0:00 / 0:00</span>
+              <div class="wc-seek" id="wcSeek" role="slider" aria-label="Seek" tabindex="0"><i id="wcSeekFill"></i></div>
+              <button type="button" class="wc-btn wc-speed" id="wcSpeed" aria-label="Playback speed">1x</button>
+              <button type="button" class="wc-btn" id="wcFull" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
           </div>
           <div class="watch-progress-row">
             <div class="watch-progress"><i id="watchBar"></i></div>
@@ -4269,8 +4307,8 @@
           <h1 class="watch-title" id="watchTitle"></h1>
           <div class="watch-meta-row">
             <div class="watch-channel">
-              <span class="watch-chan-avatar" id="watchChanAvatar"></span>
-              <div class="watch-chan-text"><b id="watchChannel"></b><small>on YouTube</small></div>
+              <a class="watch-chan-avatar" id="watchChanAvatar" target="_blank" rel="noopener noreferrer"></a>
+              <div class="watch-chan-text"><a class="watch-chan-name" id="watchChannel" target="_blank" rel="noopener noreferrer"></a><small>on YouTube</small></div>
               <a class="btn-sub" id="watchSubscribe" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
                 Subscribe
@@ -4278,16 +4316,11 @@
             </div>
             <div class="watch-actions" id="watchActions"></div>
           </div>
-          <p class="watch-note">Plays through YouTube's own player, so every view still counts for the creator. Subscribe opens their channel on YouTube.</p>
         </div>
         <aside class="watch-side">
           <div class="panel watch-panel">
             <div class="watch-panel-head"><h3>Chapters</h3><span id="watchChapCount"></span></div>
             <ol class="watch-chapters" id="watchChapters"></ol>
-          </div>
-          <div class="panel watch-panel">
-            <div class="watch-panel-head"><h3>Up next</h3><span id="watchNextTopic"></span></div>
-            <div class="watch-next" id="watchNext"></div>
           </div>
         </aside>
       </div>
@@ -4376,7 +4409,7 @@
                 <b class="vis-title">Who can see your profile</b>
                 <div class="vis-options">
                   <button type="button" class="vis-opt" data-vis="public" aria-pressed="false"><span class="vis-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></span><span><b>Everyone</b><small>Your profile, stats and reviews are public.</small></span><i class="vis-check"></i></button>
-                  <button type="button" class="vis-opt" data-vis="private" aria-pressed="false"><span class="vis-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Friends only</b><small>Only friends see your profile and stats. Your reviews still show on videos.</small></span><i class="vis-check"></i></button>
+                  <button type="button" class="vis-opt" data-vis="private" aria-pressed="false"><span class="vis-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Private</b><small>Only you see your profile and stats. Your reviews still show on videos.</small></span><i class="vis-check"></i></button>
                 </div>
               </div>
               <div class="modal-actions" style="justify-content:flex-start">
@@ -4431,13 +4464,12 @@
       <h2>What other people can see</h2>
       <ul>
         <li><b>Reviews</b> you post on videos and courses, your likes count on them and your replies are public, shown with your name, username and picture.</li>
-        <li><b>Your profile</b> (name, username, picture, banner, bio, links you add, and summary stats such as XP, level, streak and courses finished) is public by default. Turn off "Public profile" in Settings to show it only to your friends. Your reviews still appear on the videos you reviewed.</li>
-        <li><b>Friends</b>: people you accept as friends can see your profile even when it's private.</li>
+        <li><b>Your profile</b> (name, username, picture, banner, bio, links you add, and summary stats such as XP, level, streak and courses finished) is public by default. Set it to Private in Settings to hide it. Your reviews still appear on the videos you reviewed.</li>
       </ul>
       <h2>Where it is stored</h2>
       <p>The site is hosted on Cloudflare Pages, and account data is stored in a Cloudflare D1 database. Like any web host, Cloudflare processes technical data such as your IP address and browser details to deliver pages and protect against abuse. See Cloudflare's privacy policy for how they handle it.</p>
       <h2>Deleting your data</h2>
-      <p>In <button type="button" class="linkish" data-go="settings">Settings → Account</button> you can delete your account at any time. That permanently removes your account, synced progress and notes, reviews, replies, likes and friendships. Logging out removes the progress from that browser; it stays in your account.</p>
+      <p>In <button type="button" class="linkish" data-go="settings">Settings → Account</button> you can delete your account at any time. That permanently removes your account, synced progress and notes, reviews, replies and likes. Logging out removes the progress from that browser; it stays in your account.</p>
       <h2>Third-party content</h2>
       <ul>
         <li>Videos play in YouTube's embedded player in privacy-enhanced mode (youtube-nocookie.com). YouTube receives the usual technical data when the player loads, and once you press play it may store data in your browser under its own privacy policy.</li>
@@ -14510,8 +14542,39 @@ var dpGuestNow = document.body.classList.contains('guest');
   // ---------- Hero animation: lit loop nodes + typing terminal ----------
   var dpHeroTimers = [];
   function dpHeroStop(){ dpHeroTimers.forEach(clearTimeout); dpHeroTimers = []; }
+  // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it.", each in its own colour.
+  var DP_HERO_WORDS = ['Learn it.', 'Run it.', 'Ship it.'];
+  function dpHeroTypeStart(){
+    var el = document.getElementById('heroType');
+    if(!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ el.textContent = 'Learn it. Run it. Ship it.'; el.className = 'ht-word ht-1'; return; }
+    var w = 0, n = 0, deleting = false;
+    el.textContent = ''; el.className = 'ht-word ht-0';
+    function tick(){
+      if(dpCurrentPage !== 'home') return;
+      var word = DP_HERO_WORDS[w];
+      if(!deleting){
+        n++;
+        el.textContent = word.slice(0, n);
+        if(n < word.length){ dpHeroTimers.push(setTimeout(tick, 95 + Math.random() * 60)); return; }
+        deleting = true;
+        dpHeroTimers.push(setTimeout(tick, 5000));
+        return;
+      }
+      n--;
+      el.textContent = word.slice(0, n);
+      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 45)); return; }
+      deleting = false;
+      w = (w + 1) % DP_HERO_WORDS.length;
+      el.className = 'ht-word ht-' + w;
+      dpHeroTimers.push(setTimeout(tick, 350));
+    }
+    dpHeroTimers.push(setTimeout(tick, 400));
+  }
   function dpHeroStart(){
     dpHeroStop();
+    dpHeroTypeStart();
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var nodes = document.querySelectorAll('#loopNodes .loop-node');
     var ni = 0;
@@ -15834,7 +15897,7 @@ var dpGuestNow = document.body.classList.contains('guest');
       dpYtPlayer = new YT.Player('watchPlayer', {
         host: 'https://www.youtube-nocookie.com',
         videoId: vid,
-        playerVars: {start: Math.floor(start || 0), rel: 0, playsinline: 1, autoplay: autoplay ? 1 : 0, origin: location.origin},
+        playerVars: {start: Math.floor(start || 0), rel: 0, playsinline: 1, autoplay: autoplay ? 1 : 0, controls: 0, disablekb: 1, iv_load_policy: 3, fs: 0, origin: location.origin},
         events: {
           onStateChange: function(e){
             if(e.data === 1) dpWatchTick();
@@ -15925,8 +15988,14 @@ var dpGuestNow = document.body.classList.contains('guest');
     av.textContent = (channel || 'Y').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase() || 'Y';
     av.className = 'watch-chan-avatar slide-bg-' + topic;
     var sub = document.getElementById('watchSubscribe');
-    sub.href = dpSubscribeHref(channel);
-    if(!dpChannelUrl(channel)) dpLookupChannel(vid, channel).then(function(){ if(dpWatchVid === vid) sub.href = dpSubscribeHref(channel); });
+    var chanLinks = function(){
+      sub.href = dpSubscribeHref(channel);
+      var home = dpChannelUrl(channel) || dpSubscribeHref(channel);
+      document.getElementById('watchChannel').href = home;
+      av.href = home;
+    };
+    chanLinks();
+    if(!dpChannelUrl(channel)) dpLookupChannel(vid, channel).then(function(){ if(dpWatchVid === vid) chanLinks(); });
     var backLabel = {home: 'Home', learn: 'Docs', exam: 'Exam', resources: 'Sources', profile: 'Profile'}[dpWatchFrom] || 'Sources';
     document.getElementById('watchBackLabel').textContent = backLabel;
     document.title = title + ' · DevOps';
@@ -15940,7 +16009,7 @@ var dpGuestNow = document.body.classList.contains('guest');
       (hasTest ? '<button type="button" class="btn btn-grad" data-test-video="' + vid + '">' + DP_ICONS.test + (tr ? 'Retake test · best ' + tr.best + '/' + tr.of : 'Take a test') + '</button>' : '') +
       (i > -1 ? '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>' : '') +
       '<button type="button" class="btn btn-reviews" data-open-reviews="' + itemKey + '">' + DP_ICONS.chat + 'Reviews' + (rsum.n ? ' <span class="rating-inline">' + DP_ICONS.star + rsum.avg.toFixed(1) + ' · ' + rsum.n + '</span>' : '') + '</button>' +
-      '<a class="btn btn-ghost" id="watchOnYt" target="_blank" rel="noopener noreferrer" href="' + escapeAttr(dpYtUrl(vid, dpResumeAt(vid))) + '">' + DP_ICONS.ext + 'YouTube</a>';
+      '';
 
     // chapters
     var chs = meta.ch || [];
@@ -15949,17 +16018,6 @@ var dpGuestNow = document.body.classList.contains('guest');
     chEl.innerHTML = chs.length ? chs.map(function(c, k){
       return '<li data-t="' + c[0] + '"><button type="button" data-seek="' + c[0] + '"><span class="t">' + dpClock(c[0]) + '</span><span class="n">' + dpEsc(c[1]) + '</span></button></li>';
     }).join('') : '<li class="empty">This video has no chapters. Your place is still saved as you watch.</li>';
-
-    // up next: same topic, unfinished first
-    var next = bookmarkRows.filter(function(r){ return dpKindOf(r) === 'youtube' && normalizeBookmarkTopic(r.topic) === topic && youTubeId(r.resource) && youTubeId(r.resource) !== vid; });
-    next.sort(function(a, b){ return (a.watched ? 1 : 0) - (b.watched ? 1 : 0); });
-    document.getElementById('watchNextTopic').innerHTML = catIcon(topic, 'sm') + dpEsc(topic);
-    document.getElementById('watchNext').innerHTML = next.length ? next.slice(0, 6).map(function(r){
-      var v2 = youTubeId(r.resource);
-      var pl = dpProgressLabel(v2);
-      return '<button type="button" class="watch-next-item" data-play="' + v2 + '"><span class="watch-next-thumb slide-bg-' + topic + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v2 + '/mqdefault.jpg" onerror="this.remove()">' + dpThumbBarHtml(v2) + (r.duration ? '<span class="src-dur">' + dpEsc(r.duration) + '</span>' : '') + '</span>' +
-        '<span class="watch-next-text"><b>' + dpEsc(r.title || '') + '</b><small>' + dpEsc(r.creator || '') + (pl ? ' · ' + pl : '') + '</small></span></button>';
-    }).join('') : '<p class="stat-sub">No other videos in ' + dpEsc(topic) + ' yet.</p>';
 
     dpPaintWatchProgress();
     if(mount || dpYtPlayerVid !== vid){
@@ -16004,6 +16062,66 @@ var dpGuestNow = document.body.classList.contains('guest');
     if((el = e.target.closest('[data-watch-toggle]'))){ dpToggleWatched(parseInt(el.getAttribute('data-watch-toggle'), 10)); dpRenderWatch(false); return; }
     if(e.target.closest('#watchBack')){ dpGo(dpWatchFrom && dpWatchFrom !== 'watch' ? dpWatchFrom : 'resources'); return; }
   });
+
+  // ---------- our own player controls (YouTube's are off, so nothing lingers over the video) ----------
+  var WC_ICON = {play: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'};
+  var dpWcHideTimer = null, dpWcLoop = null;
+  function dpWcState(){ try { return dpYtPlayer && dpYtPlayer.getPlayerState ? dpYtPlayer.getPlayerState() : -1; } catch(e){ return -1; } }
+  function dpWcPaint(){
+    var stage = document.querySelector('#watch .watch-stage');
+    if(!stage || !dpYtPlayer) return;
+    var playing = dpWcState() === 1, cur = 0, dur = 0;
+    try { cur = dpYtPlayer.getCurrentTime() || 0; dur = dpYtPlayer.getDuration() || dpVideoDuration(dpWatchVid) || 0; } catch(e){}
+    var pb = document.getElementById('wcPlay');
+    if(pb){ pb.innerHTML = playing ? WC_ICON.pause : WC_ICON.play; pb.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+    var t = document.getElementById('wcTime'); if(t) t.textContent = dpClock(cur) + ' / ' + dpClock(dur);
+    var f = document.getElementById('wcSeekFill'); if(f) f.style.width = (dur ? Math.min(100, cur / dur * 100) : 0) + '%';
+    stage.classList.toggle('wc-paused', !playing);
+  }
+  function dpWcShow(){
+    var stage = document.querySelector('#watch .watch-stage');
+    if(!stage) return;
+    stage.classList.add('wc-on');
+    clearTimeout(dpWcHideTimer);
+    dpWcHideTimer = setTimeout(function(){ if(dpWcState() === 1) stage.classList.remove('wc-on'); }, 900);
+  }
+  function dpWcToggle(){
+    if(!dpYtPlayer) return;
+    try { if(dpWcState() === 1) dpYtPlayer.pauseVideo(); else dpYtPlayer.playVideo(); } catch(e){}
+    setTimeout(dpWcPaint, 120); dpWcShow();
+  }
+  (function(){
+    var stage = document.querySelector('#watch .watch-stage');
+    if(!stage) return;
+    stage.addEventListener('mousemove', dpWcShow);
+    stage.addEventListener('mouseleave', function(){ if(dpWcState() === 1) stage.classList.remove('wc-on'); });
+    document.getElementById('wcHit').addEventListener('click', dpWcToggle);
+    document.getElementById('wcPlay').addEventListener('click', dpWcToggle);
+    var seek = document.getElementById('wcSeek');
+    var seekTo = function(x){
+      var r = seek.getBoundingClientRect(), dur = 0;
+      try { dur = dpYtPlayer.getDuration() || dpVideoDuration(dpWatchVid); } catch(e){}
+      if(!dur) return;
+      try { dpYtPlayer.seekTo(Math.max(0, Math.min(1, (x - r.left) / r.width)) * dur, true); } catch(e){}
+      setTimeout(dpWcPaint, 150);
+    };
+    seek.addEventListener('click', function(e){ seekTo(e.clientX); });
+    var speeds = [1, 1.25, 1.5, 1.75, 2, 0.75], si = 0;
+    document.getElementById('wcSpeed').addEventListener('click', function(){
+      si = (si + 1) % speeds.length;
+      try { if(dpYtPlayer.setPlaybackRate) dpYtPlayer.setPlaybackRate(speeds[si]); } catch(e){}
+      this.textContent = speeds[si] + 'x';
+    });
+    document.getElementById('wcFull').addEventListener('click', function(){
+      if(document.fullscreenElement) document.exitFullscreen(); else if(stage.requestFullscreen) stage.requestFullscreen();
+    });
+    document.addEventListener('keydown', function(e){
+      if(dpCurrentPage !== 'watch' || /INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement || {}).tagName || '') || !dpYtPlayer) return;
+      if(e.key === ' ' || e.key === 'k'){ e.preventDefault(); dpWcToggle(); }
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ try { dpYtPlayer.seekTo(Math.max(0, dpYtPlayer.getCurrentTime() + (e.key === 'ArrowRight' ? 10 : -10)), true); } catch(err){} dpWcShow(); setTimeout(dpWcPaint, 150); }
+    });
+    dpWcLoop = setInterval(function(){ if(dpCurrentPage === 'watch' && !document.hidden) dpWcPaint(); }, 400);
+  })();
 
   // ---------- Real URLs: study.demee.cc/exam, /docs/linux/3, /sources/git/youtube, /watch/<id> ----------
   // Uses the History API. Cloudflare Pages serves index.html for any path (no 404.html),
@@ -16605,7 +16723,7 @@ var dpGuestNow = document.body.classList.contains('guest');
         if(!r.ok){ dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not change it.') + '</span>'); return; }
         dpApplyServerUser(r.data.user); dpMe.isPublic = r.data.user.isPublic;
         dpFillProfileForm();
-        dpToast('<span class="toast-icon ' + (dpMe.isPublic ? 'pub' : 'priv') + '">' + (dpMe.isPublic ? DP_ICONS.globe : DP_ICONS.lock) + '</span><span class="toast-text"><b>' + (dpMe.isPublic ? 'Your profile is public' : 'Your profile is friends-only') + '</b><small>' + (dpMe.isPublic ? 'Anyone can see your stats and reviews.' : 'Only friends see your stats. Reviews still show on videos.') + '</small></span>', 3400);
+        dpToast('<span class="toast-icon ' + (dpMe.isPublic ? 'pub' : 'priv') + '">' + (dpMe.isPublic ? DP_ICONS.globe : DP_ICONS.lock) + '</span><span class="toast-text"><b>' + (dpMe.isPublic ? 'Your profile is public' : 'Your profile is private') + '</b><small>' + (dpMe.isPublic ? 'Anyone can see your stats and reviews.' : 'Only you see your stats. Reviews still show on videos.') + '</small></span>', 3400);
       });
       return;
     }
@@ -16898,7 +17016,7 @@ var dpGuestNow = document.body.classList.contains('guest');
   }
   function dpDeleteAccount(){
     if(!dpMe) return;
-    dpOpenModal('<h3 id="appModalTitle">Delete your account?</h3><p class="modal-sub">This permanently deletes your account, synced progress and notes, your reviews, replies, votes and friends. It can\'t be undone.</p>' +
+    dpOpenModal('<h3 id="appModalTitle">Delete your account?</h3><p class="modal-sub">This permanently deletes your account, synced progress and notes, your reviews, replies and votes. It can\'t be undone.</p>' +
       '<div class="field"><label for="delConfirm">Type your username, <b>' + dpEsc(dpMe.username) + '</b>, to confirm</label><input id="delConfirm" autocomplete="off"></div>' +
       '<div class="modal-actions"><button type="button" class="btn" id="delCancel">Cancel</button><button type="button" class="btn btn-danger" id="delOk" disabled>Delete account</button></div><p class="hint" id="delStatus"></p>');
     var inp = document.getElementById('delConfirm'), ok = document.getElementById('delOk');
@@ -17508,17 +17626,16 @@ var dpGuestNow = document.body.classList.contains('guest');
       }
       var hero = '<div class="profile-hero"><div class="profile-banner">' + dpBannerSvg(u.banner) + '</div><div class="profile-body">' +
         dpUserAvatarHtml(u, 'avatar-xl') + '<div class="profile-ident"><h1>' + dpEsc(u.name || u.username) + '</h1><div class="handle">@' + dpEsc(u.username) +
-        (d.relation === 'friends' ? ' <span class="pill-mini">' + DP_ICONS.check + 'Friends</span>' : '') + (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</div>' +
+        (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</div>' +
         (d.canSee && u.bio ? '<p class="profile-bio">' + dpEsc(u.bio) + '</p>' : '') + (meta.length ? '<div class="profile-meta">' + meta.join('') + '</div>' : '') + '</div>' +
-        '<div class="profile-actions">' + dpRelButton(d.relation, u.username) + '</div></div></div>';
+        '</div></div>';
       if(!d.canSee){
-        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.name || u.username) + ' only shares their progress and reviews with friends.' + (d.relation === 'guest' ? ' Sign in to send a friend request.' : '') + '</p></div>';
+        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.name || u.username) + ' keeps their profile private. Their reviews still show under the videos they reviewed.</p></div>';
         return;
       }
       box.innerHTML = hero +
         '<div class="profile-grid six">' + dpSummaryCards(u.summary) + '</div>' +
-        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + (d.reviews || []).length + '</small></h3>' + dpReviewCardsHtml(d.reviews, (u.name || u.username) + ' hasn\'t reviewed anything yet.') + '</div>' +
-        '<div class="panel"><h3><span>Friends</span><small class="stat-sub">' + (d.friends || []).length + '</small></h3>' + dpPeopleHtml(d.friends, 'No friends to show yet.') + '</div>';
+        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + (d.reviews || []).length + '</small></h3>' + dpReviewCardsHtml(d.reviews, (u.name || u.username) + ' hasn\'t reviewed anything yet.') + '</div>';
     });
   }
 
@@ -17526,49 +17643,16 @@ var dpGuestNow = document.body.classList.contains('guest');
   function dpRenderFriendsPanel(){
     var el = document.getElementById('profileSocial');
     if(!el) return;
-    if(!dpAuth.checked){ el.innerHTML = ''; return; }
-    if(!dpMe){
-      el.innerHTML = dpAuth.available ? '<div class="panel social-cta"><div class="social-cta-art">' + dpBannerSvg('constellation') + '</div><div class="social-cta-text"><h3>Make it yours</h3><p>Sign in with Google or GitHub to save your progress to an account, get a public profile with your reviews, and add friends.</p><button type="button" class="btn btn-grad" data-action="signin">' + DP_ICONS.user + 'Sign in</button></div></div>' : '';
-      return;
-    }
-    el.innerHTML = '<div class="social-grid"><div class="panel"><h3><span>Friends</span><small class="stat-sub" id="friendsCount"></small></h3><div id="friendsBody"><div class="rev-loading"><i></i><i></i><i></i></div></div>' +
-      '<div class="people-search"><label for="peopleQ">Find people</label><div class="people-search-row">' + DP_ICONS.search + '<input id="peopleQ" type="search" autocomplete="off" placeholder="Search by username or name"></div><div id="peopleResults"></div></div></div>' +
-      '<div class="panel"><h3><span>Your reviews</span><small class="stat-sub" id="myReviewsCount"></small></h3><div id="myReviewsBody"><div class="rev-loading"><i></i><i></i><i></i></div></div></div></div>';
-    dpApi('GET', '/api/friends').then(function(r){
-      var fb = document.getElementById('friendsBody'); if(!fb) return;
-      if(!r.ok){ fb.innerHTML = '<p class="stat-sub">' + dpEsc((r.data && r.data.error) || 'Could not load friends.') + '</p>'; return; }
-      var d = r.data;
-      document.getElementById('friendsCount').textContent = d.friends.length + (d.friends.length === 1 ? ' friend' : ' friends');
-      fb.innerHTML = (d.incoming.length ? '<div class="friend-requests"><h4>Requests</h4>' + d.incoming.map(function(u){
-        return '<div class="friend-req">' + dpUserLink(u, dpUserAvatarHtml(u, 'avatar-md') + '<span><b>' + dpEsc(u.name || u.username) + '</b><small>@' + dpEsc(u.username) + '</small></span>') +
-          '<span class="friend-req-btns"><button type="button" class="btn btn-sm btn-grad" data-friend-act="add" data-friend-user="' + escapeAttr(u.username) + '">Accept</button><button type="button" class="btn btn-sm btn-ghost" data-friend-act="remove" data-friend-user="' + escapeAttr(u.username) + '">Decline</button></span></div>';
-      }).join('') + '</div>' : '') +
-        dpPeopleHtml(d.friends, 'No friends yet. Find people below, or open someone\'s profile from a review and add them.') +
-        (d.outgoing.length ? '<div class="friend-requests"><h4>Sent</h4>' + d.outgoing.map(function(u){
-          return '<div class="friend-req">' + dpUserLink(u, dpUserAvatarHtml(u, 'avatar-sm') + '<span><b>' + dpEsc(u.name || u.username) + '</b></span>') + '<button type="button" class="btn btn-sm btn-ghost" data-friend-act="cancel" data-friend-user="' + escapeAttr(u.username) + '">Cancel</button></div>';
-        }).join('') + '</div>' : '');
-    });
+    if(!dpAuth.checked || !dpMe){ el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="panel"><h3><span>Your reviews</span><small class="stat-sub" id="myReviewsCount"></small></h3><div id="myReviewsBody"><div class="rev-loading"><i></i><i></i><i></i></div></div></div>';
     dpApi('GET', '/api/users/' + encodeURIComponent(dpMe.username)).then(function(r){
       var mb = document.getElementById('myReviewsBody'); if(!mb) return;
       var list = (r.ok && r.data.reviews) || [];
       document.getElementById('myReviewsCount').textContent = list.length ? list.length + ' public' : '';
       mb.innerHTML = dpReviewCardsHtml(list, 'You haven\'t reviewed anything yet. Open Reviews under any video or course.');
     });
-    var q = document.getElementById('peopleQ'), qt = null;
-    q.addEventListener('input', function(){
-      clearTimeout(qt);
-      var v = q.value.trim();
-      var out = document.getElementById('peopleResults');
-      if(!v){ out.innerHTML = ''; return; }
-      qt = setTimeout(function(){
-        dpApi('GET', '/api/users?q=' + encodeURIComponent(v)).then(function(r){
-          if(q.value.trim() !== v) return;
-          var list = ((r.ok && r.data.users) || []).filter(function(u){ return u.username !== dpMe.username; });
-          out.innerHTML = dpPeopleHtml(list, 'No public profiles match "' + v + '".');
-        });
-      }, 250);
-    });
   }
+
 
   // ---------- Cheat sheets: a topic hero, an "at a glance" diagram, section cards with
   // copy buttons and "I know this" ticks, flashcards, a quick quiz, download and print ----------
@@ -18077,6 +18161,24 @@ var dpGuestNow = document.body.classList.contains('guest');
     window.open(href, '_blank', 'noopener');
   }, true);
 
+  // ---------- Clicking the same link again does nothing until you click something else ----------
+  // (spamming a button used to re-render the page every time)
+  var DP_NAV_ONCE = '#brandHomeBtn, #homeNavLink, [data-go], [data-open-page], [data-mega-page], [data-mega-kind], .mega-tile, [data-docs-topic], [data-src-topic], [data-src-kind], [data-cs-topic], [data-cs-topic2], .src-topic, .src-tab, [data-play], .learn-chapter-item, [data-jb-udemy], .path-step';
+  var dpLastNavKey = null;
+  function dpNavKey(el){
+    var k = el.tagName + '|' + (el.id || '');
+    for(var i = 0; i < el.attributes.length; i++){ var a = el.attributes[i]; if(/^data-|^href$/.test(a.name)) k += '|' + a.name + '=' + a.value; }
+    return k + '|' + (el.className.baseVal !== undefined ? '' : String(el.className).replace(/\b(active|on|is-current|current)\b/g, '').trim()) + '|' + el.textContent.trim().slice(0, 40);
+  }
+  document.addEventListener('click', function(e){
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    var el = e.target.closest(DP_NAV_ONCE);
+    if(!el){ dpLastNavKey = null; return; }
+    var key = dpNavKey(el);
+    if(key === dpLastNavKey){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+    dpLastNavKey = key;
+  }, true);
+
   // ---------- Notifications: the bell in the top bar ----------
   // Social ones come from the server (friend requests, likes, replies, welcome); progress ones
   // (level ups, badges, streaks, finished courses) are made here and kept in fn-notifs-v1.
@@ -18173,18 +18275,15 @@ var dpGuestNow = document.body.classList.contains('guest');
     var p = document.getElementById('notifPanel');
     if(!p) return;
     var all = dpAllNotifs();
-    var social = {friend_request: 1, friend_accept: 1, review_like: 1, review_reply: 1, thread_reply: 1};
-    var list = all.filter(function(n){ return dpNotifFilter === 'all' || (dpNotifFilter === 'social' ? social[n.kind] : !social[n.kind]); });
-    p.innerHTML = '<div class="notif-head"><b>Notifications</b>' + (dpUnreadCount() ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
-      '<div class="notif-tabs">' + [['all', 'All'], ['social', 'Friends & reviews'], ['progress', 'Progress']].map(function(t){ return '<button type="button" class="' + (dpNotifFilter === t[0] ? 'on' : '') + '" data-notif-filter="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="notif-list">' + (list.length ? list.map(function(n){
+    var unread = all.filter(function(n){ return !n.read; });
+    p.innerHTML = '<div class="notif-head"><b>Notifications</b>' + (unread.length ? '<button type="button" class="linkish" id="notifReadAll">Mark all as read</button>' : '') + '</div>' +
+      '<div class="notif-tabs"><button type="button" class="on">All</button></div>' +
+      '<div class="notif-list">' + (unread.length ? unread.map(function(n){
         var ic = DP_NOTIF_ICON[n.kind] || ['#64748B', DP_ICONS.bolt];
         var pic = n.actor ? dpUserAvatarHtml(n.actor, 'avatar-md') + '<span class="notif-kind" style="--c:' + ic[0] + '">' + ic[1] + '</span>' : '<span class="notif-icon" style="--c:' + ic[0] + '">' + ic[1] + '</span>';
-        return '<div class="notif-item' + (n.read ? '' : ' unread') + '" data-notif-id="' + escapeAttr(String(n.id)) + '" role="button" tabindex="0">' +
-          '<span class="notif-pic">' + pic + '</span><span class="notif-text"><span>' + dpNotifText(n) + '</span><small>' + dpRelTime(n.ts) + '</small>' +
-          (n.kind === 'friend_request' && n.actor ? '<span class="notif-actions"><button type="button" class="btn btn-sm btn-grad" data-friend-act="add" data-friend-user="' + escapeAttr(n.actor.username) + '">Accept</button><button type="button" class="btn btn-sm btn-ghost" data-friend-act="remove" data-friend-user="' + escapeAttr(n.actor.username) + '">Decline</button></span>' : '') +
-          '</span>' + (n.read ? '' : '<i class="notif-dot"></i>') + '</div>';
-      }).join('') : '<div class="notif-empty">' + DP_ICONS.check + '<b>You\'re all caught up</b><span>Likes, replies, friend requests and your progress show up here.</span></div>') + '</div>';
+        return '<div class="notif-item unread" data-notif-id="' + escapeAttr(String(n.id)) + '" role="button" tabindex="0">' +
+          '<span class="notif-pic">' + pic + '</span><span class="notif-text"><span>' + dpNotifText(n) + '</span><small>' + dpRelTime(n.ts) + '</small></span><i class="notif-dot"></i></div>';
+      }).join('') : '<div class="notif-empty">' + DP_ICONS.check + '<b>You\'re all caught up</b></div>') + '</div>';
   }
   function dpNotifMarkRead(ids){
     var srvIds = [], changed = false;
@@ -18252,18 +18351,17 @@ var dpGuestNow = document.body.classList.contains('guest');
     var logo = document.querySelector('#brandHomeBtn img');
     box.innerHTML = '<div class="si-card">' +
       (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
-      '<div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div>' +
       '<h2>Start learning for free</h2>' +
       '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
       (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
-      '<div class="si-divider"><span>What you get</span></div>' +
+      '<div class="si-divider"><span>Free, forever</span></div>' +
       '<ul class="si-perks">' +
-        '<li>' + DP_ICONS.check + '<span>Every chapter, video, test, drill and the exam</span></li>' +
-        '<li>' + DP_ICONS.check + '<span>XP, streaks and progress that follow you to any device</span></li>' +
-        '<li>' + DP_ICONS.check + '<span>A profile, reviews and friends to learn with</span></li>' +
-        '<li>' + DP_ICONS.check + '<span>Private notes that only you can see</span></li>' +
+        '<li>' + DP_ICONS.book + '<span><b>' + dpDocsTotals().total + ' Docs chapters</b> from Linux to Kubernetes</span></li>' +
+        '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
+        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and command drills</span></li>' +
+        '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
       '</ul>' +
-      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. We never post anything for you.</p></div>';
+      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
   }
   function dpSignInOpen(){ var d = document.getElementById('signinDrop'); return d && !d.hidden; }
   function dpShowSignIn(highlight){

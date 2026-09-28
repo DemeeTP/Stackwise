@@ -228,8 +228,39 @@ var dpGuestNow = document.body.classList.contains('guest');
   // ---------- Hero animation: lit loop nodes + typing terminal ----------
   var dpHeroTimers = [];
   function dpHeroStop(){ dpHeroTimers.forEach(clearTimeout); dpHeroTimers = []; }
+  // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it.", each in its own colour.
+  var DP_HERO_WORDS = ['Learn it.', 'Run it.', 'Ship it.'];
+  function dpHeroTypeStart(){
+    var el = document.getElementById('heroType');
+    if(!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ el.textContent = 'Learn it. Run it. Ship it.'; el.className = 'ht-word ht-1'; return; }
+    var w = 0, n = 0, deleting = false;
+    el.textContent = ''; el.className = 'ht-word ht-0';
+    function tick(){
+      if(dpCurrentPage !== 'home') return;
+      var word = DP_HERO_WORDS[w];
+      if(!deleting){
+        n++;
+        el.textContent = word.slice(0, n);
+        if(n < word.length){ dpHeroTimers.push(setTimeout(tick, 95 + Math.random() * 60)); return; }
+        deleting = true;
+        dpHeroTimers.push(setTimeout(tick, 5000));
+        return;
+      }
+      n--;
+      el.textContent = word.slice(0, n);
+      if(n > 0){ dpHeroTimers.push(setTimeout(tick, 45)); return; }
+      deleting = false;
+      w = (w + 1) % DP_HERO_WORDS.length;
+      el.className = 'ht-word ht-' + w;
+      dpHeroTimers.push(setTimeout(tick, 350));
+    }
+    dpHeroTimers.push(setTimeout(tick, 400));
+  }
   function dpHeroStart(){
     dpHeroStop();
+    dpHeroTypeStart();
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var nodes = document.querySelectorAll('#loopNodes .loop-node');
     var ni = 0;

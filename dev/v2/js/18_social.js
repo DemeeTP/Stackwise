@@ -321,17 +321,16 @@
       }
       var hero = '<div class="profile-hero"><div class="profile-banner">' + dpBannerSvg(u.banner) + '</div><div class="profile-body">' +
         dpUserAvatarHtml(u, 'avatar-xl') + '<div class="profile-ident"><h1>' + dpEsc(u.name || u.username) + '</h1><div class="handle">@' + dpEsc(u.username) +
-        (d.relation === 'friends' ? ' <span class="pill-mini">' + DP_ICONS.check + 'Friends</span>' : '') + (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</div>' +
+        (!u.isPublic ? ' <span class="pill-mini">' + DP_ICONS.lock + 'Private</span>' : '') + '</div>' +
         (d.canSee && u.bio ? '<p class="profile-bio">' + dpEsc(u.bio) + '</p>' : '') + (meta.length ? '<div class="profile-meta">' + meta.join('') + '</div>' : '') + '</div>' +
-        '<div class="profile-actions">' + dpRelButton(d.relation, u.username) + '</div></div></div>';
+        '</div></div>';
       if(!d.canSee){
-        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.name || u.username) + ' only shares their progress and reviews with friends.' + (d.relation === 'guest' ? ' Sign in to send a friend request.' : '') + '</p></div>';
+        box.innerHTML = hero + '<div class="panel user-private">' + DP_ICONS.lock + '<h2>This profile is private</h2><p>' + dpEsc(u.name || u.username) + ' keeps their profile private. Their reviews still show under the videos they reviewed.</p></div>';
         return;
       }
       box.innerHTML = hero +
         '<div class="profile-grid six">' + dpSummaryCards(u.summary) + '</div>' +
-        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + (d.reviews || []).length + '</small></h3>' + dpReviewCardsHtml(d.reviews, (u.name || u.username) + ' hasn\'t reviewed anything yet.') + '</div>' +
-        '<div class="panel"><h3><span>Friends</span><small class="stat-sub">' + (d.friends || []).length + '</small></h3>' + dpPeopleHtml(d.friends, 'No friends to show yet.') + '</div>';
+        '<div class="panel"><h3><span>Reviews</span><small class="stat-sub">' + (d.reviews || []).length + '</small></h3>' + dpReviewCardsHtml(d.reviews, (u.name || u.username) + ' hasn\'t reviewed anything yet.') + '</div>';
     });
   }
 
@@ -339,46 +338,13 @@
   function dpRenderFriendsPanel(){
     var el = document.getElementById('profileSocial');
     if(!el) return;
-    if(!dpAuth.checked){ el.innerHTML = ''; return; }
-    if(!dpMe){
-      el.innerHTML = dpAuth.available ? '<div class="panel social-cta"><div class="social-cta-art">' + dpBannerSvg('constellation') + '</div><div class="social-cta-text"><h3>Make it yours</h3><p>Sign in with Google or GitHub to save your progress to an account, get a public profile with your reviews, and add friends.</p><button type="button" class="btn btn-grad" data-action="signin">' + DP_ICONS.user + 'Sign in</button></div></div>' : '';
-      return;
-    }
-    el.innerHTML = '<div class="social-grid"><div class="panel"><h3><span>Friends</span><small class="stat-sub" id="friendsCount"></small></h3><div id="friendsBody"><div class="rev-loading"><i></i><i></i><i></i></div></div>' +
-      '<div class="people-search"><label for="peopleQ">Find people</label><div class="people-search-row">' + DP_ICONS.search + '<input id="peopleQ" type="search" autocomplete="off" placeholder="Search by username or name"></div><div id="peopleResults"></div></div></div>' +
-      '<div class="panel"><h3><span>Your reviews</span><small class="stat-sub" id="myReviewsCount"></small></h3><div id="myReviewsBody"><div class="rev-loading"><i></i><i></i><i></i></div></div></div></div>';
-    dpApi('GET', '/api/friends').then(function(r){
-      var fb = document.getElementById('friendsBody'); if(!fb) return;
-      if(!r.ok){ fb.innerHTML = '<p class="stat-sub">' + dpEsc((r.data && r.data.error) || 'Could not load friends.') + '</p>'; return; }
-      var d = r.data;
-      document.getElementById('friendsCount').textContent = d.friends.length + (d.friends.length === 1 ? ' friend' : ' friends');
-      fb.innerHTML = (d.incoming.length ? '<div class="friend-requests"><h4>Requests</h4>' + d.incoming.map(function(u){
-        return '<div class="friend-req">' + dpUserLink(u, dpUserAvatarHtml(u, 'avatar-md') + '<span><b>' + dpEsc(u.name || u.username) + '</b><small>@' + dpEsc(u.username) + '</small></span>') +
-          '<span class="friend-req-btns"><button type="button" class="btn btn-sm btn-grad" data-friend-act="add" data-friend-user="' + escapeAttr(u.username) + '">Accept</button><button type="button" class="btn btn-sm btn-ghost" data-friend-act="remove" data-friend-user="' + escapeAttr(u.username) + '">Decline</button></span></div>';
-      }).join('') + '</div>' : '') +
-        dpPeopleHtml(d.friends, 'No friends yet. Find people below, or open someone\'s profile from a review and add them.') +
-        (d.outgoing.length ? '<div class="friend-requests"><h4>Sent</h4>' + d.outgoing.map(function(u){
-          return '<div class="friend-req">' + dpUserLink(u, dpUserAvatarHtml(u, 'avatar-sm') + '<span><b>' + dpEsc(u.name || u.username) + '</b></span>') + '<button type="button" class="btn btn-sm btn-ghost" data-friend-act="cancel" data-friend-user="' + escapeAttr(u.username) + '">Cancel</button></div>';
-        }).join('') + '</div>' : '');
-    });
+    if(!dpAuth.checked || !dpMe){ el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="panel"><h3><span>Your reviews</span><small class="stat-sub" id="myReviewsCount"></small></h3><div id="myReviewsBody"><div class="rev-loading"><i></i><i></i><i></i></div></div></div>';
     dpApi('GET', '/api/users/' + encodeURIComponent(dpMe.username)).then(function(r){
       var mb = document.getElementById('myReviewsBody'); if(!mb) return;
       var list = (r.ok && r.data.reviews) || [];
       document.getElementById('myReviewsCount').textContent = list.length ? list.length + ' public' : '';
       mb.innerHTML = dpReviewCardsHtml(list, 'You haven\'t reviewed anything yet. Open Reviews under any video or course.');
     });
-    var q = document.getElementById('peopleQ'), qt = null;
-    q.addEventListener('input', function(){
-      clearTimeout(qt);
-      var v = q.value.trim();
-      var out = document.getElementById('peopleResults');
-      if(!v){ out.innerHTML = ''; return; }
-      qt = setTimeout(function(){
-        dpApi('GET', '/api/users?q=' + encodeURIComponent(v)).then(function(r){
-          if(q.value.trim() !== v) return;
-          var list = ((r.ok && r.data.users) || []).filter(function(u){ return u.username !== dpMe.username; });
-          out.innerHTML = dpPeopleHtml(list, 'No public profiles match "' + v + '".');
-        });
-      }, 250);
-    });
   }
+

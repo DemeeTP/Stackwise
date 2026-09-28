@@ -167,7 +167,7 @@
       dpYtPlayer = new YT.Player('watchPlayer', {
         host: 'https://www.youtube-nocookie.com',
         videoId: vid,
-        playerVars: {start: Math.floor(start || 0), rel: 0, playsinline: 1, autoplay: autoplay ? 1 : 0, origin: location.origin},
+        playerVars: {start: Math.floor(start || 0), rel: 0, playsinline: 1, autoplay: autoplay ? 1 : 0, controls: 0, disablekb: 1, iv_load_policy: 3, fs: 0, origin: location.origin},
         events: {
           onStateChange: function(e){
             if(e.data === 1) dpWatchTick();
@@ -258,8 +258,14 @@
     av.textContent = (channel || 'Y').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase() || 'Y';
     av.className = 'watch-chan-avatar slide-bg-' + topic;
     var sub = document.getElementById('watchSubscribe');
-    sub.href = dpSubscribeHref(channel);
-    if(!dpChannelUrl(channel)) dpLookupChannel(vid, channel).then(function(){ if(dpWatchVid === vid) sub.href = dpSubscribeHref(channel); });
+    var chanLinks = function(){
+      sub.href = dpSubscribeHref(channel);
+      var home = dpChannelUrl(channel) || dpSubscribeHref(channel);
+      document.getElementById('watchChannel').href = home;
+      av.href = home;
+    };
+    chanLinks();
+    if(!dpChannelUrl(channel)) dpLookupChannel(vid, channel).then(function(){ if(dpWatchVid === vid) chanLinks(); });
     var backLabel = {home: 'Home', learn: 'Docs', exam: 'Exam', resources: 'Sources', profile: 'Profile'}[dpWatchFrom] || 'Sources';
     document.getElementById('watchBackLabel').textContent = backLabel;
     document.title = title + ' · DevOps';
@@ -273,7 +279,7 @@
       (hasTest ? '<button type="button" class="btn btn-grad" data-test-video="' + vid + '">' + DP_ICONS.test + (tr ? 'Retake test · best ' + tr.best + '/' + tr.of : 'Take a test') + '</button>' : '') +
       (i > -1 ? '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>' : '') +
       '<button type="button" class="btn btn-reviews" data-open-reviews="' + itemKey + '">' + DP_ICONS.chat + 'Reviews' + (rsum.n ? ' <span class="rating-inline">' + DP_ICONS.star + rsum.avg.toFixed(1) + ' · ' + rsum.n + '</span>' : '') + '</button>' +
-      '<a class="btn btn-ghost" id="watchOnYt" target="_blank" rel="noopener noreferrer" href="' + escapeAttr(dpYtUrl(vid, dpResumeAt(vid))) + '">' + DP_ICONS.ext + 'YouTube</a>';
+      '';
 
     // chapters
     var chs = meta.ch || [];
@@ -282,17 +288,6 @@
     chEl.innerHTML = chs.length ? chs.map(function(c, k){
       return '<li data-t="' + c[0] + '"><button type="button" data-seek="' + c[0] + '"><span class="t">' + dpClock(c[0]) + '</span><span class="n">' + dpEsc(c[1]) + '</span></button></li>';
     }).join('') : '<li class="empty">This video has no chapters. Your place is still saved as you watch.</li>';
-
-    // up next: same topic, unfinished first
-    var next = bookmarkRows.filter(function(r){ return dpKindOf(r) === 'youtube' && normalizeBookmarkTopic(r.topic) === topic && youTubeId(r.resource) && youTubeId(r.resource) !== vid; });
-    next.sort(function(a, b){ return (a.watched ? 1 : 0) - (b.watched ? 1 : 0); });
-    document.getElementById('watchNextTopic').innerHTML = catIcon(topic, 'sm') + dpEsc(topic);
-    document.getElementById('watchNext').innerHTML = next.length ? next.slice(0, 6).map(function(r){
-      var v2 = youTubeId(r.resource);
-      var pl = dpProgressLabel(v2);
-      return '<button type="button" class="watch-next-item" data-play="' + v2 + '"><span class="watch-next-thumb slide-bg-' + topic + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v2 + '/mqdefault.jpg" onerror="this.remove()">' + dpThumbBarHtml(v2) + (r.duration ? '<span class="src-dur">' + dpEsc(r.duration) + '</span>' : '') + '</span>' +
-        '<span class="watch-next-text"><b>' + dpEsc(r.title || '') + '</b><small>' + dpEsc(r.creator || '') + (pl ? ' · ' + pl : '') + '</small></span></button>';
-    }).join('') : '<p class="stat-sub">No other videos in ' + dpEsc(topic) + ' yet.</p>';
 
     dpPaintWatchProgress();
     if(mount || dpYtPlayerVid !== vid){
@@ -337,3 +332,63 @@
     if((el = e.target.closest('[data-watch-toggle]'))){ dpToggleWatched(parseInt(el.getAttribute('data-watch-toggle'), 10)); dpRenderWatch(false); return; }
     if(e.target.closest('#watchBack')){ dpGo(dpWatchFrom && dpWatchFrom !== 'watch' ? dpWatchFrom : 'resources'); return; }
   });
+
+  // ---------- our own player controls (YouTube's are off, so nothing lingers over the video) ----------
+  var WC_ICON = {play: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'};
+  var dpWcHideTimer = null, dpWcLoop = null;
+  function dpWcState(){ try { return dpYtPlayer && dpYtPlayer.getPlayerState ? dpYtPlayer.getPlayerState() : -1; } catch(e){ return -1; } }
+  function dpWcPaint(){
+    var stage = document.querySelector('#watch .watch-stage');
+    if(!stage || !dpYtPlayer) return;
+    var playing = dpWcState() === 1, cur = 0, dur = 0;
+    try { cur = dpYtPlayer.getCurrentTime() || 0; dur = dpYtPlayer.getDuration() || dpVideoDuration(dpWatchVid) || 0; } catch(e){}
+    var pb = document.getElementById('wcPlay');
+    if(pb){ pb.innerHTML = playing ? WC_ICON.pause : WC_ICON.play; pb.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+    var t = document.getElementById('wcTime'); if(t) t.textContent = dpClock(cur) + ' / ' + dpClock(dur);
+    var f = document.getElementById('wcSeekFill'); if(f) f.style.width = (dur ? Math.min(100, cur / dur * 100) : 0) + '%';
+    stage.classList.toggle('wc-paused', !playing);
+  }
+  function dpWcShow(){
+    var stage = document.querySelector('#watch .watch-stage');
+    if(!stage) return;
+    stage.classList.add('wc-on');
+    clearTimeout(dpWcHideTimer);
+    dpWcHideTimer = setTimeout(function(){ if(dpWcState() === 1) stage.classList.remove('wc-on'); }, 900);
+  }
+  function dpWcToggle(){
+    if(!dpYtPlayer) return;
+    try { if(dpWcState() === 1) dpYtPlayer.pauseVideo(); else dpYtPlayer.playVideo(); } catch(e){}
+    setTimeout(dpWcPaint, 120); dpWcShow();
+  }
+  (function(){
+    var stage = document.querySelector('#watch .watch-stage');
+    if(!stage) return;
+    stage.addEventListener('mousemove', dpWcShow);
+    stage.addEventListener('mouseleave', function(){ if(dpWcState() === 1) stage.classList.remove('wc-on'); });
+    document.getElementById('wcHit').addEventListener('click', dpWcToggle);
+    document.getElementById('wcPlay').addEventListener('click', dpWcToggle);
+    var seek = document.getElementById('wcSeek');
+    var seekTo = function(x){
+      var r = seek.getBoundingClientRect(), dur = 0;
+      try { dur = dpYtPlayer.getDuration() || dpVideoDuration(dpWatchVid); } catch(e){}
+      if(!dur) return;
+      try { dpYtPlayer.seekTo(Math.max(0, Math.min(1, (x - r.left) / r.width)) * dur, true); } catch(e){}
+      setTimeout(dpWcPaint, 150);
+    };
+    seek.addEventListener('click', function(e){ seekTo(e.clientX); });
+    var speeds = [1, 1.25, 1.5, 1.75, 2, 0.75], si = 0;
+    document.getElementById('wcSpeed').addEventListener('click', function(){
+      si = (si + 1) % speeds.length;
+      try { if(dpYtPlayer.setPlaybackRate) dpYtPlayer.setPlaybackRate(speeds[si]); } catch(e){}
+      this.textContent = speeds[si] + 'x';
+    });
+    document.getElementById('wcFull').addEventListener('click', function(){
+      if(document.fullscreenElement) document.exitFullscreen(); else if(stage.requestFullscreen) stage.requestFullscreen();
+    });
+    document.addEventListener('keydown', function(e){
+      if(dpCurrentPage !== 'watch' || /INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement || {}).tagName || '') || !dpYtPlayer) return;
+      if(e.key === ' ' || e.key === 'k'){ e.preventDefault(); dpWcToggle(); }
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ try { dpYtPlayer.seekTo(Math.max(0, dpYtPlayer.getCurrentTime() + (e.key === 'ArrowRight' ? 10 : -10)), true); } catch(err){} dpWcShow(); setTimeout(dpWcPaint, 150); }
+    });
+    dpWcLoop = setInterval(function(){ if(dpCurrentPage === 'watch' && !document.hidden) dpWcPaint(); }, 400);
+  })();
