@@ -33,22 +33,30 @@
 
   // ---------- Support: the bubble in the bottom-right corner ----------
   // Messages are saved on the server (D1 table "feedback"); nothing is emailed.
-  var DP_SUPPORT_TOPICS = [['bug', 'Something is broken'], ['question', 'I have a question'], ['feedback', 'Idea or feedback'], ['content', 'Wrong or missing content'], ['account', 'Account or sign-in'], ['other', 'Something else']];
+  var DP_SUPPORT_TOPICS = [['bug', 'Bug', '<circle cx="12" cy="13" r="6"/><path d="M12 7V4M8 5l1.5 2M16 5l-1.5 2M6 13H3M21 13h-3"/>'], ['question', 'Question', '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'], ['feedback', 'Idea', '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'], ['account', 'Account', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
   function dpSupportEl(){ return document.getElementById('supportPanel'); }
   function dpSupportOpen(){ var p = dpSupportEl(); return p && !p.hidden; }
   function dpRenderSupport(){
     var p = dpSupportEl(); if(!p) return;
     var email = (dpMe && dpMe.email) || '';
-    p.innerHTML = '<div class="sp-head"><div><b>Contact support</b><small>We usually reply within a day or two.</small></div><button type="button" class="sp-x" data-support-close aria-label="Close">' +
+    p.innerHTML = '<div class="sp-head"><div><b>Need a hand?</b><small>We usually reply within a day.</small></div><button type="button" class="sp-x" data-support-close aria-label="Close">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>' +
       '<form class="sp-form" id="supportForm" novalidate>' +
-        '<label class="sp-field"><span>Your email</span><input type="email" id="spEmail" required maxlength="120" autocomplete="email" placeholder="you@gmail.com" value="' + escapeAttr(email) + '"></label>' +
-        '<label class="sp-field"><span>What is it about?</span><select id="spTopic">' + DP_SUPPORT_TOPICS.map(function(t){ return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('') + '</select></label>' +
-        '<label class="sp-field"><span>Tell us more</span><textarea id="spMsg" rows="4" maxlength="3000" required placeholder="What happened, and where? The more detail, the faster it gets fixed."></textarea></label>' +
+        '<label class="sp-field"><span>Your email</span><input type="email" id="spEmail" required maxlength="120" autocomplete="email" value="' + escapeAttr(email) + '"></label>' +
+        '<div class="sp-field"><span>What is it about?</span><div class="sp-topics" role="radiogroup" aria-label="What is it about?">' + DP_SUPPORT_TOPICS.map(function(t, k){
+          return '<button type="button" role="radio" class="sp-topic' + (k ? '' : ' on') + '" data-sp-topic="' + t[0] + '" aria-checked="' + (k ? 'false' : 'true') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + t[2] + '</svg>' + t[1] + '</button>';
+        }).join('') + '</div><input type="hidden" id="spTopic" value="bug"></div>' +
+        '<label class="sp-field"><span>Tell us more</span><textarea id="spMsg" rows="4" maxlength="3000" required></textarea></label>' +
         '<input type="text" id="spWebsite" tabindex="-1" autocomplete="off" class="sp-hp" aria-hidden="true">' +
         '<div class="sp-foot"><span class="sp-status" id="spStatus" role="status"></span><button type="submit" class="btn btn-grad btn-sm" id="spSend">Send message</button></div>' +
       '</form>';
   }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-sp-topic]');
+    if(!t) return;
+    document.getElementById('spTopic').value = t.getAttribute('data-sp-topic');
+    document.querySelectorAll('[data-sp-topic]').forEach(function(b){ var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  });
   function dpToggleSupport(open){
     var p = dpSupportEl(), b = document.getElementById('supportBtn');
     if(!p) return;
@@ -58,11 +66,15 @@
     if(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.classList.toggle('on', open); }
     if(open){ var f = document.getElementById(dpMe && dpMe.email ? 'spMsg' : 'spEmail'); setTimeout(function(){ if(f) f.focus(); }, 60); }
   }
+  // Only a press that starts outside the panel closes it (selecting text and dragging out doesn't).
+  var dpSpDownInside = false;
+  document.addEventListener('pointerdown', function(e){ dpSpDownInside = !!(e.target.closest && e.target.closest('#supportPanel')); }, true);
   document.addEventListener('click', function(e){
     if(e.target.closest('#supportBtn')){ dpToggleSupport(); return; }
     if(e.target.closest('[data-action="support"]')){ e.preventDefault(); dpToggleSupport(true); return; }
     if(e.target.closest('[data-support-close]')){ dpToggleSupport(false); return; }
-    if(dpSupportOpen() && !e.target.closest('#supportPanel')) dpToggleSupport(false);
+    if(dpSupportOpen() && !e.target.closest('#supportPanel') && e.target.isConnected && !dpSpDownInside) dpToggleSupport(false);
+    dpSpDownInside = false;
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpSupportOpen()) dpToggleSupport(false); });
   document.addEventListener('submit', function(e){

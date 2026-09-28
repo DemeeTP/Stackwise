@@ -52,29 +52,23 @@
     if(respin) respin.addEventListener('click', function(){ setTimeout(paint, 50); });
   })();
 
-  // ---------- Side rails: quiet, drifting DevOps shapes in the empty space on wide screens ----------
+  // ---------- Side rails: a faint, slowly scrolling live log on each side (wide screens only) ----------
   (function(){
-    var G = {
-      git: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10 5"/>',
-      box: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
-      cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>',
-      term: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
-      gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
-      wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M5.6 18.4l5-5M13.4 10.6l5-5"/>',
-      braces: '<path d="M8 3c-2 0-3 1-3 3v3c0 1.5-1 3-2 3 1 0 2 1.5 2 3v3c0 2 1 3 3 3M16 3c2 0 3 1 3 3v3c0 1.5 1 3 2 3-1 0-2 1.5-2 3v3c0 2-1 3-3 3"/>',
-      py: '<path d="M12 3c-4 0-4 2-4 3v2h4v1H6c-2 0-3 1.5-3 4s1 4 3 4h1v-3c0-1.5 1-2.5 2.5-2.5h5c1.5 0 2.5-1 2.5-2.5V6c0-1.5-1.5-3-5-3z"/><circle cx="10" cy="5.5" r=".6"/>'
-    };
-    var keys = Object.keys(G);
+    var L = [
+      ['ok', '✓ build #1428 passed'], ['dim', 'docker push app:1.4'], ['ok', '✓ image pushed'], ['dim', 'kubectl rollout status'],
+      ['ok', '✓ 3/3 pods ready'], ['warn', '! cpu 71% on web-2'], ['dim', 'hpa scaled web → 4'], ['ok', '✓ health check 200'],
+      ['dim', 'git commit -m "fix"'], ['ok', '✓ tests 42/42'], ['dim', 'terraform plan'], ['ok', '✓ 2 to add, 0 to destroy'],
+      ['dim', 'ssh deploy@prod'], ['ok', '✓ nginx reloaded'], ['dim', 'tail -f app.log'], ['info', 'GET /api/me 200 12ms'],
+      ['info', 'GET /docs 200 8ms'], ['dim', 'ansible-playbook site.yml'], ['ok', '✓ changed=2 failed=0'], ['warn', '! disk 82% /var'],
+      ['dim', 'du -sh /var/log/*'], ['ok', '✓ logs rotated'], ['dim', 'curl -I localhost'], ['ok', '✓ HTTP/1.1 200 OK']
+    ];
     ['left', 'right'].forEach(function(side, s){
+      var rows = L.slice(s * 7).concat(L.slice(0, s * 7));
+      var col = rows.concat(rows).map(function(r, i){ return '<div class="rl ' + r[0] + '"><span class="ts">' + String(9 + Math.floor(i / 6)).padStart(2, '0') + ':' + String((i * 7 + s * 13) % 60).padStart(2, '0') + '</span>' + dpEsc(r[1]) + '</div>'; }).join('');
       var rail = document.createElement('div');
-      rail.className = 'side-rail ' + side;
+      rail.className = 'side-log ' + side;
       rail.setAttribute('aria-hidden', 'true');
-      var html = '<i class="rail-line"></i>';
-      for(var i = 0; i < 7; i++){
-        var k = keys[(i * 3 + s * 5) % keys.length];
-        html += '<svg class="rail-ic" style="--i:' + i + '; --x:' + (((i * 37 + s * 13) % 60) - 30) + 'px; --d:' + (18 + (i * 7) % 14) + 's" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + G[k] + '</svg>';
-      }
-      rail.innerHTML = html;
+      rail.innerHTML = '<div class="side-log-track" style="animation-duration:' + (70 + s * 12) + 's">' + col + '</div>';
       document.body.appendChild(rail);
     });
   })();

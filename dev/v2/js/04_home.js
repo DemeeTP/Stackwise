@@ -325,43 +325,31 @@
   // Headline types itself like a terminal: "Learn it." ... "Run it." ... "Ship it." in one colour.
   // Each phrase is typed, held for 10 seconds, then the next one is typed over it (no slow delete).
   var DP_HERO_WORDS = ['Learn it.', 'Run it.', 'Ship it.'];
-  var dpHeroTypeGen = 0;
+  // Clock-driven: where the headline is comes from the time since the page opened, so it keeps
+  // going on its own (other tabs, other pages) and never restarts when you come back.
+  var DP_HT_CHAR = 110, DP_HT_HOLD = 10000, DP_HT_FADE = 220, dpHeroT0 = Date.now(), dpHeroTick = null;
+  function dpHeroTypeFrame(){
+    var el = document.getElementById('heroType');
+    if(!el) return;
+    var box = el.parentNode, spans = DP_HERO_WORDS.map(function(w){ return w.length * DP_HT_CHAR + DP_HT_HOLD + DP_HT_FADE; });
+    var total = spans.reduce(function(a, b){ return a + b; }, 0), t = (Date.now() - dpHeroT0) % total, w = 0;
+    while(t >= spans[w]){ t -= spans[w]; w++; }
+    var word = DP_HERO_WORDS[w], typeDur = word.length * DP_HT_CHAR;
+    var n = t < typeDur ? Math.floor(t / DP_HT_CHAR) + 1 : word.length;
+    if(el.textContent !== word.slice(0, n)) el.textContent = word.slice(0, n);
+    box.classList.toggle('typing', t < typeDur);
+    box.classList.toggle('swap', t >= typeDur + DP_HT_HOLD);
+  }
   function dpHeroTypeStart(){
     var el = document.getElementById('heroType');
     if(!el) return;
-    var gen = ++dpHeroTypeGen;                       // any older loop still queued stops itself
-    var box = el.parentNode;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.className = 'ht-word ht-1';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce){ el.textContent = DP_HERO_WORDS[0]; return; }
-    var w = 0;
-    function alive(){ return gen === dpHeroTypeGen && dpCurrentPage === 'home'; }
-    function typeWord(){
-      if(!alive()) return;
-      var word = DP_HERO_WORDS[w], n = 0;
-      box.classList.add('typing');
-      el.textContent = '';
-      (function next(){
-        if(!alive()) return;
-        n++;
-        el.textContent = word.slice(0, n);
-        if(n < word.length){ dpHeroTimers.push(setTimeout(next, 85 + Math.random() * 55)); return; }
-        box.classList.remove('typing');
-        dpHeroTimers.push(setTimeout(function(){
-          if(!alive()) return;
-          box.classList.add('swap');                   // quick fade, then type the next phrase
-          dpHeroTimers.push(setTimeout(function(){
-            if(!alive()) return;
-            box.classList.remove('swap');
-            w = (w + 1) % DP_HERO_WORDS.length;
-            typeWord();
-          }, 220));
-        }, 10000));
-      })();
-    }
-    el.textContent = '';
-    dpHeroTimers.push(setTimeout(typeWord, 350));
+    dpHeroTypeFrame();
+    if(!dpHeroTick) dpHeroTick = setInterval(function(){ if(dpCurrentPage === 'home' && !document.hidden) dpHeroTypeFrame(); }, 50);
   }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && dpCurrentPage === 'home') dpHeroTypeFrame(); });
   function dpHeroStart(){
     dpHeroStop();
     dpHeroTypeStart();

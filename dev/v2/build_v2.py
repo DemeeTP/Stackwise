@@ -57,6 +57,10 @@ rep('</style>', css + '</style>')
 # ---------------- header ----------------
 rep('''      <div class="nav-item" id="resourcesNavItem">''',
     '''      <a class="nav-link" data-target="home" id="homeNavLink"><span>Home</span></a>
+      <a class="nav-link nav-extra" data-target="learn" data-nav="learn"><span>Docs</span></a>
+      <a class="nav-link nav-extra" data-target="resources" data-nav="resources watch"><span>Courses</span></a>
+      <a class="nav-link nav-extra" data-target="exam" data-nav="exam"><span>Exam</span></a>
+      <a class="nav-link nav-extra" data-target="tools" data-nav="tools"><span>Terminal Labs</span></a>
       <div class="nav-item" id="resourcesNavItem">''')
 exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
 rep(exam_link, '')

@@ -354,6 +354,12 @@
   }
 
   // ----- your own profile: friends, requests, people search, your reviews, visibility -----
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-rev-unfold]'); if(!b) return;
+    var fold = b.closest('.rev-fold'), wrap = fold && fold.previousElementSibling;
+    if(wrap) wrap.classList.remove('folded');
+    if(fold) fold.remove();
+  });
   function dpRenderFriendsPanel(){
     var el = document.getElementById('profileSocial');
     if(!el) return;
@@ -364,6 +370,14 @@
       var list = (r.ok && r.data.reviews) || [];
       document.getElementById('myReviewsCount').textContent = list.length ? list.length + ' public' : '';
       mb.innerHTML = dpReviewCardsHtml(list, 'You haven\'t reviewed anything yet. Open Reviews under any video or course.');
+      // More than 3: the rest fold away behind a soft fade with a small "See more".
+      if(list.length > 3){
+        var wrap = mb.querySelector('.my-reviews');
+        if(wrap){
+          wrap.classList.add('folded');
+          wrap.insertAdjacentHTML('afterend', '<div class="rev-fold"><button type="button" class="rev-fold-btn" data-rev-unfold>See ' + (list.length - 3) + ' more ' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button></div>');
+        }
+      }
     });
   }
 

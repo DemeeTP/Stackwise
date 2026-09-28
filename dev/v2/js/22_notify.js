@@ -17,6 +17,7 @@
   }
   // Badges and streak milestones: notify the first time each one shows up.
   function dpCheckMilestones(){
+    if(typeof dpSyncSettling !== 'undefined' && dpSyncSettling) return;
     var earned = dpBadges().filter(function(b){ return b.ok; });
     var streak = dpStreak();
     // First run (or a new set of badges): what you already have is marked as seen, quietly.

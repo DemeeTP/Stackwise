@@ -62,9 +62,14 @@
     var b2 = document.getElementById('logInBtn'); if(b2) b2.setAttribute('aria-expanded', 'false');
     dpSignInFor = ''; dpSignInNext = '';
   }
+  // Where the press started: a drag that starts inside the dropdown and ends outside it
+  // (or a click on a tab that redraws the card) must not close it.
+  var dpSiDownInside = false;
+  document.addEventListener('pointerdown', function(e){ dpSiDownInside = !!(e.target.closest && e.target.closest('#signinDrop')); }, true);
   document.addEventListener('click', function(e){
     if(!dpSignInOpen()) return;
-    if(e.target.closest('#signinDrop')){ if(e.target.closest('[data-go]')) dpHideSignIn(); return; }
+    if(e.target.isConnected && e.target.closest('#signinDrop')){ dpSiDownInside = false; if(e.target.closest('[data-go]')) dpHideSignIn(); return; }
+    if(!e.target.isConnected || dpSiDownInside){ dpSiDownInside = false; return; }
     if(e.target.closest('#signInBtn, #logInBtn, [data-action="signin"], #siteSearch')) return;
     dpHideSignIn();
   });

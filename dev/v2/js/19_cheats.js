@@ -75,14 +75,25 @@
     var defs = '<defs><marker id="csArrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink-soft)"/></marker></defs>';
     var svg = '', title = '', note = '';
     if(topic === 'Linux'){
-      title = 'Where things live, and what 754 means';
+      // Linux gets two live panels: an animated folder tree and a clickable chmod calculator.
       var dirs = [['/etc', 'config'], ['/home', 'users'], ['/var', 'logs, data'], ['/usr', 'programs'], ['/tmp', 'scratch']];
-      svg += box(40, 20, 90, 44, '#6366F1', '/', 'root');
-      svg += '<path d="M85 64 V100 H' + (170 + 4 * 72 + 32) + '" fill="none" stroke="var(--line)" stroke-width="2"/>';
-      dirs.forEach(function(d, i){ var x = 170 + i * 72; svg += '<path d="M' + (x + 32) + ' 100 V130" stroke="var(--line)" stroke-width="2"/>'; svg += '<rect x="' + x + '" y="130" width="64" height="46" rx="10" fill="#6366F1" fill-opacity=".08" stroke="var(--line)"/>' + T(x + 32, 150, d[0], {s: 12.5, w: 800, mono: 1}) + T(x + 32, 166, d[1], {s: 10, w: 500, f: 'var(--ink-soft)'}); });
-      var bits = [['r', 'w', 'x', '#22C55E', 'owner', '7'], ['r', '-', 'x', '#0EA5E9', 'group', '5'], ['r', '-', '-', '#F59E0B', 'others', '4']];
-      bits.forEach(function(g, i){ var x = 560 + i * 78; g.slice(0, 3).forEach(function(ch, j){ svg += '<rect x="' + (x + j * 22) + '" y="40" width="20" height="30" rx="5" fill="' + (ch === '-' ? 'transparent' : g[3]) + '" fill-opacity=".2" stroke="' + g[3] + '" stroke-width="1.6"/>' + T(x + j * 22 + 10, 60, ch, {s: 15, w: 800, mono: 1, f: g[3]}); }); svg += T(x + 32, 92, g[4], {s: 11, w: 600, f: 'var(--ink-soft)'}) + T(x + 32, 126, g[5], {s: 26, w: 800, f: g[3]}); });
-      svg += T(655, 170, 'chmod 754 script.sh', {s: 13, mono: 1, w: 700}) + T(655, 190, 'r=4  w=2  x=1, added per group', {s: 11, w: 500, f: 'var(--ink-soft)'});
+      var tree = '<svg class="fs-tree" viewBox="0 0 480 210" role="img" aria-label="The Linux folder tree">' +
+        '<rect class="fs-node fs-root" x="30" y="16" width="96" height="48" rx="12"/>' + T(78, 38, '/', {s: 17, w: 800, mono: 1}) + T(78, 55, 'root', {s: 10.5, w: 500, f: 'var(--ink-soft)'}) +
+        '<path class="fs-line" pathLength="1" d="M78 64 V104 H' + (60 + 4 * 82 + 34) + '"/>';
+      dirs.forEach(function(d, i){ var x = 60 + i * 82;
+        tree += '<path class="fs-line" pathLength="1" style="--d:' + (0.35 + i * 0.12) + 's" d="M' + (x + 34) + ' 104 V132"/>' +
+          '<g class="fs-leaf" style="--d:' + (0.55 + i * 0.12) + 's"><rect class="fs-node" x="' + x + '" y="132" width="68" height="48" rx="10"/>' + T(x + 34, 153, d[0], {s: 12.5, w: 800, mono: 1}) + T(x + 34, 170, d[1], {s: 10, w: 500, f: 'var(--ink-soft)'}) + '</g>'; });
+      tree += '<circle class="fs-pulse" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" path="M78 64 V104 H' + (60 + 4 * 82 + 34) + ' V132"/></circle></svg>';
+      var calc = '<div class="chmod-calc" id="csChmodCalc">' +
+        '<div class="cc-groups">' + [['owner', '#22C55E'], ['group', '#0EA5E9'], ['others', '#F59E0B']].map(function(g, gi){
+          return '<div class="cc-group" style="--c:' + g[1] + '"><div class="cc-bits">' + ['r', 'w', 'x'].map(function(bit, bi){ return '<button type="button" class="cc-bit" data-cc="' + gi + '-' + bi + '" aria-pressed="false" title="' + ({r: 'read (4)', w: 'write (2)', x: 'execute (1)'})[bit] + '">' + bit + '</button>'; }).join('') + '</div><small>' + g[0] + '</small><b class="cc-digit" data-cc-digit="' + gi + '">0</b></div>';
+        }).join('') + '</div>' +
+        '<div class="cc-out"><label class="cc-oct"><span>chmod</span><input id="ccOct" inputmode="numeric" maxlength="3" value="754" aria-label="Octal permissions"><span>script.sh</span></label>' +
+        '<code class="cc-ls" id="ccLs">-rwxr-xr--</code></div>' +
+        '<p class="cc-say" id="ccSay"></p>' +
+        '<div class="cc-presets">' + ['755', '644', '600', '700', '775', '777'].map(function(p0){ return '<button type="button" data-cc-preset="' + p0 + '">' + p0 + '</button>'; }).join('') + '</div></div>';
+      return '<div class="cs-visual cs-visual-linux"><div class="cs-visual-head"><span class="cs-eyebrow">At a glance</span><b>Where things live, and a permissions calculator</b></div>' +
+        '<div class="cs-linux-grid"><div class="cs-linux-tree">' + tree + '</div><div class="cs-linux-calc"><span class="cc-hint">Click the letters, type a number, or pick a preset</span>' + calc + '</div></div></div>';
     } else if(topic === 'Python'){
       title = 'The four collections, side by side';
       var cols = [['list', '[1, 2, 2]', 'ordered · changeable · repeats', '#3B82F6'], ['tuple', '(1, 2)', 'ordered · fixed', '#F59E0B'], ['dict', '{"a": 1}', 'key → value lookups', '#22C55E'], ['set', '{1, 2}', 'unique · no order', '#EC4899']];
@@ -164,9 +175,51 @@
       return '<a href="#cs-b' + bi + '" class="cs-toc-item" data-cs-jump="' + bi + '" style="--h:' + DP_CS_HUES[bi % DP_CS_HUES.length] + '"><i></i><span>' + dpEsc(b[0]) + '</span><small>' + kn + '/' + its.length + '</small></a>';
     }).join('') + '</nav><div class="cs-blocks" id="csBlocks"></div></div><p class="cs-empty" id="csEmpty" hidden>Nothing matches. Try a shorter word, or switch the filter to Everything.</p>';
     root.innerHTML = html;
+    dpCcSet('754');
     dpPaintCsBlocks();
     dpCsWireSpy();
   }
+  // ----- chmod calculator (Linux "At a glance") -----
+  var DP_CC_WHO = ['Owner', 'Group', 'Others'];
+  function dpCcSet(oct){
+    var box = document.getElementById('csChmodCalc');
+    if(!box || !/^[0-7]{3}$/.test(oct)) return;
+    var ls = '-', say = [];
+    oct.split('').forEach(function(d, gi){
+      var v = parseInt(d, 10), can = [];
+      ['r', 'w', 'x'].forEach(function(bit, bi){
+        var on = !!(v & [4, 2, 1][bi]);
+        var b = box.querySelector('[data-cc="' + gi + '-' + bi + '"]');
+        if(b){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? bit : '-'; }
+        ls += on ? bit : '-';
+        if(on) can.push(['read', 'write', 'run'][bi]);
+      });
+      var dg = box.querySelector('[data-cc-digit="' + gi + '"]');
+      if(dg && dg.textContent !== d){ dg.textContent = d; dg.classList.remove('bump'); void dg.offsetWidth; dg.classList.add('bump'); }
+      say.push('<b>' + DP_CC_WHO[gi] + '</b> ' + (can.length ? 'can ' + can.join(', ') : 'can\'t do anything'));
+    });
+    var inp = document.getElementById('ccOct'); if(inp && document.activeElement !== inp) inp.value = oct;
+    var l = document.getElementById('ccLs'); if(l) l.textContent = ls;
+    var sy = document.getElementById('ccSay'); if(sy) sy.innerHTML = say.join(' · ');
+    box.querySelectorAll('[data-cc-preset]').forEach(function(p0){ p0.classList.toggle('on', p0.getAttribute('data-cc-preset') === oct); });
+  }
+  function dpCcRead(){
+    var box = document.getElementById('csChmodCalc'), oct = '';
+    for(var g = 0; g < 3; g++){ var v = 0; for(var b = 0; b < 3; b++){ var el = box.querySelector('[data-cc="' + g + '-' + b + '"]'); if(el && el.classList.contains('on')) v += [4, 2, 1][b]; } oct += v; }
+    return oct;
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('#csChmodCalc [data-cc]');
+    if(t){ t.classList.toggle('on'); dpCcSet(dpCcRead()); return; }
+    var p0 = e.target.closest('#csChmodCalc [data-cc-preset]');
+    if(p0) dpCcSet(p0.getAttribute('data-cc-preset'));
+  });
+  document.addEventListener('input', function(e){
+    if(e.target.id !== 'ccOct') return;
+    var v = e.target.value.replace(/[^0-7]/g, '').slice(0, 3);
+    if(v !== e.target.value) e.target.value = v;
+    if(v.length === 3) dpCcSet(v);
+  });
   function dpPaintCsBlocks(){
     var box = document.getElementById('csBlocks');
     if(!box) return;
@@ -217,6 +270,25 @@
     dpRenderCheats();
     dpRouteChanged();
   }
+  function dpCsPaintKnown(btn, id){
+    var on = !!dpCsKnown[id], row = btn.closest('.cs-row');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.title = on ? 'Known' : 'Mark as known';
+    if(row){
+      row.classList.toggle('known', on);
+      var f = dpCsView.filter;
+      if((f === 'todo' && on) || (f === 'known' && !on)){ row.classList.add('cs-row-out'); setTimeout(function(){ if(row.isConnected) row.remove(); }, 260); }
+    }
+    var topic = dpCsTopic, items = dpCsItems(topic), known = dpCsKnownCount(topic), pct = items.length ? Math.round(known / items.length * 100) : 0;
+    (DP_CS[topic] || []).forEach(function(b, bi){
+      var kn = b[1].filter(function(it){ return dpCsKnown[dpCsId(topic, it[0])]; }).length;
+      var card = document.querySelector('#csBlocks .cs-card[data-cs-block="' + bi + '"]');
+      if(card){ var c = card.querySelector('.cs-card-count'); if(c) c.textContent = kn + ' / ' + b[1].length; var bar = card.querySelector('.cs-card-bar i'); if(bar) bar.style.width = Math.round(kn / b[1].length * 100) + '%'; }
+      var toc = document.querySelector('.cs-toc-item[data-cs-jump="' + bi + '"] small'); if(toc) toc.textContent = kn + '/' + b[1].length;
+    });
+    var ring = document.querySelector('.cs-hero-ring .ring'); if(ring){ ring.style.setProperty('--p', pct); var rb = ring.querySelector('b'); if(rb) rb.textContent = pct + '%'; }
+    var rs = document.querySelector('.cs-hero-ring > span'); if(rs) rs.textContent = known + ' of ' + items.length + ' known';
+    var tc = document.querySelector('.cs-topic-card[data-cs-topic2="' + topic + '"] .cs-topic-bar i'); if(tc) tc.style.width = pct + '%';
+  }
   function dpCsToggleKnown(id, force){
     var on = force === undefined ? !dpCsKnown[id] : force;
     if(on){ dpCsKnown[id] = Date.now(); dpAwardXp(1, 'Learned a cheat sheet line', 'csk:' + id, true); }
@@ -234,10 +306,10 @@
       if((t0 = e.target.closest('[data-cs-topic2]'))){ dpCsSetTopic(t0.getAttribute('data-cs-topic2')); return; }
       if((t0 = e.target.closest('[data-cs-filter]'))){ dpCsView.filter = t0.getAttribute('data-cs-filter'); dpSave(CS_VIEW_KEY, dpCsView); document.querySelectorAll('[data-cs-filter]').forEach(function(b){ b.classList.toggle('on', b === t0); }); dpPaintCsBlocks(); dpCsWireSpy(); return; }
       if((t0 = e.target.closest('[data-cs-know]'))){
+        // Updated in place: the row, its section, the list on the left and the ring (no redraw).
         var id = t0.getAttribute('data-cs-know');
         dpCsToggleKnown(id);
-        var y = window.scrollY;
-        dpRenderCheats(); window.scrollTo(0, y);
+        dpCsPaintKnown(t0, id);
         return;
       }
       if((t0 = e.target.closest('[data-cs-copy]'))){

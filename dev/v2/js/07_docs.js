@@ -4,7 +4,7 @@
   function dpDocsCollapsed(topic){ var m = dpLoad('fn-docs-collapsed', {}); return !!(m && m[topic]); }
   function dpSetDocsCollapsed(topic, v){ var m = dpLoad('fn-docs-collapsed', {}) || {}; if(v) m[topic] = true; else delete m[topic]; dpSave('fn-docs-collapsed', m); }
 
-  var dpReadObserver = null, dpReadTimer = null;
+  var dpReadObserver = null, dpReadTimer = null, dpReadClock = null;
   function dpAfterLearnRender(contentEl, state){
     if(!contentEl) return;
     if(dpCurrentPage === 'learn') dpRouteChanged();
@@ -23,13 +23,29 @@
     // or when you move on with Next after 20s+ on it.
     if(dpReadObserver){ dpReadObserver.disconnect(); dpReadObserver = null; }
     if(dpReadTimer){ clearTimeout(dpReadTimer); dpReadTimer = null; }
+    if(dpReadClock){ clearInterval(dpReadClock); dpReadClock = null; }
     if(!ch || dpIsRead(topic, idx)) return;
+    // 5 minutes spent on a chapter (tab open and in front) counts it as read, wherever you scrolled.
+    var spent = 0;
+    var markNow = function(){
+      if(!dpMarkRead(topic, idx, ch.title)) return;
+      if(crumb && !crumb.querySelector('.docs-read-pill')) crumb.insertAdjacentHTML('beforeend', '<span class="docs-read-pill">' + DP_ICONS.check + 'Read</span>');
+      var item = document.querySelectorAll('.docs-chapters .learn-chapter-item')[idx];
+      if(item && !item.querySelector('.read-mark')) item.insertAdjacentHTML('beforeend', '<svg class="read-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>');
+    };
+    dpReadClock = setInterval(function(){
+      var st = megaHooks.docsState ? megaHooks.docsState() : dpLoad('fn-learn-state', {});
+      if(dpCurrentPage !== 'learn' || !st || st.topic !== topic || st.chapter !== idx){ clearInterval(dpReadClock); dpReadClock = null; return; }
+      if(document.hidden) return;
+      spent += 5;
+      if(spent >= 300){ clearInterval(dpReadClock); dpReadClock = null; markNow(); }
+    }, 5000);
     var endEl = contentEl.querySelector('.learn-nav-buttons');
     if(!endEl || typeof IntersectionObserver === 'undefined') return;
     var started = Date.now(), visible = false;
     var tryMark = function(){
       if(!visible || dpCurrentPage !== 'learn') return;
-      var cur = dpLoad('fn-learn-state', {});
+      var cur = megaHooks.docsState ? megaHooks.docsState() : dpLoad('fn-learn-state', {});
       if(cur.topic !== topic || cur.chapter !== idx) return;
       var left = 8000 - (Date.now() - started);
       if(left > 0){ dpReadTimer = setTimeout(tryMark, left + 50); return; }

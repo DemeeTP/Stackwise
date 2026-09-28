@@ -7,8 +7,11 @@
     if(pb) pb.classList.toggle('active', id === 'profile' || id === 'settings');
     var home = document.getElementById('homeNavLink');
     if(home) home.classList.toggle('active', id === 'home');
+    // Direct tabs (Docs, Courses, Exam, Terminal Labs) light up for their page; Resources for the rest.
+    var direct = false;
+    document.querySelectorAll('.nav-link[data-nav]').forEach(function(l){ var on = (' ' + l.getAttribute('data-nav') + ' ').indexOf(' ' + id + ' ') > -1 && getComputedStyle(l).display !== 'none'; l.classList.toggle('active', on); if(on) direct = true; });
     var res = document.getElementById('resourcesNavLink');
-    if(res) res.classList.toggle('active', !!DP_PAGE_TAB[id]);
+    if(res) res.classList.toggle('active', !direct && !!DP_PAGE_TAB[id]);
     document.querySelectorAll('#profileMenu [data-go]').forEach(function(b){ b.classList.toggle('current', b.getAttribute('data-go') === id); });
   }
   // Marks the tile / card / box for the page you're on inside the open menu.

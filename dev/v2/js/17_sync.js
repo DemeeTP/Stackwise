@@ -126,7 +126,20 @@
       Object.keys(a).forEach(function(k){ o[k] = !b[k] ? a[k] : ((a[k].best || 0) >= (b[k].best || 0) ? dpMergeDeep(a[k], b[k]) : dpMergeDeep(b[k], a[k])); });
       return o;
     },
-    'fn-drills-v1': function(a, b){ return dpMergeDeep(a, b); }
+    'fn-drills-v1': function(a, b){ return dpMergeDeep(a, b); },
+    // Notifications: keep every item once, and "read" wins; badges already announced on any
+    // device stay announced (so signing in never re-notifies you).
+    'fn-notifs-v1': function(a, b){
+      var byId = {}, items = [];
+      (a.items || []).concat(b.items || []).forEach(function(n){
+        if(!n || !n.id) return;
+        if(byId[n.id]){ if(n.read) byId[n.id].read = true; return; }
+        byId[n.id] = JSON.parse(JSON.stringify(n)); items.push(byId[n.id]);
+      });
+      items.sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); });
+      var seen = {}; [b.seen, a.seen].forEach(function(s0){ if(s0) Object.keys(s0).forEach(function(k){ seen[k] = 1; }); });
+      return {items: items.slice(0, 60), seen: (a.seen || b.seen) ? seen : null, seenV: Math.max(a.seenV || 0, b.seenV || 0) || undefined};
+    }
   };
   // Merge one key. Returns the string to keep, or null to delete it.
   function dpMergeValue(key, L, S, lt, st){
@@ -186,10 +199,12 @@
   function dpSyncFlush(){ return dpSyncActive ? dpSyncPush() : Promise.resolve(); }
   function dpSyncStop(){ dpSyncActive = false; clearTimeout(dpSyncTimer); dpSyncDirty = {}; }
 
+  var dpSyncSettling = false;   // true until the account's copy has been merged in (no badge alerts meanwhile)
   function dpSyncStart(){
     if(!dpMe) return;
+    dpSyncSettling = true;
     dpApi('GET', '/api/progress').then(function(res){
-      if(!res.ok){ dpMaybeWelcome(); return; }
+      if(!res.ok){ dpSyncSettling = false; dpMaybeWelcome(); return; }
       var server = (res.data && res.data.items) || {};
       var owner = null; try { owner = localStorage.getItem('fn-sync-owner'); } catch(e){}
       var keys = {};
@@ -231,7 +246,7 @@
             location.reload();
           }
         }
-        if(!reloading) dpMaybeWelcome();
+        if(!reloading){ dpSyncSettling = false; if(typeof dpCheckMilestones === 'function') dpCheckMilestones(); dpMaybeWelcome(); }
       });
     });
   }
