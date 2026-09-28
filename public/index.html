@@ -2700,6 +2700,9 @@
   .wc-seek:hover{height:8px;}
   .wc-seek i{position:absolute; left:0; top:0; bottom:0; border-radius:inherit; background:#EF4444;}
   .watch-stage:fullscreen{border-radius:0;}
+  /* The iframe is taller than the stage, so YouTube's title bar, "More videos", share link and logo
+     sit in the cropped letterbox above/below the picture and never show. The video itself isn't cut. */
+  .watch-player iframe{inset:auto 0; top:calc(-1 * max(110px, 14%)); height:calc(100% + 2 * max(110px, 14%));}
   .watch-stage:has(.watch-player.failed) .wc-hit, .watch-stage:has(.watch-player.failed) .wc-bar{display:none;}
   body.guest .hero-badge{display:none !important;}
 
