@@ -298,7 +298,7 @@
       var tag = (e.target && e.target.tagName) || '';
       if(tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
       if(e.metaKey || e.ctrlKey || e.altKey) return;
-      var map = {'1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3};
+      var map = {'1': 0, '2': 1, '3': 2, '4': 3};
       var k = String(e.key).toLowerCase();
       if(map[k] !== undefined){
         var card = document.querySelector('#examBank .qcard.cur');

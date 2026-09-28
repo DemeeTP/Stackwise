@@ -88,7 +88,7 @@
     root.innerHTML = head + prog +
       '<div class="stat-sub" style="margin-bottom:6px">Question ' + (dpTest.i + 1) + ' of ' + dpTest.qs.length + '</div>' +
       '<p class="test-q">' + dpQText(q.q) + '</p>' + body + '<div id="testFeedback"></div>' +
-      '<div class="test-foot"><span class="stat-sub">' + (q.type === 'text' ? 'Press Enter to check' : 'Press 1-4 or A-D') + '</span><button type="button" class="btn btn-grad" id="testNext" hidden>' + (dpTest.i === dpTest.qs.length - 1 ? 'See results' : 'Next question') + ' ' + DP_ICONS.arrow + '</button></div>';
+      '<div class="test-foot"><span class="stat-sub">' + (q.type === 'text' ? 'Press Enter to check' : 'Press 1-4') + '</span><button type="button" class="btn btn-grad" id="testNext" hidden>' + (dpTest.i === dpTest.qs.length - 1 ? 'See results' : 'Next question') + ' ' + DP_ICONS.arrow + '</button></div>';
     dpTest.answered = false;
     if(q.type === 'text'){
       var inp = document.getElementById('testTyped');
@@ -145,7 +145,7 @@
     var q = dpTest.qs[dpTest.i];
     if(q.type === 'text') return;
     if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    var map = {'1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3};
+    var map = {'1': 0, '2': 1, '3': 2, '4': 3};
     var k = map[String(e.key).toLowerCase()];
     if(k !== undefined && !dpTest.answered && k < q._opts.length){ e.preventDefault(); dpPick(k); }
     else if(e.key === 'Enter' && dpTest.answered && document.activeElement && document.activeElement.id !== 'testNext'){ e.preventDefault(); dpNextQ(); }

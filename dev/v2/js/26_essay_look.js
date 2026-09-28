@@ -51,24 +51,3 @@
     var respin = document.getElementById('essayRespinBtn');
     if(respin) respin.addEventListener('click', function(){ setTimeout(paint, 50); });
   })();
-
-  // ---------- Side rails: a faint, slowly scrolling live log on each side (wide screens only) ----------
-  (function(){
-    var L = [
-      ['ok', '✓ build #1428 passed'], ['dim', 'docker push app:1.4'], ['ok', '✓ image pushed'], ['dim', 'kubectl rollout status'],
-      ['ok', '✓ 3/3 pods ready'], ['warn', '! cpu 71% on web-2'], ['dim', 'hpa scaled web → 4'], ['ok', '✓ health check 200'],
-      ['dim', 'git commit -m "fix"'], ['ok', '✓ tests 42/42'], ['dim', 'terraform plan'], ['ok', '✓ 2 to add, 0 to destroy'],
-      ['dim', 'ssh deploy@prod'], ['ok', '✓ nginx reloaded'], ['dim', 'tail -f app.log'], ['info', 'GET /api/me 200 12ms'],
-      ['info', 'GET /docs 200 8ms'], ['dim', 'ansible-playbook site.yml'], ['ok', '✓ changed=2 failed=0'], ['warn', '! disk 82% /var'],
-      ['dim', 'du -sh /var/log/*'], ['ok', '✓ logs rotated'], ['dim', 'curl -I localhost'], ['ok', '✓ HTTP/1.1 200 OK']
-    ];
-    ['left', 'right'].forEach(function(side, s){
-      var rows = L.slice(s * 7).concat(L.slice(0, s * 7));
-      var col = rows.concat(rows).map(function(r, i){ return '<div class="rl ' + r[0] + '"><span class="ts">' + String(9 + Math.floor(i / 6)).padStart(2, '0') + ':' + String((i * 7 + s * 13) % 60).padStart(2, '0') + '</span>' + dpEsc(r[1]) + '</div>'; }).join('');
-      var rail = document.createElement('div');
-      rail.className = 'side-log ' + side;
-      rail.setAttribute('aria-hidden', 'true');
-      rail.innerHTML = '<div class="side-log-track" style="animation-duration:' + (70 + s * 12) + 's">' + col + '</div>';
-      document.body.appendChild(rail);
-    });
-  })();

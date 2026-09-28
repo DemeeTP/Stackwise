@@ -3230,8 +3230,8 @@
               <g class="loop-node" role="link" tabindex="0" data-docs-topic="Kubernetes" data-docs-ch="2" aria-label="Operate: open Kubernetes docs, Deployments, rollouts &amp; scaling" data-i="6" transform="translate(460 200)"><title>Operate → Kubernetes: Deployments, rollouts &amp; scaling</title><circle r="27"/><text y="4" style="font-size:12px">Operate</text></g>
               <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="6" aria-label="Monitor: open DevOps docs, Monitoring, logging &amp; alerting" data-i="7" transform="translate(389 260)"><title>Monitor → DevOps: Monitoring, logging &amp; alerting</title><circle r="27"/><text y="4" style="font-size:12px">Monitor</text></g>
             </g>
-            <circle r="14" fill="url(#packetGlow)" opacity=".8" pointer-events="none"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#loopPath"/></animateMotion></circle>
-            <circle r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5" pointer-events="none"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion></circle>
+            <circle id="loopGlow" r="14" fill="url(#packetGlow)" opacity=".8" pointer-events="none" cx="280" cy="200"/>
+            <circle id="loopDot" r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5" pointer-events="none" cx="280" cy="200"/>
           </svg>
           <div class="hero-term">
             <div class="hero-term-bar"><i></i><i></i><i></i></div>
@@ -15283,7 +15283,23 @@ function pyRunSource(source, globalsEnv, printFn){
     if(!dpHeroTick) dpHeroTick = setInterval(function(){ if(dpCurrentPage === 'home' && !document.hidden) dpHeroTypeFrame(); }, 50);
   }
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && dpCurrentPage === 'home') dpHeroTypeFrame(); });
+  // The packet travelling round the DevOps loop: placed from the clock every frame (9 s a lap),
+  // so it can't freeze when you switch tabs or pages and come back.
+  var dpLoopRaf = null;
+  function dpLoopRun(){
+    var path = document.getElementById('loopPath'), dot = document.getElementById('loopDot'), glow = document.getElementById('loopGlow');
+    if(!path || !dot || dpLoopRaf) return;
+    var len = path.getTotalLength();
+    (function frame(){
+      if(dpCurrentPage !== 'home'){ dpLoopRaf = null; return; }
+      var p = path.getPointAtLength((Date.now() % 9000) / 9000 * len);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      glow.setAttribute('cx', p.x); glow.setAttribute('cy', p.y);
+      dpLoopRaf = requestAnimationFrame(frame);
+    })();
+  }
   function dpHeroStart(){
+    if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) dpLoopRun();
     dpHeroStop();
     dpHeroTypeStart();
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15837,7 +15853,7 @@ function pyRunSource(source, globalsEnv, printFn){
     root.innerHTML = head + prog +
       '<div class="stat-sub" style="margin-bottom:6px">Question ' + (dpTest.i + 1) + ' of ' + dpTest.qs.length + '</div>' +
       '<p class="test-q">' + dpQText(q.q) + '</p>' + body + '<div id="testFeedback"></div>' +
-      '<div class="test-foot"><span class="stat-sub">' + (q.type === 'text' ? 'Press Enter to check' : 'Press 1-4 or A-D') + '</span><button type="button" class="btn btn-grad" id="testNext" hidden>' + (dpTest.i === dpTest.qs.length - 1 ? 'See results' : 'Next question') + ' ' + DP_ICONS.arrow + '</button></div>';
+      '<div class="test-foot"><span class="stat-sub">' + (q.type === 'text' ? 'Press Enter to check' : 'Press 1-4') + '</span><button type="button" class="btn btn-grad" id="testNext" hidden>' + (dpTest.i === dpTest.qs.length - 1 ? 'See results' : 'Next question') + ' ' + DP_ICONS.arrow + '</button></div>';
     dpTest.answered = false;
     if(q.type === 'text'){
       var inp = document.getElementById('testTyped');
@@ -15894,7 +15910,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var q = dpTest.qs[dpTest.i];
     if(q.type === 'text') return;
     if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    var map = {'1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3};
+    var map = {'1': 0, '2': 1, '3': 2, '4': 3};
     var k = map[String(e.key).toLowerCase()];
     if(k !== undefined && !dpTest.answered && k < q._opts.length){ e.preventDefault(); dpPick(k); }
     else if(e.key === 'Enter' && dpTest.answered && document.activeElement && document.activeElement.id !== 'testNext'){ e.preventDefault(); dpNextQ(); }
@@ -17397,7 +17413,7 @@ function pyRunSource(source, globalsEnv, printFn){
       var tag = (e.target && e.target.tagName) || '';
       if(tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
       if(e.metaKey || e.ctrlKey || e.altKey) return;
-      var map = {'1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3};
+      var map = {'1': 0, '2': 1, '3': 2, '4': 3};
       var k = String(e.key).toLowerCase();
       if(map[k] !== undefined){
         var card = document.querySelector('#examBank .qcard.cur');
@@ -19797,27 +19813,6 @@ function pyRunSource(source, globalsEnv, printFn){
     setTimeout(paint, 300);
     var respin = document.getElementById('essayRespinBtn');
     if(respin) respin.addEventListener('click', function(){ setTimeout(paint, 50); });
-  })();
-
-  // ---------- Side rails: a faint, slowly scrolling live log on each side (wide screens only) ----------
-  (function(){
-    var L = [
-      ['ok', '✓ build #1428 passed'], ['dim', 'docker push app:1.4'], ['ok', '✓ image pushed'], ['dim', 'kubectl rollout status'],
-      ['ok', '✓ 3/3 pods ready'], ['warn', '! cpu 71% on web-2'], ['dim', 'hpa scaled web → 4'], ['ok', '✓ health check 200'],
-      ['dim', 'git commit -m "fix"'], ['ok', '✓ tests 42/42'], ['dim', 'terraform plan'], ['ok', '✓ 2 to add, 0 to destroy'],
-      ['dim', 'ssh deploy@prod'], ['ok', '✓ nginx reloaded'], ['dim', 'tail -f app.log'], ['info', 'GET /api/me 200 12ms'],
-      ['info', 'GET /docs 200 8ms'], ['dim', 'ansible-playbook site.yml'], ['ok', '✓ changed=2 failed=0'], ['warn', '! disk 82% /var'],
-      ['dim', 'du -sh /var/log/*'], ['ok', '✓ logs rotated'], ['dim', 'curl -I localhost'], ['ok', '✓ HTTP/1.1 200 OK']
-    ];
-    ['left', 'right'].forEach(function(side, s){
-      var rows = L.slice(s * 7).concat(L.slice(0, s * 7));
-      var col = rows.concat(rows).map(function(r, i){ return '<div class="rl ' + r[0] + '"><span class="ts">' + String(9 + Math.floor(i / 6)).padStart(2, '0') + ':' + String((i * 7 + s * 13) % 60).padStart(2, '0') + '</span>' + dpEsc(r[1]) + '</div>'; }).join('');
-      var rail = document.createElement('div');
-      rail.className = 'side-log ' + side;
-      rail.setAttribute('aria-hidden', 'true');
-      rail.innerHTML = '<div class="side-log-track" style="animation-duration:' + (70 + s * 12) + 's">' + col + '</div>';
-      document.body.appendChild(rail);
-    });
   })();
 
   // ---------- Page hooks + init ----------

@@ -350,7 +350,23 @@
     if(!dpHeroTick) dpHeroTick = setInterval(function(){ if(dpCurrentPage === 'home' && !document.hidden) dpHeroTypeFrame(); }, 50);
   }
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && dpCurrentPage === 'home') dpHeroTypeFrame(); });
+  // The packet travelling round the DevOps loop: placed from the clock every frame (9 s a lap),
+  // so it can't freeze when you switch tabs or pages and come back.
+  var dpLoopRaf = null;
+  function dpLoopRun(){
+    var path = document.getElementById('loopPath'), dot = document.getElementById('loopDot'), glow = document.getElementById('loopGlow');
+    if(!path || !dot || dpLoopRaf) return;
+    var len = path.getTotalLength();
+    (function frame(){
+      if(dpCurrentPage !== 'home'){ dpLoopRaf = null; return; }
+      var p = path.getPointAtLength((Date.now() % 9000) / 9000 * len);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      glow.setAttribute('cx', p.x); glow.setAttribute('cy', p.y);
+      dpLoopRaf = requestAnimationFrame(frame);
+    })();
+  }
   function dpHeroStart(){
+    if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) dpLoopRun();
     dpHeroStop();
     dpHeroTypeStart();
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
