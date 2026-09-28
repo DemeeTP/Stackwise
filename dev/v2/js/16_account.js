@@ -193,7 +193,7 @@
     if(!m) return;
     if(m[1] === 'nosignup'){
       dpSignInMode = 'signup';
-      dpSignInNotice = 'There\'s no account for that Google or GitHub account yet. Sign up first — it takes one click.';
+      dpSignInNotice = 'There\'s no account for that Google or GitHub account yet. Sign up first, it takes one click.';
       var tries = 0;
       (function open(){ if(dpAuth.checked){ if(dpAuth.available && !dpMe) dpOpenSignIn('', true); return; } if(++tries < 40) setTimeout(open, 250); })();
     }

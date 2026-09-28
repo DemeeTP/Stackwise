@@ -6,7 +6,7 @@
   var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
   var DP_SEARCH_PAGES = [
     ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
-    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Command gym', 'Type the command'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Terminal Labs', 'Type the command'],
     ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
     ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
   ];

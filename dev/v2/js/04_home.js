@@ -83,11 +83,11 @@
     // Lead line: where you are on the way to the next level, counted up so it feels alive.
     var leadXp = document.getElementById('heroLeadXp');
     if(leadXp){
-      if(dpGuestNow || !dpMe && dpAuth.available) leadXp.innerHTML = 'Start at Level 1 — keep the streak alive and watch the XP stack up.';
+      if(dpGuestNow || !dpMe && dpAuth.available) leadXp.innerHTML = 'Start at Level 1. Keep the streak alive and watch the XP stack up.';
       else {
         var prevPct = parseInt(leadXp.getAttribute('data-pct') || '0', 10);
         leadXp.setAttribute('data-pct', lv.pct);
-        leadXp.innerHTML = 'You\'re <b class="lead-num"><span id="heroLeadPct">' + prevPct + '</span>%</b> to <b class="lead-lv">Level ' + (lv.level + 1) + '</b> — keep the streak alive and watch the XP stack up.' +
+        leadXp.innerHTML = 'You\'re <b class="lead-num"><span id="heroLeadPct">' + prevPct + '</span>%</b> to <b class="lead-lv">Level ' + (lv.level + 1) + '</b>. Keep the streak alive and watch the XP stack up.' +
           '<span class="lead-bar" aria-hidden="true"><i style="width:' + prevPct + '%"></i></span>';
         var pctEl = document.getElementById('heroLeadPct'), barEl = leadXp.querySelector('.lead-bar i');
         requestAnimationFrame(function(){ barEl.style.width = lv.pct + '%'; });
@@ -96,7 +96,7 @@
     }
     dpPaintLastCompleted();
     var mini = document.getElementById('heroMini');
-    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> gym commands</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
+    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> terminal commands</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
 
     var badge = document.getElementById('heroBadge');
     if(badge){
@@ -199,7 +199,7 @@
         cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
           '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> docker ps -a</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> git log --oneline<i class="caret"></i></span></span></span>' +
           '<span class="jb-chip">' + (DP.drills || []).length + ' drills</span></span>' +
-          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Command gym</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Terminal Labs</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
           '<span class="muted">Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
       }
       cont.innerHTML = cards.slice(0, 4).join('');

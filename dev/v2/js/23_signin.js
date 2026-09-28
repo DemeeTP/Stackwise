@@ -26,7 +26,7 @@
       '<ul class="si-perks">' +
         '<li>' + DP_ICONS.book + '<span><b>' + dpDocsTotals().total + ' Docs chapters</b> from Linux to Kubernetes</span></li>' +
         '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
-        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and the Command gym</span></li>' +
+        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and Terminal Labs</span></li>' +
         '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
       '</ul>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
       '<p class="si-legal">' + (up ? 'By signing up you agree to the ' : 'By continuing you agree to the ') + '<button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';

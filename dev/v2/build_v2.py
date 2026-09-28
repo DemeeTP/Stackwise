@@ -109,7 +109,7 @@ m = re.search(r'  <button type="button" id="editModeToggle" class="edit-mode-btn
 assert m
 s = s[:m.start()] + s[m.end():]
 
-# Practice tools cards: Exam, Cheat sheets, Essay, Command gym
+# Practice tools cards: Exam, Cheat sheets, Essay, Terminal Labs
 a = s.index('      <div class="mega-cards" id="megaCards-practice">')
 b = s.index('      </div>\n    </div>\n', a)
 cards_old = s[a:b]
@@ -125,7 +125,7 @@ cards_new = ('      <div class="mega-cards" id="megaCards-practice">\n' +
          'Every command and term in one line. Search a topic or download it for later.') +
     card('essay', 'Essay', '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
          'Write 200-250 words on a tech topic, get instant feedback, and compare with a model answer.') +
-    card('tools', 'Command gym', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+    card('tools', 'Terminal Labs', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
          'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'))
 s = s[:a] + cards_new + s[b:]
 rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs: drill questions, skim the one-liners, explain a topic in your own words, and sort the tools.</p>',
