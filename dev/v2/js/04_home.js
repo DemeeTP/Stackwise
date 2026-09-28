@@ -309,3 +309,12 @@ var dpGuestNow = document.body.classList.contains('guest');
     }
     step();
   }
+
+  // The DevOps loop on the hero: each stage opens the Docs chapter for it (Enter/Space too).
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var n = e.target.closest && e.target.closest('.loop-node[data-docs-topic]');
+    if(!n) return;
+    e.preventDefault();
+    n.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));
+  });

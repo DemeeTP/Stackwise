@@ -1727,3 +1727,8 @@
   .watch-player iframe{inset:auto 0; top:calc(-1 * max(110px, 14%)); height:calc(100% + 2 * max(110px, 14%));}
   .watch-stage:has(.watch-player.failed) .wc-hit, .watch-stage:has(.watch-player.failed) .wc-bar{display:none;}
   body.guest .hero-badge{display:none !important;}
+  /* v127: clickable DevOps loop */
+  .loop-node[data-docs-topic]{cursor:pointer; outline:none;}
+  .loop-node circle{transform-box:fill-box; transform-origin:center; transition:transform .18s var(--ease), stroke .18s, fill .18s;}
+  .loop-node[data-docs-topic]:hover circle, .loop-node[data-docs-topic]:focus-visible circle{transform:scale(1.12); stroke:var(--g1); stroke-width:2.5; fill:color-mix(in srgb, var(--g1) 18%, var(--paper));}
+  .loop-node[data-docs-topic]:hover text{fill:var(--g1);}

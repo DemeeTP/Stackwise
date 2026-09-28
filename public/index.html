@@ -2705,6 +2705,11 @@
   .watch-player iframe{inset:auto 0; top:calc(-1 * max(110px, 14%)); height:calc(100% + 2 * max(110px, 14%));}
   .watch-stage:has(.watch-player.failed) .wc-hit, .watch-stage:has(.watch-player.failed) .wc-bar{display:none;}
   body.guest .hero-badge{display:none !important;}
+  /* v127: clickable DevOps loop */
+  .loop-node[data-docs-topic]{cursor:pointer; outline:none;}
+  .loop-node circle{transform-box:fill-box; transform-origin:center; transition:transform .18s var(--ease), stroke .18s, fill .18s;}
+  .loop-node[data-docs-topic]:hover circle, .loop-node[data-docs-topic]:focus-visible circle{transform:scale(1.12); stroke:var(--g1); stroke-width:2.5; fill:color-mix(in srgb, var(--g1) 18%, var(--paper));}
+  .loop-node[data-docs-topic]:hover text{fill:var(--g1);}
 
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
@@ -2823,17 +2828,17 @@
             <path id="loopPath" class="loop-track" d="M280 200 C230 120 100 120 100 200 C100 280 230 280 280 200 C330 120 460 120 460 200 C460 280 330 280 280 200 Z"/>
             <path class="loop-flow" d="M280 200 C230 120 100 120 100 200 C100 280 230 280 280 200 C330 120 460 120 460 200 C460 280 330 280 280 200 Z"/>
             <g id="loopNodes">
-              <g class="loop-node" data-i="0" transform="translate(171 140)"><circle r="27"/><text y="4">Plan</text></g>
-              <g class="loop-node" data-i="1" transform="translate(100 200)"><circle r="27"/><text y="4">Code</text></g>
-              <g class="loop-node" data-i="2" transform="translate(171 260)"><circle r="27"/><text y="4">Build</text></g>
-              <g class="loop-node" data-i="3" transform="translate(231 245)"><circle r="24"/><text y="4">Test</text></g>
-              <g class="loop-node" data-i="4" transform="translate(329 155)"><circle r="27"/><text y="4" style="font-size:12px">Release</text></g>
-              <g class="loop-node" data-i="5" transform="translate(389 140)"><circle r="27"/><text y="4">Deploy</text></g>
-              <g class="loop-node" data-i="6" transform="translate(460 200)"><circle r="27"/><text y="4" style="font-size:12px">Operate</text></g>
-              <g class="loop-node" data-i="7" transform="translate(389 260)"><circle r="27"/><text y="4" style="font-size:12px">Monitor</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="2" aria-label="Plan: open DevOps docs, Concepts &amp; practices" data-i="0" transform="translate(171 140)"><title>Plan → DevOps: Concepts &amp; practices</title><circle r="27"/><text y="4">Plan</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="1" aria-label="Code: open Git docs, Core workflow" data-i="1" transform="translate(100 200)"><title>Code → Git: Core workflow</title><circle r="27"/><text y="4">Code</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Docker" data-docs-ch="0" aria-label="Build: open Docker docs, Containers &amp; images" data-i="2" transform="translate(171 260)"><title>Build → Docker: Containers &amp; images</title><circle r="27"/><text y="4">Build</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="5" aria-label="Test: open Git docs, Automating with GitHub Actions &amp; GitLab CI" data-i="3" transform="translate(231 245)"><title>Test → Git: Automating with GitHub Actions &amp; GitLab CI</title><circle r="24"/><text y="4">Test</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="7" aria-label="Release: open Git docs, Ignoring files, tags &amp; releases" data-i="4" transform="translate(329 155)"><title>Release → Git: Ignoring files, tags &amp; releases</title><circle r="27"/><text y="4" style="font-size:12px">Release</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="1" aria-label="Deploy: open DevOps docs, CI/CD &amp; deployment" data-i="5" transform="translate(389 140)"><title>Deploy → DevOps: CI/CD &amp; deployment</title><circle r="27"/><text y="4">Deploy</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Kubernetes" data-docs-ch="2" aria-label="Operate: open Kubernetes docs, Deployments, rollouts &amp; scaling" data-i="6" transform="translate(460 200)"><title>Operate → Kubernetes: Deployments, rollouts &amp; scaling</title><circle r="27"/><text y="4" style="font-size:12px">Operate</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="6" aria-label="Monitor: open DevOps docs, Monitoring, logging &amp; alerting" data-i="7" transform="translate(389 260)"><title>Monitor → DevOps: Monitoring, logging &amp; alerting</title><circle r="27"/><text y="4" style="font-size:12px">Monitor</text></g>
             </g>
-            <circle r="14" fill="url(#packetGlow)" opacity=".8"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#loopPath"/></animateMotion></circle>
-            <circle r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion></circle>
+            <circle r="14" fill="url(#packetGlow)" opacity=".8" pointer-events="none"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#loopPath"/></animateMotion></circle>
+            <circle r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5" pointer-events="none"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion></circle>
           </svg>
           <div class="hero-term">
             <div class="hero-term-bar"><i></i><i></i><i></i></div>
@@ -13817,7 +13822,13 @@ function pyRunSource(source, globalsEnv, printFn){
       return;
     }
     var dt = e.target.closest('[data-docs-topic]');
-    if(dt){ e.preventDefault(); if(megaHooks.openDocs) megaHooks.openDocs(dt.getAttribute('data-docs-topic')); return; }
+    if(dt){
+      e.preventDefault();
+      var dch = dt.getAttribute('data-docs-ch');
+      if(dch !== null && megaHooks.openDocsAt) megaHooks.openDocsAt(dt.getAttribute('data-docs-topic'), parseInt(dch, 10));
+      else if(megaHooks.openDocs) megaHooks.openDocs(dt.getAttribute('data-docs-topic'));
+      return;
+    }
     var act = e.target.closest('[data-action="logout"]');
     if(act){ e.preventDefault(); dpLogout(); }
   });
@@ -14630,6 +14641,15 @@ var dpGuestNow = document.body.classList.contains('guest');
     }
     step();
   }
+
+  // The DevOps loop on the hero: each stage opens the Docs chapter for it (Enter/Space too).
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var n = e.target.closest && e.target.closest('.loop-node[data-docs-topic]');
+    if(!n) return;
+    e.preventDefault();
+    n.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));
+  });
 
   // ---------- Sources: topic sidebar + YouTube / Udemy / GitHub cards ----------
   var SRC_KIND_KEY = 'fn-src-kind';
@@ -18197,7 +18217,7 @@ var dpGuestNow = document.body.classList.contains('guest');
     var t;
     if(el.id === 'brandHomeBtn' || el.id === 'footerBrand') return '/';
     if((t = el.getAttribute('data-play'))) return '/watch/' + t;
-    if((t = el.getAttribute('data-docs-topic'))) return '/docs/' + dpSlug(t);
+    if((t = el.getAttribute('data-docs-topic'))) return '/docs/' + dpSlug(t) + (el.getAttribute('data-docs-ch') !== null ? '/' + (parseInt(el.getAttribute('data-docs-ch'), 10) + 1) : '');
     if((t = el.getAttribute('data-cs-topic')) || (t = el.getAttribute('data-cs-topic2'))) return '/cheat-sheets/' + dpSlug(t);
     if((t = el.getAttribute('data-src-topic'))) return '/sources/' + dpSlug(t) + '/youtube';
     if((t = el.getAttribute('data-src-kind')) || (t = el.getAttribute('data-mega-kind'))) return '/sources/all/' + t;

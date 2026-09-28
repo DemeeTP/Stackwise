@@ -40,7 +40,7 @@
     var t;
     if(el.id === 'brandHomeBtn' || el.id === 'footerBrand') return '/';
     if((t = el.getAttribute('data-play'))) return '/watch/' + t;
-    if((t = el.getAttribute('data-docs-topic'))) return '/docs/' + dpSlug(t);
+    if((t = el.getAttribute('data-docs-topic'))) return '/docs/' + dpSlug(t) + (el.getAttribute('data-docs-ch') !== null ? '/' + (parseInt(el.getAttribute('data-docs-ch'), 10) + 1) : '');
     if((t = el.getAttribute('data-cs-topic')) || (t = el.getAttribute('data-cs-topic2'))) return '/cheat-sheets/' + dpSlug(t);
     if((t = el.getAttribute('data-src-topic'))) return '/sources/' + dpSlug(t) + '/youtube';
     if((t = el.getAttribute('data-src-kind')) || (t = el.getAttribute('data-mega-kind'))) return '/sources/all/' + t;

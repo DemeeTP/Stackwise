@@ -154,7 +154,13 @@
       return;
     }
     var dt = e.target.closest('[data-docs-topic]');
-    if(dt){ e.preventDefault(); if(megaHooks.openDocs) megaHooks.openDocs(dt.getAttribute('data-docs-topic')); return; }
+    if(dt){
+      e.preventDefault();
+      var dch = dt.getAttribute('data-docs-ch');
+      if(dch !== null && megaHooks.openDocsAt) megaHooks.openDocsAt(dt.getAttribute('data-docs-topic'), parseInt(dch, 10));
+      else if(megaHooks.openDocs) megaHooks.openDocs(dt.getAttribute('data-docs-topic'));
+      return;
+    }
     var act = e.target.closest('[data-action="logout"]');
     if(act){ e.preventDefault(); dpLogout(); }
   });
