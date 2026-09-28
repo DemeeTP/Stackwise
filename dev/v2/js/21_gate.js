@@ -34,6 +34,35 @@
     if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
   }
 
+  // ---------- Guests: clicking something that leads into a learning page just drops the sign-in down ----------
+  // (no page switch, no scroll jump, no re-render). The gate above is only the fallback for typed URLs.
+  var DP_DEST_SEL = '#heroContinueBtn, [data-play], [data-docs-topic], [data-cs-topic], [data-cs-topic2], [data-src-topic], [data-src-kind], [data-mega-kind], [data-mega-open], [data-test-video], [data-jb-udemy], [data-go], [data-mega-page], [data-open-page], .nav-link[data-target]';
+  function dpDestPage(el){
+    var t;
+    if(el.id === 'heroContinueBtn') return 'learn';
+    if(el.hasAttribute('data-play')) return 'watch';
+    if(el.hasAttribute('data-docs-topic')) return 'learn';
+    if(el.hasAttribute('data-cs-topic') || el.hasAttribute('data-cs-topic2')) return 'cheatsheets';
+    if(el.hasAttribute('data-src-topic') || el.hasAttribute('data-src-kind') || el.hasAttribute('data-mega-kind') || el.hasAttribute('data-jb-udemy')) return 'resources';
+    if(el.hasAttribute('data-test-video')) return 'exam';
+    if((t = el.getAttribute('data-mega-open'))) return t === 'docs' ? 'learn' : t === 'cheatsheets' ? 'cheatsheets' : 'resources';
+    return el.getAttribute('data-go') || el.getAttribute('data-mega-page') || el.getAttribute('data-open-page') || el.getAttribute('data-target') || null;
+  }
+  function dpGuestIntercept(e){
+    if(!dpIsGuestWalled() || (e.type === 'auxclick' && e.button !== 1)) return;
+    var el = e.target.closest && e.target.closest(DP_DEST_SEL);
+    if(!el || el.closest('#signinDrop')) return;
+    var dest = dpDestPage(el);
+    if(!dest || !DP_GATED[dest]) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    dpSignInFor = dest;
+    dpSignInNext = dpHrefFor(el) || (DP_PAGE_PATH[dest] || '');
+    dpOpenSignIn('', true);
+  }
+  window.addEventListener('click', dpGuestIntercept, true);
+  window.addEventListener('auxclick', dpGuestIntercept, true);
+  window.addEventListener('mousedown', function(e){ if(e.button === 1 && dpIsGuestWalled() && e.target.closest && e.target.closest(DP_DEST_SEL)) e.preventDefault(); }, true);
+
   // ---------- Middle-click / Ctrl-click opens things in a new tab ----------
   function dpHrefFor(el){
     if(!DP_ROUTING) return null;

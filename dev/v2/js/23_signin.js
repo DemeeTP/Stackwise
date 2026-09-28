@@ -36,7 +36,7 @@
     dpRenderSignIn();
     d.hidden = false;
     if(b) b.setAttribute('aria-expanded', 'true');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    // The top bar is sticky, so the dropdown is always in view: no scrolling the page.
     if(highlight){
       var g = d.querySelector('.oauth-google');
       if(g){ g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); try { g.focus({preventScroll: true}); } catch(e){} }
@@ -46,6 +46,7 @@
     var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
     if(d) d.hidden = true;
     if(b) b.setAttribute('aria-expanded', 'false');
+    dpSignInFor = ''; dpSignInNext = '';
   }
   document.addEventListener('click', function(e){
     if(!dpSignInOpen()) return;
