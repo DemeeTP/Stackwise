@@ -1,0 +1,18 @@
+# LOCAL TESTING ONLY - not part of the deployed repo (Pages would treat it as the config).
+name = "devops-study-local"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "devops-study"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+DEV_LOGIN = "on"
+ADMIN_EMAILS = "admin@example.test"
+GOOGLE_CLIENT_ID = "test-google-id"
+GOOGLE_CLIENT_SECRET = "test-google-secret"
+GITHUB_CLIENT_ID = "test-github-id"
+GITHUB_CLIENT_SECRET = "test-github-secret"
+OAUTH_TEST_ENDPOINTS = '{"googleToken":"http://127.0.0.1:8799/google/token","googleUser":"http://127.0.0.1:8799/google/userinfo","githubToken":"http://127.0.0.1:8799/github/token","githubApi":"http://127.0.0.1:8799/github"}'

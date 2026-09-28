@@ -1,6 +1,6 @@
     <section id="profile" class="page">
       <div class="profile-hero">
-        <div class="profile-banner"></div>
+        <div class="profile-banner" id="profileBanner"></div>
         <div class="profile-body">
           <span class="avatar avatar-xl" id="profileAvatar"></span>
           <div class="profile-ident">
@@ -9,10 +9,12 @@
             <p class="profile-bio" id="profileBio"></p>
             <div class="profile-meta" id="profileMeta"></div>
           </div>
-          <button type="button" class="btn" data-go="settings" id="profileEditBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            Edit profile
-          </button>
+          <div class="profile-actions" id="profileActions">
+            <button type="button" class="btn" data-go="settings" id="profileEditBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Edit profile
+            </button>
+          </div>
         </div>
       </div>
       <div class="profile-grid" id="profileStats"></div>
@@ -24,41 +26,41 @@
         <h3><span>Achievements</span><small class="stat-sub" id="profileBadgeCount"></small></h3>
         <div class="badges" id="profileBadges"></div>
       </div>
+      <div id="profileSocial"></div>
       <div class="panel">
         <h3><span>Recent XP</span></h3>
         <div class="activity-list" id="profileActivity"></div>
       </div>
     </section>
 
+    <section id="user" class="page">
+      <div id="userPage"></div>
+    </section>
+
     <section id="settings" class="page">
-      <div class="section-head"><div><h2 style="font-size:1.9rem">Settings</h2><p>Your profile, how the site looks, and your data.</p></div></div>
+      <div class="section-head"><div><h2 style="font-size:1.9rem">Settings</h2><p>Your profile, how the site looks, your data and your account.</p></div></div>
       <div class="settings-layout">
         <nav class="settings-nav" aria-label="Settings sections">
           <button type="button" class="on" data-jump="setProfile">Profile details</button>
           <button type="button" data-jump="setAppearance">Appearance</button>
-          <button type="button" data-jump="setEditing">Page editing</button>
           <button type="button" data-jump="setData">Your data</button>
           <button type="button" data-jump="setAccount">Account</button>
         </nav>
         <div>
           <div class="panel settings-section" id="setProfile">
             <h2>Profile details</h2>
-            <p>* Required. Everything here is saved in this browser only.</p>
-            <div class="photo-row">
-              <span class="avatar avatar-xl" id="setAvatar"></span>
-              <div>
-                <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary btn-sm" id="avatarChooseBtn">Choose photo</button>
-                  <button type="button" class="btn btn-sm" id="avatarRemoveBtn">Remove</button>
+            <p id="profileSaveWhere">* Required. Saved in this browser until you sign in.</p>
+            <div class="look-card">
+              <div class="look-banner" id="setBanner"></div>
+              <div class="look-row">
+                <span class="avatar avatar-xl" id="setAvatar"></span>
+                <div class="look-btns">
+                  <button type="button" class="btn btn-sm" id="changePicBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Change picture</button>
+                  <button type="button" class="btn btn-sm" id="changeBannerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Change banner</button>
                 </div>
-                <div class="hint" style="margin-top:8px; font-size:0.78rem; color:var(--ink-soft);">PNG, JPG, WebP or GIF. It's cropped to a square and resized.</div>
-                <div class="hint" id="avatarStatus" style="font-size:0.8rem; margin-top:4px;"></div>
+                <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
               </div>
-            </div>
-            <div class="avatar-gallery-wrap">
-              <div class="avatar-gallery-head"><b>Or pick an avatar</b><span>Drawn for this site. Click one to use it.</span></div>
-              <div class="avatar-gallery" id="avatarGallery"></div>
+              <div class="hint" id="avatarStatus"></div>
             </div>
             <form id="profileForm" autocomplete="off">
               <div class="field-row">
@@ -73,6 +75,10 @@
               <div class="field-row">
                 <div class="field"><label for="pfGithub">GitHub username</label><input id="pfGithub" maxlength="39"></div>
                 <div class="field"><label for="pfLinkedin">LinkedIn username</label><input id="pfLinkedin" maxlength="100"></div>
+              </div>
+              <div class="setting-row vis-row" id="visRow" hidden>
+                <div><b>Public profile</b><small id="visHint">Anyone can see your profile, stats and reviews. Turn off to show them only to friends.</small></div>
+                <button type="button" class="toggle" id="visToggle" aria-pressed="true" aria-label="Public profile"><span class="switch"></span></button>
               </div>
               <div class="modal-actions" style="justify-content:flex-start">
                 <button type="submit" class="btn btn-grad" id="profileSaveBtn">Save changes</button>
@@ -91,28 +97,11 @@
             </div>
           </div>
 
-          <div class="panel settings-section" id="setEditing">
-            <h2>Page editing</h2>
-            <p>Fix typos or rewrite any text on the site. Your changes stay in this browser; use "Export my edits" to make them permanent for everyone.</p>
-            <div class="setting-row">
-              <div><b>Edit page text</b><small>Highlights editable text on every page.</small></div>
-              <button type="button" class="toggle" id="editModeToggle" aria-pressed="false" aria-label="Edit page text"><span class="switch"></span></button>
-            </div>
-          </div>
-
           <div class="panel settings-section" id="setData">
             <h2>Your data</h2>
-            <p>Your XP, streak, notes, reviews, test scores and profile live in this browser's storage, nowhere else.</p>
+            <p id="dataWhere">Your XP, streak, notes, test scores and history are kept in this browser. Sign in and they're saved to your account too, so they follow you to any device.</p>
             <div class="setting-row">
-              <div><b>Export my progress</b><small>Download everything as a JSON file, as a backup.</small></div>
-              <button type="button" class="btn btn-sm" id="exportProgressBtn">Export</button>
-            </div>
-            <div class="setting-row">
-              <div><b>Import a backup</b><small>Restore a JSON file you exported earlier.</small></div>
-              <div><input type="file" id="importProgressFile" accept="application/json,.json" hidden><button type="button" class="btn btn-sm" id="importProgressBtn">Import</button></div>
-            </div>
-            <div class="setting-row">
-              <div><b>Reset progress</b><small>Clears XP, streak, test scores, exam and essay history. Profile and notes stay.</small></div>
+              <div><b>Reset progress</b><small>Clears XP, streak, chapters read, watched videos and courses, test scores and history. Profile, notes and reviews stay.</small></div>
               <button type="button" class="btn btn-sm btn-danger" id="resetProgressBtn">Reset</button>
             </div>
             <div class="hint" id="dataStatus" style="font-size:0.85rem; margin-top:8px;"></div>
@@ -120,11 +109,7 @@
 
           <div class="panel settings-section" id="setAccount">
             <h2>Account</h2>
-            <p id="accountLine">You're signed in to this site with its password.</p>
-            <button type="button" class="btn btn-danger" data-action="logout">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              Log out
-            </button>
+            <div id="accountBody"><p class="stat-sub">Checking…</p></div>
           </div>
         </div>
       </div>
@@ -133,19 +118,31 @@
     <section id="privacy" class="page legal">
       <h1>Privacy Policy</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>DevOps practice (study.demee.cc) is a private study site. This page explains what information the site handles and where it goes. The short version: your progress stays in your own browser, there are no ads and no analytics.</p>
-      <h2>What the site stores, and where</h2>
-      <p>Everything you do on the site (your profile and photo, XP and streak, notes, video reviews, test and exam scores, essays, cheat sheet and Docs positions, theme) is saved in your browser's local storage on the device you're using. It is not sent to the server and is not visible to anyone else. It doesn't sync between devices or browsers.</p>
-      <p>You can download or reset this data at any time in <button type="button" class="linkish" data-go="settings">Settings → Your data</button>, or remove it by clearing this site's data in your browser.</p>
-      <h2>Signing in</h2>
-      <p>The site is protected by a username and password. When you sign in, the server sets one cookie so you stay signed in (see the <button type="button" class="linkish" data-go="cookies">Cookie Policy</button>). Your password is checked on the server and is never stored in the cookie or in your browser.</p>
-      <h2>Hosting</h2>
-      <p>The site is hosted on Cloudflare Pages. Like any web host, Cloudflare processes technical data such as your IP address and browser details to deliver pages and protect against abuse. See Cloudflare's own privacy policy for how they handle it.</p>
+      <p>DevOps practice (study.demee.cc) is a free study site. This page explains what information it handles, where it is kept, and who can see it. The short version: you can use everything without an account; if you sign in, your progress is saved to your account; only your profile (if public) and your reviews are visible to other people; there are no ads and no analytics.</p>
+      <h2>Using the site without an account</h2>
+      <p>Your XP, streak, notes, test and exam scores, essays, watch positions and settings are saved in your browser's local storage on the device you're using. Nothing is sent to the server, and nobody else can see it. You can reset it in <button type="button" class="linkish" data-go="settings">Settings → Your data</button>, or remove it by clearing this site's data in your browser.</p>
+      <h2>Signing in with Google or GitHub</h2>
+      <p>You can sign in with a Google or GitHub account. The site never sees your Google or GitHub password. When you sign in, the site receives and stores:</p>
+      <ul>
+        <li>your account ID at Google or GitHub (so the same person gets the same account next time),</li>
+        <li>your verified email address (used only to sign you in and to link a Google and a GitHub sign-in to the same account; it is never shown to anyone),</li>
+        <li>your name and profile picture, which you can change or remove in Settings.</li>
+      </ul>
+      <p>While you're signed in, the progress kept in your browser (including your Docs notes) is also saved to your account so it follows you to other devices. Your notes are private: they are never shown on your profile or to anyone else.</p>
+      <h2>What other people can see</h2>
+      <ul>
+        <li><b>Reviews</b> you post on videos and courses, your likes count on them and your replies are public, shown with your name, username and picture.</li>
+        <li><b>Your profile</b> (name, username, picture, banner, bio, links you add, and summary stats such as XP, level, streak and courses finished) is public by default. Turn off "Public profile" in Settings to show it only to your friends. Your reviews still appear on the videos you reviewed.</li>
+        <li><b>Friends</b>: people you accept as friends can see your profile even when it's private.</li>
+      </ul>
+      <h2>Where it is stored</h2>
+      <p>The site is hosted on Cloudflare Pages, and account data is stored in a Cloudflare D1 database. Like any web host, Cloudflare processes technical data such as your IP address and browser details to deliver pages and protect against abuse. See Cloudflare's privacy policy for how they handle it.</p>
+      <h2>Deleting your data</h2>
+      <p>In <button type="button" class="linkish" data-go="settings">Settings → Account</button> you can delete your account at any time. That permanently removes your account, synced progress and notes, reviews, replies, likes and friendships. Logging out removes the progress from that browser; it stays in your account.</p>
       <h2>Third-party content</h2>
       <ul>
-        <li>Videos play in YouTube's embedded player, using YouTube's privacy-enhanced mode (youtube-nocookie.com). YouTube receives the usual technical data when the player loads, and once you press play it may store data in your browser under its own privacy policy.</li>
-        <li>Video thumbnails are loaded from YouTube's image servers (i.ytimg.com), and the site asks YouTube's public oEmbed service for a video's channel link so the Subscribe button knows where to go. YouTube can see these requests.</li>
-        <li>Your watch position for each video is saved in local storage, like the rest of your progress.</li>
+        <li>Videos play in YouTube's embedded player in privacy-enhanced mode (youtube-nocookie.com). YouTube receives the usual technical data when the player loads, and once you press play it may store data in your browser under its own privacy policy.</li>
+        <li>Video thumbnails come from YouTube's image servers (i.ytimg.com), and the site asks YouTube's public oEmbed service for a video's channel link so the Subscribe button knows where to go.</li>
         <li>Links to YouTube, Udemy and GitHub open those sites, which have their own privacy policies.</li>
         <li>The page font (Inter) is loaded from Google Fonts.</li>
       </ul>
@@ -153,7 +150,7 @@
       <ul>
         <li>No analytics, tracking pixels or advertising.</li>
         <li>No selling or sharing of personal information.</li>
-        <li>No account data on the server beyond the sign-in check.</li>
+        <li>No emails. Your address is only used for signing in.</li>
       </ul>
       <h2>Changes</h2>
       <p>If this policy changes, the date at the top will change with it.</p>
@@ -162,35 +159,44 @@
     <section id="cookies" class="page legal">
       <h1>Cookie Policy</h1>
       <div class="updated">Last updated: 28 September 2026</div>
-      <p>This site sets a single cookie, and only to keep you signed in. It sets no advertising, analytics or tracking cookies. The embedded YouTube player is the one exception from a third party, described below.</p>
+      <p>This site uses two first-party cookies, and only for signing in. It sets no advertising, analytics or tracking cookies. If you never sign in, it sets no cookies at all. The embedded YouTube player is the one third party, described below.</p>
       <table class="legal-table">
         <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lifetime</th></tr>
-        <tr><td><code>site_session</code></td><td>Remembers that you've signed in, so you aren't asked for the password on every page. It holds an expiry time and a signature, not your password.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax.</td><td>30 days, or until you log out</td></tr>
+        <tr><td><code>sid</code></td><td>Keeps you signed in. It holds a random session token; the server stores only a hash of it, never your password (the site never has one).</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax.</td><td>30 days, or until you log out</td></tr>
+        <tr><td><code>oauth_state</code></td><td>Protects the sign-in with Google or GitHub against forged requests while you're on their sign-in page.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax, sent only to /auth.</td><td>10 minutes, deleted as soon as you're back</td></tr>
       </table>
       <h2>YouTube player</h2>
       <p>Videos on the Watch page play in YouTube's embedded player in privacy-enhanced mode. YouTube doesn't set cookies for the player until you press play; after that, YouTube may use cookies or similar storage under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. This site doesn't control or read them.</p>
       <h2>Local storage</h2>
-      <p>Separately from cookies, the site saves your progress (profile, XP, notes, scores and settings) in your browser's local storage. It never leaves your device. The <button type="button" class="linkish" data-go="privacy">Privacy Policy</button> explains what's in it and how to remove it.</p>
+      <p>Separately from cookies, the site saves your progress (XP, notes, scores and settings) in your browser's local storage so it works without an account. The <button type="button" class="linkish" data-go="privacy">Privacy Policy</button> explains what's in it and when it is saved to your account.</p>
       <h2>Managing cookies</h2>
-      <p>Logging out deletes the <code>site_session</code> cookie. You can also delete it in your browser's settings. Blocking it means you'll need to sign in again each time.</p>
+      <p>Logging out deletes the <code>sid</code> cookie. You can also delete cookies in your browser's settings; blocking them means you can't sign in, but everything else still works.</p>
     </section>
 
     <section id="terms" class="page legal">
       <h1>Terms of Use</h1>
       <div class="updated">Last updated: 28 September 2026</div>
       <p>By using DevOps practice you agree to these terms.</p>
-      <h2>Personal study use</h2>
-      <p>The site is a personal learning tool. Access is limited to people who have the password. Please don't share the password or try to get around the sign-in.</p>
+      <h2>Accounts</h2>
+      <p>You can sign in with a Google or GitHub account. You're responsible for what's posted from your account. You can delete it at any time in Settings.</p>
+      <h2>Reviews, replies and profiles</h2>
+      <ul>
+        <li>Keep reviews and replies about the video or course and helpful to other learners.</li>
+        <li>No harassment, hate, spam, advertising, personal information about other people, or anything illegal.</li>
+        <li>Don't pretend to be someone else, or use a username or picture that does.</li>
+        <li>Reviews, replies and profiles that break these rules may be removed, and accounts that keep breaking them may be deleted.</li>
+        <li>You keep ownership of what you write, and let the site show it to other visitors.</li>
+      </ul>
       <h2>Content</h2>
       <ul>
         <li>The Docs, cheat sheets, tests, drills and essay samples are written to be accurate, but they're study material, not professional advice. Always check official documentation before running commands on real systems.</li>
-        <li>Test questions are written from each video's chapter list and the standard facts of the topic, not from a transcript, so the timestamp links point to the chapter that covers the idea.</li>
+        <li>Test questions are written from each video's chapter list and the standard facts of the topic, so the timestamp links point to the chapter that covers the idea.</li>
         <li>Essay scores on this site come from an automatic writing checklist, not a human examiner. Treat them as a guide.</li>
       </ul>
       <h2>Third-party material</h2>
-      <p>Videos, courses and repositories listed in Sources belong to their creators and are only linked, never copied. Product names and logos (Linux, Python, Git, Docker, Kubernetes and others) belong to their owners and are used only to label topics.</p>
+      <p>Videos, courses and repositories listed in Sources belong to their creators and are only linked or embedded with the creators' own players, never copied. Product names and logos (Linux, Python, Git, Docker, Kubernetes and others) belong to their owners and are used only to label topics.</p>
       <h2>No warranty</h2>
-      <p>The site is provided as is, without guarantees that it will always be available or error-free. Your progress is stored in your browser, so clearing browser data removes it; export a backup from Settings if it matters to you.</p>
+      <p>The site is provided as is, without guarantees that it will always be available or error-free.</p>
       <h2>Changes</h2>
       <p>These terms may be updated; the date at the top shows the latest version.</p>
     </section>

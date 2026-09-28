@@ -3,6 +3,7 @@
   var SRC_KIND_KEY = 'fn-src-kind';
   var REVIEWS_KEY = 'fn-reviews-v1';
   var dpReviews = dpLoad(REVIEWS_KEY, {});
+  var dpLibKeys = null; // libKey -> true for every item in bookmarks.json, once it has loaded
   var dpSrcKind = 'youtube';
   try { var sk = localStorage.getItem(SRC_KIND_KEY); if(['youtube', 'udemy', 'github', 'other'].indexOf(sk) > -1) dpSrcKind = sk; } catch(e){}
   var DP_KIND_LABEL = {youtube: 'YouTube courses', udemy: 'Udemy courses', github: 'GitHub projects', other: 'Other links'};
@@ -42,8 +43,47 @@
     for(var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? '' : 'off') + '">' + DP_ICONS.star + '</span>';
     return '<span class="stars-static" aria-label="' + n + ' of 5 stars">' + s + '</span>';
   }
+  // Only the published library shows (bookmarks.json); rows from older versions that were
+  // added by hand stay in storage but aren't listed.
+  function dpLibRow(r){ return !!r.libKey && (!dpLibKeys || dpLibKeys[r.libKey]); }
   function dpRowsForTopic(topic){
-    return bookmarkRows.map(function(r, i){ return {row: r, i: i}; }).filter(function(x){ return normalizeBookmarkTopic(x.row.topic) === topic; });
+    return bookmarkRows.map(function(r, i){ return {row: r, i: i}; }).filter(function(x){ return dpLibRow(x.row) && normalizeBookmarkTopic(x.row.topic) === topic; });
+  }
+  var SRC_LEVEL_KEY = 'fn-src-level', SRC_SORT_KEY = 'fn-src-sort';
+  var dpSrcLevel = 'all', dpSrcSort = 'rec';
+  try { var sl0 = localStorage.getItem(SRC_LEVEL_KEY); if(['all', 'beginner', 'intermediate', 'advanced'].indexOf(sl0) > -1) dpSrcLevel = sl0; } catch(e){}
+  try { var ss0 = localStorage.getItem(SRC_SORT_KEY); if(ss0) dpSrcSort = ss0; } catch(e){}
+  var DP_LEVELS = {beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced'};
+  var DP_SORTS = [['rec', 'Recommended'], ['short', 'Shortest first'], ['long', 'Longest first'], ['rated', 'Top rated'], ['reviewed', 'Most reviewed'], ['unwatched', 'Not watched first'], ['az', 'A to Z']];
+  function dpLevelOf(row){ var l = String(row.level || '').toLowerCase(); return DP_LEVELS[l] ? l : ''; }
+  function dpRowSecs(row){ return parseDurationSeconds(row.duration) || 0; }
+  function dpSortItems(items){
+    var by = dpSrcSort, out = items.slice();
+    var sum = function(x){ return dpSummaryOf(dpItemKey(x.row.resource)); };
+    var cmp = {
+      short: function(a, b){ return (dpRowSecs(a.row) || 1e9) - (dpRowSecs(b.row) || 1e9); },
+      long: function(a, b){ return dpRowSecs(b.row) - dpRowSecs(a.row); },
+      rated: function(a, b){ var x = sum(a), y = sum(b); return (y.avg - x.avg) || (y.n - x.n); },
+      reviewed: function(a, b){ var x = sum(a), y = sum(b); return (y.n - x.n) || (y.avg - x.avg); },
+      unwatched: function(a, b){ return (a.row.watched ? 1 : 0) - (b.row.watched ? 1 : 0); },
+      az: function(a, b){ return String(a.row.title || '').localeCompare(String(b.row.title || '')); }
+    }[by];
+    if(!cmp) return out;
+    return out.map(function(x, k){ x.k0 = k; return x; }).sort(function(a, b){ return cmp(a, b) || (a.k0 - b.k0); });
+  }
+  function dpPaintSrcToolbar(itemsOfKind){
+    var bar = document.getElementById('srcToolbar');
+    if(!bar) return;
+    var counts = {all: itemsOfKind.length, beginner: 0, intermediate: 0, advanced: 0};
+    itemsOfKind.forEach(function(x){ var l = dpLevelOf(x.row); if(l) counts[l]++; });
+    var chips = ['all', 'beginner', 'intermediate', 'advanced'].map(function(l){
+      return '<button type="button" class="lvl-chip lvl-' + l + (dpSrcLevel === l ? ' on' : '') + '" data-src-level="' + l + '" aria-pressed="' + (dpSrcLevel === l ? 'true' : 'false') + '">' +
+        (l === 'all' ? 'All levels' : '<i class="lvl-dots"><b></b><b></b><b></b></i>' + DP_LEVELS[l]) + '<span class="n">' + counts[l] + '</span></button>';
+    }).join('');
+    var sortSel = '<label class="src-sort">' + DP_ICONS.sort + '<span class="sr-only">Sort</span><select id="srcSort" aria-label="Sort">' + DP_SORTS.map(function(o){
+      return '<option value="' + o[0] + '"' + (dpSrcSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+    var quick = '<div class="src-quick"><button type="button" class="quick-btn" data-src-quick="short" title="Show the shortest first">' + DP_ICONS.clock + 'Shortest</button><button type="button" class="quick-btn" data-src-quick="long" title="Show the longest first">' + DP_ICONS.clock + 'Longest</button></div>';
+    bar.innerHTML = '<div class="lvl-chips" role="group" aria-label="Level">' + chips + '</div><div class="src-toolbar-right">' + quick + sortSel + '</div>';
   }
 
   function renderSources(){
@@ -52,43 +92,38 @@
     if(!listEl || !grid) return;
     var topic = bookmarksTopicState;
     var all = dpSrcAll;
+    var libRows = bookmarkRows.filter(dpLibRow);
 
-    listEl.innerHTML = '<button type="button" class="src-topic src-topic-all' + (all ? ' active' : '') + '" data-topic-all="1"' + (all ? ' aria-current="true"' : '') + '><span class="src-all-icon">' + DP_ICONS.grid + '</span><span>All topics</span><span class="count">' + bookmarkRows.length + '</span></button>' +
+    listEl.innerHTML = '<button type="button" class="src-topic src-topic-all' + (all ? ' active' : '') + '" data-topic-all="1"' + (all ? ' aria-current="true"' : '') + '><span class="src-all-icon">' + DP_ICONS.grid + '</span><span>All topics</span><span class="count">' + libRows.length + '</span></button>' +
       BOOKMARK_TOPICS.map(function(tp){
       var n = dpRowsForTopic(tp).length;
       var on = !all && tp === topic;
       return '<button type="button" class="src-topic' + (on ? ' active' : '') + '" data-topic="' + tp + '"' + (on ? ' aria-current="true"' : '') + '>' + catIcon(tp) + '<span>' + tp + '</span><span class="count">' + n + '</span></button>';
     }).join('');
 
-    var items = all ? bookmarkRows.map(function(r, i){ return {row: r, i: i}; }) : dpRowsForTopic(topic);
+    var items = all ? bookmarkRows.map(function(r, i){ return {row: r, i: i}; }).filter(function(x){ return dpLibRow(x.row); }) : dpRowsForTopic(topic);
     var counts = {youtube: 0, udemy: 0, github: 0, other: 0};
     items.forEach(function(x){ counts[dpKindOf(x.row)]++; });
     document.querySelectorAll('#srcTabs [data-count]').forEach(function(el){ el.textContent = counts[el.getAttribute('data-count')]; });
-    var otherTab = document.querySelector('#srcTabs [data-kind="other"]');
-    if(counts.other && !otherTab){
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'src-tab'; b.setAttribute('data-kind', 'other'); b.setAttribute('role', 'tab');
-      b.innerHTML = DP_ICONS.link + 'Other links <span class="n" data-count="other">' + counts.other + '</span>';
-      document.getElementById('srcTabs').appendChild(b);
-    } else if(otherTab){
-      otherTab.hidden = !counts.other;
-    }
-    if(dpSrcKind === 'other' && !counts.other) dpSrcKind = 'youtube';
+    if(dpSrcKind === 'other') dpSrcKind = 'youtube';
     document.querySelectorAll('#srcTabs .src-tab').forEach(function(tb){ tb.classList.toggle('on', tb.getAttribute('data-kind') === dpSrcKind); tb.setAttribute('aria-selected', tb.getAttribute('data-kind') === dpSrcKind ? 'true' : 'false'); });
 
     var watchedSecs = 0, totalSecs = 0, allWatched = 0;
     items.forEach(function(x){ totalSecs += roundToMinuteSeconds(parseDurationSeconds(x.row.duration)); watchedSecs += dpRowWatchedSeconds(x.row); });
-    bookmarkRows.forEach(function(r){ allWatched += dpRowWatchedSeconds(r); });
+    libRows.forEach(function(r){ allWatched += dpRowWatchedSeconds(r); });
+    var doneN = items.filter(function(x){ return x.row.watched; }).length;
     document.getElementById('srcHeadTitle').innerHTML = (all ? '<span class="src-all-icon lg">' + DP_ICONS.grid + '</span>' : catIcon(topic, 'lg')) + '<div><h1>' + (all ? 'All sources' : topic) + '</h1><div class="stat-sub">' + dpEsc(all ? 'Everything you learn from, in one place.' : (DP_TOPIC_SHORT[topic] || '')) + '</div></div>';
     document.getElementById('srcHeadStats').innerHTML =
       '<span class="pill">' + DP_ICONS.clock + 'Watched <b>' + formatDurationSeconds(roundToMinuteSeconds(watchedSecs)) + '</b> of ' + formatDurationSeconds(totalSecs) + '</span>' +
+      '<span class="pill">' + DP_ICONS.check + '<b>' + doneN + '</b> of ' + items.length + ' done</span>' +
       (all ? '' : '<span class="pill">' + DP_ICONS.bolt + 'All topics <b>' + formatDurationSeconds(roundToMinuteSeconds(allWatched)) + '</b></span>');
 
-    var shown = items.filter(function(x){ return dpKindOf(x.row) === dpSrcKind; });
+    var ofKind = items.filter(function(x){ return dpKindOf(x.row) === dpSrcKind; });
+    dpPaintSrcToolbar(ofKind);
+    var shown = dpSortItems(ofKind.filter(function(x){ return dpSrcLevel === 'all' || dpLevelOf(x.row) === dpSrcLevel; }));
     if(!shown.length){
-      grid.innerHTML = '<div class="src-empty" style="grid-column:1/-1"><b>No ' + DP_KIND_LABEL[dpSrcKind].toLowerCase() + (all ? '' : ' for ' + topic) + ' yet</b>' +
-        (dpSrcKind === 'udemy' ? 'Paste a udemy.com course link to keep track of it here.' : dpSrcKind === 'github' ? 'Paste a github.com repository link to keep it here.' : 'Add a link to get started.') +
-        '<div style="margin-top:14px"><button type="button" class="btn btn-primary btn-sm" data-src-add="1">Add ' + (dpSrcKind === 'other' ? 'a link' : DP_KIND_LABEL[dpSrcKind].replace(/s$/, '').replace(' courses', ' course').replace(' projects', ' project')) + '</button></div></div>';
+      grid.innerHTML = '<div class="src-empty" style="grid-column:1/-1"><b>No ' + (dpSrcLevel !== 'all' ? DP_LEVELS[dpSrcLevel].toLowerCase() + ' ' : '') + DP_KIND_LABEL[dpSrcKind].toLowerCase() + (all ? '' : ' for ' + topic) + ' yet</b>' +
+        (dpSrcLevel !== 'all' ? '<div style="margin-top:12px"><button type="button" class="btn btn-sm" data-src-level="all">Show every level</button></div>' : '') + '</div>';
       dpAfterSourcesRender();
       return;
     }
@@ -109,15 +144,75 @@
     return w ? Math.min(dur || w.max || 0, w.max || 0) : 0;
   }
 
+  // Udemy cards: calm, different art for every course (colors + pattern picked from the link).
+  var DP_UD_PALETTES = [['#1E293B', '#334155'], ['#1F2A44', '#3B4A6B'], ['#23303B', '#2F5D62'], ['#2A2438', '#4A3F6B'], ['#2B2B2B', '#4B4B4B'],
+    ['#1D3557', '#457B9D'], ['#283618', '#606C38'], ['#3D2C2E', '#7A4E48'], ['#22223B', '#4A4E69'], ['#0F3D3E', '#3E7C7B'], ['#3C2A21', '#6B4F3A'], ['#2D3142', '#4F5D75']];
+  var DP_UD_ACCENTS = ['#F4A261', '#E9C46A', '#8ECAE6', '#A8DADC', '#CDB4DB', '#B5E48C', '#FFB4A2', '#90E0EF', '#F6BD60', '#C9ADA7'];
+  function dpUdemySlug(row){ var m = String(row.resource || '').match(/udemy\.com\/course\/([a-z0-9-]+)/i); return m ? m[1].toLowerCase() : ''; }
+  function dpUdemyArtSvg(row, uid){
+    var slug = dpUdemySlug(row) || String(row.title || 'x');
+    var h = dpHash(slug);
+    var pal = DP_UD_PALETTES[h % DP_UD_PALETTES.length], acc = DP_UD_ACCENTS[(h >>> 5) % DP_UD_ACCENTS.length];
+    var pat = (h >>> 9) % 6, p = '';
+    var rnd = function(n){ h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345 >>> 0; return h % n; };
+    if(pat === 0){ for(var y = 12; y < 180; y += 22) for(var x = 12; x < 320; x += 22) p += '<circle cx="' + x + '" cy="' + y + '" r="1.6"/>'; p = '<g fill="' + acc + '" opacity=".22">' + p + '</g>'; }
+    else if(pat === 1){ for(var d = -180; d < 320; d += 18) p += '<line x1="' + d + '" y1="0" x2="' + (d + 180) + '" y2="180"/>'; p = '<g stroke="' + acc + '" stroke-width="1" opacity=".12">' + p + '</g>'; }
+    else if(pat === 2){ for(var r = 30; r < 260; r += 26) p += '<circle cx="' + (250 - rnd(40)) + '" cy="' + (30 + rnd(30)) + '" r="' + r + '"/>'; p = '<g fill="none" stroke="' + acc + '" stroke-width="1.2" opacity=".16">' + p + '</g>'; }
+    else if(pat === 3){ for(var yy = 20; yy < 190; yy += 18) p += '<path d="M0 ' + yy + ' Q40 ' + (yy - 10) + ' 80 ' + yy + ' T160 ' + yy + ' T240 ' + yy + ' T320 ' + yy + '"/>'; p = '<g fill="none" stroke="' + acc + '" stroke-width="1.2" opacity=".15">' + p + '</g>'; }
+    else if(pat === 4){ for(var gx = 0; gx <= 320; gx += 20) p += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="180"/>'; for(var gy = 0; gy <= 180; gy += 20) p += '<line x1="0" y1="' + gy + '" x2="320" y2="' + gy + '"/>'; p = '<g stroke="' + acc + '" stroke-width=".8" opacity=".1">' + p + '</g>'; }
+    else { for(var k = 0; k < 14; k++){ var s0 = 10 + rnd(26); p += '<rect x="' + rnd(320) + '" y="' + rnd(180) + '" width="' + s0 + '" height="' + s0 + '" rx="4" transform="rotate(' + rnd(90) + ')"/>'; } p = '<g fill="' + acc + '" opacity=".1">' + p + '</g>'; }
+    var bars = '';
+    for(var b = 0; b < 4; b++) bars += '<rect x="22" y="' + (58 + b * 10) + '" width="' + (b === 0 ? 70 : 30 + rnd(80)) + '" height="' + (b === 0 ? 6 : 4) + '" rx="2" fill="#fff" opacity="' + (b === 0 ? .45 : .14) + '"/>';
+    return '<svg class="ud-art-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="' + uid + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + pal[0] + '"/><stop offset="1" stop-color="' + pal[1] + '"/></linearGradient>' +
+      '<radialGradient id="' + uid + 's" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="320" height="180" fill="url(#' + uid + 'g)"/>' + p + '<rect width="320" height="180" fill="url(#' + uid + 's)"/>' +
+      '<rect x="0" y="176" width="320" height="4" fill="' + acc + '" opacity=".85"/>' + bars + '</svg>';
+  }
+  var dpUdSeq = 0;
+  function dpUdemyArtMini(row){ return dpUdemyArtSvg(row, 'um' + (++dpUdSeq)); }
+  var UDEMY_KEY = 'fn-udemy-v1';
+  var dpUdemy = dpLoad(UDEMY_KEY, {}) || {};
+  function dpUdemyTotal(row){ return parseInt(row.lectures, 10) || 0; }
+  function dpUdemyDone(row){
+    var total = dpUdemyTotal(row), st = dpUdemy[dpUdemySlug(row)];
+    if(row.watched && total) return total;
+    return st ? Math.min(total || st.done, st.done || 0) : 0;
+  }
+  function dpUdemyPct(row){ var t = dpUdemyTotal(row); return t ? Math.round(dpUdemyDone(row) / t * 100) : (row.watched ? 100 : 0); }
+  function dpUdemySet(row, n){
+    var slug = dpUdemySlug(row), total = dpUdemyTotal(row);
+    if(!slug) return;
+    n = Math.max(0, Math.min(total || 9999, n | 0));
+    var prev = dpUdemyDone(row);
+    dpUdemy[slug] = {done: n, ts: Date.now()};
+    dpSave(UDEMY_KEY, dpUdemy);
+    var key = dpRowKey(row);
+    for(var k = prev + 1; k <= n && k <= prev + 50; k++) dpAwardXp(2, 'Lecture ' + k + ' of ' + (row.title || 'a course'), 'lec:' + slug + ':' + k, true);
+    if(total && n >= total && !row.watched){
+      row.watched = true; saveBookmarks();
+      if(!dpProg.once['watched:' + key]) dpStat('coursesFinished');
+      dpAwardXp(25, 'Finished ' + (row.title || 'a course'), 'watched:' + key);
+      dpToast('<span class="xp">' + DP_ICONS.trophy + '</span><span>Course finished! Leave a review for others?</span>', 3600);
+    } else if(n < total && row.watched){ row.watched = false; saveBookmarks(); }
+    dpRefreshChrome();
+  }
+  function dpCoursesFinished(){ return bookmarkRows.filter(function(r){ return r.watched && dpKindOf(r) === 'udemy' && dpLibRow(r); }).length; }
+  function dpCoursesTotal(){ return bookmarkRows.filter(function(r){ return dpKindOf(r) === 'udemy' && dpLibRow(r); }).length; }
+  function dpUdemyInProgress(){
+    return bookmarkRows.filter(function(r){ return dpKindOf(r) === 'udemy' && dpLibRow(r) && !r.watched && dpUdemyDone(r) > 0; })
+      .sort(function(a, b){ return ((dpUdemy[dpUdemySlug(b)] || {}).ts || 0) - ((dpUdemy[dpUdemySlug(a)] || {}).ts || 0); });
+  }
+  function dpLevelPill(row){ var l = dpLevelOf(row); return l ? '<span class="lvl-pill lvl-' + l + '"><i class="lvl-dots"><b></b><b></b><b></b></i>' + DP_LEVELS[l] + '</span>' : ''; }
+
   function dpCardHtml(row, i, k){
     var kind = dpKindOf(row);
     var href = dpHref(row);
-    var key = dpRowKey(row);
-    var rev = dpReviews[key];
+    var item = dpItemKey(row.resource);
     var title = row.title || row.resource || 'Untitled';
-    var delay = ' style="animation-delay:' + Math.min(k * 0.04, 0.4) + 's"';
+    var delay = ' style="animation-delay:' + Math.min(k * 0.035, 0.4) + 's"';
     var top = '';
     var vid = kind === 'youtube' ? youTubeId(row.resource) : null;
+    var sumN = item ? dpSummaryOf(item).n : 0;
     if(kind === 'youtube'){
       top = '<a class="src-thumb" ' + (href ? 'href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="Play ' + escapeAttr(title) + '"' + (vid ? ' data-play="' + vid + '"' : ' data-open-row="' + i + '"') + '>' +
         '<span class="src-thumb-fallback slide-bg-' + normalizeBookmarkTopic(row.topic) + '">' + catIcon(normalizeBookmarkTopic(row.topic), 'lg') + '</span>' +
@@ -129,14 +224,16 @@
       '</a>';
     } else if(kind === 'udemy'){
       var tp0 = normalizeBookmarkTopic(row.topic);
+      var total = dpUdemyTotal(row), upct = dpUdemyPct(row);
       top = '<a class="src-course-art"' + (href ? ' href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"' : '') + ' aria-label="Open ' + escapeAttr(title) + ' on Udemy">' +
-        '<span class="src-course-glow"></span>' +
+        dpUdemyArtSvg(row, 'ud' + i + '_') +
         '<span class="src-course-badge">' + DP_ICONS.course + 'Udemy</span>' +
         '<span class="src-course-free">Free</span>' +
         '<span class="src-course-logo">' + catIcon(tp0, 'lg') + '</span>' +
-        '<span class="src-course-name"><small>Course</small>' + dpEsc(tp0 === 'DevOps' ? 'DevOps' : tp0) + '</span>' +
+        '<span class="src-course-name"><small>' + dpEsc(tp0) + ' course</small>' + (total ? total + ' lectures' : '') + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
         (row.watched ? '<span class="src-watched-flag">' + DP_ICONS.check + 'Finished</span>' : '') +
+        (upct ? '<span class="thumb-progress"><i style="width:' + upct + '%"></i></span>' : '') +
       '</a>';
     } else if(kind === 'github'){
       var m = String(row.resource || '').match(/github\.com\/([^\/?#]+)\/([^\/?#]+)/i);
@@ -148,23 +245,31 @@
     var tr = vid && dpTestResults()[vid];
     if(tr) score = '<span class="src-score" title="Best test score">Test ' + tr.best + '/' + tr.of + '</span>';
     var hasTest = vid && dpTestsByVideo[vid] && dpTestsByVideo[vid].length >= 3;
-    return '<article class="src-card" data-row="' + i + '"' + delay + '>' + top +
+    var stepper = '';
+    if(kind === 'udemy' && dpUdemyTotal(row)){
+      var dn = dpUdemyDone(row), tt = dpUdemyTotal(row);
+      stepper = '<div class="ud-step" data-ud-row="' + i + '"><span class="ud-step-label">' + (dn >= tt ? DP_ICONS.check + 'Finished' : dn ? 'Lecture' : 'Track lectures') + '</span>' +
+        '<button type="button" class="ud-btn" data-ud-step="-1" aria-label="One lecture back"' + (dn <= 0 ? ' disabled' : '') + '>' + DP_ICONS.minus + '</button>' +
+        '<input class="ud-num" type="number" min="0" max="' + tt + '" value="' + dn + '" aria-label="Lectures done" inputmode="numeric"><span class="ud-of">/ ' + tt + '</span>' +
+        '<button type="button" class="ud-btn" data-ud-step="1" aria-label="One more lecture done"' + (dn >= tt ? ' disabled' : '') + '>' + DP_ICONS.plus + '</button></div>';
+    }
+    return '<article class="src-card kind-' + kind + '" data-row="' + i + '"' + delay + '>' + top +
       '<div class="src-body">' +
+        '<div class="src-tags">' + dpLevelPill(row) + (item ? dpRatingChip(item) : '') + score + '</div>' +
         '<div class="src-title" title="' + escapeAttr(title) + '">' + dpEsc(title) + '</div>' +
-        '<div class="src-creator">' + (row.creator ? '<span>' + dpEsc(row.creator) + '</span>' : '') + (kind !== 'youtube' && kind !== 'udemy' && row.duration ? '<span>· ' + dpEsc(row.duration) + '</span>' : '') + (rev && rev.stars ? dpStarsHtml(rev.stars) : '') + score + '</div>' +
+        '<div class="src-creator">' + (row.creator ? '<span>' + dpEsc(row.creator) + '</span>' : '') + (kind !== 'youtube' && kind !== 'udemy' && row.duration ? '<span>· ' + dpEsc(row.duration) + '</span>' : '') + '</div>' +
         (vid && !row.watched && dpWatchPct(vid) ? '<div class="src-progress-text">' + DP_ICONS.play + '<span>' + dpEsc(dpProgressLabel(vid)) + '</span></div>' : '') +
-        (rev && (rev.learned || rev.helped) ? '<div class="src-review-snippet">' + dpEsc(rev.learned || rev.helped) + '</div>' : '') +
+        stepper +
         '<div class="src-actions">' +
           (vid ? '<a class="btn-open" href="' + escapeAttr(href) + '" data-play="' + vid + '"><span>' + (dpResumeAt(vid) && !row.watched ? 'Resume' : 'Watch') + '</span>' + DP_ICONS.play + '</a>' :
-            href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>' + (kind === 'udemy' ? 'Open course' : 'Open') + '</span>' + DP_ICONS.ext + '</a>' : '') +
+            href ? '<a class="btn-open" href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer" data-open-row="' + i + '"><span>' + (kind === 'udemy' ? (dpUdemyDone(row) && !row.watched ? 'Continue on Udemy' : 'Open course') : 'Open') + '</span>' + DP_ICONS.ext + '</a>' : '') +
           (hasTest ? '<button type="button" class="btn-test" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>Take a test</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
-          (kind !== 'other' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : kind === 'udemy' ? 'Finished' : 'Watched') : (kind === 'github' ? 'Mark explored' : kind === 'udemy' ? 'Mark finished' : 'Mark watched')) + '</span></button>' : '') +
-          '<button type="button" class="mini-btn rev' + (rev ? ' on' : '') + '" data-review-row="' + i + '">' + DP_ICONS.chat + '<span>' + (rev ? 'Your review' : 'Review') + '</span></button>' +
-          '<button type="button" class="mini-btn more" data-more-row="' + i + '" title="More" aria-label="More options" aria-haspopup="menu">' + DP_ICONS.more + '</button>' +
+          (kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
+          (item ? '<button type="button" class="mini-btn rev" data-open-reviews="' + escapeAttr(item) + '">' + DP_ICONS.chat + '<span>Reviews' + (sumN ? ' (' + sumN + ')' : '') + '</span></button>' : '') +
         '</div>' +
-            '</div></article>';
+      '</div></article>';
   }
 
   function dpToggleWatched(i){
@@ -177,159 +282,6 @@
       dpAwardXp(15, (dpKindOf(row) === 'github' ? 'Explored ' : 'Watched ') + (row.title || 'a source'), 'watched:' + key);
     }
     renderSources();
-  }
-
-  function dpReviewModal(i){
-    var row = bookmarkRows[i]; if(!row) return;
-    var key = dpRowKey(row);
-    var rev = dpReviews[key] || {stars: 0, helped: '', learned: ''};
-    var stars = rev.stars || 0;
-    dpOpenModal('<h3 id="appModalTitle">Your review</h3><p class="modal-sub">' + dpEsc(row.title || row.resource) + (row.creator ? ' · ' + dpEsc(row.creator) : '') + '</p>' +
-      '<div class="field"><label>How useful was it?</label><div class="stars" id="revStars">' + [1, 2, 3, 4, 5].map(function(n){ return '<button type="button" class="star-btn' + (n <= stars ? ' on' : '') + '" data-n="' + n + '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '">' + DP_ICONS.star + '</button>'; }).join('') + '</div></div>' +
-      '<div class="field"><label for="revHelped">What did it help you with?</label><textarea id="revHelped" rows="3" maxlength="600" placeholder="e.g. Finally understood how port binding works">' + dpEsc(rev.helped) + '</textarea></div>' +
-      '<div class="field"><label for="revLearned">What did you learn from it?</label><textarea id="revLearned" rows="3" maxlength="600" placeholder="e.g. docker run -p 8080:80 maps host port 8080 to the container\'s port 80">' + dpEsc(rev.learned) + '</textarea></div>' +
-      '<div class="modal-actions">' + (dpReviews[key] ? '<button type="button" class="btn btn-ghost" id="revDelete" style="margin-right:auto">Delete review</button>' : '') +
-      '<button type="button" class="btn" id="revCancel">Cancel</button><button type="button" class="btn btn-grad" id="revSave">Save review</button></div>');
-    var starBtns = document.querySelectorAll('#revStars .star-btn');
-    function paint(n){ starBtns.forEach(function(b){ b.classList.toggle('on', parseInt(b.getAttribute('data-n'), 10) <= n); }); }
-    starBtns.forEach(function(b){
-      b.addEventListener('click', function(){ stars = parseInt(b.getAttribute('data-n'), 10); paint(stars); });
-      b.addEventListener('mouseenter', function(){ paint(parseInt(b.getAttribute('data-n'), 10)); });
-    });
-    document.getElementById('revStars').addEventListener('mouseleave', function(){ paint(stars); });
-    document.getElementById('revCancel').addEventListener('click', dpCloseModal);
-    var del = document.getElementById('revDelete');
-    if(del) del.addEventListener('click', function(){ delete dpReviews[key]; dpSave(REVIEWS_KEY, dpReviews); dpCloseModal(); renderSources(); });
-    document.getElementById('revSave').addEventListener('click', function(){
-      var helped = document.getElementById('revHelped').value.trim();
-      var learned = document.getElementById('revLearned').value.trim();
-      if(!stars && !helped && !learned){ dpCloseModal(); return; }
-      dpReviews[key] = {stars: stars, helped: helped, learned: learned, ts: Date.now(), title: row.title || ''};
-      dpSave(REVIEWS_KEY, dpReviews);
-      if(!dpProg.once['review:' + key]) dpStat('reviews');
-      dpAwardXp(5, 'Reviewed ' + (row.title || 'a source'), 'review:' + key);
-      dpCloseModal();
-      renderSources();
-    });
-  }
-
-  function dpEditModal(i){
-    var isNew = i === null || i === undefined;
-    var row = isNew ? {title: '', resource: '', creator: '', duration: '', topic: bookmarksTopicState, kind: dpSrcKind === 'other' ? '' : dpSrcKind} : bookmarkRows[i];
-    if(!row) return;
-    var secs = parseDurationSeconds(row.duration);
-    var hh = secs ? Math.floor(secs / 3600) : '', mm = secs ? Math.round((secs % 3600) / 60) : '';
-    var kind = isNew ? (row.kind || 'youtube') : dpKindOf(row);
-    dpOpenModal('<h3 id="appModalTitle">' + (isNew ? 'Add to Sources' : 'Edit') + '</h3><p class="modal-sub">' + (isNew ? 'Paste a YouTube, Udemy or GitHub link. The type is picked from the link.' : dpEsc(row.title || row.resource)) + '</p>' +
-      '<div class="field"><label for="edUrl">Link</label><input id="edUrl" type="url" placeholder="https://" value="' + escapeAttr(row.resource || '') + '"><span class="hint" id="edUrlHint"></span></div>' +
-      '<div class="field"><label for="edTitle">Title</label><input id="edTitle" maxlength="200" value="' + escapeAttr(row.title || '') + '"></div>' +
-      '<div class="field-row"><div class="field"><label for="edCreator" id="edCreatorLabel">Channel</label><input id="edCreator" maxlength="120" value="' + escapeAttr(row.creator || '') + '"></div>' +
-      '<div class="field"><label>Length</label><div style="display:flex;gap:8px;align-items:center"><input id="edH" type="number" min="0" max="999" style="width:80px" value="' + hh + '"> h <input id="edM" type="number" min="0" max="59" style="width:80px" value="' + mm + '"> m</div></div></div>' +
-      '<div class="field-row"><div class="field"><label for="edTopic">Topic</label><select id="edTopic">' + BOOKMARK_TOPICS.map(function(tp){ return '<option' + (normalizeBookmarkTopic(row.topic) === tp ? ' selected' : '') + '>' + tp + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label for="edKind">Type</label><select id="edKind">' + ['youtube', 'udemy', 'github', 'other'].map(function(k0){ return '<option value="' + k0 + '"' + (k0 === kind ? ' selected' : '') + '>' + DP_KIND_LABEL[k0].replace(/s$/, '').replace('Other link', 'Other link') + '</option>'; }).join('') + '</select></div></div>' +
-      '<div class="modal-actions"><button type="button" class="btn" id="edCancel">Cancel</button><button type="button" class="btn btn-grad" id="edSave">' + (isNew ? 'Add' : 'Save') + '</button></div>');
-    var urlEl = document.getElementById('edUrl'), kindEl = document.getElementById('edKind'), titleEl = document.getElementById('edTitle'), creatorEl = document.getElementById('edCreator');
-    function syncLabels(){
-      var k0 = kindEl.value;
-      document.getElementById('edCreatorLabel').textContent = k0 === 'github' ? 'Owner' : k0 === 'udemy' ? 'Instructor' : 'Channel';
-    }
-    urlEl.addEventListener('input', function(){
-      var k0 = dpKindOf({resource: urlEl.value});
-      if(k0 !== 'other') kindEl.value = k0;
-      syncLabels();
-      var v = urlEl.value.trim();
-      var gh = v.match(/github\.com\/([^\/?#]+)\/([^\/?#]+)/i);
-      if(gh && !titleEl.value) titleEl.value = gh[1] + '/' + gh[2].replace(/\.git$/, '');
-      if(gh && !creatorEl.value) creatorEl.value = gh[1];
-      var ud = v.match(/udemy\.com\/course\/([^\/?#]+)/i);
-      if(ud && !titleEl.value) titleEl.value = ud[1].replace(/-/g, ' ').replace(/\b\w/g, function(c){ return c.toUpperCase(); });
-      var hint = document.getElementById('edUrlHint');
-      var id = youTubeId(v);
-      if(id && typeof ytAvailable !== 'undefined' && ytAvailable && typeof fetchYtInfo === 'function' && (!titleEl.value || !creatorEl.value)){
-        hint.textContent = 'Looking up the video…';
-        fetchYtInfo(id).then(function(info){
-          if(!info){ hint.textContent = ''; return; }
-          if(!titleEl.value && info.title) titleEl.value = info.title;
-          if(!creatorEl.value && info.creator) creatorEl.value = info.creator;
-          if(info.seconds){
-            var s = roundToMinuteSeconds(info.seconds);
-            document.getElementById('edH').value = Math.floor(s / 3600) || '';
-            document.getElementById('edM').value = Math.round((s % 3600) / 60);
-          }
-          hint.textContent = 'Filled in from YouTube';
-        }).catch(function(){ hint.textContent = ''; });
-      } else if(id && window.fetch && (!titleEl.value || !creatorEl.value)){
-        hint.textContent = 'Looking up the video…';
-        fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(j){
-            if(!j){ hint.textContent = ''; return; }
-            if(!titleEl.value && j.title) titleEl.value = j.title;
-            if(!creatorEl.value && j.author_name) creatorEl.value = j.author_name;
-            if(j.author_name && j.author_url){ dpChannelCache[j.author_name] = j.author_url; dpSave(CHANNELS_KEY, dpChannelCache); }
-            hint.textContent = 'Filled in from YouTube. Add the length yourself.';
-          }).catch(function(){ hint.textContent = ''; });
-      }
-    });
-    kindEl.addEventListener('change', syncLabels);
-    syncLabels();
-    document.getElementById('edCancel').addEventListener('click', dpCloseModal);
-    document.getElementById('edSave').addEventListener('click', function(){
-      var url = urlEl.value.trim();
-      var title = titleEl.value.trim();
-      if(!url && !title){ urlEl.focus(); document.getElementById('edUrlHint').textContent = 'Add a link or a title.'; return; }
-      var h = parseInt(document.getElementById('edH').value, 10) || 0, m = parseInt(document.getElementById('edM').value, 10) || 0;
-      var dur = (h || m) ? formatDurationSeconds(h * 3600 + m * 60) : '';
-      var topic = document.getElementById('edTopic').value;
-      var target = isNew ? {watched: false, auto: {}} : row;
-      target.resource = url; target.title = title || url; target.creator = creatorEl.value.trim(); target.duration = dur;
-      target.topic = topic; target.kind = kindEl.value;
-      if(isNew) bookmarkRows.push(target);
-      saveBookmarks();
-      dpCloseModal();
-      bookmarksTopicState = topic;
-      try { localStorage.setItem(BOOKMARKS_TOPIC_STATE_KEY, topic); } catch(e){}
-      dpSrcKind = target.kind === 'other' ? 'other' : target.kind;
-      try { localStorage.setItem(SRC_KIND_KEY, dpSrcKind); } catch(e){}
-      renderSources();
-      if(isNew) dpToast('<span>Added to ' + dpEsc(topic) + '</span>');
-    });
-  }
-
-  function dpMoreMenu(btn, i){
-    document.querySelectorAll('.more-menu').forEach(function(m){ m.remove(); });
-    var menu = document.createElement('div');
-    menu.className = 'more-menu';
-    menu.setAttribute('role', 'menu');
-    menu.innerHTML = '<button type="button" class="menu-item" data-mm="edit">' + DP_ICONS.gear + 'Edit details</button>' +
-      '<button type="button" class="menu-item" data-mm="review">' + DP_ICONS.chat + 'Review</button>' +
-      '<div class="menu-sep"></div><button type="button" class="menu-item" data-mm="remove" style="color:var(--warn)">' + DP_ICONS.logout + 'Remove</button>';
-    document.body.appendChild(menu);
-    var r = btn.getBoundingClientRect();
-    menu.style.top = (r.bottom + window.scrollY + 6) + 'px';
-    menu.style.left = Math.max(8, r.right + window.scrollX - 190) + 'px';
-    menu.addEventListener('click', function(e){
-      var it = e.target.closest('[data-mm]'); if(!it) return;
-      var what = it.getAttribute('data-mm');
-      menu.remove();
-      if(what === 'edit') dpEditModal(i);
-      if(what === 'review') dpReviewModal(i);
-      if(what === 'remove'){
-        var row = bookmarkRows[i]; if(!row) return;
-        dpOpenModal('<h3 id="appModalTitle">Remove this?</h3><p class="modal-sub">' + dpEsc(row.title || row.resource) + '</p><div class="modal-actions"><button type="button" class="btn" id="rmCancel">Cancel</button><button type="button" class="btn btn-danger" id="rmOk">Remove</button></div>');
-        document.getElementById('rmCancel').addEventListener('click', dpCloseModal);
-        document.getElementById('rmOk').addEventListener('click', function(){
-          if(row.libKey && typeof dismissLibraryKey === 'function') dismissLibraryKey(row.libKey);
-          bookmarkRows.splice(i, 1);
-          saveBookmarks();
-          dpCloseModal();
-          renderSources();
-        });
-      }
-    });
-    setTimeout(function(){
-      document.addEventListener('click', function off(e){ if(!menu.contains(e.target)){ menu.remove(); document.removeEventListener('click', off); } });
-    }, 0);
   }
 
   (function(){
@@ -351,14 +303,23 @@
         renderSources();
         return;
       }
-      if(e.target.closest('#srcAddBtn') || e.target.closest('[data-src-add]')){ dpEditModal(null); return; }
       if((t0 = e.target.closest('[data-watch-row]'))){ dpToggleWatched(parseInt(t0.getAttribute('data-watch-row'), 10)); return; }
-      if((t0 = e.target.closest('[data-review-row]'))){ dpReviewModal(parseInt(t0.getAttribute('data-review-row'), 10)); return; }
-      if((t0 = e.target.closest('[data-more-row]'))){ e.stopPropagation(); dpMoreMenu(t0, parseInt(t0.getAttribute('data-more-row'), 10)); return; }
+      if((t0 = e.target.closest('[data-src-level]'))){ dpSrcLevel = t0.getAttribute('data-src-level'); try { localStorage.setItem(SRC_LEVEL_KEY, dpSrcLevel); } catch(err){} renderSources(); return; }
+      if((t0 = e.target.closest('[data-src-quick]'))){ dpSrcSort = t0.getAttribute('data-src-quick'); try { localStorage.setItem(SRC_SORT_KEY, dpSrcSort); } catch(err){} renderSources(); dpToast('<span>' + (dpSrcSort === 'short' ? 'Shortest' : 'Longest') + ' first</span>', 1400); return; }
+      if((t0 = e.target.closest('[data-ud-step]'))){
+        var ur = bookmarkRows[parseInt(t0.closest('[data-ud-row]').getAttribute('data-ud-row'), 10)];
+        if(ur){ dpUdemySet(ur, dpUdemyDone(ur) + parseInt(t0.getAttribute('data-ud-step'), 10)); renderSources(); }
+        return;
+      }
       if((t0 = e.target.closest('[data-open-row]'))){
         var row = bookmarkRows[parseInt(t0.getAttribute('data-open-row'), 10)];
         if(row) dpStat('opens');
       }
+    });
+    sec.addEventListener('change', function(e){
+      if(e.target.id === 'srcSort'){ dpSrcSort = e.target.value; try { localStorage.setItem(SRC_SORT_KEY, dpSrcSort); } catch(err){} renderSources(); return; }
+      var num = e.target.closest('.ud-num');
+      if(num){ var ur = bookmarkRows[parseInt(num.closest('[data-ud-row]').getAttribute('data-ud-row'), 10)]; if(ur){ dpUdemySet(ur, parseInt(num.value, 10) || 0); renderSources(); } }
     });
   })();
   document.addEventListener('click', function(e){
@@ -380,7 +341,7 @@
   }
   var DP_KIND_BOX = {
     youtube: {icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>', desc: 'Watch here, pick up where you stopped, then take the test.', unit: 'video'},
-    udemy: {icon: DP_ICONS.course, desc: 'Paid courses you\'re taking, with your notes and reviews.', unit: 'course'},
+    udemy: {icon: DP_ICONS.course, desc: 'Free courses on Udemy. Track the lecture you\'re on and see what others thought.', unit: 'course'},
     github: {icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>', desc: 'Real repositories to read, run and learn from.', unit: 'repo'}
   };
   function dpRenderMegaSources(){

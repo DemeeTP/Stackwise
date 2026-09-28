@@ -102,22 +102,93 @@
     });
   })();
 
-  function dpRenderAvatarGallery(){
-    var el = document.getElementById('avatarGallery');
-    if(!el) return;
-    el.innerHTML = DP_AVATARS.map(function(a){
-      var on = dpAvatar === a.url;
-      return '<button type="button" class="avatar-pick' + (on ? ' on' : '') + '" data-avatar-pick="' + a.id + '" title="' + escapeAttr(a.name) + '" aria-label="' + escapeAttr(a.name) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><img src="' + a.url + '" alt=""></button>';
-    }).join('');
+  // ----- Change picture / Change banner: open as a picker instead of showing everything at once -----
+  function dpSetMyAvatar(value, msg){
+    var prev = dpAvatar;
+    dpAvatar = value || null;
+    try { if(dpAvatar) localStorage.setItem(AVATAR_KEY, dpAvatar); else localStorage.removeItem(AVATAR_KEY); } catch(e){ dpSetAvatarStatus('Could not save the picture (browser storage is full or blocked).', false); }
+    dpRefreshChrome(); dpFillProfileForm();
+    if(dpMe){
+      dpApi('PUT', '/api/profile', {avatar: value || ''}).then(function(r){
+        if(!r.ok){ dpAvatar = prev; dpRefreshChrome(); dpFillProfileForm(); dpSetAvatarStatus((r.data && r.data.error) || 'Could not save the picture.', false); return; }
+        dpApplyServerUser(r.data.user); dpRefreshChrome();
+        dpSetAvatarStatus(msg || 'Picture updated', true);
+      });
+    } else dpSetAvatarStatus(msg || 'Picture updated', true);
+  }
+  function dpSetMyBanner(id){
+    try { localStorage.setItem(BANNER_KEY, id); } catch(e){}
+    if(dpMe){ dpMe.banner = id; dpApi('PUT', '/api/profile', {banner: id}).then(function(r){ if(!r.ok) dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not save the banner.') + '</span>'); }); }
+    dpFillProfileForm();
+    if(dpCurrentPage === 'profile') dpRenderProfile();
+  }
+  function dpOpenPicturePicker(){
+    var cur = dpAvatar || '';
+    dpOpenModal('<h3 id="appModalTitle">Change picture</h3><p class="modal-sub">Upload a photo, or pick one of the twelve drawn for this site.</p>' +
+      '<div class="pic-picker">' +
+        '<div class="pic-now"><span class="avatar avatar-xl" id="picNow">' + dpAvatarHtml() + '</span>' +
+          '<button type="button" class="btn btn-grad btn-sm" id="picUpload">' + DP_ICONS.image + 'Upload a photo</button>' +
+          (cur ? '<button type="button" class="btn btn-ghost btn-sm" id="picRemove">Remove picture</button>' : '') +
+          '<small>PNG, JPG, WebP or GIF. Cropped to a square.</small></div>' +
+        '<div class="pic-grid">' + DP_AVATARS.map(function(a, k){
+          var on = cur === 'preset:' + a.id;
+          return '<button type="button" class="avatar-pick' + (on ? ' on' : '') + '" data-avatar-pick="' + a.id + '" style="animation-delay:' + (k * 0.03) + 's" aria-pressed="' + (on ? 'true' : 'false') + '"><img src="' + a.url + '" alt=""><span>' + dpEsc(a.name) + '</span></button>';
+        }).join('') + '</div></div>', {wide: true});
+    document.getElementById('picUpload').addEventListener('click', function(){ dpCloseModal(); document.getElementById('avatarFile').click(); });
+    var rm = document.getElementById('picRemove');
+    if(rm) rm.addEventListener('click', function(){ dpCloseModal(); dpSetMyAvatar('', 'Picture removed'); });
+  }
+  function dpOpenBannerPicker(){
+    var cur = dpMyBanner();
+    dpOpenModal('<h3 id="appModalTitle">Change banner</h3><p class="modal-sub">The first thing people see on your profile. They move gently (and hold still if your device asks for less motion).</p>' +
+      '<div class="banner-grid">' + DP_BANNERS.map(function(b, k){
+        var on = b.id === cur;
+        return '<button type="button" class="banner-pick' + (on ? ' on' : '') + '" data-banner-pick="' + b.id + '" style="animation-delay:' + (k * 0.035) + 's" aria-pressed="' + (on ? 'true' : 'false') + '">' + dpBannerSvg(b.id) + '<span class="banner-name">' + (on ? DP_ICONS.check : '') + dpEsc(b.name) + '</span></button>';
+      }).join('') + '</div>', {wide: true});
   }
   document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-avatar-pick]');
-    if(!b) return;
-    var a = DP_AVATARS.filter(function(x){ return x.id === b.getAttribute('data-avatar-pick'); })[0];
-    if(!a) return;
-    dpAvatar = a.url;
-    try { localStorage.setItem(AVATAR_KEY, a.url); } catch(err){}
-    dpSetAvatarStatus(a.name + ' set as your picture', true);
-    dpRefreshChrome();
-    dpRenderAvatarGallery();
+    var t0;
+    if((t0 = e.target.closest('[data-avatar-pick]'))){
+      var a = DP_AVATARS.filter(function(x){ return x.id === t0.getAttribute('data-avatar-pick'); })[0];
+      if(!a) return;
+      dpCloseModal();
+      dpSetMyAvatar('preset:' + a.id, a.name + ' is your picture now');
+      return;
+    }
+    if((t0 = e.target.closest('[data-banner-pick]'))){ dpCloseModal(); dpSetMyBanner(t0.getAttribute('data-banner-pick')); dpToast('<span>Banner changed to ' + dpEsc(dpBannerById(t0.getAttribute('data-banner-pick')).name) + '</span>'); return; }
+    if(e.target.closest('#changePicBtn') || e.target.closest('#setAvatar')){ dpOpenPicturePicker(); return; }
+    if(e.target.closest('#changeBannerBtn') || e.target.closest('#setBanner')){ dpOpenBannerPicker(); return; }
+    if(e.target.closest('#visToggle')){
+      if(!dpMe) return;
+      var btn = e.target.closest('#visToggle'), want = !dpMe.isPublic;
+      btn.disabled = true;
+      dpApi('PUT', '/api/profile', {isPublic: want}).then(function(r){
+        btn.disabled = false;
+        if(!r.ok){ dpToast('<span>' + dpEsc((r.data && r.data.error) || 'Could not change it.') + '</span>'); return; }
+        dpApplyServerUser(r.data.user); dpMe.isPublic = r.data.user.isPublic;
+        dpFillProfileForm();
+        dpToast('<span>' + (dpMe.isPublic ? DP_ICONS.globe + ' Your profile is public' : DP_ICONS.lock + ' Your profile is private: only friends see it') + '</span>');
+      });
+      return;
+    }
+    if(e.target.closest('#copyProfileLink')){
+      var link = location.origin + '/u/' + encodeURIComponent(dpMe ? dpMe.username : dpUsername());
+      var ok = function(){ dpToast('<span>Link copied</span>', 1600); };
+      if(navigator.clipboard) navigator.clipboard.writeText(link).then(ok, function(){ window.prompt('Your profile link', link); }); else window.prompt('Your profile link', link);
+      return;
+    }
+    if(e.target.closest('#deleteAccountBtn')){ dpDeleteAccount(); return; }
   });
+  function dpPaintAccountSection(){
+    var el = document.getElementById('accountBody');
+    if(!el) return;
+    if(!dpAuth.checked){ el.innerHTML = '<p class="stat-sub">Checking…</p>'; return; }
+    if(!dpAuth.available){ el.innerHTML = '<p>Accounts work on study.demee.cc. Here, everything is kept in this browser.</p>'; return; }
+    if(!dpMe){
+      el.innerHTML = '<p>You\'re not signed in. Your progress is kept in this browser only. Sign in to save it to an account, post reviews, and add friends.</p><div class="oauth-list inline">' + dpSignInButtonsHtml() + '</div>';
+      return;
+    }
+    el.innerHTML = '<div class="acct-card">' + dpUserAvatarHtml(dpMe, 'avatar-md') + '<div><b>' + dpEsc(dpMe.name || dpMe.username) + '</b><small>@' + dpEsc(dpMe.username) + (dpMe.email ? ' · ' + dpEsc(dpMe.email) : '') + '</small></div></div>' +
+      '<p class="stat-sub">Your progress and notes sync to this account. Your email is only used to sign you in and is never shown to anyone.</p>' +
+      '<div class="acct-actions"><button type="button" class="btn" data-action="logout">' + DP_ICONS.logout + 'Log out</button><button type="button" class="btn btn-ghost danger-text" id="deleteAccountBtn">Delete account</button></div>';
+  }

@@ -6,7 +6,7 @@
   if(!dpProfile || typeof dpProfile !== 'object') dpProfile = {};
   var dpAvatar = null;
   try { dpAvatar = localStorage.getItem(AVATAR_KEY); } catch(e){}
-  var dpLoginUser = null; // set from /__me on the real site
+  var dpLoginUser = null;
 
   function dpUsername(){ return dpProfile.username || dpLoginUser || 'learner'; }
   function dpDisplayName(){ return dpProfile.name || dpProfile.username || dpLoginUser || 'Learner'; }
@@ -30,7 +30,8 @@
     return '<svg viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="' + bg + '"/><g fill="' + fg + '">' + cells + '</g></svg>';
   }
   function dpAvatarHtml(){
-    return dpAvatar ? '<img src="' + escapeAttr(dpAvatar) + '" alt="">' : dpIdenticon(dpUsername());
+    var src = dpAvatarSrc(dpAvatar);
+    return src ? '<img src="' + escapeAttr(src) + '" alt="" referrerpolicy="no-referrer">' : dpIdenticon(dpUsername());
   }
   function dpFillAvatars(){
     ['topAvatar', 'menuAvatar', 'profileAvatar', 'setAvatar'].forEach(function(id){
@@ -78,7 +79,6 @@
   if(dpXpChip) dpXpChip.addEventListener('click', function(){ dpGo('profile'); });
 
   function dpRefreshChrome(){
-    if(typeof dpRenderAvatarGallery === 'function' && DP_AVATARS) dpRenderAvatarGallery();
     var lv = dpLevelInfo(dpProg.total);
     var streak = dpStreak();
     if(dpXpChip){
@@ -96,33 +96,6 @@
     if(dpCurrentPage === 'home') dpRenderHomeDynamic();
     if(dpCurrentPage === 'profile') dpRenderProfile();
   }
-
-  function dpLogout(){
-    var onRealSite = !!dpLoginUser || /(^|\.)demee\.cc$/.test(location.hostname);
-    if(onRealSite){
-      location.href = '/__logout';
-    } else {
-      dpToast('<span>Log out works on study.demee.cc. There is no sign-in in this preview.</span>', 3600);
-    }
-  }
-  // The login middleware answers /__me with the signed-in username (real site only).
-  (function(){
-    if(typeof fetch !== 'function' || location.protocol === 'file:') return;
-    fetch('/__me', {cache: 'no-store', credentials: 'same-origin'}).then(function(r){
-      if(!r.ok) return null;
-      var ct = r.headers.get('content-type') || '';
-      return ct.indexOf('application/json') > -1 ? r.json() : null;
-    }).then(function(data){
-      if(data && typeof data.user === 'string' && data.user){
-        dpLoginUser = data.user;
-        var line = document.getElementById('accountLine');
-        if(line) line.textContent = 'Signed in as ' + data.user + '.';
-        dpRefreshChrome();
-        var uf = document.getElementById('pfUsername');
-        if(uf && !uf.value && !dpProfile.username) uf.value = data.user;
-      }
-    }).catch(function(){});
-  })();
 
   // ---------- Theme: light / dark / system ----------
   function dpThemeChoice(){
@@ -192,6 +165,15 @@
     meta.push('<span>' + DP_ICONS.clock + 'Last active ' + dpRelTime(dpProg.last || Date.now()) + '</span>');
     document.getElementById('profileMeta').innerHTML = meta.join('');
     dpFillAvatars();
+    var pb = document.getElementById('profileBanner');
+    if(pb && pb.getAttribute('data-b') !== dpMyBanner()){ pb.innerHTML = dpBannerSvg(dpMyBanner()); pb.setAttribute('data-b', dpMyBanner()); }
+    var acts = document.getElementById('profileActions');
+    if(acts){
+      var extra = acts.querySelector('.profile-extra');
+      if(!extra){ extra = document.createElement('span'); extra.className = 'profile-extra'; acts.insertBefore(extra, acts.firstChild); }
+      extra.innerHTML = dpMe ? '<span class="pill-mini ' + (dpMe.isPublic ? 'pub' : '') + '">' + (dpMe.isPublic ? DP_ICONS.globe + 'Public' : DP_ICONS.lock + 'Private') + '</span>' +
+        (DP_ROUTING ? '<button type="button" class="btn btn-ghost btn-sm" id="copyProfileLink">' + DP_ICONS.link + 'Copy link</button>' : '') : '';
+    }
 
     var lv = dpLevelInfo(dpProg.total);
     var docs = dpDocsTotals();
@@ -200,6 +182,7 @@
       dpStatCard('Level ' + lv.level, DP_ICONS.bolt, dpProg.total + ' XP', dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' XP to level ' + (lv.level + 1), lv.pct) +
       dpStatCard('Streak', DP_ICONS.flame, dpStreak() + (dpStreak() === 1 ? ' day' : ' days'), 'Best: ' + dpBestStreak() + ' · ' + Object.keys(dpProg.days).length + (Object.keys(dpProg.days).length === 1 ? ' day' : ' days') + ' studied') +
       dpStatCard('Docs read', DP_ICONS.book, docs.read + ' / ' + docs.total, 'chapters', docs.total ? Math.round(docs.read / docs.total * 100) : 0) +
+      dpStatCard('Courses', DP_ICONS.course, dpCoursesFinished() + ' / ' + dpCoursesTotal(), 'Udemy courses finished', dpCoursesTotal() ? Math.round(dpCoursesFinished() / dpCoursesTotal() * 100) : 0) +
       dpStatCard('Video tests', DP_ICONS.test, vt.passed + ' / ' + vt.total, 'passed (4/5 or better) · ' + (dpProg.stats.examsTaken || 0) + ' exams taken', vt.total ? Math.round(vt.passed / vt.total * 100) : 0);
     dpAnimateBars(document.getElementById('profileStats'));
 
@@ -227,6 +210,7 @@
     }).join('');
     document.getElementById('profileBadgeCount').textContent = badges.filter(function(b){ return b.ok; }).length + ' of ' + badges.length + ' earned';
 
+    dpRenderFriendsPanel();
     var log = dpProg.log.slice(0, 12);
     document.getElementById('profileActivity').innerHTML = log.length ? log.map(function(l){
       return '<div class="activity-row"><span class="amt">+' + l.n + ' XP</span><span>' + dpEsc(l.why) + '</span><span class="when">' + dpRelTime(l.ts) + '</span></div>';
@@ -243,7 +227,14 @@
     var cnt = document.getElementById('pfBioCount');
     if(bio && cnt) cnt.textContent = bio.value.length + ' / 160';
     dpFillAvatars();
+    var sb = document.getElementById('setBanner');
+    if(sb && sb.getAttribute('data-b') !== dpMyBanner()){ sb.innerHTML = dpBannerSvg(dpMyBanner()); sb.setAttribute('data-b', dpMyBanner()); }
+    var where = document.getElementById('profileSaveWhere');
+    if(where) where.textContent = dpMe ? '* Required. Saved to your account. Your email is never shown.' : '* Required. Saved in this browser until you sign in.';
+    var vr = document.getElementById('visRow');
+    if(vr){ vr.hidden = !dpMe; var vt0 = document.getElementById('visToggle'); if(vt0 && dpMe){ vt0.setAttribute('aria-pressed', dpMe.isPublic ? 'true' : 'false'); vt0.classList.toggle('on', !!dpMe.isPublic); } }
     dpSyncThemeUi();
+    dpPaintAccountSection();
   }
   var dpProfileForm = document.getElementById('profileForm');
   if(dpProfileForm){
@@ -265,18 +256,39 @@
       hint.style.color = '';
       var website = val('pfWebsite');
       if(website && !/^https?:\/\//i.test(website)) website = 'https://' + website;
-      dpProfile = {
+      var next = {
         username: username, name: val('pfName'), bio: val('pfBio').slice(0, 160), location: val('pfLocation'),
         website: website, github: val('pfGithub').replace(/^@/, '').replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/.*$/, ''),
         linkedin: val('pfLinkedin').replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//i, '').replace(/\/.*$/, '')
       };
-      dpSave(PROFILE_KEY, dpProfile);
-      dpFillProfileForm();
       var st = document.getElementById('profileSaveStatus');
-      st.textContent = 'Saved';
-      setTimeout(function(){ st.textContent = ''; }, 2200);
-      if(dpProfile.bio) dpAwardXp(10, 'Completed your profile', 'profile-complete');
-      dpRefreshChrome();
+      var done = function(){
+        dpFillProfileForm();
+        st.textContent = 'Saved'; st.style.color = 'var(--correct)';
+        setTimeout(function(){ st.textContent = ''; }, 2200);
+        if(dpProfile.bio) dpAwardXp(10, 'Completed your profile', 'profile-complete');
+        dpRefreshChrome();
+      };
+      if(dpMe){
+        var btn = document.getElementById('profileSaveBtn');
+        btn.disabled = true; st.textContent = 'Saving…'; st.style.color = 'var(--ink-soft)';
+        dpApi('PUT', '/api/profile', next).then(function(r){
+          btn.disabled = false;
+          if(!r.ok){
+            st.textContent = ''; 
+            var msg = (r.data && r.data.error) || 'Could not save. Try again.';
+            if(r.status === 409 || /username/i.test(msg)){ hint.textContent = msg; hint.style.color = 'var(--warn)'; document.getElementById('pfUsername').focus(); }
+            else { st.textContent = msg; st.style.color = 'var(--warn)'; }
+            return;
+          }
+          dpApplyServerUser(r.data.user);
+          done();
+        });
+        return;
+      }
+      dpProfile = next;
+      dpSave(PROFILE_KEY, dpProfile);
+      done();
     });
   }
   // Avatar upload: center-crop to a square, resize to 256px, store as a JPEG data URL.
@@ -288,13 +300,6 @@
     dpAvatarStatus.style.color = ok ? 'var(--correct)' : 'var(--warn)';
   }
   if(dpAvatarFile){
-    document.getElementById('avatarChooseBtn').addEventListener('click', function(){ dpAvatarFile.click(); });
-    document.getElementById('avatarRemoveBtn').addEventListener('click', function(){
-      dpAvatar = null;
-      try { localStorage.removeItem(AVATAR_KEY); } catch(e){}
-      dpSetAvatarStatus('Photo removed', true);
-      dpRefreshChrome();
-    });
     dpAvatarFile.addEventListener('change', function(){
       var file = dpAvatarFile.files && dpAvatarFile.files[0];
       dpAvatarFile.value = '';
@@ -312,14 +317,9 @@
           var ctx = canvas.getContext('2d');
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
-          var url = canvas.toDataURL('image/jpeg', 0.88);
-          try {
-            localStorage.setItem(AVATAR_KEY, url);
-            dpAvatar = url;
-            dpSetAvatarStatus('Photo updated', true);
-            dpAwardXp(5, 'Added a profile photo', 'avatar');
-            dpRefreshChrome();
-          } catch(e){ dpSetAvatarStatus('Could not save the photo (browser storage is full or blocked).', false); }
+          var url = canvas.toDataURL('image/jpeg', 0.85);
+          dpSetMyAvatar(url, 'Photo updated');
+          dpAwardXp(5, 'Added a profile photo', 'avatar');
         };
         img.onerror = function(){ dpSetAvatarStatus('Could not read that image.', false); };
         img.src = reader.result;
@@ -351,48 +351,14 @@
     el.textContent = msg; el.style.color = ok ? 'var(--correct)' : 'var(--warn)';
     setTimeout(function(){ if(el.textContent === msg) el.textContent = ''; }, 4000);
   }
-  var dpExportBtn = document.getElementById('exportProgressBtn');
-  if(dpExportBtn) dpExportBtn.addEventListener('click', function(){
-    var out = {exportedAt: new Date().toISOString(), site: 'study.demee.cc', data: {}};
-    try {
-      for(var i = 0; i < localStorage.length; i++){
-        var k = localStorage.key(i);
-        if(k && k.indexOf('fn-') === 0) out.data[k] = localStorage.getItem(k);
-      }
-    } catch(e){}
-    dpDownload('devops-progress-' + dpDayKey() + '.json', JSON.stringify(out, null, 1));
-    dpDataStatus('Downloaded', true);
-  });
-  var dpImportBtn = document.getElementById('importProgressBtn');
-  var dpImportFile = document.getElementById('importProgressFile');
-  if(dpImportBtn && dpImportFile){
-    dpImportBtn.addEventListener('click', function(){ dpImportFile.click(); });
-    dpImportFile.addEventListener('change', function(){
-      var f = dpImportFile.files && dpImportFile.files[0];
-      dpImportFile.value = '';
-      if(!f) return;
-      var r = new FileReader();
-      r.onload = function(){
-        try {
-          var parsed = JSON.parse(r.result);
-          var data = parsed && parsed.data;
-          if(!data || typeof data !== 'object') throw new Error('bad');
-          var n = 0;
-          Object.keys(data).forEach(function(k){ if(k.indexOf('fn-') === 0 && typeof data[k] === 'string'){ localStorage.setItem(k, data[k]); n++; } });
-          dpDataStatus('Restored ' + n + ' items. Reloading…', true);
-          setTimeout(function(){ location.reload(); }, 900);
-        } catch(e){ dpDataStatus('That file is not a progress export from this site.', false); }
-      };
-      r.readAsText(f);
-    });
-  }
   var dpResetBtn = document.getElementById('resetProgressBtn');
   if(dpResetBtn) dpResetBtn.addEventListener('click', function(){
-    dpOpenModal('<h3 id="appModalTitle">Reset your progress?</h3><p class="modal-sub">This clears XP, streak, chapters read, video test scores, exam and essay history and drill stats in this browser. Your profile, photo, notes and reviews stay. It can\'t be undone (export a backup first if you want one).</p>' +
+    dpOpenModal('<h3 id="appModalTitle">Reset your progress?</h3><p class="modal-sub">This clears XP, streak, chapters read, watched videos and courses, test scores, exam and essay history and drill stats. Your profile, photo, notes and reviews stay. It can\'t be undone' + (dpMe ? ', and it clears your account\'s copy too' : '') + '.</p>' +
       '<div class="modal-actions"><button type="button" class="btn" id="resetCancel">Cancel</button><button type="button" class="btn btn-danger" id="resetConfirm">Reset progress</button></div>');
     document.getElementById('resetCancel').addEventListener('click', dpCloseModal);
     document.getElementById('resetConfirm').addEventListener('click', function(){
-      ['fn-xp-v1', 'fn-docs-read', 'fn-video-tests', 'fn-video-test-seen', 'fn-exam-history', 'fn-essay-history', 'fn-drills-v1', 'fn-exam-seen'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
-      location.reload();
+      ['fn-xp-v1', 'fn-docs-read', 'fn-video-tests', 'fn-video-test-seen', 'fn-exam-history', 'fn-essay-history', 'fn-drills-v1', 'fn-exam-seen', 'fn-udemy-v1', 'fn-watch-v1'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+      try { var rows = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); rows.forEach(function(r){ r.watched = false; }); localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(rows)); } catch(e){}
+      dpSyncFlush().then(function(){ location.reload(); });
     });
   });

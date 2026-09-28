@@ -1,0 +1,324 @@
+// JSON API for accounts, progress sync, profiles, reviews and friends.
+// Every write needs a signed-in user and a same-site request.
+import { json, error, now, publicUser, clampText, isAdmin } from "../../lib/util.js";
+import { libraryKeys } from "../../lib/items.js";
+
+const USERNAME_RE = /^[A-Za-z0-9._-]{2,30}$/;
+const BANNERS = ["pipeline", "terminal", "circuit", "constellation", "cloudstack", "gitgraph", "k8swheel", "matrix", "sunset", "aurora", "topo", "blueprint"];
+const PROGRESS_KEY_RE = /^fn-[A-Za-z0-9-]{1,60}$/;
+const PROGRESS_SKIP = new Set(["fn-page", "fn-edit-mode", "fn-edit-undo-stack", "fn-content-overrides", "fn-sync-meta", "fn-channels-v1", "fn-static-version", "fn-avatar-v1", "fn-profile-v1", "fn-profile-banner"]);
+const MAX_VALUE = 300 * 1024;
+const MAX_KEYS = 80;
+const SUMMARY_FIELDS = ["xp", "level", "streak", "bestStreak", "docsRead", "videosWatched", "coursesFinished", "testsPassed", "examsTaken", "bestExam", "badges"];
+
+export async function onRequest(context) {
+  const { request, env } = context;
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/^\/api\/?/, "").replace(/\/+$/, "");
+  const seg = path.split("/").map((s) => decodeURIComponent(s));
+  const method = request.method;
+  const me = context.data.user || null;
+
+  if (path === "me" && method === "GET") {
+    return json({
+      db: !!env.DB && !context.data.dbError,
+      providers: { google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), github: !!(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET) },
+      user: me ? { ...publicUser(me), email: me.email || "", admin: isAdmin(env, me) } : null,
+    });
+  }
+  if (!env.DB) return error(503, "Accounts are not set up yet");
+
+  let body = {};
+  if (method !== "GET") {
+    const origin = request.headers.get("Origin");
+    if (origin && origin !== url.origin) return error(403, "Cross-site request refused");
+    if (!origin && !(request.headers.get("Content-Type") || "").includes("application/json")) return error(403, "Refused");
+    if (!me) return error(401, "Sign in first");
+    const text = await request.text();
+    if (text.length > 1024 * 1024 * 2) return error(413, "Too large");
+    if (text) { try { body = JSON.parse(text); } catch (e) { return error(400, "Bad JSON"); } }
+    if (!body || typeof body !== "object") body = {};
+  }
+  const db = env.DB;
+
+  try {
+    // ---------- progress sync ----------
+    if (path === "progress") {
+      if (!me) return error(401, "Sign in first");
+      if (method === "GET") {
+        const rows = await db.prepare("SELECT key, value, updated_at FROM progress WHERE user_id = ?").bind(me.id).all();
+        const items = {};
+        for (const r of rows.results) items[r.key] = { v: r.value, t: r.updated_at };
+        return json({ items });
+      }
+      if (method === "POST") {
+        const incoming = body.items && typeof body.items === "object" ? body.items : {};
+        const existing = await db.prepare("SELECT key, updated_at FROM progress WHERE user_id = ?").bind(me.id).all();
+        const have = new Map(existing.results.map((r) => [r.key, r.updated_at]));
+        const stmts = [];
+        let count = have.size;
+        for (const [key, item] of Object.entries(incoming)) {
+          if (!PROGRESS_KEY_RE.test(key) || PROGRESS_SKIP.has(key)) continue;
+          if (!item || typeof item.v !== "string" || item.v.length > MAX_VALUE) continue;
+          const t = Math.min(Number(item.t) || now(), now() + 60000);
+          if (have.has(key) && have.get(key) >= t) continue;
+          if (!have.has(key)) { if (count >= MAX_KEYS) continue; count++; }
+          stmts.push(db.prepare("INSERT INTO progress (user_id, key, value, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+            .bind(me.id, key, item.v, t));
+        }
+        if (body.summary && typeof body.summary === "object") {
+          const s = {};
+          for (const f of SUMMARY_FIELDS) { const n = Math.floor(Number(body.summary[f])); if (Number.isFinite(n)) s[f] = Math.max(0, Math.min(n, 10000000)); }
+          stmts.push(db.prepare("UPDATE users SET summary = ? WHERE id = ?").bind(JSON.stringify(s), me.id));
+        }
+        if (stmts.length) await db.batch(stmts);
+        return json({ ok: true, saved: stmts.length });
+      }
+    }
+
+    // ---------- own profile ----------
+    if (path === "profile" && method === "PUT") {
+      const upd = {};
+      if (body.username !== undefined) {
+        const u = String(body.username).trim();
+        if (!USERNAME_RE.test(u)) return error(400, "Usernames are 2-30 letters, numbers, dots, dashes or underscores.");
+        const taken = await db.prepare("SELECT id FROM users WHERE username = ? AND id != ?").bind(u, me.id).first();
+        if (taken) return error(409, "That username is taken.");
+        upd.username = u;
+      }
+      if (body.name !== undefined) upd.name = clampText(body.name, 60);
+      if (body.bio !== undefined) upd.bio = clampText(body.bio, 160);
+      if (body.location !== undefined) upd.location = clampText(body.location, 60);
+      if (body.website !== undefined) {
+        const w = clampText(body.website, 200);
+        if (w && !/^https?:\/\/[^\s"<>]+$/i.test(w)) return error(400, "The website must start with https://");
+        upd.website = w;
+      }
+      for (const f of ["github", "linkedin"]) if (body[f] !== undefined) {
+        const h = clampText(body[f], 60);
+        if (h && !/^[A-Za-z0-9._-]+$/.test(h)) return error(400, "Only the username goes in the " + f + " field.");
+        upd[f] = h;
+      }
+      if (body.avatar !== undefined) {
+        const a = String(body.avatar || "");
+        const ok = a === "" || /^preset:[a-z]{2,20}$/.test(a) || (/^https:\/\/[^\s"<>]+$/.test(a) && a.length <= 500) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a) && a.length <= 160000);
+        if (!ok) return error(400, "That picture can't be used.");
+        upd.avatar = a;
+      }
+      if (body.banner !== undefined) {
+        if (!BANNERS.includes(body.banner)) return error(400, "Unknown banner");
+        upd.banner = body.banner;
+      }
+      if (body.isPublic !== undefined) upd.is_public = body.isPublic ? 1 : 0;
+      const cols = Object.keys(upd);
+      if (cols.length) {
+        await db.prepare("UPDATE users SET " + cols.map((c) => c + " = ?").join(", ") + " WHERE id = ?").bind(...cols.map((c) => upd[c]), me.id).run();
+      }
+      const fresh = await db.prepare("SELECT * FROM users WHERE id = ?").bind(me.id).first();
+      return json({ user: publicUser(fresh) });
+    }
+
+    if (path === "account" && method === "DELETE") {
+      const id = me.id;
+      await db.batch([
+        db.prepare("DELETE FROM review_votes WHERE user_id = ? OR review_id IN (SELECT id FROM reviews WHERE user_id = ?)").bind(id, id),
+        db.prepare("DELETE FROM review_replies WHERE user_id = ? OR review_id IN (SELECT id FROM reviews WHERE user_id = ?)").bind(id, id),
+        db.prepare("DELETE FROM reviews WHERE user_id = ?").bind(id),
+        db.prepare("DELETE FROM friendships WHERE user_low = ? OR user_high = ?").bind(id, id),
+        db.prepare("DELETE FROM progress WHERE user_id = ?").bind(id),
+        db.prepare("DELETE FROM identities WHERE user_id = ?").bind(id),
+        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
+        db.prepare("DELETE FROM users WHERE id = ?").bind(id),
+      ]);
+      return json({ ok: true }, 200, { "Set-Cookie": "sid=; Path=/; Secure; SameSite=Lax; HttpOnly; Max-Age=0" });
+    }
+
+    // ---------- people ----------
+    if (seg[0] === "users") {
+      if (seg.length === 1 && method === "GET") {
+        const q = clampText(url.searchParams.get("q"), 40).replace(/[%_]/g, "");
+        if (q.length < 1) return json({ users: [] });
+        const rows = await db.prepare("SELECT * FROM users WHERE is_public = 1 AND (username LIKE ? OR name LIKE ?) ORDER BY last_active DESC LIMIT 20")
+          .bind(q + "%", "%" + q + "%").all();
+        return json({ users: rows.results.map(brief) });
+      }
+      if (seg.length === 2 && method === "GET") {
+        const target = await db.prepare("SELECT * FROM users WHERE username = ?").bind(seg[1]).first();
+        if (!target) return error(404, "No one here by that name.");
+        const relation = await relationTo(db, me, target);
+        const canSee = relation === "self" || relation === "friends" || !!target.is_public;
+        const out = { relation, canSee };
+        if (!canSee) {
+          out.user = { username: target.username, name: target.name || target.username, avatar: target.avatar, banner: target.banner, isPublic: false };
+          return json(out);
+        }
+        out.user = publicUser(target);
+        const reviews = await db.prepare(
+          "SELECT r.id, r.item, r.stars, r.body, r.created_at, r.updated_at, " +
+          "(SELECT COUNT(*) FROM review_votes v WHERE v.review_id = r.id AND v.value = 1) AS up, " +
+          "(SELECT COUNT(*) FROM review_votes v WHERE v.review_id = r.id AND v.value = -1) AS down, " +
+          "(SELECT COUNT(*) FROM review_replies rp WHERE rp.review_id = r.id) AS replies " +
+          "FROM reviews r WHERE r.user_id = ? ORDER BY r.updated_at DESC LIMIT 200").bind(target.id).all();
+        out.reviews = reviews.results;
+        const friends = await db.prepare(
+          "SELECT u.* FROM friendships f JOIN users u ON u.id = CASE WHEN f.user_low = ? THEN f.user_high ELSE f.user_low END " +
+          "WHERE (f.user_low = ? OR f.user_high = ?) AND f.status = 'accepted' ORDER BY u.last_active DESC LIMIT 100").bind(target.id, target.id, target.id).all();
+        out.friends = friends.results.map(brief);
+        return json(out);
+      }
+    }
+
+    // ---------- friends ----------
+    if (seg[0] === "friends") {
+      if (!me) return error(401, "Sign in first");
+      if (seg.length === 1 && method === "GET") {
+        const rows = await db.prepare(
+          "SELECT f.status, f.requested_by, u.* FROM friendships f JOIN users u ON u.id = CASE WHEN f.user_low = ? THEN f.user_high ELSE f.user_low END " +
+          "WHERE f.user_low = ? OR f.user_high = ? ORDER BY f.created_at DESC").bind(me.id, me.id, me.id).all();
+        const out = { friends: [], incoming: [], outgoing: [] };
+        for (const r of rows.results) {
+          const b = brief(r);
+          if (r.status === "accepted") out.friends.push(b);
+          else if (r.requested_by === me.id) out.outgoing.push(b);
+          else out.incoming.push(b);
+        }
+        return json(out);
+      }
+      if (seg.length === 2) {
+        const target = await db.prepare("SELECT * FROM users WHERE username = ?").bind(seg[1]).first();
+        if (!target) return error(404, "No one here by that name.");
+        if (target.id === me.id) return error(400, "That's you.");
+        const lo = Math.min(me.id, target.id), hi = Math.max(me.id, target.id);
+        const row = await db.prepare("SELECT * FROM friendships WHERE user_low = ? AND user_high = ?").bind(lo, hi).first();
+        if (method === "POST") {
+          if (!row) {
+            const recent = await db.prepare("SELECT COUNT(*) AS n FROM friendships WHERE requested_by = ? AND created_at > ?").bind(me.id, now() - 86400000).first();
+            if (recent.n >= 50) return error(429, "That's a lot of friend requests for one day. Try again tomorrow.");
+            await db.prepare("INSERT INTO friendships (user_low, user_high, requested_by, status, created_at) VALUES (?, ?, ?, 'pending', ?)").bind(lo, hi, me.id, now()).run();
+          } else if (row.status === "pending" && row.requested_by === target.id) {
+            await db.prepare("UPDATE friendships SET status = 'accepted' WHERE user_low = ? AND user_high = ?").bind(lo, hi).run();
+          }
+          return json({ relation: await relationTo(db, me, target) });
+        }
+        if (method === "DELETE") {
+          await db.prepare("DELETE FROM friendships WHERE user_low = ? AND user_high = ?").bind(lo, hi).run();
+          return json({ relation: "none" });
+        }
+      }
+    }
+
+    // ---------- reviews ----------
+    if (seg[0] === "reviews") {
+      if (seg.length === 2 && seg[1] === "summary" && method === "GET") {
+        const rows = await db.prepare("SELECT item, COUNT(*) AS n, AVG(stars) AS avg FROM reviews GROUP BY item").all();
+        const items = {};
+        for (const r of rows.results) items[r.item] = { n: r.n, avg: Math.round(r.avg * 10) / 10 };
+        return json({ items });
+      }
+      if (seg.length === 1 && method === "GET") {
+        const item = String(url.searchParams.get("item") || "");
+        if (!item || item.length > 200) return error(400, "Which item?");
+        const uid = me ? me.id : -1;
+        const rows = await db.prepare(
+          "SELECT r.id, r.stars, r.body, r.created_at, r.updated_at, r.user_id, u.username, u.name, u.avatar, u.is_public, " +
+          "(SELECT COUNT(*) FROM review_votes v WHERE v.review_id = r.id AND v.value = 1) AS up, " +
+          "(SELECT COUNT(*) FROM review_votes v WHERE v.review_id = r.id AND v.value = -1) AS down, " +
+          "(SELECT value FROM review_votes v WHERE v.review_id = r.id AND v.user_id = ?) AS my " +
+          "FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.item = ? ORDER BY (up - down) DESC, r.updated_at DESC LIMIT 200").bind(uid, item).all();
+        const replies = await db.prepare(
+          "SELECT rp.id, rp.review_id, rp.body, rp.created_at, rp.user_id, u.username, u.name, u.avatar FROM review_replies rp JOIN users u ON u.id = rp.user_id " +
+          "WHERE rp.review_id IN (SELECT id FROM reviews WHERE item = ?) ORDER BY rp.created_at ASC LIMIT 1000").bind(item).all();
+        const byReview = {};
+        for (const rp of replies.results) (byReview[rp.review_id] = byReview[rp.review_id] || []).push({
+          id: rp.id, body: rp.body, created: rp.created_at, author: { username: rp.username, name: rp.name || rp.username, avatar: rp.avatar },
+          mine: rp.user_id === uid,
+        });
+        const admin = isAdmin(env, me);
+        return json({
+          admin,
+          reviews: rows.results.map((r) => ({
+            id: r.id, stars: r.stars, body: r.body, created: r.created_at, updated: r.updated_at,
+            author: { username: r.username, name: r.name || r.username, avatar: r.avatar, isPublic: !!r.is_public },
+            up: r.up, down: r.down, myVote: r.my || 0, mine: r.user_id === uid, replies: byReview[r.id] || [],
+          })),
+        });
+      }
+      if (seg.length === 1 && method === "POST") {
+        const item = String(body.item || "");
+        const keys = await libraryKeys(context);
+        if (!keys.has(item)) return error(400, "Reviews are for videos and courses in the library.");
+        const stars = Math.floor(Number(body.stars));
+        if (!(stars >= 1 && stars <= 5)) return error(400, "Pick 1 to 5 stars.");
+        const text = clampText(body.body, 1000);
+        if (await tooMany(db, me.id)) return error(429, "Slow down a little: too many posts in the last hour.");
+        const t = now();
+        await db.prepare("INSERT INTO reviews (item, user_id, stars, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?) " +
+          "ON CONFLICT(item, user_id) DO UPDATE SET stars = excluded.stars, body = excluded.body, updated_at = excluded.updated_at").bind(item, me.id, stars, text, t, t).run();
+        return json({ ok: true });
+      }
+      const id = parseInt(seg[1], 10);
+      if (seg.length >= 2 && id > 0) {
+        const review = await db.prepare("SELECT * FROM reviews WHERE id = ?").bind(id).first();
+        if (!review) return error(404, "That review is gone.");
+        if (seg.length === 2 && method === "DELETE") {
+          if (review.user_id !== me.id && !isAdmin(env, me)) return error(403, "Not yours.");
+          await db.batch([
+            db.prepare("DELETE FROM review_votes WHERE review_id = ?").bind(id),
+            db.prepare("DELETE FROM review_replies WHERE review_id = ?").bind(id),
+            db.prepare("DELETE FROM reviews WHERE id = ?").bind(id),
+          ]);
+          return json({ ok: true });
+        }
+        if (seg[2] === "vote" && method === "POST") {
+          const v = Number(body.value);
+          if (review.user_id === me.id) return error(400, "You can't vote on your own review.");
+          if (v === 0) await db.prepare("DELETE FROM review_votes WHERE review_id = ? AND user_id = ?").bind(id, me.id).run();
+          else if (v === 1 || v === -1) await db.prepare("INSERT INTO review_votes (review_id, user_id, value) VALUES (?, ?, ?) ON CONFLICT(review_id, user_id) DO UPDATE SET value = excluded.value").bind(id, me.id, v).run();
+          else return error(400, "Vote 1, -1 or 0.");
+          const c = await db.prepare("SELECT SUM(value = 1) AS up, SUM(value = -1) AS down FROM review_votes WHERE review_id = ?").bind(id).first();
+          return json({ up: c.up || 0, down: c.down || 0, myVote: v });
+        }
+        if (seg[2] === "replies" && method === "POST") {
+          const text = clampText(body.body, 600);
+          if (!text) return error(400, "Write something first.");
+          if (await tooMany(db, me.id)) return error(429, "Slow down a little: too many posts in the last hour.");
+          await db.prepare("INSERT INTO review_replies (review_id, user_id, body, created_at) VALUES (?, ?, ?, ?)").bind(id, me.id, text, now()).run();
+          return json({ ok: true });
+        }
+      }
+    }
+
+    if (seg[0] === "replies" && seg.length === 2 && method === "DELETE") {
+      const id = parseInt(seg[1], 10);
+      const reply = await db.prepare("SELECT * FROM review_replies WHERE id = ?").bind(id).first();
+      if (!reply) return error(404, "That reply is gone.");
+      if (reply.user_id !== me.id && !isAdmin(env, me)) return error(403, "Not yours.");
+      await db.prepare("DELETE FROM review_replies WHERE id = ?").bind(id).run();
+      return json({ ok: true });
+    }
+
+    return error(404, "Not found");
+  } catch (e) {
+    return error(500, "Something went wrong on the server.");
+  }
+}
+
+function brief(u) { return { username: u.username, name: u.name || u.username, avatar: u.avatar || "", summary: safeJson(u.summary) }; }
+function safeJson(s) { try { return JSON.parse(s || "{}"); } catch (e) { return {}; } }
+
+async function relationTo(db, me, target) {
+  if (!me) return "guest";
+  if (me.id === target.id) return "self";
+  const lo = Math.min(me.id, target.id), hi = Math.max(me.id, target.id);
+  const row = await db.prepare("SELECT status, requested_by FROM friendships WHERE user_low = ? AND user_high = ?").bind(lo, hi).first();
+  if (!row) return "none";
+  if (row.status === "accepted") return "friends";
+  return row.requested_by === me.id ? "pending_out" : "pending_in";
+}
+
+async function tooMany(db, userId) {
+  const since = now() - 3600000;
+  const a = await db.prepare("SELECT (SELECT COUNT(*) FROM reviews WHERE user_id = ? AND updated_at > ?) + (SELECT COUNT(*) FROM review_replies WHERE user_id = ? AND created_at > ?) AS n")
+    .bind(userId, since, userId, since).first();
+  return a.n >= 60;
+}

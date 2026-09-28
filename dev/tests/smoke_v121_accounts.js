@@ -1,0 +1,119 @@
+// v121: accounts in the browser against the local Pages server (wrangler pages dev + D1):
+// sign in, progress sync, public reviews (like / reply / delete), profiles, friends,
+// private profiles, banner + picture, log out clears the browser.
+// Needs: bash api/reset_db.sh && bash api/start_wr.sh
+const { chromium } = require('playwright');
+const B = 'http://127.0.0.1:8788';
+const SH = '/tmp/claude-0/-home-claude/33293793-c9b4-5fc0-a456-f611924b8a8b/scratchpad/shots/';
+const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((c ? 'PASS' : 'FAIL') + ' - ' + n); };
+(async () => {
+  const browser = await chromium.launch();
+  const errors = [];
+  async function newUser(){
+    const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
+    const page = await ctx.newPage();
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route(/i\.ytimg\.com|fonts\.g|youtube\.com/, r => r.abort());
+    return page;
+  }
+  const a = await newUser();
+  // guest with local progress
+  await a.goto(B + '/');
+  await a.evaluate(() => { localStorage.clear(); localStorage.setItem('fn-docs-read', JSON.stringify({'Linux:0': 1700000000000, 'Git:2': 1700000000001})); localStorage.setItem('fn-learn-notes-Linux', 'my private linux note'); localStorage.setItem('fn-reviews-v1', JSON.stringify({'yt:7aRjGIhwyQM': {stars: 5, helped: 'Old local review', learned: ''}})); });
+  await a.reload(); await a.waitForTimeout(1500);
+  check('guest sees the Sign in button', await a.isVisible('#signInBtn'));
+  await a.click('#signInBtn'); await a.waitForSelector('.signin-modal', {timeout: 5000}).catch(() => {});
+  check('sign-in modal offers Google and GitHub', await a.locator('#appModal .oauth-google').count() === 1 && await a.locator('#appModal .oauth-github').count() === 1);
+  await a.keyboard.press('Escape');
+  // sign in (test-only route)
+  await a.goto(B + '/auth/dev?user=alice&next=/'); await a.waitForTimeout(3500);
+  check('signed in: Sign in button hidden, menu says Log out', !(await a.isVisible('#signInBtn')) && await a.locator('#profileMenu [data-action="logout"]').count() === 1);
+  const prog = await a.evaluate(() => fetch('/api/progress').then(r => r.json()));
+  check('local progress was sent to the account', prog.items['fn-docs-read'] && /Linux:0/.test(prog.items['fn-docs-read'].v) && prog.items['fn-learn-notes-Linux'] && prog.items['fn-learn-notes-Linux'].v === 'my private linux note');
+  const me = await a.evaluate(() => fetch('/api/users/alice').then(r => r.json()));
+  check('old local review became a public review', me.reviews && me.reviews.length === 1 && me.reviews[0].stars === 5 && /Old local review/.test(me.reviews[0].body));
+  check('notes are never part of the public profile', !JSON.stringify(me).includes('private linux note'));
+
+  // write a review from the watch page
+  await a.goto(B + '/watch/7aRjGIhwyQM'); await a.waitForTimeout(1500);
+  await a.click('.btn-reviews'); await a.waitForTimeout(800);
+  check('reviews modal: one box asking what it helped with, no placeholder', await a.locator('#revModal .rev-q').innerText() === 'What did it help you with?' && (await a.getAttribute('#revBody', 'placeholder')) === null && await a.locator('#revModal textarea').count() === 1);
+  await a.click('#revStarPick .star-btn[data-n="4"]');
+  await a.fill('#revBody', 'Finally got how systemd units work.');
+  await a.click('#revPost'); await a.waitForTimeout(1000);
+  check('review updated and listed', /systemd units/.test(await a.locator('#revModal .rev-list').innerText()));
+  await a.screenshot({ path: SH + 'reviews.png' });
+  await a.keyboard.press('Escape');
+
+  // banner + visibility
+  await a.goto(B + '/settings'); await a.waitForTimeout(1200);
+  await a.click('#changeBannerBtn'); await a.waitForTimeout(400);
+  check('banner picker shows 12 banners', await a.locator('.banner-pick').count() === 12);
+  await a.screenshot({ path: SH + 'banners.png' });
+  await a.click('[data-banner-pick="aurora"]'); await a.waitForTimeout(800);
+  await a.click('#changePicBtn'); await a.waitForTimeout(400);
+  check('picture picker shows 12 drawn avatars + upload', await a.locator('.avatar-pick').count() === 12 && await a.locator('#picUpload').count() === 1);
+  await a.click('[data-avatar-pick="owl"]'); await a.waitForTimeout(800);
+  const meNow = await a.evaluate(() => fetch('/api/me').then(r => r.json()));
+  check('banner and picture saved to the account', meNow.user.banner === 'aurora' && meNow.user.avatar === 'preset:owl');
+  check('settings has no page editing, export or import', await a.locator('#editModeToggle, #exportProgressBtn, #importProgressBtn').count() === 0);
+  await a.screenshot({ path: SH + 'settings_in.png' });
+
+  // bob: likes, replies, friend request
+  const b = await newUser();
+  await b.goto(B + '/auth/dev?user=bob&next=/'); await b.waitForTimeout(2500);
+  await b.goto(B + '/watch/7aRjGIhwyQM'); await b.waitForTimeout(1200);
+  await b.click('.btn-reviews'); await b.waitForTimeout(900);
+  await b.click('.rev-item .rev-vote.up'); await b.waitForTimeout(700);
+  check('like counts up', (await b.locator('.rev-item .rev-vote.up span').first().innerText()) === '1');
+  await b.click('.rev-item [data-reply-open]'); await b.waitForTimeout(300);
+  await b.fill('#revReplyText', 'Same here, thanks!');
+  await b.click('[data-reply-send]'); await b.waitForTimeout(900);
+  check('reply shows under the review', /Same here/.test(await b.locator('.rev-replies').innerText()));
+  await b.click('.rev-item .user-link'); await b.waitForTimeout(1500);
+  check('clicking the author opens their profile at /u/alice', new URL(b.url()).pathname === '/u/alice' && /alice/i.test(await b.locator('#userPage h1').innerText()));
+  await b.click('[data-friend-act="add"]'); await b.waitForTimeout(900);
+  check('friend request sent', /Request sent/.test(await b.locator('#userPage .profile-actions').innerText()));
+  await b.screenshot({ path: SH + 'user_page.png' });
+
+  // alice accepts on her profile
+  await a.goto(B + '/profile'); await a.waitForTimeout(2000);
+  check('profile shows the incoming request', /bob/.test(await a.locator('.friend-requests').first().innerText()));
+  await a.click('.friend-req [data-friend-act="add"]'); await a.waitForTimeout(1500);
+  check('now friends', /bob/.test(await a.locator('#friendsBody .people').innerText()));
+  check('profile banner is the chosen one', await a.locator('#profileBanner .bn-aurora').count() === 1);
+  await a.screenshot({ path: SH + 'profile_in.png', fullPage: true });
+
+  // private profile: guests can't see, friends can
+  await a.goto(B + '/settings'); await a.waitForTimeout(1200);
+  await a.click('#visToggle'); await a.waitForTimeout(900);
+  const guest = await newUser();
+  await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
+  check('guest sees a private profile, no reviews', await guest.locator('.user-private').count() === 1 && !(/systemd/.test(await guest.locator('#userPage').innerText())));
+  await b.goto(B + '/u/alice'); await b.waitForTimeout(1800);
+  check('friend still sees the reviews', /systemd/.test(await b.locator('#userPage').innerText()));
+  // guest can read reviews but not post
+  await guest.goto(B + '/watch/7aRjGIhwyQM'); await guest.waitForTimeout(1200);
+  await guest.click('.btn-reviews'); await guest.waitForTimeout(900);
+  check('guest reads reviews, gets a sign-in prompt instead of the form', await guest.locator('.rev-item').count() === 1 && await guest.locator('.rev-signin').count() === 1 && await guest.locator('#revBody').count() === 0);
+
+  // sync across devices: bob marks a chapter read on device 1, device 2 gets it
+  await b.evaluate(() => { var r = JSON.parse(localStorage.getItem('fn-docs-read') || '{}'); r['Docker:1'] = Date.now(); localStorage.setItem('fn-docs-read', JSON.stringify(r)); });
+  await b.waitForTimeout(6000);
+  const b2 = await newUser();
+  await b2.goto(B + '/auth/dev?user=bob&next=/'); await b2.waitForTimeout(4000);
+  check('second device gets the synced progress', /Docker:1/.test(await b2.evaluate(() => localStorage.getItem('fn-docs-read') || '')));
+
+  // log out clears this browser
+  await a.goto(B + '/settings'); await a.waitForTimeout(1200);
+  await a.click('#accountBody [data-action="logout"]'); await a.waitForTimeout(3000);
+  const left = await a.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf('fn-') === 0 && k !== 'fn-theme' && k !== 'fn-xp-v1' && k !== 'fn-bookmarks-rows-v2'));
+  check('log out: notes and progress are gone from the browser', !left.includes('fn-learn-notes-Linux') && !left.includes('fn-docs-read'));
+  check('log out: Sign in shows again', await a.isVisible('#signInBtn'));
+
+  console.log('Errors:', errors);
+  await browser.close();
+  if (errors.length) fails.push('page errors');
+  console.log(fails.length ? '\nFAILURES: ' + fails.join(', ') : '\nAll checks passed.');
+  process.exit(fails.length ? 1 : 0);
+})();

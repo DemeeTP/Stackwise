@@ -9,7 +9,9 @@
     if(id !== 'home'){ dpHeroStop(); dpSlideAuto(false); }
     if(id === 'home'){ dpRenderHomeDynamic(); if(prev !== 'home') dpHeroStart(); dpSlideAuto(true); }
     if(id === 'profile') dpRenderProfile();
-    if(id === 'settings'){ dpFillProfileForm(); dpRenderAvatarGallery(); }
+    if(id === 'settings') dpFillProfileForm();
+    if(id === 'user') dpRenderUser();
+    if(id === 'cheatsheets') dpRenderCheats();
     if(id === 'resources') renderSources();
     if(id === 'tools') dpRenderDrills();
     if(id === 'exam') dpExamAfterRender();
@@ -17,31 +19,9 @@
     else if(prev === 'watch') dpLeaveWatch();
     if(id !== 'settings') dpSettingsSpy(false); else dpSettingsSpy(true);
     if(id !== 'learn' && dpReadObserver){ dpReadObserver.disconnect(); dpReadObserver = null; }
+    dpPaintNavActive(id);
     dpRouteChanged();
   }
-
-  // Cheat sheet download: fall back to a normal browser download on the real site
-  // (the Claude preview uses its own downloads capability).
-  (function(){
-    var btn = document.getElementById('csDownloadBtn');
-    if(!btn) return;
-    btn.addEventListener('click', function(e){
-      if(downloadsCap && typeof downloadsCap.save === 'function') return;
-      e.stopImmediatePropagation();
-      var topic = (dpLoad('fn-cheatsheets-state', {}) || {}).topic || 'Linux';
-      var groups = parseCheatSource('cheatsheetsSourceEn')[CHEATSHEETS_TOPICS.indexOf(topic)] || [];
-      var lines = [topic + ' cheat sheet', ''];
-      groups.forEach(function(b){
-        lines.push(b.title, '-'.repeat(b.title.length), '');
-        var tmp = document.createElement('div'); tmp.innerHTML = b.html;
-        tmp.querySelectorAll('.cheat-item').forEach(function(item){ lines.push('- ' + item.textContent.trim()); });
-        lines.push('');
-      });
-      dpDownload(topic.toLowerCase() + '-cheatsheet.txt', lines.join('\n'), 'text/plain');
-      var s = document.getElementById('csDownloadStatus');
-      if(s){ s.textContent = 'Downloaded'; setTimeout(function(){ s.textContent = ''; }, 2000); }
-    }, true);
-  })();
 
   // Footer brand mirrors the header one
   (function(){
@@ -71,5 +51,8 @@
     var onChange = function(){ if(dpThemeChoice() === 'system'){ applyTheme(mq.matches ? 'light' : 'dark'); dpSyncThemeUi(); } };
     if(mq.addEventListener) mq.addEventListener('change', onChange); else if(mq.addListener) mq.addListener(onChange);
   }
+  // Accounts: who's signed in, then pull their saved progress. Review ratings load for everyone.
+  dpLoadMe().then(function(me){ if(me) dpSyncStart(); });
+  dpLoadReviewSummary();
   // Read-only hooks for the automated smoke tests (no effect on the page).
   window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, drillMatch: dpDrillMatch, level: dpLevelInfo, splitComment: dpSplitComment};

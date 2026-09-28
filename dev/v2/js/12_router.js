@@ -11,6 +11,7 @@
   var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/drills', profile: '/profile', settings: '/settings', privacy: '/privacy', cookies: '/cookies', terms: '/terms'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
+  DP_PATH_PAGE['u'] = 'user';
   DP_PATH_PAGE['learn'] = 'learn'; DP_PATH_PAGE['cheatsheets'] = 'cheatsheets'; DP_PATH_PAGE['tools'] = 'tools'; DP_PATH_PAGE['resources'] = 'resources';
   var dpApplyingRoute = false, dpRouteTimer = null;
 
@@ -33,6 +34,7 @@
     }
     if(page === 'resources') return base + '/' + (dpSrcAll ? 'all' : dpSlug(bookmarksTopicState)) + '/' + dpSrcKind;
     if(page === 'watch' && dpWatchVid) return base + '/' + dpWatchVid;
+    if(page === 'user') return '/u/' + encodeURIComponent(dpViewUser || '');
     return base;
   }
   // Called whenever the page or its inner state changes; batches into one history entry.
@@ -70,6 +72,10 @@
         }
         if(parts[2] && DP_KIND_LABEL[parts[2].toLowerCase()]){ dpSrcKind = parts[2].toLowerCase(); try { localStorage.setItem(SRC_KIND_KEY, dpSrcKind); } catch(e){} }
         goToPage('resources');
+      } else if(page === 'user'){
+        if(!parts[1]) return false;
+        dpViewUser = parts[1];
+        if(dpMe && parts[1].toLowerCase() === String(dpMe.username).toLowerCase()) goToPage('profile'); else goToPage('user');
       } else if(page === 'watch'){
         if(parts[1] && /^[\w-]{11}$/.test(parts[1])){
           dpWatchVid = parts[1];

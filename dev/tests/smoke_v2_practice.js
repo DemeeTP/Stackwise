@@ -109,7 +109,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('Quit asks, then returns to the landing view', await page.locator('#examLanding').isVisible() && await page.locator('#examBank .qcard').count() === 0);
 
   // ---- essay ----
-  await page.click('#resourcesNavLink'); await page.click('.mega-side-item[data-mega-tab="practice"]'); await page.click('.mega-card[data-open-page="essay"]');
+  await page.click('#resourcesNavLink'); await page.click('.mega-side-item[data-mega-tab="practice"]'); await page.click('.mega-kind[data-mega-page="essay"]');
   await page.waitForTimeout(300);
   check('sample answer is written out (4 paragraphs)', await page.locator('#essaySampleBody p').count() === 4);
   check('sample starters highlighted', await page.locator('#essaySampleBody b.starter').count() === 3);

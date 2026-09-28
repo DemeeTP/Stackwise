@@ -1,0 +1,75 @@
+-- DevOps practice (study.demee.cc) database. Safe to run more than once.
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  name TEXT NOT NULL DEFAULT '',
+  email TEXT,
+  bio TEXT NOT NULL DEFAULT '',
+  location TEXT NOT NULL DEFAULT '',
+  website TEXT NOT NULL DEFAULT '',
+  github TEXT NOT NULL DEFAULT '',
+  linkedin TEXT NOT NULL DEFAULT '',
+  avatar TEXT NOT NULL DEFAULT '',
+  banner TEXT NOT NULL DEFAULT 'pipeline',
+  is_public INTEGER NOT NULL DEFAULT 1,
+  summary TEXT NOT NULL DEFAULT '{}',
+  created_at INTEGER NOT NULL,
+  last_active INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS identities (
+  provider TEXT NOT NULL,
+  provider_id TEXT NOT NULL,
+  user_id INTEGER NOT NULL,
+  email TEXT,
+  PRIMARY KEY (provider, provider_id)
+);
+CREATE INDEX IF NOT EXISTS idx_identities_user ON identities(user_id);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS progress (
+  user_id INTEGER NOT NULL,
+  key TEXT NOT NULL,
+  value TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, key)
+);
+CREATE TABLE IF NOT EXISTS reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  item TEXT NOT NULL,
+  user_id INTEGER NOT NULL,
+  stars INTEGER NOT NULL,
+  body TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  UNIQUE (item, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_reviews_item ON reviews(item);
+CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews(user_id);
+CREATE TABLE IF NOT EXISTS review_votes (
+  review_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  value INTEGER NOT NULL,
+  PRIMARY KEY (review_id, user_id)
+);
+CREATE TABLE IF NOT EXISTS review_replies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  review_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_replies_review ON review_replies(review_id);
+CREATE TABLE IF NOT EXISTS friendships (
+  user_low INTEGER NOT NULL,
+  user_high INTEGER NOT NULL,
+  requested_by INTEGER NOT NULL,
+  status TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_low, user_high)
+);
+CREATE INDEX IF NOT EXISTS idx_friendships_high ON friendships(user_high);

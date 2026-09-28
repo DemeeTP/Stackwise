@@ -86,18 +86,12 @@ const { chromium } = require('playwright');
   // replaced the calculator's DOM with stale nodes carrying no event listeners at all.)
   await page.click('input[data-role="group"][data-perm="w"]');
   await page.waitForTimeout(100);
-  await page.evaluate(() => document.getElementById('editModeToggle').click()); // edit mode ON
-  await page.waitForTimeout(150);
-  await page.evaluate(() => document.getElementById('editModeToggle').click()); // edit mode OFF (a second toggle used to be what applied the stale snapshot)
-  await page.waitForTimeout(150);
-  await page.evaluate(() => document.getElementById('editModeToggle').click()); // edit mode ON again
-  await page.waitForTimeout(150);
 
   const beforeClick = await page.locator('#chmodOctal').textContent();
   await page.click('input[data-role="others"][data-perm="x"]');
   await page.waitForTimeout(150);
   const afterClick = await page.locator('#chmodOctal').textContent();
-  check('chmod calculator still responds to checkbox clicks after toggling edit mode', afterClick !== beforeClick);
+  check('chmod calculator still responds to checkbox clicks', afterClick !== beforeClick);
 
   const statesConsistent = await page.evaluate(() => {
     function st(role, perm){ return document.querySelector('input[data-role="'+role+'"][data-perm="'+perm+'"]').checked; }
@@ -107,11 +101,8 @@ const { chromium } = require('playwright');
     }).join('');
     return { octal: octal, displayed: document.getElementById('chmodOctal').textContent };
   });
-  check('displayed octal matches actual checkbox state after edit-mode toggling', statesConsistent.octal === statesConsistent.displayed);
+  check('displayed octal matches actual checkbox state ', statesConsistent.octal === statesConsistent.displayed);
 
-  // turn edit mode back off so it doesn't leak into other smoke tests' shared expectations
-  await page.evaluate(() => document.getElementById('editModeToggle').click());
-  await page.waitForTimeout(100);
 
   console.log('Errors:', errors.filter(e => !e.includes('TUNNEL')));
   await browser.close();

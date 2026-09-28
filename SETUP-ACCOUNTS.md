@@ -1,0 +1,82 @@
+# Turning on accounts (Google + GitHub sign-in) for study.demee.cc
+
+The site works without any of this: visitors can use everything, and their progress stays in their browser. These steps switch on sign-in, synced progress, public reviews, profiles and friends. Do them in this order. It takes about 20 minutes.
+
+You'll copy two "Client ID" and two "Client secret" values into Cloudflare. Keep the secrets to yourself: paste them only into Cloudflare, never into a chat, a file in the repo, or a message.
+
+## 1. Create the database (Cloudflare D1)
+
+1. Go to dash.cloudflare.com and sign in.
+2. In the left menu open **Storage & Databases → D1 SQL Database**.
+3. Click **Create** (or **Create database**). Name it `devops-study`, keep the default location, and click **Create**.
+4. Open the new database and go to the **Console** tab.
+5. Open `schema.sql` from the repo folder (`C:\Users\Deme\Projects\Devops-site\schema.sql`) in Notepad, select everything, copy it, paste it into the console, and click **Execute**. It's safe to run more than once.
+6. Check the **Tables** tab: you should see users, identities, sessions, progress, reviews, review_votes, review_replies and friendships.
+
+## 2. Connect the database to the site
+
+1. Go to **Workers & Pages** and open your Pages project (the one serving study.demee.cc).
+2. Open **Settings → Bindings** (on older dashboards: **Settings → Functions → D1 database bindings**).
+3. Click **Add → D1 database**.
+4. Variable name: `DB` (exactly, in capitals). Database: `devops-study`. Save.
+5. If the page asks which environment, add it for **Production** (and Preview too if you use preview links).
+
+## 3. GitHub sign-in
+
+1. Go to github.com → your picture (top right) → **Settings** → **Developer settings** (bottom of the left menu) → **OAuth Apps** → **New OAuth App**.
+2. Fill in:
+   - Application name: `DevOps practice`
+   - Homepage URL: `https://study.demee.cc`
+   - Authorization callback URL: `https://study.demee.cc/auth/github/callback`
+3. Click **Register application**.
+4. Copy the **Client ID** (you'll paste it in step 5).
+5. Click **Generate a new client secret** and copy it straight away (GitHub shows it only once).
+
+## 4. Google sign-in
+
+1. Go to console.cloud.google.com and sign in with your Google account.
+2. Top bar: click the project picker → **New project**. Name: `DevOps practice`. Create, then make sure it's selected.
+3. Left menu: **APIs & Services → OAuth consent screen** (newer console: **Google Auth Platform → Branding**). Click **Get started**.
+   - App name: `DevOps practice`, User support email: your email.
+   - Audience: **External**.
+   - Contact email: your email. Agree and **Create**.
+4. **Data access** (or **Scopes**): add `openid`, `.../auth/userinfo.email` and `.../auth/userinfo.profile`. These are the basic scopes, so Google doesn't need to review the app.
+5. **Audience**: click **Publish app** so anyone with a Google account can sign in (while it says "Testing", only test users you list can).
+6. **Clients** (or **Credentials → Create credentials → OAuth client ID**):
+   - Application type: **Web application**, Name: `study.demee.cc`
+   - Authorized JavaScript origins: `https://study.demee.cc`
+   - Authorized redirect URIs: `https://study.demee.cc/auth/google/callback`
+   - **Create**, then copy the **Client ID** and **Client secret**.
+
+## 5. Put the keys into Cloudflare
+
+In your Pages project: **Settings → Variables and Secrets** (older: **Settings → Environment variables**), Production:
+
+| Name | Type | Value |
+|---|---|---|
+| `GOOGLE_CLIENT_ID` | Text | the Google Client ID |
+| `GOOGLE_CLIENT_SECRET` | **Secret** (Encrypt) | the Google Client secret |
+| `GITHUB_CLIENT_ID` | Text | the GitHub Client ID |
+| `GITHUB_CLIENT_SECRET` | **Secret** (Encrypt) | the GitHub Client secret |
+| `ADMIN_EMAILS` | Text | your email (lets you delete any review or reply) |
+
+Then **delete** the old `SITE_USER` and `SITE_PASSWORD` variables: the site is public now.
+
+## 6. Ship it
+
+In Git Bash, in the site folder:
+
+```
+git ship "v121: accounts, reviews, profiles, friends, new cheat sheets"
+```
+
+Cloudflare builds in about a minute. New settings only apply to a new deployment, so if you changed variables after the last push, go to **Deployments → ⋯ → Retry deployment** on the latest one.
+
+## 7. Check it works
+
+1. Open https://study.demee.cc in a private window. It should open straight away, with a **Sign in** button top right.
+2. Click **Sign in → Continue with Google**, pick your account, and you should come back signed in.
+3. Settings → Account shows your name and email. Your old progress in that browser is now in your account.
+4. Open any video → **Reviews** → post one. Open https://study.demee.cc/u/your-username in another browser: it shows.
+
+If sign-in sends you back with "Sign-in isn't set up on the server yet", a variable or the `DB` binding is missing, or the site hasn't been redeployed since you added them. "Couldn't sign you in" usually means a redirect URL has a typo (it must match exactly, with https and no trailing slash).

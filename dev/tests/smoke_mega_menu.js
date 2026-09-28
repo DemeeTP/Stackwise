@@ -55,31 +55,37 @@ const path = require('path');
   await page.click('.mega-side-item[data-mega-tab="practice"]');
   check('Practice tools panel shows', await page.locator('#megaPanel-practice').isVisible());
   check('Practice tools sits right under Docs', (await page.locator('.mega-side-item').nth(1).textContent()).trim() === 'Practice tools');
-  const cardTitles = (await page.locator('#megaCards-practice .mega-card-title').allTextContents()).map(t => t.trim());
+  const cardTitles = (await page.locator('#megaCards-practice .mega-kind-title').allTextContents()).map(t => t.trim());
   check('cards are Exam, Cheat sheets, Essay, Command drills', JSON.stringify(cardTitles) === JSON.stringify(['Exam', 'Cheat sheets', 'Essay', 'Command drills']));
-  check('every card has an icon and a description', await page.locator('#megaCards-practice .mega-card-icon svg').count() === 4 && (await page.locator('#megaCards-practice .mega-card-desc').allTextContents()).every(t => t.trim().length > 20));
-  const c0 = await page.locator('#megaCards-practice .mega-card').nth(0).boundingBox();
-  const c1 = await page.locator('#megaCards-practice .mega-card').nth(1).boundingBox();
+  check('every card has an icon, a count and a description (styled like the Sources boxes)', await page.locator('#megaCards-practice .mega-kind-icon svg').count() === 4 && await page.locator('#megaCards-practice .mega-kind-count').count() === 4 && (await page.locator('#megaCards-practice .mega-kind-desc').allTextContents()).every(t => t.trim().length > 20));
+  const c0 = await page.locator('#megaCards-practice .mega-kind').nth(0).boundingBox();
+  const c1 = await page.locator('#megaCards-practice .mega-kind').nth(1).boundingBox();
   check('cards sit two per row', Math.abs(c0.y - c1.y) < 2 && c1.x > c0.x);
   for (const [title, pageId] of [['Exam', 'exam'], ['Cheat sheets', 'cheatsheets'], ['Essay', 'essay'], ['Command drills', 'tools']]) {
     if (await page.locator('#resourcesMega').isHidden()) await page.click('#resourcesNavLink');
     await page.click('.mega-side-item[data-mega-tab="practice"]');
-    await page.locator('#megaCards-practice .mega-card', { hasText: title }).click();
+    await page.locator('#megaCards-practice .mega-kind', { hasText: title }).click();
     await page.waitForTimeout(120);
     check(title + ' card opens ' + pageId, await page.locator('section.page.active').getAttribute('id') === pageId && await page.locator('#resourcesMega').isHidden());
   }
+  // the menu opens on the tab for the page you're on, with that item marked
+  await page.click('#resourcesNavLink');
+  check('on Command drills the menu opens on Practice tools', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Practice tools');
+  check('the current page is marked', await page.locator('#megaCards-practice .mega-kind.is-current[data-mega-page="tools"]').count() === 1);
+  check('Resources is lit in the top bar', await page.locator('#resourcesNavLink.active').count() === 1 && await page.locator('#homeNavLink.active').count() === 0);
   await page.click('#resourcesNavLink');
 
   // ---- close: Escape, outside click; reopen resets to Docs ----
   await page.keyboard.press('Escape');
   check('Escape closes the menu', await page.locator('#resourcesMega').isHidden());
   await page.click('#resourcesNavLink');
-  check('reopening starts on Docs again', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Docs');
+  check('reopening starts on the current page\'s tab again', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Practice tools');
   await page.mouse.click(1200, 800);
   check('clicking outside closes the menu', await page.locator('#resourcesMega').isHidden());
 
   // ---- Docs tile -> Docs page at that topic ----
   await page.click('#resourcesNavLink');
+  await page.click('.mega-side-item[data-mega-tab="docs"]');
   await page.click('#megaGrid-docs .mega-tile[data-topic="Kubernetes"]');
   await page.waitForTimeout(200);
   check('menu closes after picking a tile', await page.locator('#resourcesMega').isHidden());
@@ -101,6 +107,7 @@ const path = require('path');
   await page.locator('.docs-topic-list .learn-topic-btn', { hasText: 'Linux' }).click();
   await page.waitForTimeout(100);
   await page.click('#resourcesNavLink');
+  await page.click('.mega-side-item[data-mega-tab="docs"]');
   await page.click('#megaGrid-docs .mega-tile[data-topic="Kubernetes"]');
   await page.waitForTimeout(150);
   check('reopening a topic returns to the chapter you left', (await page.locator('.docs-title').textContent()).trim() === 'Objects, manifests & kubectl');
@@ -120,13 +127,14 @@ const path = require('path');
   // ---- Cheat sheets (via Practice tools) and Sources tiles ----
   await page.click('#resourcesNavLink');
   await page.click('.mega-side-item[data-mega-tab="practice"]');
-  await page.click('.mega-card[data-open-page="cheatsheets"]');
+  await page.click('.mega-kind[data-mega-page="cheatsheets"]');
   await page.waitForTimeout(150);
   check('Cheat sheets card opens cheat sheets', await page.locator('section.page.active').getAttribute('id') === 'cheatsheets');
-  await page.locator('#csTopics .cs-topic-btn', { hasText: 'Docker' }).click();
-  check('Docker cheat sheet has its own blocks', await page.locator('#csContent .cs-block').count() === 2);
+  await page.locator('.cs-topic-card', { hasText: 'Docker' }).click();
+  check('Docker cheat sheet has its own sections', await page.locator('#csBlocks .cs-card').count() === 5);
   check('Resources link highlighted on Cheat sheets', await page.locator('#resourcesNavLink.active').count() === 1);
   await page.click('#resourcesNavLink');
+  check('on Cheat sheets the menu opens on Practice tools with Cheat sheets marked', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Practice tools' && await page.locator('.mega-kind.is-current[data-mega-page="cheatsheets"]').count() === 1);
   await page.click('.mega-side-item[data-mega-tab="sources"]');
   await page.click('#megaGrid-sources [data-mega-kind="github"]');
   await page.waitForTimeout(150);
@@ -135,7 +143,7 @@ const path = require('path');
   check('...and narrows to the Git topic', (await page.locator('.src-head-title h1').innerText()).trim() === 'Git');
   check('Resources link highlighted on Sources', await page.locator('#resourcesNavLink.active').count() === 1);
   await page.click('#resourcesNavLink'); await page.click('.mega-side-item[data-mega-tab="practice"]');
-  await page.click('.mega-card[data-open-page="essay"]');
+  await page.click('.mega-kind[data-mega-page="essay"]');
   await page.waitForTimeout(100);
   check('Resources link highlighted on Essay too', await page.locator('#resourcesNavLink.active').count() === 1);
   await page.click('.site-footer [data-go="exam"]');
@@ -143,6 +151,7 @@ const path = require('path');
   check('Resources link highlighted on Exam (it lives in Practice tools)', await page.locator('#resourcesNavLink.active').count() === 1);
 
   // ---- keyboard: Enter on Resources opens and focuses the first tile ----
+  await page.click('#homeNavLink'); await page.waitForTimeout(100);
   await page.focus('#resourcesNavLink');
   await page.keyboard.press('Enter');
   await page.waitForTimeout(80);

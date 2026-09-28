@@ -102,6 +102,8 @@
       {id: 'videos-5', name: 'Binge learner', desc: 'Watch 5 videos', ok: (st.videosWatched || 0) >= 5},
       {id: 'essay', name: 'Wordsmith', desc: 'Submit an essay', ok: (st.essays || 0) >= 1},
       {id: 'drills-50', name: 'Terminal native', desc: 'Solve 50 command drills', ok: (st.drillsCorrect || 0) >= 50},
+      {id: 'course', name: 'Course finisher', desc: 'Finish a Udemy course', ok: dpCoursesFinished() >= 1},
+      {id: 'reviewer', name: 'Reviewer', desc: 'Review a video or course', ok: (st.reviews || 0) >= 1},
       {id: 'level-5', name: 'Rising', desc: 'Reach level 5', ok: dpLevelInfo(dpProg.total).level >= 5}
     ];
   }

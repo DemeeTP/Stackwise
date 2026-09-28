@@ -41,6 +41,10 @@ data = {
     'drills': json.load(open(os.path.join(T, 'drills.json'))),
     'essays': json.load(open(os.path.join(T, 'essays.json'))),
 }
+import sys as _sys0
+_sys0.path.insert(0, os.path.join(WORK, 'learn_v2'))
+import cheats as _cheats
+data['cheats'] = {tp: [[title, [[a, b] for a, b in items]] for title, items in blocks] for tp, blocks in _cheats.C.items()}
 data_js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 # ---------------- CSS ----------------
@@ -66,6 +70,7 @@ ICON = lambda name: {
 }[name]
 right = '''    <div class="topbar-right">
       <button type="button" class="xp-chip" id="xpChip" title="Your streak and XP"></button>
+      <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" hidden>Sign in</button>
       <div class="profile-wrap">
         <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-sm" id="topAvatar"></span><span class="profile-btn-name" id="topName"></span>''' + CHEV + '''
@@ -113,6 +118,7 @@ rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs
 cut_section('home', read('home.html'))
 cut_section('resources', read('sources.html'))
 cut_section('tools', read('drills.html'))
+cut_section('cheatsheets', read('cheats.html'))
 rep('  </main>\n', read('watch.html') + read('pages.html') + '  </main>\n' + read('footer.html'))
 
 # exam markup: close button, eye toggle on the history head
@@ -405,6 +411,49 @@ rep("""      localStorage.setItem(CONTENT_OVERRIDES_KEY, JSON.stringify(contentO
       }
       localStorage.setItem(CONTENT_OVERRIDES_KEY, JSON.stringify(contentOverrides));
       localStorage.setItem('fn-learn-content-version', LEARN_CONTENT_VERSION);""")
+
+
+# ---------- v121 patches ----------
+# page editing is gone (the published edits.json still applies)
+m = re.search(r'<div class="edit-mode-bar" id="editModeBar" hidden>.*?</div>\n', s, re.S)
+assert m
+s = s[:m.start()] + s[m.end():]
+rep("  try { EDIT_MODE = localStorage.getItem('fn-edit-mode') === '1'; } catch(e){}", "  try { localStorage.removeItem('fn-edit-mode'); localStorage.removeItem('fn-edit-undo-stack'); } catch(e){}")
+# the Resources menu opens on the tab for the page you're on, with the current item marked
+rep("""    if(open && resourcesMegaEl.hidden){
+      renderMegaGrids();
+      setMegaTab('docs');
+    }""", """    if(open && resourcesMegaEl.hidden){
+      renderMegaGrids();
+      if(typeof dpRenderMegaPractice === 'function' && dpReady) dpRenderMegaPractice();
+      setMegaTab(typeof dpMegaTabFor === 'function' && dpReady ? dpMegaTabFor() : 'docs');
+      if(typeof dpMarkMegaCurrent === 'function' && dpReady) dpMarkMegaCurrent();
+    }""")
+# library rows keep their level and lecture count; every library item shows (no more "removed")
+rep("""          libKey: typeof row.libKey === 'string' ? row.libKey : '',""", """          libKey: typeof row.libKey === 'string' ? row.libKey : '',
+          level: typeof row.level === 'string' ? row.level : '', lectures: parseInt(row.lectures, 10) || 0,""")
+rep("""    var dismissed = loadDismissed();
+    var changed = false;""", """    var dismissed = [];
+    var changed = false;
+    var dpKeysNow = {};""")
+rep("""      var key = libraryKey(item.url);
+      if(!key || dismissed.indexOf(key) > -1) return;""", """      var key = libraryKey(item.url);
+      if(!key || dismissed.indexOf(key) > -1) return;
+      dpKeysNow[key] = true;
+      var dpLvl = String(item.level || ''), dpLec = parseInt(item.lectures, 10) || 0;""")
+rep("""        if(row.libKey !== key){ row.libKey = key; changed = true; }""", """        if(row.libKey !== key){ row.libKey = key; changed = true; }
+        if(row.level !== dpLvl || (row.lectures || 0) !== dpLec){ row.level = dpLvl; row.lectures = dpLec; changed = true; }""")
+rep("""          auto: {}, libKey: key, fileVals: fv
+        });""", """          auto: {}, libKey: key, fileVals: fv, level: dpLvl, lectures: dpLec
+        });""")
+rep("""    if(changed){ renderBookmarks(); saveBookmarks(); }
+    return changed;""", """    if(typeof dpLibKeys !== 'undefined') dpLibKeys = dpKeysNow;
+    if(changed) saveBookmarks();
+    renderBookmarks();
+    return changed;""")
+# Docs notes are private
+rep('          <textarea class="learn-notes-textarea" id="learnNotesTextarea"></textarea>',
+    '          <textarea class="learn-notes-textarea" id="learnNotesTextarea"></textarea>\n          <p class="learn-notes-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private. Only you can see your notes: they sync to your account when you are signed in and are never shown on your profile.</span></p>')
 
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys

@@ -54,73 +54,97 @@
         '<div class="stat-card"><div class="stat-label" style="color:var(--g1)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label" style="color:var(--flame)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.book + 'Docs</div><div class="stat-value">' + docs.read + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + docs.total + '</span></div><div class="stat-sub">chapters read</div><div class="bar"><i data-w="' + (docs.total ? Math.round(docs.read / docs.total * 100) : 0) + '"></i></div></div>' +
+        '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + dpCoursesFinished() + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + dpCoursesTotal() + '</span></div><div class="stat-sub">Udemy courses finished</div><div class="bar"><i data-w="' + (dpCoursesTotal() ? Math.round(dpCoursesFinished() / dpCoursesTotal() * 100) : 0) + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">video tests passed</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
       dpAnimateBars(stats);
     }
 
-    // continue cards: every card gets a picture on top
+    // "Jump back in": four cards, each with a small drawn mock-up of what it opens.
     var cont = document.getElementById('homeContinue');
     if(cont){
       var cards = [];
       var arrow = DP_ICONS.arrow;
-      // 1. Docs
+      // 1. Docs: a little document window
       var dTopic = last ? last.topic : 'Linux', dCh = last ? last.chapter : 0;
       var dChs = currentLearn()[dTopic].chapters;
       var readInTopic = dChs.filter(function(c, k){ return dpIsRead(dTopic, k); }).length;
       var topicPct = Math.round(readInTopic / dChs.length * 100);
-      cards.push('<button type="button" class="continue-card" data-docs-topic="' + dTopic + '">' +
-        '<span class="continue-media slide-bg-' + dTopic + '"><span class="continue-art-icon">' + catIcon(dTopic, 'lg') + '</span>' +
-          '<span class="continue-art-lines"><i></i><i></i><i></i></span>' +
-          '<span class="continue-chip">Chapter ' + (dCh + 1) + ' of ' + dChs.length + '</span>' +
-          '<span class="thumb-progress light"><i style="width:' + topicPct + '%"></i></span></span>' +
-        '<span class="continue-kicker">' + (last ? 'Continue reading' : 'Start here') + '</span>' +
-        '<b>' + dpEsc(dChs[dCh].title) + '</b><span class="muted">' + dpEsc(dTopic) + ' · ' + readInTopic + ' of ' + dChs.length + ' chapters read</span>' +
+      var side = dChs.slice(Math.max(0, Math.min(dCh - 1, dChs.length - 4)), Math.max(0, Math.min(dCh - 1, dChs.length - 4)) + 4).map(function(c){ return '<i class="' + (c === dChs[dCh] ? 'on' : '') + '"></i>'; }).join('');
+      cards.push('<button type="button" class="jb-card jb-docs" data-docs-topic="' + dTopic + '" style="--jb:var(--jb-' + dTopic + ', #6366F1)">' +
+        '<span class="jb-media slide-bg-' + dTopic + '"><span class="mock-win mock-doc"><span class="mock-bar"><i></i><i></i><i></i><em>' + dpEsc(dTopic.toLowerCase()) + ' / ch-' + (dCh + 1) + '</em></span>' +
+          '<span class="mock-doc-body"><span class="mock-doc-side">' + side + '</span><span class="mock-doc-main"><b class="mock-h"></b><i></i><i></i><i class="s"></i>' +
+          '<span class="mock-code"><em class="c1"></em><em class="c2"></em><em class="c3"></em></span></span></span></span>' +
+          '<span class="jb-chip">' + readInTopic + ' / ' + dChs.length + ' read</span><span class="thumb-progress light"><i style="width:' + topicPct + '%"></i></span></span>' +
+        '<span class="continue-kicker">' + DP_ICONS.book + (last ? 'Continue reading' : 'Start here') + '</span>' +
+        '<b>' + dpEsc(dChs[dCh].title) + '</b><span class="muted">' + dpEsc(dTopic) + ' · chapter ' + (dCh + 1) + ' of ' + dChs.length + '</span>' +
         '<span class="go">' + (last ? 'Open chapter' : 'Start reading') + ' ' + arrow + '</span></button>');
-      // 2. Video: in progress first, otherwise the next unwatched one
+      // 2. Video: a player with the real thumbnail and a timeline
       var ipv = dpInProgressVideos()[0];
       var nv = ipv ? dpVideoRow(ipv) : dpNextVideo();
       var vid = ipv || (nv ? youTubeId(nv.resource) : null);
       if(vid){
         var vTitle = (nv && nv.title) || (DP.videos[vid] || {}).t || 'Video';
         var vTopic = nv ? normalizeBookmarkTopic(nv.topic) : 'DevOps';
-        var pct = dpWatchPct(vid);
-        cards.push('<button type="button" class="continue-card" data-play="' + vid + '">' +
-          '<span class="continue-media slide-bg-' + vTopic + '"><span class="continue-art-icon">' + catIcon(vTopic, 'lg') + '</span>' +
-            '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' +
-            '<span class="continue-play">' + DP_ICONS.play + '</span>' +
-            (ipv ? '<span class="continue-chip">' + pct + '% watched</span>' : (nv && nv.duration ? '<span class="continue-chip">' + dpEsc(nv.duration) + '</span>' : '')) +
-            dpThumbBarHtml(vid) + '</span>' +
-          '<span class="continue-kicker">' + (ipv ? 'Continue watching' : 'Next video') + '</span>' +
-          '<b>' + dpEsc(vTitle) + '</b><span class="muted">' + dpEsc((nv && nv.creator) || (DP.videos[vid] || {}).a || '') + (ipv ? ' · ' + dpEsc(dpProgressLabel(vid)) : '') + '</span>' +
-          '<span class="go">' + (ipv ? 'Resume at ' + dpClock(dpResumeAt(vid)) : 'Watch now') + ' ' + arrow + '</span></button>');
+        var pct = dpWatchPct(vid), dur = dpVideoDuration(vid), at = dpResumeAt(vid);
+        var chs = ((DP.videos[vid] || {}).ch || []).slice(1, 9);
+        cards.push('<button type="button" class="jb-card jb-video" data-play="' + vid + '">' +
+          '<span class="jb-media jb-media-dark"><span class="mock-win mock-player"><span class="mock-screen slide-bg-' + vTopic + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()"><span class="continue-play">' + DP_ICONS.play + '</span></span>' +
+            '<span class="mock-controls"><span class="mock-ico">' + DP_ICONS.play + '</span><span class="mock-time">' + dpClock(at) + (dur ? ' / ' + dpClock(dur) : '') + '</span>' +
+            '<span class="mock-track"><i style="width:' + pct + '%"></i>' + (dur ? chs.map(function(c){ return '<b style="left:' + Math.min(99, c[0] / dur * 100) + '%"></b>'; }).join('') : '') + '</span></span></span>' +
+            '<span class="jb-chip">' + (ipv ? pct + '% watched' : dpEsc((nv && nv.duration) || 'Video')) + '</span></span>' +
+          '<span class="continue-kicker">' + DP_ICONS.play + (ipv ? 'Continue watching' : 'Next video') + '</span>' +
+          '<b>' + dpEsc(vTitle) + '</b><span class="muted">' + dpEsc((nv && nv.creator) || (DP.videos[vid] || {}).a || '') + '</span>' +
+          '<span class="go">' + (ipv ? 'Resume at ' + dpClock(at) : 'Watch now') + ' ' + arrow + '</span></button>');
       }
-      // 3. Exam
+      // 3. Udemy: a course window with its lecture checklist
+      var uc = dpUdemyInProgress()[0];
+      var ucNext = uc || bookmarkRows.filter(function(r){ return dpKindOf(r) === 'udemy' && dpLibRow(r) && !r.watched && dpLevelOf(r) === 'beginner'; })[0];
+      if(ucNext){
+        var tot = dpUdemyTotal(ucNext) || 10, dn = dpUdemyDone(ucNext);
+        var start = Math.max(1, Math.min(dn, tot - 3));
+        var rows = '';
+        for(var q = start; q < start + 4 && q <= tot; q++) rows += '<span class="mock-lec' + (q <= dn ? ' done' : q === dn + 1 ? ' now' : '') + '"><i>' + (q <= dn ? DP_ICONS.check : q === dn + 1 ? DP_ICONS.play : '') + '</i><em>Lecture ' + q + '</em><b></b></span>';
+        var upct = Math.round(dn / tot * 100);
+        cards.push('<button type="button" class="jb-card jb-udemy" data-jb-udemy="' + escapeAttr(dpUdemySlug(ucNext)) + '">' +
+          '<span class="jb-media jb-media-course">' + dpUdemyArtMini(ucNext) + '<span class="mock-win mock-course"><span class="mock-bar"><i></i><i></i><i></i><em>' + DP_ICONS.course + 'Udemy</em></span>' +
+            '<span class="mock-course-body"><span class="ring" style="--p:' + upct + '"><b>' + upct + '%</b></span><span class="mock-lecs">' + rows + '</span></span></span>' +
+            '<span class="jb-chip">' + dn + ' / ' + tot + ' lectures</span></span>' +
+          '<span class="continue-kicker">' + DP_ICONS.course + (uc ? 'Continue your course' : 'Try a course') + '</span>' +
+          '<b>' + dpEsc(ucNext.title) + '</b><span class="muted">' + dpEsc(ucNext.creator || '') + ' · ' + dpEsc(normalizeBookmarkTopic(ucNext.topic)) + '</span>' +
+          '<span class="go">' + (uc ? 'Track your lectures' : 'See Udemy courses') + ' ' + arrow + '</span></button>');
+      }
+      // 4. Exam: a question card
       var eh = dpLoad('fn-exam-history', []);
       var lastExam = eh && eh[0];
       var ePct = lastExam ? Math.round(lastExam.correct / lastExam.total * 100) : 0;
       var best = 0; (eh || []).forEach(function(x){ best = Math.max(best, Math.round(x.correct / x.total * 100)); });
-      cards.push('<button type="button" class="continue-card" data-go="exam">' +
-        '<span class="continue-media continue-media-exam">' +
-          (lastExam ? '<span class="ring big" style="--p:' + ePct + '"><b>' + ePct + '%</b></span>' :
-            '<span class="continue-trophy">' + DP_ICONS.trophy + '</span>') +
-          '<span class="continue-bars">' + (eh || []).slice(0, 8).reverse().map(function(x){ return '<i style="height:' + Math.max(8, Math.round(x.correct / x.total * 100)) + '%"></i>'; }).join('') + '</span>' +
-          (lastExam ? '<span class="continue-chip">Best ' + best + '%</span>' : '<span class="continue-chip">30 questions</span>') + '</span>' +
-        '<span class="continue-kicker">Exam</span>' +
+      cards.push('<button type="button" class="jb-card jb-exam" data-go="exam">' +
+        '<span class="jb-media jb-media-exam"><span class="mock-win mock-quiz"><span class="mock-quiz-top"><em>Question 7 / 30</em><span class="mock-timer">' + DP_ICONS.clock + '12:40</span></span>' +
+          '<b class="mock-q"></b><b class="mock-q s"></b>' +
+          '<span class="mock-opts"><i></i><i class="ok">' + DP_ICONS.check + '</i><i></i><i></i></span></span>' +
+          (lastExam ? '<span class="ring mock-score" style="--p:' + ePct + '"><b>' + ePct + '%</b></span>' : '') +
+          '<span class="jb-chip">' + (lastExam ? 'Best ' + best + '%' : '30 questions') + '</span></span>' +
+        '<span class="continue-kicker">' + DP_ICONS.trophy + 'Exam</span>' +
         '<b>' + (lastExam ? 'Last score: ' + lastExam.correct + ' / ' + lastExam.total : 'Take your first exam') + '</b>' +
-        '<span class="muted">' + (lastExam ? (eh.length + ' exam' + (eh.length === 1 ? '' : 's') + ' taken · ' + dpRelTime(lastExam.ts)) : '5 fresh questions from each of Linux, Python, Networking, Git, DevOps and Grammar.') + '</span>' +
+        '<span class="muted">' + (lastExam ? (eh.length + ' exam' + (eh.length === 1 ? '' : 's') + ' taken · ' + dpRelTime(lastExam.ts)) : '5 fresh questions from every topic.') + '</span>' +
         '<span class="go">' + (lastExam ? 'Beat it' : 'Start exam') + ' ' + arrow + '</span></button>');
-      if(cards.length < 3){
+      if(cards.length < 4){
         var drills = dpLoad('fn-drills-v1', {});
-        cards.push('<button type="button" class="continue-card" data-go="tools">' +
-          '<span class="continue-media continue-media-exam"><span class="continue-trophy" style="color:#5EEAD4">' + DP_ICONS.terminal + '</span><span class="continue-chip">' + (DP.drills || []).length + ' drills</span></span>' +
-          '<span class="continue-kicker">Command drills</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
-          '<span class="muted">Real tasks across Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
+        cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
+          '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> docker ps -a</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> git log --oneline<i class="caret"></i></span></span></span>' +
+          '<span class="jb-chip">' + (DP.drills || []).length + ' drills</span></span>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Command drills</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
+          '<span class="muted">Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
       }
-      cont.innerHTML = cards.slice(0, 3).join('');
+      cont.innerHTML = cards.slice(0, 4).join('');
     }
     dpRenderSlides(true);
   }
   document.addEventListener('click', function(e){
+    var ju = e.target.closest('[data-jb-udemy]');
+    if(ju){ e.preventDefault(); dpOpenSourcesKind('udemy'); return; }
+    var sk = e.target.closest('[data-src-kind]');
+    if(sk){ e.preventDefault(); dpOpenSourcesKind(sk.getAttribute('data-src-kind')); return; }
     var st = e.target.closest('[data-src-topic]');
     if(st && megaHooks.openSources){ e.preventDefault(); megaHooks.openSources(st.getAttribute('data-src-topic')); }
   });

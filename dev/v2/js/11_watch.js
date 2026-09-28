@@ -268,11 +268,11 @@
     var hasTest = dpTestsByVideo[vid] && dpTestsByVideo[vid].length >= 3;
     var tr = dpTestResults()[vid];
     var i = row ? bookmarkRows.indexOf(row) : -1;
-    var rev = row && dpReviews[dpRowKey(row)];
+    var itemKey = 'yt:' + vid, rsum = dpSummaryOf(itemKey);
     document.getElementById('watchActions').innerHTML =
       (hasTest ? '<button type="button" class="btn btn-grad" data-test-video="' + vid + '">' + DP_ICONS.test + (tr ? 'Retake test · best ' + tr.best + '/' + tr.of : 'Take a test') + '</button>' : '') +
       (i > -1 ? '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>' : '') +
-      (i > -1 ? '<button type="button" class="btn" data-watch-review="' + i + '">' + DP_ICONS.chat + (rev ? 'Your review' : 'Review') + '</button>' : '') +
+      '<button type="button" class="btn btn-reviews" data-open-reviews="' + itemKey + '">' + DP_ICONS.chat + 'Reviews' + (rsum.n ? ' <span class="rating-inline">' + DP_ICONS.star + rsum.avg.toFixed(1) + ' · ' + rsum.n + '</span>' : '') + '</button>' +
       '<a class="btn btn-ghost" id="watchOnYt" target="_blank" rel="noopener noreferrer" href="' + escapeAttr(dpYtUrl(vid, dpResumeAt(vid))) + '">' + DP_ICONS.ext + 'YouTube</a>';
 
     // chapters
@@ -335,6 +335,5 @@
       return;
     }
     if((el = e.target.closest('[data-watch-toggle]'))){ dpToggleWatched(parseInt(el.getAttribute('data-watch-toggle'), 10)); dpRenderWatch(false); return; }
-    if((el = e.target.closest('[data-watch-review]'))){ dpReviewModal(parseInt(el.getAttribute('data-watch-review'), 10)); return; }
     if(e.target.closest('#watchBack')){ dpGo(dpWatchFrom && dpWatchFrom !== 'watch' ? dpWatchFrom : 'resources'); return; }
   });

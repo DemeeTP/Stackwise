@@ -6,1148 +6,1435 @@
       "title": "Linux Server Setup & MERN Deployment",
       "creator": "Traversy Media",
       "duration": "39m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=ZaA0kNm18pE",
       "title": "Cloud Computing Explained: The Most Important Concepts To Know",
       "creator": "Be A Better Dev",
       "duration": "46m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=vA5TTz6BXhY",
       "title": "Git & GitHub Crash Course 2025",
       "creator": "Traversy Media",
       "duration": "49m",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
       "title": "Git & GitHub Crash Course For Beginners",
       "creator": "Traversy Media",
       "duration": "33m",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=mAFoROnOfHs",
       "title": "Git & GitHub Crash Course for Beginners [2026]",
       "creator": "freeCodeCamp.org",
       "duration": "1h 21m",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=iYM2zFP3Zn0",
       "title": "HTTP Crash Course & Exploration",
       "creator": "Traversy Media",
       "duration": "39m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=xj_GjnD4uyI",
       "title": "Every Networking Concept Explained In 20 Minutes",
       "creator": "TechWorld with Nana",
       "duration": "23m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=JJmcL1N2KQs",
       "title": "Python Crash Course For Beginners",
       "creator": "Traversy Media",
       "duration": "1h 36m",
-      "topic": "Python"
+      "topic": "Python",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=fWjsdhR3z3c",
       "title": "Learn Python in Less than 10 Minutes for Beginners (Fast & Easy)",
       "creator": "Indently",
       "duration": "11m",
-      "topic": "Python"
+      "topic": "Python",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=CLh2ACdXNbc",
       "title": "20% of Linux Commands You'll Use 80% of the Time (Real-World Example)",
       "creator": "TechWorld with Nana",
       "duration": "25m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=GzIFoJBVwh8",
       "title": "Linux Commands for DevOps | Linux Essentials for DevOps | Linux Tutorial | Edureka",
       "creator": "edureka!",
       "duration": "1h 20m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=cBokz0LTizk",
       "title": "Linux Tutorial - Basic Command Line",
       "creator": "Traversy Media",
       "duration": "20m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=gyXfooY7MqU",
       "title": "The 20% of networking you'll use 80% of the time: Networking tips for DevOps",
       "creator": "DevOps For Developers",
       "duration": "10m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=bEFAFHIahXk",
       "title": "Learn Networking In 25 MINUTES [Crash Course] | Networking Fundamentals + Cloud Networking Concepts",
       "creator": "Vishakha Sadhwani",
       "duration": "26m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=w0SQGCt-6Ro",
       "title": "Networking Concepts Every DevOps Engineer Must Know",
       "creator": "TechWorld with Nana",
       "duration": "39m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=bdeV_TjNfFA",
       "title": "Every Networking Concept Explained | Networking 101 (2026)",
       "creator": "Tech With Diego",
       "duration": "8m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=M9Kex1ID7GY",
       "title": "Networking Fundamentals for DevOps Engineers | DevOps Networking",
       "creator": "Cloud Champ",
       "duration": "18m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=MIWH2CpVyXs",
       "title": "The ONLY Continuous Integration (CI) Tutorial you need as an Engineer",
       "creator": "TechWorld with Nana",
       "duration": "28m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=H_a5DTKSEjY",
       "title": "The ONLY Kubernetes Course You'll Ever Need [2026] | Kubernetes For DevOps + AI | Part 1",
       "creator": "Vishakha Sadhwani",
       "duration": "35m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=s_o8dwzRlu4",
       "title": "Kubernetes Crash Course for Absolute Beginners [NEW]",
       "creator": "TechWorld with Nana",
       "duration": "1h 12m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=pg19Z8LL06w",
       "title": "Docker Crash Course for Absolute Beginners [NEW]",
       "creator": "TechWorld with Nana",
       "duration": "1h 8m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=H8Lyj2D_cWo",
       "title": "What is Docker? Simply Explained by Shradha Ma'am",
       "creator": "Apna College",
       "duration": "20m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=DQdB7wFEygo",
       "title": "The Only Docker Tutorial You Need To Get Started",
       "creator": "The Coding Sloth",
       "duration": "12m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=FhLu0ASUrzA",
       "title": "AWS DevOps Tutorial For Beginners | AWS DevOps Training | AWS DevOps Integration | Edureka",
       "creator": "edureka!",
       "duration": "30m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=OGYEXGy8ca4",
       "title": "AWS Explained: The Most Important AWS Services To Know",
       "creator": "Be A Better Dev",
       "duration": "1h 5m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=UB1O30fR-EE",
       "title": "HTML Crash Course For Absolute Beginners",
       "creator": "Traversy Media",
       "duration": "1h 1m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=t8pPdKYpowI",
       "title": "Python Tutorial for Beginners - Learn Python in 5 Hours [FULL COURSE]",
       "creator": "TechWorld with Nana",
       "duration": "5h 31m",
-      "topic": "Python"
+      "topic": "Python",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=guCFLTU-XRM",
       "title": "How I use Python as DevOps Engineer | Python for Devops",
       "creator": "Cloud Champ",
       "duration": "15m",
-      "topic": "Python"
+      "topic": "Python",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=Ez8F0nW6S-w",
       "title": "Complete Git and GitHub Tutorial for Beginners",
       "creator": "Apna College",
       "duration": "1h 14m",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=R8_veQiYBjI",
       "title": "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker",
       "creator": "TechWorld with Nana",
       "duration": "33m",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=qP8kir2GUgo",
       "title": "GitLab CI CD Tutorial for Beginners [Crash Course]",
       "creator": "TechWorld with Nana",
       "duration": "1h 9m",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "intermediate"
     },
     {
       "url": "https://www.youtube.com/watch?v=aIH72Jag4Vc",
       "title": "How Linux is used in devops | Linux for DevOps",
       "creator": "Cloud Champ",
       "duration": "7m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "beginner"
     },
     {
       "url": "https://www.youtube.com/watch?v=lCq4mYQL0WY",
       "title": "Linux commands for Cloud and Devops engineers",
       "creator": "Cloud Champ",
       "duration": "57m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "intermediate"
     },
     {
       "url": "https://github.com/jlevy/the-art-of-command-line",
       "title": "The Art of Command Line: master the command line, in one page",
       "creator": "jlevy",
       "duration": "",
-      "topic": "Linux"
+      "topic": "Linux",
+      "level": "intermediate"
     },
     {
       "url": "https://github.com/firstcontributions/first-contributions",
       "title": "First Contributions: make your first open-source pull request",
       "creator": "firstcontributions",
       "duration": "",
-      "topic": "Git"
+      "topic": "Git",
+      "level": "beginner"
     },
     {
       "url": "https://github.com/docker/awesome-compose",
       "title": "Awesome Compose: curated Docker Compose samples",
       "creator": "docker",
       "duration": "",
-      "topic": "Docker"
+      "topic": "Docker",
+      "level": "intermediate"
     },
     {
       "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way",
       "title": "Kubernetes The Hard Way: bootstrap a cluster with no scripts",
       "creator": "kelseyhightower",
       "duration": "",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "level": "advanced"
     },
     {
       "url": "https://github.com/MichaelCade/90DaysOfDevOps",
       "title": "90DaysOfDevOps: a structured learning map for DevOps",
       "creator": "MichaelCade",
       "duration": "",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "level": "beginner"
     },
     {
       "url": "https://github.com/bregman-arie/devops-exercises",
       "title": "DevOps Exercises: interview questions across Linux, Docker, Kubernetes, AWS and more",
       "creator": "bregman-arie",
       "duration": "",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "level": "intermediate"
     },
     {
       "url": "https://github.com/vinta/awesome-python",
       "title": "Awesome Python: which Python tool to use for X",
       "creator": "vinta",
       "duration": "",
-      "topic": "Python"
+      "topic": "Python",
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/git-in-under-60-minutes-everything-you-need-to-know/",
       "title": "Ultimate Git Crash Course",
       "creator": "DevOps Made Easy",
       "duration": "1h 5m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 33,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/github-desktop-a-simple-way-to-work-with-git/",
       "title": "GitHub Desktop Course: A simple way to work with Git",
       "creator": "Mohd. Raqif Warsi",
       "duration": "1h 14m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 17,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-n-github-complete-guide/",
       "title": "Git & GitHub Complete Guide",
       "creator": "HuXn WebDev",
       "duration": "1h 56m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-started-with-github/",
       "title": "Git Started with GitHub",
       "creator": "Jason Taylor, John Myers",
       "duration": "1h 9m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 20,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-expert-4-hours/",
       "title": "Git: Become an Expert in Git & GitHub in 4 Hours",
       "creator": "VideoLab by Jad Khalili",
       "duration": "4h 40m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 49,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/intro-to-git/",
       "title": "Intro to Git",
       "creator": "Ian Schoonover",
       "duration": "1h 3m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 30,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learngit/",
       "title": "Learn Git: Everything You Need To Know",
       "creator": "Adam Eubanks",
       "duration": "36m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/the-ultimate-git-5-day-challenge/",
       "title": "The Ultimate GIT 5-day Challenge",
       "creator": "Brian Gorman",
       "duration": "1h 7m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 25,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/gitandgithub/",
       "title": "Git tutorials for Beginners - Complete Course",
       "creator": "Kamal Girdher",
       "duration": "1h 13m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 17,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-and-github-step-by-step-for-beginners/",
       "title": "Git and GitHub - Step by Step for Beginners",
       "creator": "Raghav Pal",
       "duration": "1h 51m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 9,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-and-github-crash-course-creating-a-repository-from-scratch/",
       "title": "Git & GitHub Crash Course: Create a Repository From Scratch!",
       "creator": "Kalob Taulien",
       "duration": "39m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-bash/",
       "title": "Command Line Essentials: Git Bash for Windows",
       "creator": "Jason Taylor, John Myers",
       "duration": "53m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 21,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/refactoru-getting-started-as-a-web-developer/",
       "title": "Getting Started as a Web Developer",
       "creator": "RefactorU LLC",
       "duration": "1h",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 15,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-essentials-mini-course/",
       "title": "Git Essentials: Mini Course",
       "creator": "Kalob Taulien",
       "duration": "1h 36m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 24,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/gitbyavinash/",
       "title": "GIT Crash Course",
       "creator": "Avinash Reddy Thipparthi",
       "duration": "1h 48m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 15,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/git-for-beginners/",
       "title": "GIT for beginners",
       "creator": "Maksym Rudnyi",
       "duration": "1h 55m",
-      "topic": "Git"
+      "topic": "Git",
+      "lectures": 18,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-basics-and-troubleshooting-for-completepbx/",
       "title": "Linux Basics and Troubleshooting for CompletePBX",
       "creator": "Keith Bookman",
       "duration": "1h 3m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-linux-crash-course/",
       "title": "Master Linux : For Absolute Beginners - 2026",
       "creator": "Amrit Choudhary",
       "duration": "1h 59m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 19,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/free-web-server-load-balance-in-linux/",
       "title": "Web Server Load Balance in Linux",
       "creator": "Kloud Geeks",
       "duration": "53m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 8,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/the-ultimate-linux-command-line-walkthrough/",
       "title": "The Ultimate Linux Command Line Walkthrough",
       "creator": "Lior Avital",
       "duration": "1h 7m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/ethical-hacker/",
       "title": "Start Kali Linux, Ethical Hacking and Penetration Testing!",
       "creator": "Ermin Kreponic, Aldin Omerdic",
       "duration": "4h 13m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 22,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-shell-scripting-free/",
       "title": "Intro to Linux Shell Scripting (Free course)",
       "creator": "Jason Cannon",
       "duration": "45m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 6,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/command-line/",
       "title": "Learn The Linux Command Line: Basic Commands",
       "creator": "Adam Eubanks",
       "duration": "40m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/red-hat-enterprise-linux-technical-overview/",
       "title": "Red Hat Enterprise Linux Technical Overview",
       "creator": "Red Hat, Inc.",
       "duration": "2h 16m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 15,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-tutorials/",
       "title": "Linux Tutorials and Projects (Free)",
       "creator": "Jason Cannon",
       "duration": "1h 30m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 10,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-for-beginners-crash-course/",
       "title": "Linux for Beginners: Crash Course",
       "creator": "Herbert Lindemans",
       "duration": "1h 23m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 14,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/deploying-containerized-applications-technical-overview/",
       "title": "Deploying Containerized Applications Technical Overview",
       "creator": "Red Hat, Inc.",
       "duration": "2h 25m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learning-linux-with-ubuntu-and-centos-the-easy-way/",
       "title": "Learning Linux with Ubuntu and CentOS: The Easy Way",
       "creator": "Ahmad Nadeem",
       "duration": "2h 18m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-basics-for-beginners/",
       "title": "Linux Basics For Beginners.",
       "creator": "Mostafa Yasin",
       "duration": "1h 54m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 25,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/red-hat-openstack-technical-overview/",
       "title": "Red Hat OpenStack Technical Overview",
       "creator": "Red Hat, Inc.",
       "duration": "2h 2m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 11,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-command/",
       "title": "Linux Command Line Made Easy",
       "creator": "Tan Pham",
       "duration": "1h 30m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 24,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/intro-to-linux/",
       "title": "Intro to Linux",
       "creator": "Danny Z",
       "duration": "59m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 20,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-linux-on-a-mac/",
       "title": "Learn Linux on a MAC",
       "creator": "Michael Mullins",
       "duration": "33m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-basics-and-creating-a-server/",
       "title": "Linux Basics and Creating a Server",
       "creator": "Gladys Self",
       "duration": "39m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 8,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/bash-linux-command-from-scratch/",
       "title": "Linux - Shell Bash Commands From Scratch",
       "creator": "Cursea.me Online",
       "duration": "2h 30m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 17,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-command-line-for-beginners-42/",
       "title": "Linux Command Line for Beginners",
       "creator": "Naveen Karippai",
       "duration": "1h 2m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 60,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/wsl-2-docker-and-windows-terminal/",
       "title": "WSL 2, Docker, Kali Linux and Windows Terminal - get started",
       "creator": "David Bombal",
       "duration": "1h 54m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 12,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/ethical-hacking-with-parrot-security-os/",
       "title": "Start Ethical Hacking with Parrot Security OS (Alt. to Kali)",
       "creator": "Seyed Farshid Miri, Seyed Farhad Miri",
       "duration": "2h",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 9,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/red-hat-enterprise-linux-8-technical-overview/",
       "title": "Red Hat Enterprise Linux 8 Technical Overview",
       "creator": "Red Hat, Inc.",
       "duration": "1h 43m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 15,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/linux-command-line-basics/",
       "title": "Linux Command Line for Beginners",
       "creator": "Alexander Commodore",
       "duration": "58m",
-      "topic": "Linux"
+      "topic": "Linux",
+      "lectures": 25,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-docker-for-java-developers/",
       "title": "HANDS ON DOCKER for JAVA Developers",
       "creator": "Sinduja Sundararaju",
       "duration": "4h 2m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 41,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/docker-for-beginners/",
       "title": "Docker for beginners",
       "creator": "Samarth Deyagond",
       "duration": "1h 17m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/how-to-use-docker/",
       "title": "Understanding Docker in about an Hour",
       "creator": "Zach Zang",
       "duration": "1h 44m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 7,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/docker-for-absolute-beginners-with-animated-illustrations/",
       "title": "Docker for Absolute Beginners [With Animation and Quizzes]",
       "creator": "Reyansh Kharga",
       "duration": "1h 35m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 8,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/docker-essentials/",
       "title": "Docker Essentials",
       "creator": "Cerulean Canvas",
       "duration": "2h 52m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 52,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/docker-containers-for-beginners-ganesh-velrajan/",
       "title": "Docker Container Fundamentals (Hands-on) - DevOps",
       "creator": "Ganesh Velrajan",
       "duration": "1h 46m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 17,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-docker-quickly/",
       "title": "Learn Docker Quickly: A Hands-on approach to learning docker",
       "creator": "Ahmed Alkabary",
       "duration": "1h 49m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 33,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/just-enough-docker/",
       "title": "Just Enough Docker to be Dangerous",
       "creator": "School of Devops",
       "duration": "1h",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 14,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/mastering-docker-for-devops-newbies/",
       "title": "Mastering Docker for DevOps Newbies 2026",
       "creator": "Jaswanth Reddy Vulchi",
       "duration": "1h 3m",
-      "topic": "Docker"
+      "topic": "Docker",
+      "lectures": 15,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/net-devops-cisco-python-automation-netconf-sdn-docker/",
       "title": "Net DevOps: Cisco Python, Automation, NETCONF, SDN, Docker",
       "creator": "David Bombal, Hank Preston",
       "duration": "19h 33m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 48,
+      "level": "advanced"
     },
     {
       "url": "https://www.udemy.com/course/kubernetes-for-beginners-ganesh-velrajan/",
       "title": "Kubernetes Fundamentals For Beginners (Hands-on)",
       "creator": "Ganesh Velrajan",
       "duration": "1h 29m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 24,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/kubernetes-getting-started/",
       "title": "Kubernetes: Getting Started",
       "creator": "Srinath Challa",
       "duration": "3h 41m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/argo-workflows-on-kubernetes-core-concepts/",
       "title": "Argo Workflows on Kubernetes - Core Concepts",
       "creator": "Jan Schwarzlose",
       "duration": "1h 3m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 23,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/kubernetes-for-people-in-a-hurry/",
       "title": "Kubernetes, for people in a hurry",
       "creator": "Pretual School",
       "duration": "57m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 10,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/minikube-a-simple-introduction-to-kubernetes/",
       "title": "Minikube : A Simple Introduction to Kubernetes",
       "creator": "Rohit Abraham",
       "duration": "1h 56m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 35,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/kube-by-example-spring-boot-on-kubernetes/",
       "title": "Kube By Example - Spring Boot on Kubernetes",
       "creator": "John Thompson",
       "duration": "52m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 16,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/just-enough-kubernetes/",
       "title": "Just enough kubernetes to be dangerous",
       "creator": "School of Devops",
       "duration": "1h 58m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 20,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-devops-kubernetes-deployment-by-kops-and-terraform/",
       "title": "Learn Devops Kubernetes deployment by kops and terraform",
       "creator": "Jan Toth",
       "duration": "1h 58m",
-      "topic": "Kubernetes"
+      "topic": "Kubernetes",
+      "lectures": 28,
+      "level": "advanced"
     },
     {
       "url": "https://www.udemy.com/course/devops-transformation-values-and-practices/",
       "title": "DevOps transformation: values and practices",
       "creator": "Marco Parente",
       "duration": "1h 41m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 21,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-devops-f/",
       "title": "Introduction to DevOps",
       "creator": "Dicecamp Academy",
       "duration": "1h 8m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 6,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/ci-cd-pinepline-devops-automation-in-1-hr/",
       "title": "CI CD pipeline - Devops Automation in 1 hr",
       "creator": "Sanghapal S",
       "duration": "1h 16m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 11,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/devops-101-buddy/",
       "title": "DevOps 101",
       "creator": "Tom Papiernik",
       "duration": "37m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 7,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-devops-habits-practices-and-pipelines/",
       "title": "Introduction to DevOps, Habits and Practices",
       "creator": "Nagarathna T",
       "duration": "1h 37m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 20,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/devops-interview-questions/",
       "title": "Free Devops Interview Questions and Answers",
       "creator": "Raghunandana Krishna Murthy Sanur",
       "duration": "1h 32m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 24,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/intro-fullstack-devops/",
       "title": "Introduction to Fullstack and DevOps Engineering",
       "creator": "Nicolas El Khoury",
       "duration": "1h 59m",
-      "topic": "DevOps"
+      "topic": "DevOps",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/amazon-web-services-aws/",
       "title": "Amazon Web Services - Learning and Implementing AWS Solution",
       "creator": "Dhruv Bais",
       "duration": "1h 56m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-aws-cloud-computing/",
       "title": "Introduction to AWS Cloud Computing",
       "creator": "Alan Rodrigues",
       "duration": "2h 15m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 31,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/how-to-start-a-carrer-in-cloud-computing-with-amazon-aws/",
       "title": "Starting your Career with Amazon AWS",
       "creator": "Andrew I",
       "duration": "36m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-cloud-amazon-web-services-ec2-instance/",
       "title": "Introduction to Cloud & Amazon Web Services EC2 Instance",
       "creator": "Shubham Bopche",
       "duration": "42m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 6,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/build-and-deploy-a-lamp-server-on-aws/",
       "title": "Build and Deploy a LAMP server on AWS",
       "creator": "Vishu Kamble",
       "duration": "1h 29m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-amazon-web-services-aws-easily-to-become-architect/",
       "title": "Learn Amazon Web Services (AWS) easily to become Architect",
       "creator": "Kaushik Vadali",
       "duration": "5h 38m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 27,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/getting-started-with-amazon-web-services/",
       "title": "Getting Started with Amazon Web Services",
       "creator": "Shozab Ways",
       "duration": "38m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 9,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/free-amazon-aws-course-for-beginners/",
       "title": "AWS for Beginners: Understand the Basics of Cloud Computing",
       "creator": "DataFlair TechVidvan",
       "duration": "1h",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 5,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-cloud-computing/",
       "title": "Introduction to Cloud Computing",
       "creator": "Xavier Corbett",
       "duration": "56m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 15,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-cloud-computing/",
       "title": "A Practical Introduction to Cloud Computing",
       "creator": "Neil Anderson",
       "duration": "2h 37m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 20,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cloud-computing-with-amazon-web-services-part-1/",
       "title": "Cloud Computing With Amazon Web Services",
       "creator": "Ricky Brar",
       "duration": "2h 52m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 29,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/fundamentals-of-cloud-computing-by-cloudthat/",
       "title": "Fundamentals of Cloud Computing",
       "creator": "Bhavesh Goswami",
       "duration": "2h 11m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 14,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cloud-computing-the-technical-essentials/",
       "title": "Cloud Computing: The Technical essentials",
       "creator": "Suresh S",
       "duration": "2h 50m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cloud-computing-basics/",
       "title": "Introduction to Cloud Computing for Beginners in 30 mins",
       "creator": "Eshant Garg",
       "duration": "31m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 10,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cloud-computing-fundamentals/",
       "title": "Cloud Computing Fundamentals",
       "creator": "Venkatramaiah Kurela",
       "duration": "1h 40m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/fundamentals-of-cloud-and-cloud-computing/",
       "title": "Fundamentals Of Cloud and Cloud Computing",
       "creator": "Komal Rane",
       "duration": "43m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cloud-computing-essentials-with-microsoft-azure/",
       "title": "Zero to Hero in Cloud computing Essentials With Azure",
       "creator": "Varinder K",
       "duration": "1h 55m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/amazon-web-services-aws-v/",
       "title": "Amazon Web Services (AWS) - Zero to Hero",
       "creator": "BackSpace Academy",
       "duration": "2h 56m",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "lectures": 14,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-networking-for-complete-beginners/",
       "title": "Introduction to networking for complete beginners",
       "creator": "Marious Kuriata",
       "duration": "1h 51m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 24,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/understanding-cyber-security-part-1-networks-fundamentals/",
       "title": "Understanding Cybersecurity part 1 - Networks Fundamentals",
       "creator": "Eran Bineth",
       "duration": "1h 57m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 8,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/programming-101/",
       "title": "Programming 101",
       "creator": "Lawrence Turton",
       "duration": "4h 19m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 35,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/storageintro/",
       "title": "Introduction to SAN and NAS Storage",
       "creator": "Neil Anderson",
       "duration": "3h 36m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 22,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/free-ccna-200-301-network-fundamentals/",
       "title": "Free CCNA 200-301 Course: Network Fundamentals",
       "creator": "David Bombal",
       "duration": "1h 20m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 11,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/network-engineer-taster-courses/",
       "title": "So You Want to be a Network Engineer?",
       "creator": "Paul Browning",
       "duration": "9h 25m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 45,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/hacking-academy-monitoring-transmitted-data/",
       "title": "Hacking Academy: How to Monitor & Intercept Transmitted Data",
       "creator": "IT Security Academy, Hacking School",
       "duration": "1h 55m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 17,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/networking-concepts-for-beginners/",
       "title": "Networking Concepts for Beginners",
       "creator": "Bally Kehal",
       "duration": "1h 51m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 13,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cyber-security-awareness-training-course/",
       "title": "Cyber Security Awareness Training Course For Beginners 2026",
       "creator": "Dathathreyalu TP",
       "duration": "30m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 27,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/cisco-ccna-network-fundamentals-final/",
       "title": "Cisco CCNA Network Fundamentals Final Chapters",
       "creator": "Kiel Martin",
       "duration": "4h 43m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/basic-ubiquiti-unifi-network-setup/",
       "title": "Basic Ubiquiti UniFi Network Setup",
       "creator": "Gabriel Atkinson",
       "duration": "1h 59m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 22,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-networking-quick-course/",
       "title": "Introduction to Networking (Quick Course)",
       "creator": "Iliya Gatsev",
       "duration": "30m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 24,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/tcp-http-spdy-deep-dive/",
       "title": "TCP, HTTP and SPDY Deep Dive",
       "creator": "Ivan Pepelnjak",
       "duration": "1h 21m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 6,
+      "level": "advanced"
     },
     {
       "url": "https://www.udemy.com/course/crash-course-manage-network-security-with-pfsense-firewall/",
       "title": "Crash Course: Manage Network Security With pfSense Firewall",
       "creator": "TetraNoodle Team, Manuj Aggarwal",
       "duration": "1h 20m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 19,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/network-attached-storage-nas-for-beginners/",
       "title": "Network Attached Storage (NAS) for Beginners",
       "creator": "Marious Kuriata",
       "duration": "59m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 17,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/introduction-to-windows-server-2012r2/",
       "title": "Introduction To Windows Server 2012R2",
       "creator": "Phillip Roos",
       "duration": "1h 37m",
-      "topic": "Networking"
+      "topic": "Networking",
+      "lectures": 10,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/pythonforbeginnersintro/",
       "title": "Introduction To Python Programming",
       "creator": "Avinash Jain, The Codex",
       "duration": "1h 11m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 22,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/python-3-for-total-beginners/",
       "title": "Learn Python for Total Beginners",
       "creator": "Michael S Russell",
       "duration": "5h 36m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 32,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/python-from-beginner-to-expert-starter-free/",
       "title": "Python from Beginner to Intermediate in 30 min.",
       "creator": "Gautam Devaraj",
       "duration": "1h 33m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 30,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/the-top-5-machine-learning-libraries-in-python/",
       "title": "The Top 5 Machine Learning Libraries in Python",
       "creator": "Mike West",
       "duration": "1h 40m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 32,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/object-oriented-python-programming/",
       "title": "Python OOP : Object Oriented Programming in Python",
       "creator": "Deepali Srivastava",
       "duration": "2h 10m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 28,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/python-for-every1/",
       "title": "Python For Beginners",
       "creator": "Vinoth Rathinam",
       "duration": "3h 55m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 29,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-python-build-a-virtual-assistant-in-python/",
       "title": "Learn Python: Build a Virtual Assistant",
       "creator": "Adam Eubanks",
       "duration": "49m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 23,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/try-django-v1-11-python-web-development/",
       "title": "Try Django 1.11 // Python Web Development",
       "creator": "Justin Mitchel",
       "duration": "8h 3m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 47,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/python-for-beginners-zero-to-hero-e/",
       "title": "Python for Beginners [2025]: Zero to Hero",
       "creator": "Manish Agarwal",
       "duration": "2h",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 23,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-python-3-from-scratch-python-for-absolute-beginners/",
       "title": "Learn Python 3 From Scratch | Python for Absolute Beginners",
       "creator": "Ghulam Abbas",
       "duration": "2h",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 33,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/python-fundamental-basics/",
       "title": "Learn the Building Blocks of Python for Absolute Beginners",
       "creator": "Derrick Sherrill",
       "duration": "50m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 17,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-python-language-fundamentals-in-simple-way/",
       "title": "Learn Python Language Fundamentals In Simple Way",
       "creator": "DURGASOFT DURGA",
       "duration": "10h 57m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 42,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-python-programming-and-cryptocurrency-data-analysis/",
       "title": "Python Programming Bootcamp (2019)",
       "creator": "Bordeianu Adrian",
       "duration": "3h",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 76,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-python-with-real-world-examples-and-job-interview-question/",
       "title": "Learn programming with Python",
       "creator": "Omar Alsabbagh",
       "duration": "12h 13m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 110,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/python-tutorial-complete/",
       "title": "Python for Data Science - Great Learning",
       "creator": "Bharani Akella",
       "duration": "1h 55m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 14,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/best-top-python-3-advanced-programming-basics-for-beginners/",
       "title": "Python Best Parts: Standard Library (Beginner to Advanced)",
       "creator": "Zoltán Pető",
       "duration": "33m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 14,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/pythonbasics/",
       "title": "Python For Beginners - Learn Python Completely From Scratch",
       "creator": "Robin Haney",
       "duration": "2h 37m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 43,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/learn-core-python-numpy-and-pandas/",
       "title": "Learn Core Python, Numpy and Pandas",
       "creator": "Vishal Kumar Singh",
       "duration": "2h 51m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 64,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/smnr004-python-for-data-analysis/",
       "title": "Python for Data Analysis",
       "creator": "Bob Wakefield",
       "duration": "1h 10m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 12,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/learn-python-in-80-minutes/",
       "title": "Learn Python: Python in 80 Minutes for Beginners (2023)",
       "creator": "Abraham Brownfox",
       "duration": "1h 20m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 23,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/web-engineering-with-python-and-web2py/",
       "title": "Fun and creative web engineering with Python and Web2py",
       "creator": "Mika Sjöman",
       "duration": "1h 46m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 25,
+      "level": "intermediate"
     },
     {
       "url": "https://www.udemy.com/course/basics-of-python/",
       "title": "Basics of Python",
       "creator": "Shan Singh",
       "duration": "1h 49m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 16,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/python-in-2-hours-python-programming-for-beginners/",
       "title": "Python in 3 Hours: Python Programming for Beginners",
       "creator": "Ajay Warrier",
       "duration": "2h 22m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 35,
+      "level": "beginner"
     },
     {
       "url": "https://www.udemy.com/course/exception-handling-in-python-3-try-except-else-finally-raise/",
       "title": "Exception Handling in Python 3 - try, except, else, finally",
       "creator": "DURGASOFT DURGA",
       "duration": "21h 40m",
-      "topic": "Python"
+      "topic": "Python",
+      "lectures": 78,
+      "level": "intermediate"
     },
     {
       "url": "https://github.com/open-guides/og-aws",
       "title": "The Open Guide to AWS: practical notes on every major service",
       "creator": "open-guides",
       "duration": "",
-      "topic": "Cloud"
+      "topic": "Cloud",
+      "level": "intermediate"
     }
   ]
 }

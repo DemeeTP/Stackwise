@@ -64,27 +64,38 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('Udemy cards have course art, length and Open course', await page.locator('#srcGrid .src-card .src-course-art').count() === gitUdemy && /Open course/.test(await page.locator('#srcGrid .src-card').first().innerText()) && await page.locator('#srcGrid .src-card .src-course-art .src-dur').count() === gitUdemy);
   check('Udemy links open udemy.com in a new tab', /^https:\/\/www\.udemy\.com\/course\//.test(await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('href')) && await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('target') === '_blank');
 
-  // ---- add a Udemy course through the dialog ----
-  await page.click('#srcAddBtn'); await page.waitForTimeout(150);
-  await page.fill('#edUrl', 'https://www.udemy.com/course/git-complete/');
-  await page.waitForTimeout(100);
-  check('type auto-detected from the link', await page.inputValue('#edKind') === 'udemy');
-  check('title filled from the course URL', await page.inputValue('#edTitle') === 'Git Complete');
-  await page.fill('#edCreator', 'Some Instructor');
-  await page.fill('#edH', '6'); await page.fill('#edM', '30');
-  await page.click('#edSave'); await page.waitForTimeout(250);
-  const mine = page.locator('#srcGrid .src-card', { hasText: 'Git Complete' });
-  check('added course shows in the Udemy tab', await page.locator('#srcGrid .src-card').count() === gitUdemy + 1 && await mine.count() === 1);
-  check('length stored as 6h 30m', /6h 30m/.test(await mine.innerText()));
-  // edit via the more menu
-  await mine.locator('[data-more-row]').click(); await page.click('.more-menu [data-mm="edit"]'); await page.waitForTimeout(150);
-  await page.fill('#edTitle', 'Git Complete (updated)');
-  await page.click('#edSave'); await page.waitForTimeout(200);
-  check('edit saves the new title', /Git Complete \(updated\)/.test(await page.locator('#srcGrid').innerText()));
-  // remove
-  await page.locator('#srcGrid .src-card', { hasText: 'Git Complete (updated)' }).locator('[data-more-row]').click(); await page.click('.more-menu [data-mm="remove"]'); await page.waitForTimeout(150);
-  await page.click('#rmOk'); await page.waitForTimeout(200);
-  check('remove deletes the card', await page.locator('#srcGrid .src-card').count() === gitUdemy && !/Git Complete/.test(await page.locator('#srcGrid').innerText()));
+  // ---- no adding, editing or removing: the library is the same for everyone ----
+  check('no Add, Edit details, Remove or more menu', await page.locator('#srcAddBtn, [data-more-row], [data-src-add]').count() === 0);
+  // ---- level filter + sorting ----
+  const lvl = {beginner: lib.filter(i => i.topic === 'Git' && /udemy\.com/.test(i.url) && i.level === 'beginner').length};
+  await page.click('[data-src-level="beginner"]'); await page.waitForTimeout(200);
+  check('Beginner shows only beginner courses (' + lvl.beginner + ')', await page.locator('#srcGrid .src-card').count() === lvl.beginner && await page.locator('#srcGrid .lvl-pill.lvl-beginner').count() === lvl.beginner);
+  await page.click('[data-src-level="all"]'); await page.waitForTimeout(200);
+  await page.click('[data-src-quick="short"]'); await page.waitForTimeout(200);
+  const secs = await page.$$eval('#srcGrid .src-card', cards => cards.map(c => { const m = (c.querySelector('.src-dur') || {}).textContent || ''; const h = /(\d+)h/.exec(m), mm = /(\d+)m/.exec(m); return (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0); }));
+  check('Shortest puts the shortest course first', secs.every((v, i) => i === 0 || v >= secs[i - 1]));
+  await page.click('[data-src-quick="long"]'); await page.waitForTimeout(200);
+  const secs2 = await page.$$eval('#srcGrid .src-card', cards => cards.map(c => { const m = (c.querySelector('.src-dur') || {}).textContent || ''; const h = /(\d+)h/.exec(m), mm = /(\d+)m/.exec(m); return (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0); }));
+  check('Longest puts the longest first', secs2.every((v, i) => i === 0 || v <= secs2[i - 1]));
+  await page.selectOption('#srcSort', 'rec'); await page.waitForTimeout(200);
+  // ---- Udemy lecture tracking ----
+  const udCard = page.locator('#srcGrid .src-card').first();
+  const total = parseInt((await udCard.locator('.ud-of').innerText()).replace(/\D/g, ''), 10);
+  const xpU0 = await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total);
+  await udCard.locator('[data-ud-step="1"]').click(); await page.waitForTimeout(150);
+  await page.locator('#srcGrid .src-card').first().locator('[data-ud-step="1"]').click(); await page.waitForTimeout(150);
+  check('+ counts lectures done', await page.locator('#srcGrid .src-card').first().locator('.ud-num').inputValue() === '2' && await page.locator('#srcGrid .src-card').first().locator('.thumb-progress').count() === 1);
+  check('each new lecture gives 2 XP', await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total) - xpU0 === 4);
+  await page.locator('#srcGrid .src-card').first().locator('.ud-num').fill(String(total));
+  await page.locator('#srcGrid .src-card').first().locator('.ud-num').dispatchEvent('change'); await page.waitForTimeout(250);
+  check('reaching the last lecture finishes the course', /Finished/.test(await page.locator('#srcGrid .src-card').first().innerText()));
+  await page.click('#homeNavLink'); await page.waitForTimeout(400);
+  check('home counts the finished course', /\b1\s*\/\s*\d+/.test(await page.locator('#homeStats .stat-card:nth-child(4)').innerText()));
+  await page.goBack(); await page.waitForTimeout(400);
+  await page.locator('#srcGrid .src-card').nth(1).locator('[data-ud-step="1"]').click(); await page.waitForTimeout(150);
+  await page.click('#homeNavLink'); await page.waitForTimeout(400);
+  check('home offers to continue the Udemy course', /Continue your course/i.test(await page.locator('#homeContinue').innerText()));
+  await page.goBack(); await page.waitForTimeout(400);
 
   // ---- Cloud topic ----
   await page.click('#srcTopicList .src-topic[data-topic="Cloud"]'); await page.waitForTimeout(250);
@@ -103,16 +114,9 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(100);
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(100);
   check('re-marking does not award XP twice', await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total) === xp1);
-  await page.click('#srcGrid .src-card >> nth=0 >> [data-review-row]'); await page.waitForTimeout(150);
-  check('review dialog has stars and two questions', await page.locator('#revStars .star-btn').count() === 5 && await page.locator('#revHelped').count() === 1 && await page.locator('#revLearned').count() === 1);
-  await page.click('#revStars .star-btn[data-n="4"]');
-  await page.fill('#revHelped', 'Understood branches finally');
-  await page.fill('#revLearned', 'git switch -c makes and moves to a branch');
-  await page.click('#revSave'); await page.waitForTimeout(200);
-  check('review snippet shows on the card', /git switch -c makes/.test(await page.locator('#srcGrid .src-card >> nth=0').innerText()));
-  check('4 stars shown', await page.locator('#srcGrid .src-card >> nth=0 >> .stars-static span:not(.off)').count() === 4);
-  await page.reload(); await page.waitForTimeout(700);
-  check('review persists after reload', /git switch -c makes/.test(await page.locator('#srcGrid').innerText()));
+  await page.click('#srcGrid .src-card >> nth=0 >> [data-open-reviews]'); await page.waitForTimeout(300);
+  check('Reviews opens the reviews dialog (needs the server here)', await page.locator('#revModal').isVisible() && /study\.demee\.cc/.test(await page.locator('#revModal').innerText()));
+  await page.keyboard.press('Escape');
 
   // ---- video test ----
   await page.click('#srcTopicList .src-topic[data-topic="Docker"]'); await page.waitForTimeout(250);
