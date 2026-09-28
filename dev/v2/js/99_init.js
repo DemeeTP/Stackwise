@@ -1,6 +1,6 @@
 
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Terminal Labs · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps'};
+  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps practice', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Terminal Labs · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;

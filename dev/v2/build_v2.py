@@ -472,6 +472,26 @@ rep("""    if(changed){ renderBookmarks(); saveBookmarks(); }
 rep('          <textarea class="learn-notes-textarea" id="learnNotesTextarea"></textarea>',
     '          <textarea class="learn-notes-textarea" id="learnNotesTextarea"></textarea>\n          <p class="learn-notes-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private. Only you can see your notes: they sync to your account when you are signed in and are never shown on your profile.</span></p>')
 
+# Link previews (Discord, WhatsApp, X, Slack...): Open Graph + Twitter card tags and a 1200x630 image (public/og.png)
+_desc = 'Free DevOps study site: real explanations, 74 video courses, video tests, cheat sheets, fresh exams and Terminal Labs for Linux, Python, Networking, Git, Docker, Kubernetes and Cloud.'
+rep('<title>DevOps</title>', '<title>DevOps practice</title>\n'
+    '<meta name="description" content="' + _desc + '">\n'
+    '<meta name="theme-color" content="#8B5CF6">\n'
+    '<meta property="og:type" content="website">\n'
+    '<meta property="og:site_name" content="DevOps practice">\n'
+    '<meta property="og:title" content="DevOps practice · Learn it. Run it. Ship it.">\n'
+    '<meta property="og:description" content="' + _desc + '">\n'
+    '<meta property="og:url" content="https://study.demee.cc/">\n'
+    '<meta property="og:image" content="https://study.demee.cc/og.png">\n'
+    '<meta property="og:image:type" content="image/png">\n'
+    '<meta property="og:image:width" content="1200">\n'
+    '<meta property="og:image:height" content="630">\n'
+    '<meta property="og:image:alt" content="DevOps practice: Learn it. Run it. Ship it.">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n'
+    '<meta name="twitter:title" content="DevOps practice · Learn it. Run it. Ship it.">\n'
+    '<meta name="twitter:description" content="' + _desc + '">\n'
+    '<meta name="twitter:image" content="https://study.demee.cc/og.png">')
+
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys
 _sys.path.insert(0, os.path.join(WORK, 'learn_v2'))
