@@ -85,7 +85,6 @@
       if(dpCurrentPage === 'settings') dpFillProfileForm();
       if(dpCurrentPage === 'profile') dpRenderProfile();
       if(dpCurrentPage === 'home') dpRenderHomeDynamic();
-      if(dpCurrentPage === 'signin') dpRenderSignIn();
       dpGateAfterAuth();
       dpStartNotifs();
       return dpMe;
@@ -118,7 +117,7 @@
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>'
   };
   function dpSignInButtonsHtml(){
-    var next = dpSignInNext || ((DP_ROUTING && dpCurrentPage !== 'signin') ? dpCurrentPath() : '/');
+    var next = dpSignInNext || (DP_ROUTING ? dpCurrentPath() : '/');
     if(/^\/signin/.test(next)) next = '/';
     return ['google', 'github'].map(function(p){
       var ready = !!dpAuth.providers[p];
@@ -127,12 +126,12 @@
         : '<span class="oauth-btn oauth-' + p + ' off" title="Not set up on the server yet">' + DP_PROVIDER_ICON[p] + '<span>' + label + '</span><small>not set up yet</small></span>';
     }).join('');
   }
-  // Sign-in lives on its own page (/signin); this just takes you there and remembers where you were.
-  function dpOpenSignIn(why){
+  // Sign in = a dropdown under the Sign in button. highlight makes the Google button pulse.
+  function dpOpenSignIn(why, highlight){
     if(!dpAuth.available){ dpToast('<span>Sign-in works on study.demee.cc.</span>', 3200); return; }
-    if(dpCurrentPage !== 'signin'){ dpSignInFor = ''; dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
+    if(!dpSignInFor){ dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
     dpCloseModal(); closeAllNavDropdowns(); dpCloseProfileMenu();
-    goToPage('signin');
+    dpShowSignIn(highlight);
   }
   function dpClearLocalData(){
     try {
@@ -174,7 +173,11 @@
 
   document.addEventListener('click', function(e){
     var s = e.target.closest('[data-action="signin"], #signInBtn');
-    if(s){ e.preventDefault(); dpCloseProfileMenu(); dpOpenSignIn(); }
+    if(!s) return;
+    e.preventDefault(); dpCloseProfileMenu();
+    if(s.id === 'signInBtn' && dpSignInOpen()){ dpHideSignIn(); return; }
+    dpSignInFor = '';
+    dpOpenSignIn('', s.id !== 'signInBtn');
   });
 
   // ?signin=... after a sign-in that didn't work

@@ -13,10 +13,13 @@
     if(!DP_GATED[id]){ document.body.classList.remove('on-gated'); return false; }
     document.body.classList.add('on-gated');
     if(dpIsGuestWalled()){
+      // Stay where you were (or Home) and open the sign-in dropdown.
+      var back = dpCurrentPage && !DP_GATED[dpCurrentPage] && dpCurrentPage !== id ? dpCurrentPage : 'home';
       dpCurrentPage = id;
       dpSignInFor = id;
       dpSignInNext = DP_ROUTING ? dpCurrentPath() : '';
-      showPage('signin');
+      showPage(back);
+      setTimeout(function(){ dpOpenSignIn('', true); }, 30);
       return true;
     }
     return false;
@@ -27,7 +30,7 @@
   function dpGateAfterAuth(){
     document.body.classList.remove('auth-pending');
     try { if(dpMe) localStorage.setItem(AUTH_HINT_KEY, '1'); else localStorage.removeItem(AUTH_HINT_KEY); } catch(e){}
-    if(dpCurrentPage === 'signin' && dpMe){ var go = dpSignInNext; dpSignInNext = ''; if(DP_ROUTING && go && go !== '/signin') dpApplyPath(go.split('?')[0]); else goToPage('home'); return; }
+    if(dpMe) dpHideSignIn();
     if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
   }
 

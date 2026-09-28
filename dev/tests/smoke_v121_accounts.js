@@ -23,21 +23,27 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await a.reload(); await a.waitForTimeout(1500);
   check('guest top bar: Sign in, no avatar/name/XP', await a.isVisible('#signInBtn') && !(await a.isVisible('#profileBtn')) && !(await a.isVisible('#xpChip')) && await a.isVisible('#guestThemeBtn'));
   check('guest home: no personal stats, a sign-up call to action', !(await a.isVisible('#homeStats')) && await a.isVisible('.guest-cta'));
-  await a.click('#signInBtn'); await a.waitForTimeout(600);
-  check('Sign in opens the sign-in page with Google and GitHub', new URL(a.url()).pathname === '/signin' && await a.locator('#signin .oauth-google').count() === 1 && await a.locator('#signin .oauth-github').count() === 1);
-  await a.screenshot({ path: SH + 'signin_page.png' });
+  await a.click('#signInBtn'); await a.waitForTimeout(500);
+  check('Sign in opens a dropdown under the button with Google and GitHub', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .oauth-google').count() === 1 && await a.locator('#signinDrop .oauth-github').count() === 1 && new URL(a.url()).pathname === '/');
+  await a.screenshot({ path: SH + 'signin_drop.png' });
+  await a.keyboard.press('Escape');
+  check('Escape closes it', await a.locator('#signinDrop').isHidden());
+  await a.click('.guest-cta [data-action="signin"]'); await a.waitForTimeout(500);
+  check('"Start learning free" drops it down and highlights Google', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .oauth-google.pulse').count() === 1);
+  await a.keyboard.press('Escape');
   // the learning pages are behind the sign-in
   await a.goto(B + '/docs/linux/2'); await a.waitForTimeout(1500);
-  check('a Docs link sends guests to sign in, remembering where they were going', new URL(a.url()).pathname === '/signin' && /next=%2Fdocs%2Flinux%2F2/.test(a.url()) && /open the Docs/.test(await a.locator('.si-for').innerText()));
-  check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F2/.test(await a.getAttribute('#signin .oauth-google', 'href')));
+  check('a Docs link shows Home with the sign-in dropdown open', await a.locator('section.page.active').getAttribute('id') === 'home' && await a.isVisible('#signinDrop') && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
+  check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F2/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
   await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
   check('guests can open the Resources menu', await a.isVisible('#resourcesMega'));
   await a.click('#megaGrid-docs .mega-tile[data-topic="Git"]'); await a.waitForTimeout(500);
-  check('...but a topic in it goes to sign in', await a.locator('section.page.active').getAttribute('id') === 'signin');
-  await a.goto(B + '/'); await a.waitForTimeout(1200);
+  check('...but a topic in it opens sign in', await a.isVisible('#signinDrop') && await a.locator('section.page.active').getAttribute('id') === 'home');
+  await a.keyboard.press('Escape');
   await a.click('#heroContinueBtn'); await a.waitForTimeout(400);
-  check('home buttons that lead to learning go to sign in', await a.locator('section.page.active').getAttribute('id') === 'signin');
+  check('home buttons that lead to learning open sign in', await a.isVisible('#signinDrop'));
+  await a.keyboard.press('Escape');
   // middle click on the logo opens a new tab
   await a.goto(B + '/privacy'); await a.waitForTimeout(1000);
   const [tab] = await Promise.all([a.context().waitForEvent('page', {timeout: 5000}).catch(() => null), a.click('#brandHomeBtn', {button: 'middle'})]);

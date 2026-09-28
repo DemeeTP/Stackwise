@@ -35,7 +35,6 @@
     if(page === 'resources') return base + '/' + (dpSrcAll ? 'all' : dpSlug(bookmarksTopicState)) + '/' + dpSrcKind;
     if(page === 'watch' && dpWatchVid) return base + '/' + dpWatchVid;
     if(page === 'user') return '/u/' + encodeURIComponent(dpViewUser || '');
-    if(page === 'signin') return '/signin' + (dpSignInNext && dpSignInNext !== '/' ? '?next=' + encodeURIComponent(dpSignInNext) : '');
     return base;
   }
   // Called whenever the page or its inner state changes; batches into one history entry.
@@ -76,7 +75,8 @@
       } else if(page === 'signin'){
         var nq = (location.search.match(/[?&]next=([^&]+)/) || [])[1];
         if(nq){ try { nq = decodeURIComponent(nq); } catch(e){} if(/^\/[^\/\\]/.test(nq)) dpSignInNext = nq; }
-        goToPage('signin');
+        goToPage('home');
+        dpWhenMe(function(me){ if(!me) setTimeout(function(){ dpOpenSignIn('', true); }, 50); });
       } else if(page === 'user'){
         if(!parts[1]) return false;
         dpViewUser = parts[1];

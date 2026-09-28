@@ -2658,6 +2658,17 @@
   .notif-empty svg{width:34px; height:34px; padding:7px; border-radius:50%; background:color-mix(in srgb, var(--correct) 15%, transparent); color:var(--correct);}
   .notif-empty b{color:var(--ink);}
   @media (max-width:560px){ .notif-panel{position:fixed; left:8px; right:8px; top:60px; width:auto;} }
+  /* v122b: sign-in dropdown under the Sign in button */
+  .signin-wrap{position:relative; display:inline-flex;}
+  body:not(.guest) .signin-wrap{display:none;}
+  .signin-drop{position:absolute; right:0; top:calc(100% + 12px); width:400px; z-index:70; animation:dropIn2 .22s var(--ease) both;}
+  .signin-drop[hidden]{display:none;}
+  .signin-drop::before{content:''; position:absolute; right:26px; top:-7px; width:14px; height:14px; background:var(--paper); border-left:1px solid var(--line); border-top:1px solid var(--line); transform:rotate(45deg); z-index:3;}
+  .signin-drop .si-card{padding:26px 26px 20px; box-shadow:0 24px 60px rgba(2,6,23,.35);}
+  .signin-drop .si-card h2{font-size:1.4rem;}
+  @keyframes siPulse{0%{box-shadow:0 0 0 0 rgba(99,102,241,.7);} 70%{box-shadow:0 0 0 14px rgba(99,102,241,0);} 100%{box-shadow:0 0 0 0 rgba(99,102,241,0);}}
+  .oauth-btn.pulse{border-color:var(--g1); animation:siPulse 1.2s ease-out 3;}
+  @media (max-width:560px){ .signin-drop{position:fixed; left:8px; right:8px; top:64px; width:auto;} .signin-drop::before{display:none;} }
 
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
@@ -2683,7 +2694,10 @@
         <button type="button" class="notif-btn" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-count" id="notifCount" hidden></span></button>
         <div class="notif-panel" id="notifPanel" hidden></div>
       </div>
-      <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" hidden>Sign in</button>
+      <div class="signin-wrap">
+        <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" hidden aria-haspopup="dialog" aria-expanded="false">Sign in</button>
+        <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
+      </div>
       <div class="profile-wrap">
         <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-sm" id="topAvatar"></span><span class="profile-btn-name" id="topName"></span><svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -4312,10 +4326,6 @@
         <h3><span>Recent XP</span></h3>
         <div class="activity-list" id="profileActivity"></div>
       </div>
-    </section>
-
-    <section id="signin" class="page">
-      <div id="signinPage"></div>
     </section>
 
     <section id="user" class="page">
@@ -16031,7 +16041,6 @@ var dpGuestNow = document.body.classList.contains('guest');
     if(page === 'resources') return base + '/' + (dpSrcAll ? 'all' : dpSlug(bookmarksTopicState)) + '/' + dpSrcKind;
     if(page === 'watch' && dpWatchVid) return base + '/' + dpWatchVid;
     if(page === 'user') return '/u/' + encodeURIComponent(dpViewUser || '');
-    if(page === 'signin') return '/signin' + (dpSignInNext && dpSignInNext !== '/' ? '?next=' + encodeURIComponent(dpSignInNext) : '');
     return base;
   }
   // Called whenever the page or its inner state changes; batches into one history entry.
@@ -16072,7 +16081,8 @@ var dpGuestNow = document.body.classList.contains('guest');
       } else if(page === 'signin'){
         var nq = (location.search.match(/[?&]next=([^&]+)/) || [])[1];
         if(nq){ try { nq = decodeURIComponent(nq); } catch(e){} if(/^\/[^\/\\]/.test(nq)) dpSignInNext = nq; }
-        goToPage('signin');
+        goToPage('home');
+        dpWhenMe(function(me){ if(!me) setTimeout(function(){ dpOpenSignIn('', true); }, 50); });
       } else if(page === 'user'){
         if(!parts[1]) return false;
         dpViewUser = parts[1];
@@ -16819,7 +16829,6 @@ var dpGuestNow = document.body.classList.contains('guest');
       if(dpCurrentPage === 'settings') dpFillProfileForm();
       if(dpCurrentPage === 'profile') dpRenderProfile();
       if(dpCurrentPage === 'home') dpRenderHomeDynamic();
-      if(dpCurrentPage === 'signin') dpRenderSignIn();
       dpGateAfterAuth();
       dpStartNotifs();
       return dpMe;
@@ -16852,7 +16861,7 @@ var dpGuestNow = document.body.classList.contains('guest');
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>'
   };
   function dpSignInButtonsHtml(){
-    var next = dpSignInNext || ((DP_ROUTING && dpCurrentPage !== 'signin') ? dpCurrentPath() : '/');
+    var next = dpSignInNext || (DP_ROUTING ? dpCurrentPath() : '/');
     if(/^\/signin/.test(next)) next = '/';
     return ['google', 'github'].map(function(p){
       var ready = !!dpAuth.providers[p];
@@ -16861,12 +16870,12 @@ var dpGuestNow = document.body.classList.contains('guest');
         : '<span class="oauth-btn oauth-' + p + ' off" title="Not set up on the server yet">' + DP_PROVIDER_ICON[p] + '<span>' + label + '</span><small>not set up yet</small></span>';
     }).join('');
   }
-  // Sign-in lives on its own page (/signin); this just takes you there and remembers where you were.
-  function dpOpenSignIn(why){
+  // Sign in = a dropdown under the Sign in button. highlight makes the Google button pulse.
+  function dpOpenSignIn(why, highlight){
     if(!dpAuth.available){ dpToast('<span>Sign-in works on study.demee.cc.</span>', 3200); return; }
-    if(dpCurrentPage !== 'signin'){ dpSignInFor = ''; dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
+    if(!dpSignInFor){ dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
     dpCloseModal(); closeAllNavDropdowns(); dpCloseProfileMenu();
-    goToPage('signin');
+    dpShowSignIn(highlight);
   }
   function dpClearLocalData(){
     try {
@@ -16908,7 +16917,11 @@ var dpGuestNow = document.body.classList.contains('guest');
 
   document.addEventListener('click', function(e){
     var s = e.target.closest('[data-action="signin"], #signInBtn');
-    if(s){ e.preventDefault(); dpCloseProfileMenu(); dpOpenSignIn(); }
+    if(!s) return;
+    e.preventDefault(); dpCloseProfileMenu();
+    if(s.id === 'signInBtn' && dpSignInOpen()){ dpHideSignIn(); return; }
+    dpSignInFor = '';
+    dpOpenSignIn('', s.id !== 'signInBtn');
   });
 
   // ?signin=... after a sign-in that didn't work
@@ -18001,10 +18014,13 @@ var dpGuestNow = document.body.classList.contains('guest');
     if(!DP_GATED[id]){ document.body.classList.remove('on-gated'); return false; }
     document.body.classList.add('on-gated');
     if(dpIsGuestWalled()){
+      // Stay where you were (or Home) and open the sign-in dropdown.
+      var back = dpCurrentPage && !DP_GATED[dpCurrentPage] && dpCurrentPage !== id ? dpCurrentPage : 'home';
       dpCurrentPage = id;
       dpSignInFor = id;
       dpSignInNext = DP_ROUTING ? dpCurrentPath() : '';
-      showPage('signin');
+      showPage(back);
+      setTimeout(function(){ dpOpenSignIn('', true); }, 30);
       return true;
     }
     return false;
@@ -18015,7 +18031,7 @@ var dpGuestNow = document.body.classList.contains('guest');
   function dpGateAfterAuth(){
     document.body.classList.remove('auth-pending');
     try { if(dpMe) localStorage.setItem(AUTH_HINT_KEY, '1'); else localStorage.removeItem(AUTH_HINT_KEY); } catch(e){}
-    if(dpCurrentPage === 'signin' && dpMe){ var go = dpSignInNext; dpSignInNext = ''; if(DP_ROUTING && go && go !== '/signin') dpApplyPath(go.split('?')[0]); else goToPage('home'); return; }
+    if(dpMe) dpHideSignIn();
     if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
   }
 
@@ -18229,69 +18245,51 @@ var dpGuestNow = document.body.classList.contains('guest');
       requestAnimationFrame(step);
     });
   }
+  // The sign-in card drops down under the Sign in button.
   function dpRenderSignIn(){
-    var box = document.getElementById('signinPage');
+    var box = document.getElementById('signinDrop');
     if(!box) return;
-    var docs = dpDocsTotals().total;
-    var lib = bookmarkRows.filter(function(r){ return dpLibRow(r); });
-    var vids = lib.filter(function(r){ return dpKindOf(r) === 'youtube'; }).length;
-    var courses = lib.filter(function(r){ return dpKindOf(r) === 'udemy'; }).length;
-    var qs = (DP.tests || []).length;
-    var cs = 0; Object.keys(DP.cheats || {}).forEach(function(tp){ (DP.cheats[tp] || []).forEach(function(b){ cs += b[1].length; }); });
     var logo = document.querySelector('#brandHomeBtn img');
-    var feat = function(color, icon, title, text){ return '<div class="si-feat" style="--c:' + color + '"><span class="si-feat-icon">' + icon + '</span><div><b>' + title + '</b><span>' + text + '</span></div></div>'; };
-    var card;
-    if(dpMe){
-      card = '<div class="si-card"><div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div><h2>You\'re signed in</h2><p class="si-sub">as @' + dpEsc(dpMe.username) + '</p><button type="button" class="btn btn-grad btn-lg si-wide" data-go="home">Go to the site ' + DP_ICONS.arrow + '</button></div>';
-    } else {
-      card = '<div class="si-card">' +
-        (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
-        '<div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div>' +
-        '<h2>Start learning for free</h2>' +
-        '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
-        (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
-        '<div class="si-divider"><span>What you get</span></div>' +
-        '<ul class="si-perks">' +
-          '<li>' + DP_ICONS.check + '<span>Every chapter, video, test, drill and the exam</span></li>' +
-          '<li>' + DP_ICONS.check + '<span>XP, streaks and progress that follow you to any device</span></li>' +
-          '<li>' + DP_ICONS.check + '<span>A profile, reviews and friends to learn with</span></li>' +
-          '<li>' + DP_ICONS.check + '<span>Private notes that only you can see</span></li>' +
-        '</ul>' +
-        '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. We never post anything for you.</p></div>';
-    }
-    box.innerHTML = '<div class="si-wrap">' +
-      '<div class="si-bg" aria-hidden="true">' + dpBannerSvg('aurora') + '<div class="si-gridlines"></div></div>' +
-      '<div class="si-grid">' +
-        '<div class="si-pitch">' +
-          '<span class="si-eyebrow"><span class="dot"></span>Free forever · no credit card</span>' +
-          '<h1>Learn DevOps by <span class="grad">actually doing it.</span></h1>' +
-          '<p class="si-lead">Docs that explain how things really work, videos that remember where you stopped, a test under every video and an exam that never repeats. Linux to Kubernetes, in one place.</p>' +
-          '<div class="si-stats">' +
-            '<div><b data-count-to="' + docs + '">0</b><span>Docs chapters</span></div>' +
-            '<div><b data-count-to="' + (vids + courses) + '">0</b><span>videos &amp; courses</span></div>' +
-            '<div><b data-count-to="' + qs + '">0</b><span>test questions</span></div>' +
-            '<div><b data-count-to="' + cs + '">0</b><span>cheat sheet lines</span></div>' +
-          '</div>' +
-          '<div class="si-feats">' +
-            feat('#6366F1', DP_ICONS.book, 'Docs that make sense', 'Plain-English chapters with diagrams and real commands.') +
-            feat('#EF4444', DP_ICONS.play, 'Watch here, resume anytime', vids + ' hand-picked videos, plus ' + courses + ' free Udemy courses.') +
-            feat('#14B8A6', DP_ICONS.test, 'Test what you watched', '5 questions per video. Miss one, jump to the exact moment.') +
-            feat('#F59E0B', DP_ICONS.trophy, 'XP, levels and streaks', 'Earn XP for everything you learn and keep your streak alive.') +
-            feat('#8B5CF6', DP_ICONS.cards, 'Flashcards and quizzes', 'Every cheat sheet turns into flashcards and a quick quiz.') +
-            feat('#22C55E', DP_ICONS.user, 'Learn with friends', 'Public profile, reviews, likes and friends. Or keep it private.') +
-          '</div>' +
-        '</div>' +
-        '<div class="si-side">' + card +
-          '<div class="si-peek" aria-hidden="true">' +
-            '<span class="mock-win mock-term si-peek-a"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> kubectl get pods</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> docker ps -a<i class="caret"></i></span></span></span>' +
-            '<span class="mock-win mock-quiz si-peek-b"><span class="mock-quiz-top"><em>Question 7 / 30</em><span class="mock-timer">' + DP_ICONS.clock + '12:40</span></span><b class="mock-q"></b><b class="mock-q s"></b><span class="mock-opts"><i></i><i class="ok">' + DP_ICONS.check + '</i><i></i><i></i></span></span>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="si-topics">' + DP_TOPICS.map(function(tp){ return '<span>' + catIcon(tp) + tp + '</span>'; }).join('') + '</div>' +
-    '</div>';
-    dpCountUp(box);
+    box.innerHTML = '<div class="si-card">' +
+      (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
+      '<div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div>' +
+      '<h2>Start learning for free</h2>' +
+      '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
+      (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
+      '<div class="si-divider"><span>What you get</span></div>' +
+      '<ul class="si-perks">' +
+        '<li>' + DP_ICONS.check + '<span>Every chapter, video, test, drill and the exam</span></li>' +
+        '<li>' + DP_ICONS.check + '<span>XP, streaks and progress that follow you to any device</span></li>' +
+        '<li>' + DP_ICONS.check + '<span>A profile, reviews and friends to learn with</span></li>' +
+        '<li>' + DP_ICONS.check + '<span>Private notes that only you can see</span></li>' +
+      '</ul>' +
+      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. We never post anything for you.</p></div>';
   }
+  function dpSignInOpen(){ var d = document.getElementById('signinDrop'); return d && !d.hidden; }
+  function dpShowSignIn(highlight){
+    var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
+    if(!d) return;
+    dpRenderSignIn();
+    d.hidden = false;
+    if(b) b.setAttribute('aria-expanded', 'true');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    if(highlight){
+      var g = d.querySelector('.oauth-google');
+      if(g){ g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); try { g.focus({preventScroll: true}); } catch(e){} }
+    }
+  }
+  function dpHideSignIn(){
+    var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
+    if(d) d.hidden = true;
+    if(b) b.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', function(e){
+    if(!dpSignInOpen()) return;
+    if(e.target.closest('#signinDrop')){ if(e.target.closest('[data-go]')) dpHideSignIn(); return; }
+    if(e.target.closest('#signInBtn, [data-action="signin"]')) return;
+    dpHideSignIn();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpSignInOpen()) dpHideSignIn(); });
 
   function dpMaybeWelcome(){
     var pre = null; try { pre = sessionStorage.getItem('dp-welcome'); sessionStorage.removeItem('dp-welcome'); } catch(e){}
@@ -18342,7 +18340,6 @@ var dpGuestNow = document.body.classList.contains('guest');
     if(id === 'profile') dpRenderProfile();
     if(id === 'settings') dpFillProfileForm();
     if(id === 'user') dpRenderUser();
-    if(id === 'signin') dpRenderSignIn();
     if(id === 'cheatsheets') dpRenderCheats();
     if(id === 'resources') renderSources();
     if(id === 'tools') dpRenderDrills();

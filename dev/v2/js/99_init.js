@@ -12,7 +12,6 @@
     if(id === 'profile') dpRenderProfile();
     if(id === 'settings') dpFillProfileForm();
     if(id === 'user') dpRenderUser();
-    if(id === 'signin') dpRenderSignIn();
     if(id === 'cheatsheets') dpRenderCheats();
     if(id === 'resources') renderSources();
     if(id === 'tools') dpRenderDrills();

@@ -10,69 +10,51 @@
       requestAnimationFrame(step);
     });
   }
+  // The sign-in card drops down under the Sign in button.
   function dpRenderSignIn(){
-    var box = document.getElementById('signinPage');
+    var box = document.getElementById('signinDrop');
     if(!box) return;
-    var docs = dpDocsTotals().total;
-    var lib = bookmarkRows.filter(function(r){ return dpLibRow(r); });
-    var vids = lib.filter(function(r){ return dpKindOf(r) === 'youtube'; }).length;
-    var courses = lib.filter(function(r){ return dpKindOf(r) === 'udemy'; }).length;
-    var qs = (DP.tests || []).length;
-    var cs = 0; Object.keys(DP.cheats || {}).forEach(function(tp){ (DP.cheats[tp] || []).forEach(function(b){ cs += b[1].length; }); });
     var logo = document.querySelector('#brandHomeBtn img');
-    var feat = function(color, icon, title, text){ return '<div class="si-feat" style="--c:' + color + '"><span class="si-feat-icon">' + icon + '</span><div><b>' + title + '</b><span>' + text + '</span></div></div>'; };
-    var card;
-    if(dpMe){
-      card = '<div class="si-card"><div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div><h2>You\'re signed in</h2><p class="si-sub">as @' + dpEsc(dpMe.username) + '</p><button type="button" class="btn btn-grad btn-lg si-wide" data-go="home">Go to the site ' + DP_ICONS.arrow + '</button></div>';
-    } else {
-      card = '<div class="si-card">' +
-        (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
-        '<div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div>' +
-        '<h2>Start learning for free</h2>' +
-        '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
-        (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
-        '<div class="si-divider"><span>What you get</span></div>' +
-        '<ul class="si-perks">' +
-          '<li>' + DP_ICONS.check + '<span>Every chapter, video, test, drill and the exam</span></li>' +
-          '<li>' + DP_ICONS.check + '<span>XP, streaks and progress that follow you to any device</span></li>' +
-          '<li>' + DP_ICONS.check + '<span>A profile, reviews and friends to learn with</span></li>' +
-          '<li>' + DP_ICONS.check + '<span>Private notes that only you can see</span></li>' +
-        '</ul>' +
-        '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. We never post anything for you.</p></div>';
-    }
-    box.innerHTML = '<div class="si-wrap">' +
-      '<div class="si-bg" aria-hidden="true">' + dpBannerSvg('aurora') + '<div class="si-gridlines"></div></div>' +
-      '<div class="si-grid">' +
-        '<div class="si-pitch">' +
-          '<span class="si-eyebrow"><span class="dot"></span>Free forever · no credit card</span>' +
-          '<h1>Learn DevOps by <span class="grad">actually doing it.</span></h1>' +
-          '<p class="si-lead">Docs that explain how things really work, videos that remember where you stopped, a test under every video and an exam that never repeats. Linux to Kubernetes, in one place.</p>' +
-          '<div class="si-stats">' +
-            '<div><b data-count-to="' + docs + '">0</b><span>Docs chapters</span></div>' +
-            '<div><b data-count-to="' + (vids + courses) + '">0</b><span>videos &amp; courses</span></div>' +
-            '<div><b data-count-to="' + qs + '">0</b><span>test questions</span></div>' +
-            '<div><b data-count-to="' + cs + '">0</b><span>cheat sheet lines</span></div>' +
-          '</div>' +
-          '<div class="si-feats">' +
-            feat('#6366F1', DP_ICONS.book, 'Docs that make sense', 'Plain-English chapters with diagrams and real commands.') +
-            feat('#EF4444', DP_ICONS.play, 'Watch here, resume anytime', vids + ' hand-picked videos, plus ' + courses + ' free Udemy courses.') +
-            feat('#14B8A6', DP_ICONS.test, 'Test what you watched', '5 questions per video. Miss one, jump to the exact moment.') +
-            feat('#F59E0B', DP_ICONS.trophy, 'XP, levels and streaks', 'Earn XP for everything you learn and keep your streak alive.') +
-            feat('#8B5CF6', DP_ICONS.cards, 'Flashcards and quizzes', 'Every cheat sheet turns into flashcards and a quick quiz.') +
-            feat('#22C55E', DP_ICONS.user, 'Learn with friends', 'Public profile, reviews, likes and friends. Or keep it private.') +
-          '</div>' +
-        '</div>' +
-        '<div class="si-side">' + card +
-          '<div class="si-peek" aria-hidden="true">' +
-            '<span class="mock-win mock-term si-peek-a"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> kubectl get pods</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> docker ps -a<i class="caret"></i></span></span></span>' +
-            '<span class="mock-win mock-quiz si-peek-b"><span class="mock-quiz-top"><em>Question 7 / 30</em><span class="mock-timer">' + DP_ICONS.clock + '12:40</span></span><b class="mock-q"></b><b class="mock-q s"></b><span class="mock-opts"><i></i><i class="ok">' + DP_ICONS.check + '</i><i></i><i></i></span></span>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="si-topics">' + DP_TOPICS.map(function(tp){ return '<span>' + catIcon(tp) + tp + '</span>'; }).join('') + '</div>' +
-    '</div>';
-    dpCountUp(box);
+    box.innerHTML = '<div class="si-card">' +
+      (dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>Sign in to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
+      '<div class="si-logo">' + (logo ? '<img src="' + logo.src + '" alt="">' : '') + '</div>' +
+      '<h2>Start learning for free</h2>' +
+      '<p class="si-sub">Create your account or sign back in. One click, no password to remember.</p>' +
+      (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
+      '<div class="si-divider"><span>What you get</span></div>' +
+      '<ul class="si-perks">' +
+        '<li>' + DP_ICONS.check + '<span>Every chapter, video, test, drill and the exam</span></li>' +
+        '<li>' + DP_ICONS.check + '<span>XP, streaks and progress that follow you to any device</span></li>' +
+        '<li>' + DP_ICONS.check + '<span>A profile, reviews and friends to learn with</span></li>' +
+        '<li>' + DP_ICONS.check + '<span>Private notes that only you can see</span></li>' +
+      '</ul>' +
+      '<p class="si-legal">By continuing you agree to the <button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>. We never post anything for you.</p></div>';
   }
+  function dpSignInOpen(){ var d = document.getElementById('signinDrop'); return d && !d.hidden; }
+  function dpShowSignIn(highlight){
+    var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
+    if(!d) return;
+    dpRenderSignIn();
+    d.hidden = false;
+    if(b) b.setAttribute('aria-expanded', 'true');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    if(highlight){
+      var g = d.querySelector('.oauth-google');
+      if(g){ g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); try { g.focus({preventScroll: true}); } catch(e){} }
+    }
+  }
+  function dpHideSignIn(){
+    var d = document.getElementById('signinDrop'), b = document.getElementById('signInBtn');
+    if(d) d.hidden = true;
+    if(b) b.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', function(e){
+    if(!dpSignInOpen()) return;
+    if(e.target.closest('#signinDrop')){ if(e.target.closest('[data-go]')) dpHideSignIn(); return; }
+    if(e.target.closest('#signInBtn, [data-action="signin"]')) return;
+    dpHideSignIn();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpSignInOpen()) dpHideSignIn(); });
 
   function dpMaybeWelcome(){
     var pre = null; try { pre = sessionStorage.getItem('dp-welcome'); sessionStorage.removeItem('dp-welcome'); } catch(e){}
