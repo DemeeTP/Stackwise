@@ -1,2 +1,11 @@
 desktop.ini
 Thumbs.db
+
+# local build + dev server (see CLAUDE.md)
+dev/devops-practice-site.html
+dev/node_modules/
+dev/.local-site/
+.wrangler/
+__pycache__/
+*.pyc
+.dev.vars

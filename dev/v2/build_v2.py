@@ -1,12 +1,26 @@
 """Builds devops-practice-site.html from base_v117.html + the v2 sources in this folder.
 Always starts from the pristine base, so it can be re-run after any edit."""
-import json, os, re, glob
+import json, os, re, glob, builtins
+# Always read and write UTF-8 with \n line endings (Windows would otherwise use cp1252 and \r\n).
+_open0 = builtins.open
+def _open_utf8(file, mode='r', *a, **k):
+    if 'b' not in mode and not a:
+        k.setdefault('encoding', 'utf-8')
+        if any(c in mode for c in 'wax'): k.setdefault('newline', '\n')
+    return _open0(file, mode, *a, **k)
+builtins.open = _open_utf8
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, '..')
 BASE = os.path.join(WORK, 'base_v117.html')
 OUT = os.path.join(WORK, 'devops-practice-site.html')
-T = os.path.join(WORK, 'tests_v1')
+# Folder names differ between the repo (dev/content, dev/learn) and the old flat work folder (tests_v1, learn_v2).
+def _pick(*names):
+    for n in names:
+        if os.path.isdir(os.path.join(WORK, n)): return os.path.join(WORK, n)
+    return os.path.join(WORK, names[0])
+T = _pick('content', 'tests_v1')
+LEARN = _pick('learn', 'learn_v2')
 
 s = open(BASE, encoding='utf-8').read()
 
@@ -42,7 +56,7 @@ data = {
     'essays': json.load(open(os.path.join(T, 'essays.json'))),
 }
 import sys as _sys0
-_sys0.path.insert(0, os.path.join(WORK, 'learn_v2'))
+_sys0.path.insert(0, LEARN)
 import cheats as _cheats
 data['cheats'] = {tp: [[title, [[a, b] for a, b in items]] for title, items in blocks] for tp, blocks in _cheats.C.items()}
 data_js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -532,9 +546,14 @@ rep('<title>DevOps</title>', '<title>Stackwise: learn DevOps, one command at a t
 
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys
-_sys.path.insert(0, os.path.join(WORK, 'learn_v2'))
+_sys.path.insert(0, LEARN)
 import build as _learn
 s = _learn.splice(s)
 
 open(OUT, 'w', encoding='utf-8').write(s)
 print('built', OUT, len(s), 'bytes; tests', len(tests), 'drills', len(data['drills']), 'essays', len(data['essays']))
+# In the repo (dev/ next to public/), also publish it as public/index.html.
+_pub = os.path.join(WORK, '..', 'public')
+if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')):
+    open(os.path.join(_pub, 'index.html'), 'w', encoding='utf-8').write(s)
+    print('copied to', os.path.normpath(os.path.join(_pub, 'index.html')))

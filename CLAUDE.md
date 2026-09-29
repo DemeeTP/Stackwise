@@ -1,0 +1,139 @@
+# Stackwise (study.demee.cc)
+
+A free site for learning DevOps: Docs, video courses with tests, an exam, essays, cheat sheets, hands-on Challenges, XP/streaks/badges, accounts and reviews. It was called "DevOps practice" until v146 (you will still see that name in old code, file names and the Cloudflare project). The owner is Demee. He deploys; you build, test and hand over.
+
+## Stack
+
+- **Hosting:** Cloudflare Pages, repo `DemeeTP/Devops-site`, branch `master`. Pushing to master deploys. Pages serves `public/` plus `functions/`.
+- **Frontend:** one big single-page app, `public/index.html`. It is **built**, never edited by hand (see Build).
+- **Backend:** Pages Functions.
+  - `functions/_middleware.js` loads the signed-in user, sets security headers and calls `touchUser`.
+  - `functions/auth/[[path]].js` handles Google (PKCE) and GitHub OAuth, logout, and `/auth/dev` for local login.
+  - `functions/api/[[path]].js` covers progress sync, profiles, friends, reviews, notifications/news, feedback, admin endpoints, `/api/hit` analytics and `/api/watch` tracking.
+  - Shared helpers: `lib/util.js`, `lib/items.js`, `lib/meta.js`.
+- **Database:** Cloudflare D1, binding `DB`, database `devops-study`. Tables are in `schema.sql`, all `CREATE ... IF NOT EXISTS`.
+- **Env vars** (set in the Cloudflare dashboard, never in the repo):
+  - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`
+  - `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`
+  - `ADMIN_EMAILS`
+  - `DEV_LOGIN` is local only and must never be set in production.
+
+## Layout
+
+```
+public/          deployed: index.html (built), favicon.svg, favicon-32.png, apple-touch-icon.png, og-v3.png (link preview), bookmarks.json (courses/videos), edits.json
+functions/ lib/  deployed server code
+schema.sql       D1 tables
+SETUP-ACCOUNTS.md  dashboard steps + SQL for each backend version (owner follows it)
+dev/             NOT deployed: everything used to build and test
+  base_v117.html       the pristine old page; build_v2.py starts from it every time
+  v2/build_v2.py       the build: patches the base with rep()/regex, injects v2/*.html, v2/app.css and v2/js/*.js, content data, Docs
+  v2/js/NN_name.js     the app, split into modules (see below)
+  v2/*.html, app.css   page markup pieces and styles
+  content/             video chapters (videos.json), video-test questions (q_*.json), essays, drills, channels, Udemy data
+  learn/               Docs chapters (topic_*.py, new_*.py, cloud_parts.py) + cheat sheets (cheats.py)
+  tests/               Playwright smoke tests + run_all.mjs
+  api/                 local server (local.mjs), API + OAuth tests, wrangler.local.example.toml
+  brand/               Stackwise logo pack
+  retired/             old code kept for reference, not built
+```
+
+## Build
+
+```
+cd dev
+python v2/build_v2.py
+```
+
+This writes `dev/devops-practice-site.html` (git-ignored) and copies it to `public/index.html`. Always rebuild after changing anything in `dev/v2`, `dev/content` or `dev/learn`, and commit the new `public/index.html` together with the source change.
+
+How the build fits together (read before touching JS):
+- **One shared scope.** All `v2/js/*.js` files are concatenated in file-name order into one block, appended inside the base page's main IIFE. They share one scope with each other and with the base's top-level code.
+- **No duplicate names.** Top-level `function` and `var` names must be unique across all modules and the base, or a later one silently overrides an earlier one. Grep before adding a name.
+- **Extending a function:** wrap it with `var f = dpX; dpX = function(){ ...; return f.apply(this, arguments); }`. This is how `dpOnPage`, `dpAwardXp` and others get hooked.
+- **Base code in inner IIFEs is out of reach.** For example, the Python interpreter isn't visible to v2 code. Expose what you need through `megaHooks` with a `rep()` in `build_v2.py`; see `megaHooks.py`, used by the Python challenges.
+- **`rep(old, new)` fails loudly.** It asserts the old text exists exactly once, so a failed rep means the base or an earlier patch changed.
+- **Challenges** live in `10_challenges.js` (engine, shell, UI, nano editor) and `10c_<topic>.js` (8 topics × 12 missions).
+  - Each mission defines `make(r)` (seeded random world), and either `answer` (find missions, `submit X`) or `check(ctx)` (fix missions, complete by themselves).
+  - A "New set" re-seeds the topic.
+  - `tests/solve_v145.js` solves every mission across several seeds with real commands. Keep it passing when you add or change missions.
+
+Main modules:
+
+| Module | What it does |
+| --- | --- |
+| `01_core` | helpers, `dpToast` (only "+N XP" toasts are allowed through), storage |
+| `02_progress` | XP, levels, badges |
+| `04_home` | home page |
+| `07_docs` | Docs |
+| `11_watch` | in-site YouTube player |
+| `12_router` | real URLs via the History API |
+| `13_exam_ui` | 20-minute exam |
+| `16_account` | sign in/out |
+| `17_sync` | syncs every `fn-*` localStorage key to the account, with a merge rule per key |
+| `18_social` | reviews, profiles, friends |
+| `21_gate` | guest gating, nav-once guard |
+| `22_notify` | news only |
+| `24_search` | site search |
+| `27_admin` | dashboard, news composer |
+| `29_calm` | click-spam guard |
+| `30_watchtrack` | server-verified watching |
+| `32_notes` | notes page |
+| `33_adpreview` | owner-only ad preview |
+| `99_init` | page titles, init |
+
+## Run locally
+
+One-time setup:
+
+```
+cd dev
+npm install
+npx playwright install chromium
+```
+
+Then:
+
+- `npm run dev` starts the site on http://127.0.0.1:8788 (Pages + Functions + a local D1).
+  - It works from a git-ignored copy in `dev/.local-site`, because a `wrangler.toml` must never be in the repo root: Pages would read it as the real config.
+- `npm run dev -- --reset` does the same with an empty local database.
+- `npm run sync` copies a fresh build into the running server.
+- Local sign-in: open `http://127.0.0.1:8788/auth/dev?user=NAME&email=admin@example.test`. That email is the local admin.
+
+## Test
+
+The local server must be running for most suites.
+
+- `npm test` runs every suite. `npm test -- v144 admin` runs only suites whose file name matches.
+- `npm run test:api` runs the API checks. `npm run test:oauth` runs the fake Google/GitHub round trip.
+- Known flaky suites (re-run once before digging in):
+  - `smoke_v121_accounts` needs a fresh DB: `npm run dev -- --reset`.
+  - `smoke_mega_menu`.
+  - The arrow-keys check in `smoke_v2_practice`.
+- Headless Chrome is treated as a bot, so it doesn't create `page_hits`.
+
+## Rules from the owner (always)
+
+- **Never push, deploy or run destructive git** unless he asks. Show him what changed and let him ship. His alias is `git ship "vNNN: message"` (commit + push).
+- **Secrets never go in files or chat.** OAuth IDs and secrets only go into the Cloudflare dashboard. Don't ask him to paste them.
+- **Dashboard work is his.** Cloudflare, Google Cloud and GitHub settings are done by him. Give short, exact click-by-click steps.
+- **Schema changes:**
+  - add them to `schema.sql` with `IF NOT EXISTS`;
+  - add a section to `SETUP-ACCOUNTS.md`;
+  - give him the SQL to paste into the D1 console. That SQL must have **no comments**, because the console rejects them.
+- **Private notes must never be lost, no matter what.** That covers `fn-learn-notes*` and `fn-video-notes-v1`, plus anything the user typed. Never rename or drop a `fn-*` key without a migration and a sync merge rule.
+- **UI:**
+  - The only pop-up allowed is the "+N XP" toast. Everything else is inline or in the notifications panel (admin news only).
+  - Every button must survive spam-clicking without reloading or double-firing.
+  - Check light and dark mode, and phone width.
+- **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v146**). Put it in the commit message.
+
+## Current state (end of Sept 2026)
+
+- **v145:** Challenges for all 8 topics, New set, new landing page.
+- **v146:** the Stackwise rebrand. Owl logo in the header and footer, favicons, link-preview image `og-v3.png`, titles and legal pages.
+- **Still pending (owner's dashboard steps):**
+  - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
+  - GitHub OAuth app: same name and icon.
+- **Ideas on the table:** side ads that don't get in the way of studying (preview only, owner-only toggle), growing beyond DevOps under the Stackwise name.

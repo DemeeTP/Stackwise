@@ -2,7 +2,7 @@
 // Find missions: run the discovery commands, check the answer is visible in the output, then submit it.
 // Fix missions: run the fix commands and check the mission completes by itself.
 const { chromium } = require('playwright');
-const B = 'http://127.0.0.1:8788';
+const B = require('./_paths').BASE;
 const SEEDS = (process.env.SEEDS || '11,222,3333,44444').split(',').map(Number);
 let fails = 0, oks = 0; const bad = (m) => { console.log('FAIL ' + m); fails++; };
 

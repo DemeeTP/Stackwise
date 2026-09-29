@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
     window.claude = { use: async () => ({ text: 'noop' }) };
   });
 
-  await page.goto('file:///home/claude/work/devops-practice-site.html');
+  await page.goto('file://' + require('./_paths').SITE);
   await page.evaluate(() => { try { localStorage.clear(); } catch(e){} });
   await page.reload();
   await page.waitForTimeout(500);
@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
     console.log((cond ? 'PASS' : 'FAIL') + ' - ' + name);
   }
 
-  check('Learn is no longer a top-bar link (it lives under Resources > Docs)', await page.locator('.nav-link[data-target="learn"]').count() === 0);
+  check('Docs has a direct top-bar tab (and lives under Resources too)', await page.locator('.nav-link[data-target="learn"]').count() === 1);
   await page.click('#resourcesNavLink').then(() => page.click('.mega-side-item[data-mega-tab="docs"]')).then(() => page.click('#megaExplore-docs'));
   await page.waitForTimeout(300);
 

@@ -1,5 +1,7 @@
 # dev/ (not deployed)
 
+**Start with `/CLAUDE.md`** in the repo root: it has the current layout, build, local server, tests and rules. The version notes below are history.
+
 Source files Claude uses to build `public/index.html`. Cloudflare only serves `public/` (plus `functions/`), so nothing here goes live.
 
 - `content/`: video chapter data (`videos.json`), the video-test questions (`q_*.json`), command drills (`drills.json`), essay prompts and sample answers (`essays.json`), plus `validate.py` for the questions.

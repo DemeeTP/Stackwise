@@ -3,8 +3,8 @@
 // private profiles, banner + picture, log out clears the browser.
 // Needs: bash api/reset_db.sh && bash api/start_wr.sh
 const { chromium } = require('playwright');
-const B = 'http://127.0.0.1:8788';
-const SH = '/tmp/claude-0/-home-claude/33293793-c9b4-5fc0-a456-f611924b8a8b/scratchpad/shots/';
+const B = require('./_paths').BASE;
+const SH = require('path').join(require('./_paths').SHOTS, 'dp-shots') + require('path').sep; require('fs').mkdirSync(SH, { recursive: true });
 const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((c ? 'PASS' : 'FAIL') + ' - ' + n); };
 (async () => {
   const browser = await chromium.launch();

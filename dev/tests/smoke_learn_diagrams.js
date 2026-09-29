@@ -10,7 +10,7 @@ const path = require('path');
     window.claude = { use: async () => ({ text: 'noop' }) };
   });
 
-  const fileUrl = 'file://' + path.resolve(__dirname, 'devops-practice-site.html');
+  const fileUrl = 'file://' + require('./_paths').SITE;
   await page.goto(fileUrl);
   await page.evaluate(() => { try { localStorage.clear(); } catch(e){} });
   await page.reload();

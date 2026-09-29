@@ -1,7 +1,7 @@
 // v144: exam countdown + back, sample answer toggle, XP-only pop-ups, loop nodes after Back,
 // search closes on outside click, notes page, challenges, watch lock, dashboard origin, ad preview.
 const { chromium } = require('playwright');
-const B = 'http://127.0.0.1:8788';
+const B = require('./_paths').BASE;
 let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) fails++; };
 (async () => {
   const br = await chromium.launch();

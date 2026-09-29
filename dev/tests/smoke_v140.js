@@ -1,6 +1,6 @@
 // v140: news-only bell + pop-ups, hexagon achievements, calm clicks, watch notes + chapter strip.
 const { chromium } = require('playwright');
-const B = 'http://127.0.0.1:8788';
+const B = require('./_paths').BASE;
 const S = process.env.SHOTS || '';
 let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) fails++; };
 const J = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });

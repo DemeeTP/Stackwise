@@ -5,15 +5,18 @@ const fs = require('fs'), path = require('path');
 const { serve, checker, fresh } = require('./v2_helpers');
 (async () => {
   const { server, base } = await serve();
-  const lib = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'site/bookmarks.json'), 'utf8')).items;
+  const lib = JSON.parse(fs.readFileSync(require('./_paths').BOOKMARKS, 'utf8')).items;
   const browser = await browser_launch();
   async function browser_launch(){ return chromium.launch(); }
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
   await page.route('https://www.youtube.com/iframe_api', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: `
-    window.__yt = {t: 0, state: -1, opts: null, lastStart: 0};
+    window.__yt = {t: 0, state: -1, opts: null, lastStart: 0, readyDelay: window.__ytDelay || 30};
     window.YT = {Player: function(id, opts){
+      window.__yt.made = (window.__yt.made || 0) + 1; var self = this;
+      setTimeout(function(){ opts.events && opts.events.onReady && opts.events.onReady({target: self}); }, window.__yt.readyDelay || 30);
       window.__yt.opts = opts; window.__yt.t = opts.playerVars.start || 0; window.__yt.lastStart = window.__yt.t;
       var el = document.getElementById(id); var f = document.createElement('iframe'); f.id = id; el.replaceWith(f);
+      this.getIframe = function(){ return f; }; this.destroy = function(){};
       this.getCurrentTime = function(){ return window.__yt.t; };
       this.getDuration = function(){ return window.__DP_DATA.videos[opts.videoId] ? window.__DP_DATA.videos[opts.videoId].len : 600; };
       this.getPlayerState = function(){ return window.__yt.state; };
@@ -47,7 +50,8 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('Linux YouTube cards match the library (' + linuxVideos + ')', await page.locator('#srcGrid .src-card').count() === linuxVideos);
   check('YouTube count badge', (await page.locator('#srcTabs [data-count="youtube"]').innerText()) === String(linuxVideos));
   check('cards are boxes with an Open button', await page.locator('#srcGrid .src-card .btn-open').count() === linuxVideos);
-  check('every Linux video has a Take a test button', await page.locator('#srcGrid .src-card .btn-test').count() === linuxVideos);
+  const linuxWithTests = await page.evaluate(() => { const c = {}; window.__DP_DATA.tests.forEach(q => c[q.v] = (c[q.v] || 0) + 1); return Array.from(document.querySelectorAll('#srcGrid .src-card [data-play]')).map(a => a.getAttribute('data-play')).filter((v, i, a) => a.indexOf(v) === i && c[v] >= 3).length; });
+  check('every Linux video with questions has a Take a test button', linuxWithTests > 0 && await page.locator('#srcGrid .src-card .btn-test').count() === linuxWithTests);
   const openHref = await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('href');
   check('Watch button plays in the site (YouTube link kept for middle-click)', /youtube\.com\/watch\?v=/.test(openHref) && await page.locator('#srcGrid .src-card .btn-open').first().getAttribute('target') === null && (await page.locator('#srcGrid .src-card .btn-open').first().innerText()).trim() === 'Watch');
   check('no stray scrollbar on the tab row', await page.evaluate(() => { const t = document.getElementById('srcTabs'); return t.scrollHeight <= t.clientHeight + 1; }));
@@ -101,7 +105,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#srcTopicList .src-topic[data-topic="Cloud"]'); await page.waitForTimeout(250);
   check('Cloud Udemy tab lists its courses', await page.locator('#srcGrid .src-card').count() === lib.filter(i => i.topic === 'Cloud' && /udemy\.com/.test(i.url)).length);
   await page.click('#srcTabs [data-kind="youtube"]'); await page.waitForTimeout(200);
-  check('the cloud videos moved from DevOps to Cloud', await page.locator('#srcGrid .src-card').count() === 3 && /Cloud Computing Explained/.test(await page.locator('#srcGrid').innerText()));
+  check('the cloud videos moved from DevOps to Cloud', await page.locator('#srcGrid .src-card').count() === lib.filter(i => i.topic === 'Cloud' && /youtube/.test(i.url)).length && /Cloud Computing Explained/.test(await page.locator('#srcGrid').innerText()));
   await page.click('#srcTopicList .src-topic[data-topic="Git"]'); await page.waitForTimeout(200);
 
   // ---- watched + review ----
@@ -110,7 +114,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(200);
   const xp1 = await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total);
   check('marking a video watched gives 15 XP', xp1 - xp0 === 15);
-  check('watched flag on the thumbnail', await page.locator('#srcGrid .src-card >> nth=0 >> .src-watched-flag').count() === 1);
+  check('watched card stands out (veil + class)', await page.locator('#srcGrid .src-card >> nth=0 >> .src-done-veil').count() === 1 && /is-watched/.test(await page.locator('#srcGrid .src-card >> nth=0').getAttribute('class')));
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(100);
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(100);
   check('re-marking does not award XP twice', await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total) === xp1);
@@ -122,13 +126,15 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#srcTopicList .src-topic[data-topic="Docker"]'); await page.waitForTimeout(250);
   await page.click('#srcGrid .btn-test >> nth=0'); await page.waitForTimeout(250);
   check('test opens in a dialog', await page.locator('#testRoot').isVisible());
-  check('5 questions per test', await page.locator('#testRoot .test-progress i').count() === 5);
+  const nQ = await page.locator('#testRoot .test-progress i').count();
+  const expectN = await page.evaluate(() => { const v = Object.keys(JSON.parse(localStorage.getItem('fn-video-test-seen')))[0]; const d = window.__DP_DATA.videos[v].len / 60; const pool = window.__DP_DATA.tests.filter(q => q.v === v).length; return Math.min(pool, d < 10 ? 3 : d < 20 ? 5 : d < 40 ? 7 : d < 70 ? 9 : d < 120 ? 11 : 14); });
+  check('test length follows the video length (' + nQ + ')', nQ === expectN);
   const testVid = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('fn-video-test-seen')); return Object.keys(s)[0]; });
   const firstIds = await page.evaluate(v => JSON.parse(localStorage.getItem('fn-video-test-seen'))[v], testVid);
   const pool = await page.evaluate(v => window.__DP_DATA.tests.filter(q => q.v === v), testVid);
   check('questions come from this video only', firstIds.every(id => id.indexOf(testVid + '-') === 0));
   let wrongLinkOk = null;
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < nQ; k++) {
     const qid = firstIds[k];
     const q = pool.find(x => x.id === qid);
     const isTyped = await page.locator('#testTyped').count();
@@ -153,17 +159,18 @@ const { serve, checker, fresh } = require('./v2_helpers');
     await page.click('#testNext'); await page.waitForTimeout(150);
   }
   check('wrong answers show the explanation + a link to the exact timestamp', wrongLinkOk === true);
-  check('result screen shows 2/5', /2\/5/.test(await page.locator('#testRoot .ring').innerText()));
-  check('missed questions listed with watch links', await page.locator('#testRoot .test-miss').count() === 3 && await page.locator('#testRoot .test-miss .watch-at').count() === 3);
+  const nRight = Math.floor(nQ / 2), nWrong = nQ - nRight;
+  check('result screen shows the score', new RegExp(nRight + '/' + nQ).test(await page.locator('#testRoot .ring').innerText()));
+  check('missed questions listed with watch links', await page.locator('#testRoot .test-miss').count() === nWrong && await page.locator('#testRoot .test-miss .watch-at').count() === nWrong);
   const res = await page.evaluate(v => JSON.parse(localStorage.getItem('fn-video-tests'))[v], testVid);
-  check('best score saved', res.best === 2 && res.of === 5 && res.attempts === 1);
+  check('best score saved', res.best === nRight && res.of === nQ && res.attempts === 1);
   await page.click('#testRetake'); await page.waitForTimeout(200);
   const secondIds = await page.evaluate(v => JSON.parse(localStorage.getItem('fn-video-test-seen'))[v], testVid);
   const overlap = secondIds.filter(id => firstIds.indexOf(id) > -1).length;
-  const freshAvailable = pool.length - 5;
-  check('retake prefers questions you have not just seen', overlap === Math.max(0, 5 - freshAvailable));
+  const freshAvailable = pool.length - nQ;
+  check('retake prefers questions you have not just seen', overlap === Math.max(0, nQ - freshAvailable));
   await page.keyboard.press('Escape');
-  check('card shows the best test score', /Test 2\/5/.test(await page.locator('#srcGrid').innerText()));
+  check('card shows the best test score, updated in place', new RegExp('Retake · best ' + nRight + '/' + nQ).test(await page.locator('#srcGrid').innerText()));
 
   // ---- watching inside the site (fake YouTube player API) ----
   await page.click('#srcTopicList .src-topic[data-topic="Docker"]'); await page.waitForTimeout(200);
@@ -180,6 +187,20 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('no Up next, no YouTube button, no player note', await page.locator('#watchNext, #watchOnYt, .watch-note').count() === 0);
   check('channel name links to the channel in a new tab', (await page.getAttribute('#watchChannel', 'href')) === chanUrl && (await page.getAttribute('#watchChannel', 'target')) === '_blank');
   check('YouTube controls are off; ours are there', await page.evaluate(() => window.__yt.opts.playerVars.controls === 0) && await page.locator('#wcPlay').count() === 1 && await page.locator('#wcSeek').count() === 1);
+  check('CC button in the bar, off by default', await page.locator('.wc-bar #wcCC').count() === 1 && await page.evaluate(() => window.__yt.opts.playerVars.cc_load_policy === 0) && !(await page.locator('#wcCC').getAttribute('class')).includes('on'));
+  await page.hover('.watch-stage'); await page.click('#wcCC');
+  check('CC toggles on and is remembered', (await page.locator('#wcCC').getAttribute('class')).includes(' on') && await page.evaluate(() => localStorage.getItem('fn-cc-on')) === '1' && await page.locator('#wcCC').getAttribute('aria-pressed') === 'true');
+  await page.click('#wcCC');
+  check('CC toggles back off', await page.evaluate(() => localStorage.getItem('fn-cc-on')) === '0');
+  // A page load that renders the watch page twice before YouTube is ready must not leave a dead player.
+  await page.addInitScript(() => { window.__ytDelay = 1200; });
+  await page.goto(base + '/watch/' + vid); await page.waitForTimeout(250);
+  await page.evaluate(() => { window.dispatchEvent(new PopStateEvent('popstate')); });
+  await page.waitForTimeout(150);
+  await page.evaluate(() => { window.dispatchEvent(new PopStateEvent('popstate')); });
+  await page.waitForTimeout(1800);
+  await page.hover('.watch-stage'); await page.click('#wcHit'); await page.waitForTimeout(300);
+  check('double render before ready: one player, and clicking plays', await page.evaluate(() => window.__yt.made) === 1 && await page.evaluate(() => window.__yt.state) === 1);
   await page.evaluate(() => { window.__yt.t = 1300; window.__yt.state = 1; });
   await page.waitForTimeout(3400);
   const saved = await page.evaluate(v => JSON.parse(localStorage.getItem('fn-watch-v1'))[v], vid);

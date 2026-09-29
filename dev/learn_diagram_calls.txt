@@ -1,0 +1,32 @@
+learnDiagramHtml(LEARN_DIAG_FS_TREE, '0 0 700 230', 'Linux filesystem tree: root splits into etc, home, var, usr, tmp; home contains the demee user folder',
+              'One tree, one root. <code>/home/demee</code> (highlighted) is just two hops down from <code>/</code> Every other path on the system resolves the same way.')
+
+learnDiagramHtml(LEARN_DIAG_PROC_TREE, '0 0 700 220', 'Process tree from systemd to a running script, with SIGTERM and SIGKILL both aimed at its PID',
+              'Every process has a parent - <code>systemd</code> spawns your shell, your shell spawns the script. A signal doesn\'t care about that tree, it just targets a PID directly.')
+
+learnDiagramHtml(LEARN_DIAG_COMPREHENSION, '0 0 760 160', 'A list comprehension filters range(5) down to 0, 2, 4, then squares each into the result',
+              'Read a comprehension right-to-left in two steps: the <code>if</code> filters what survives, then the leading expression transforms whatever\'s left.')
+
+learnDiagramHtml(LEARN_DIAG_INHERIT, '0 0 640 270', 'Puppy(Dog) inherits Dog\'s __init__ and overrides its bark method',
+              'A subclass gets everything the parent has for free. Overriding <code>bark()</code> replaces just that one method - <code>__init__</code> still comes from Dog.')
+
+learnDiagramHtml(LEARN_DIAG_TCPIP, '0 0 700 140', 'One frame on the wire: Ethernet header, then IP header, then TCP header, then the application data',
+            'Each layer doesn\'t replace the one below it, it wraps it. By the time your HTTP request hits the wire it\'s carrying three headers in front of it, one per layer it passed through.')
+
+learnDiagramHtml(LEARN_DIAG_DNS, '0 0 760 190', 'DNS lookup: client asks the resolver, which asks root, then TLD, then authoritative servers, then the answer travels back',
+            'A lookup you never see happen: the resolver does the actual hopping between servers on your behalf and hands your browser just the final IP address.')
+
+learnDiagramHtml(LEARN_DIAG_CONTAINER_VM, '0 0 700 260', 'VMs each carry a full guest OS on top of a hypervisor; containers share one host OS through the Docker engine',
+            'Same hardware, two different stacks. Every VM drags along a whole guest OS - containers skip that and share the host\'s kernel, which is why you can pack more of them in and start them faster.')
+
+learnDiagramHtml(LEARN_DIAG_GIT_FLOW, '0 0 780 200', 'A change moves from the working directory to staging to the local repository, then push/pull sync it with the remote',
+              'The whole chapter in one line: <code>add</code> and <code>commit</code> move a change through your own machine, <code>push</code> and <code>pull</code> are the only two commands that ever touch the network.')
+
+learnDiagramHtml(LEARN_DIAG_GIT_BRANCH, '0 0 700 210', 'main line of commits with feature-x branching off, adding two commits, then merging back in as a merge commit',
+              'A branch is just commits that diverge from a point and, eventually, rejoin it. The merge commit (highlighted) is where both histories become one again.')
+
+learnDiagramHtml(LEARN_DIAG_TOOL_LIFECYCLE, '0 0 760 140', 'Terraform provisions infrastructure, Ansible configures it, Docker packages the app, Kubernetes orchestrates containers at scale',
+            'Four tools, four different jobs in the same lifecycle - the exam distractor is usually swapping two of these, like calling Terraform a configuration tool.')
+
+learnDiagramHtml(LEARN_DIAG_CICD_GATE_EN, '0 0 800 200', 'Pipeline: Code, Git, Build, Test, Deploy, Monitor in sequence, with a stop branch off Test if it fails',
+            'That "each stage only runs if the one before it passed" line is the whole point: fail the Test stage and Deploy and Monitor never get a turn.')

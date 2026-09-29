@@ -6,7 +6,7 @@ const path = require('path');
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  const url = 'file://' + path.resolve(__dirname, 'devops-practice-site.html');
+  const url = 'file://' + require('./_paths').SITE;
   let failures = [];
   const check = (n, c) => { if (!c) failures.push(n); console.log((c ? 'PASS' : 'FAIL') + ' - ' + n); };
 

@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => { window.claude = { use: async () => ({ text: 'noop' }) }; });
 
-  await page.goto('file:///home/claude/work/devops-practice-site.html');
+  await page.goto('file://' + require('./_paths').SITE);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.waitForTimeout(400);

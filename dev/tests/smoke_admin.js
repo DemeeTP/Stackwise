@@ -1,6 +1,6 @@
 // v138: owner dashboard at /admin (local Pages server + D1). Admin = ADMIN_EMAILS (admin@example.test locally).
 const { chromium } = require('playwright');
-const B = 'http://127.0.0.1:8788';
+const B = require('./_paths').BASE;
 const S = process.env.SHOTS || '';
 let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) fails++; };
 (async () => {

@@ -2,8 +2,8 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 function serve(extra){
   extra = extra || {};
-  const html = fs.readFileSync(path.resolve(__dirname, 'devops-practice-site.html'));
-  const books = fs.readFileSync(path.resolve(__dirname, 'site/bookmarks.json'));
+  const html = fs.readFileSync(require('./_paths').SITE);
+  const books = fs.readFileSync(require('./_paths').BOOKMARKS);
   const server = http.createServer((req, res) => {
     const u = req.url.split('?')[0];
     // No accounts backend in these tests (like the Claude preview): /api and /auth are 404.
