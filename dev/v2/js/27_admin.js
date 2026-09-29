@@ -310,7 +310,7 @@
       return;
     }
     el.innerHTML = '<ul class="adm-msgs">' + list.map(function(f){
-      var sub = 'Re: your message to DevOps practice';
+      var sub = 'Re: your message to Stackwise';
       var delKey = 'fb' + f.id, confirming = dpAdm.confirm === delKey;
       return '<li class="adm-msg' + (f.handled ? ' done' : '') + '" data-fb-id="' + f.id + '">' +
         '<div class="adm-msg-top"><span class="adm-topic t-' + escapeAttr(f.topic) + '">' + dpEsc(DP_ADM_TOPICS[f.topic] || f.topic) + '</span>' +

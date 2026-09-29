@@ -305,7 +305,7 @@
     if(!dpChannelUrl(channel)) dpLookupChannel(vid, channel).then(function(){ if(dpWatchVid === vid) chanLinks(); });
     var backLabel = {home: 'Home', learn: 'Docs', exam: 'Exam', resources: 'Sources', profile: 'Profile'}[dpWatchFrom] || 'Sources';
     document.getElementById('watchBackLabel').textContent = backLabel;
-    document.title = title + ' · DevOps';
+    document.title = title + ' · Stackwise';
 
     // actions
     var hasTest = dpTestsByVideo[vid] && dpTestsByVideo[vid].length >= 3;

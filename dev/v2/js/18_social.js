@@ -323,7 +323,7 @@
     var name = dpViewUser;
     if(!name){ box.innerHTML = '<div class="panel"><p>No profile picked.</p></div>'; return; }
     box.innerHTML = '<div class="profile-hero"><div class="profile-banner skeleton"></div><div class="profile-body"><span class="avatar avatar-xl skeleton"></span><div class="profile-ident"><h1>@' + dpEsc(name) + '</h1><div class="handle">Loading…</div></div></div></div>';
-    document.title = name + ' · DevOps';
+    document.title = name + ' · Stackwise';
     dpApi('GET', '/api/users/' + encodeURIComponent(name)).then(function(r){
       if(dpViewUser !== name || dpCurrentPage !== 'user') return;
       if(!r.ok){

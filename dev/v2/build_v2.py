@@ -53,6 +53,28 @@ css = read('app.css') + """
   .loop-node{transition:none;}
 """
 rep('</style>', css + '</style>')
+# v146: Stackwise brand (owl logo + wordmark, favicons, titles)
+SW_OWL = ('<svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="swOwlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs>'
+  '<path d="M9 16 L16 5 L23 13 Z M55 16 L48 5 L41 13 Z" fill="url(#swOwlG)" stroke="url(#swOwlG)" stroke-width="2" stroke-linejoin="round"/>'
+  '<rect x="7" y="11" width="50" height="24" rx="12" fill="url(#swOwlG)"/>'
+  '<circle cx="21.5" cy="23" r="7.5" fill="#fff"/><circle cx="42.5" cy="23" r="7.5" fill="#fff"/>'
+  '<circle cx="23" cy="23.5" r="3.4" fill="#0F172A"/><circle cx="41" cy="23.5" r="3.4" fill="#0F172A"/>'
+  '<circle cx="24.2" cy="22.2" r="1.1" fill="#fff"/><circle cx="42.2" cy="22.2" r="1.1" fill="#fff"/>'
+  '<path d="M28.5 30.5 L35.5 30.5 L32 36 Z" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.2" stroke-linejoin="round"/>'
+  '<rect x="13" y="39" width="38" height="9" rx="4.5" fill="#8B5CF6"/><rect x="20" y="52" width="24" height="8" rx="4" fill="#14B8A6"/></svg>')
+s, _n = re.subn(r'<img class="brand-logo" src="data:image/png;base64,[^"]*" alt="" width="28" height="28"><span>DevOps practice</span>',
+    lambda m: SW_OWL + '<span class="brand-word">stack<em>wise</em></span>', s)
+assert _n == 1, 'brand img'
+s, _n = re.subn(r'<link rel="icon" type="image/png" href="data:image/png;base64,[^"]*">',
+    lambda m: '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">', s)
+assert _n == 1, 'favicon'
+rep("home_title: 'DevOps practice',", "home_title: 'Stackwise',", 2)
+rep('<h2 data-i18n="home_title">DevOps practice</h2>', '<h2 data-i18n="home_title">Stackwise</h2>')
+rep('.brand-logo{width:28px; height:28px; flex:0 0 auto; display:block;}', """.brand-logo{width:30px; height:30px; flex:0 0 auto; display:block;}
+  .brand-word{font-family:'Inter', -apple-system, 'Segoe UI', sans-serif; font-size:1.18rem; font-weight:800; letter-spacing:-.035em; color:var(--ink);}
+  .brand-word em{font-style:normal; font-weight:500; color:#6366F1;}
+  :root[data-theme="dark"] .brand-word em{color:#5EEAD4;}
+  .brand:hover .brand-word{color:var(--ink);} .brand:hover .brand-logo{transform:rotate(-6deg);} .brand-logo{transition:transform .2s ease;}""")
 # v145: Python fixes: splitlines() drops the trailing empty line; len() works on range()
 rep("case 'splitlines': return bfn(function(){ return pList(obj.v.split('\\n').map(pStr)); });",
     "case 'splitlines': return bfn(function(){ var sl = obj.v.split('\\n'); if(sl.length && sl[sl.length - 1] === '') sl.pop(); return pList(sl.map(pStr)); });")
@@ -488,25 +510,25 @@ rep("""    if(changed){ renderBookmarks(); saveBookmarks(); }
 rep('          <textarea class="learn-notes-textarea" id="learnNotesTextarea"></textarea>',
     '          <textarea class="learn-notes-textarea" id="learnNotesTextarea"></textarea>\n          <p class="learn-notes-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private. Only you can see your notes: they sync to your account when you are signed in and are never shown on your profile.</span></p>')
 
-# Link previews (Discord, WhatsApp, X, Slack...): Open Graph + Twitter card tags and a 1200x630 image (public/og-v2.png)
+# Link previews (Discord, WhatsApp, X, Slack...): Open Graph + Twitter card tags and a 1200x630 image (public/og-v3.png)
 _desc = 'Free docs, video courses and hands-on labs. Track your progress, earn XP and keep your streak going.'
-rep('<title>DevOps</title>', '<title>DevOps practice</title>\n'
+rep('<title>DevOps</title>', '<title>Stackwise: learn DevOps, one command at a time</title>\n'
     '<meta name="description" content="' + _desc + '">\n'
     '<meta name="theme-color" content="#8B5CF6">\n'
     '<meta property="og:type" content="website">\n'
-    '<meta property="og:site_name" content="DevOps practice">\n'
+    '<meta property="og:site_name" content="Stackwise">\n'
     '<meta property="og:title" content="Learn DevOps, one command at a time">\n'
     '<meta property="og:description" content="' + _desc + '">\n'
     '<meta property="og:url" content="https://study.demee.cc/">\n'
-    '<meta property="og:image" content="https://study.demee.cc/og-v2.png">\n'
+    '<meta property="og:image" content="https://study.demee.cc/og-v3.png">\n'
     '<meta property="og:image:type" content="image/png">\n'
     '<meta property="og:image:width" content="1200">\n'
     '<meta property="og:image:height" content="630">\n'
-    '<meta property="og:image:alt" content="DevOps practice">\n'
+    '<meta property="og:image:alt" content="Stackwise">\n'
     '<meta name="twitter:card" content="summary_large_image">\n'
     '<meta name="twitter:title" content="Learn DevOps, one command at a time">\n'
     '<meta name="twitter:description" content="' + _desc + '">\n'
-    '<meta name="twitter:image" content="https://study.demee.cc/og-v2.png">')
+    '<meta name="twitter:image" content="https://study.demee.cc/og-v3.png">')
 
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys

@@ -126,7 +126,7 @@
           '<span class="notif-text"><b class="news-title">' + dpEsc(n.title) + '</b>' + (n.body ? '<span class="news-body">' + dpEsc(n.body) + '</span>' : '') +
           '<small>' + dpRelTime(n.created) + (n.link ? ' · <span class="news-go">' + dpNewsLinkLabel(n.link) + ' →</span>' : '') + '</small></span>' +
           (n.read ? '' : '<i class="notif-dot"></i>') + '</div>';
-      }).join('') : '<div class="notif-empty">' + DP_NEWS_ICON + '<b>No news yet</b><small>Announcements from the DevOps practice team show up here.</small></div>') + '</div>';
+      }).join('') : '<div class="notif-empty">' + DP_NEWS_ICON + '<b>No news yet</b><small>Announcements from the Stackwise team show up here.</small></div>') + '</div>';
   }
   function dpNotifMarkRead(ids){
     var changed = [];
