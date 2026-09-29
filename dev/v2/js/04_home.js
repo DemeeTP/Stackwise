@@ -96,7 +96,7 @@
     }
     dpPaintLastCompleted();
     var mini = document.getElementById('heroMini');
-    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + DP_MISSIONS.length + '</b> terminal challenges</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
+    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + DP_CH_POOL.length + '</b> hands-on challenges</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
 
     var badge = document.getElementById('heroBadge');
     if(badge){
@@ -198,9 +198,9 @@
         var chDone = dpChDoneCount();
         cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
           '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>lab</em></span><span class="mock-term-body"><span><em>$</em> grep ERROR app.log</span><span class="ok">✓ mission complete +30 XP</span><span><em>$</em> chmod +x deploy.sh<i class="caret"></i></span></span></span>' +
-          '<span class="jb-chip">' + DP_MISSIONS.length + ' missions</span></span>' +
-          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Challenges</span><b>' + (chDone ? chDone + ' of ' + DP_MISSIONS.length + ' missions done' : 'Solve missions in a terminal') + '</b>' +
-          '<span class="muted">Beginner to advanced: logs, permissions, pipes and more.</span><span class="go">' + (chDone ? 'Keep going' : 'Start a mission') + ' ' + arrow + '</span></button>');
+          '<span class="jb-chip">' + DP_CH_TOPICS.length + ' topics</span></span>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Challenges</span><b>' + (chDone ? chDone + ' mission' + (chDone === 1 ? '' : 's') + ' solved' : 'Solve missions in a terminal') + '</b>' +
+          '<span class="muted">Linux, Git, Docker, Kubernetes, cloud and more, beginner to advanced.</span><span class="go">' + (chDone ? 'Keep going' : 'Start a mission') + ' ' + arrow + '</span></button>');
       }
       cont.innerHTML = cards.slice(0, 4).join('');
     }

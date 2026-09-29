@@ -132,11 +132,14 @@ const { serve, checker, fresh } = require('./v2_helpers');
 
   // ---- challenges (replaced the command drills in v144) ----
   await page.goto(base + '/challenges'); await page.waitForTimeout(800);
-  check('challenges page lists 12 missions', await page.locator('.ch-card').count() === 12);
-  await page.click('[data-ch-open="log-hunt"]'); await page.waitForTimeout(200);
-  for (const c of ['submit nope', 'hint', 'grep ERROR /var/log/app.log']) { await page.fill('#chIn', c); await page.press('#chIn', 'Enter'); await page.waitForTimeout(100); }
-  check('wrong answer is refused, hint and grep work', /Not quite/.test(await page.locator('#chOut').innerText()) && /request_id=7f3a9c/.test(await page.locator('#chOut').innerText()) && await page.locator('.ch-hint').count() === 1);
-  await page.fill('#chIn', 'submit 7f3a9c'); await page.press('#chIn', 'Enter'); await page.waitForTimeout(200);
+  check('challenges page lists 8 topics', await page.locator('.chx-card').count() === 8);
+  await page.goto(base + '/challenges/python/fix-typo'); await page.waitForTimeout(1200);
+  const ft = await page.evaluate(() => window.__dpCh.v());
+  for (const c of ['submit nope', 'hint', 'python3 check.py']) { await page.fill('#chIn', c); await page.press('#chIn', 'Enter'); await page.waitForTimeout(100); }
+  check('fix mission: submit refused, hint shown, python error visible', /nothing to submit/.test(await page.locator('#chOut').innerText()) && /NameError/.test(await page.locator('#chOut').innerText()) && await page.locator('.ch-hint').count() === 1);
+  await page.fill('#chIn', 'nano check.py'); await page.press('#chIn', 'Enter'); await page.waitForTimeout(300);
+  const src = await page.inputValue('#cheText'); await page.fill('#cheText', src.replace(ft.typo + '(', 'print('));
+  await page.keyboard.press('Control+s'); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   check('right answer completes the mission', await page.locator('.ch-win').isVisible());
 
   // ---- docs extras ----

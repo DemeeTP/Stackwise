@@ -34,6 +34,7 @@
     }
     if(page === 'resources') return base + '/' + (dpSrcAll ? 'all' : dpSlug(bookmarksTopicState)) + '/' + dpSrcKind;
     if(page === 'watch' && dpWatchVid) return base + '/' + dpWatchVid;
+    if(page === 'tools' && dpChState.topic) return base + '/' + dpChState.topic + (dpChState.mission ? '/' + dpChState.mission.id : '');
     if(page === 'user') return '/u/' + encodeURIComponent(dpViewUser || '');
     return base;
   }
@@ -72,6 +73,12 @@
         }
         if(parts[2] && DP_KIND_LABEL[parts[2].toLowerCase()]){ dpSrcKind = parts[2].toLowerCase(); try { localStorage.setItem(SRC_KIND_KEY, dpSrcKind); } catch(e){} }
         goToPage('resources');
+      } else if(page === 'tools'){
+        var ctp = parts[1] && dpChTopic(parts[1].toLowerCase()) ? parts[1].toLowerCase() : null;
+        var cm = ctp && parts[2] ? DP_CH_POOL.filter(function(t){ return t.tid === ctp + ':' + parts[2]; })[0] : null;
+        if(cm){ if(!dpChState.mission || dpChState.mission.tid !== cm.tid) dpChStart(cm.tid); }
+        else dpChState = {mission: null, topic: ctp, lines: [], hist: []};
+        goToPage('tools');
       } else if(page === 'signin'){
         var nq = (location.search.match(/[?&]next=([^&]+)/) || [])[1];
         if(nq){ try { nq = decodeURIComponent(nq); } catch(e){} if(/^\/[^\/\\]/.test(nq)) dpSignInNext = nq; }

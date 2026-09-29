@@ -53,6 +53,16 @@ css = read('app.css') + """
   .loop-node{transition:none;}
 """
 rep('</style>', css + '</style>')
+# v145: Python fixes: splitlines() drops the trailing empty line; len() works on range()
+rep("case 'splitlines': return bfn(function(){ return pList(obj.v.split('\\n').map(pStr)); });",
+    "case 'splitlines': return bfn(function(){ var sl = obj.v.split('\\n'); if(sl.length && sl[sl.length - 1] === '') sl.pop(); return pList(sl.map(pStr)); });")
+rep("if(v.t==='list'||v.t==='tuple'||v.t==='set') return pInt(v.v.length);", "if(v.t==='list'||v.t==='tuple'||v.t==='set'||v.t==='range') return pInt(v.v.length);")
+# v145: hand the Python interpreter to the Challenges code (it lives in an inner scope)
+rep("// ===================== Top-level driver =====================", """// Used by the Python challenges (v2/js/10c_python.js).
+megaHooks.py = {run: function(src, env, fn){ return pyRunSource(src, env, fn); }, newEnv: newEnv, bfn: bfn, pStr: pStr, pList: pList, pyStrOf: pyStrOf, pyThrow: pyThrow, NONE: PY_NONE,
+  guard: function(tick){ var o = execStmt; execStmt = function(n, e){ tick(); return o(n, e); }; },
+  iter: function(hook){ var o = pyIterate; pyIterate = function(v){ var r = hook(v); return r || o(v); }; }};
+// ===================== Top-level driver =====================""")
 
 # ---------------- header ----------------
 rep('''      <div class="nav-item" id="resourcesNavItem">''',

@@ -44,9 +44,15 @@ let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL '
   // challenges replace terminal labs
   check('nav says Challenges', (await p.locator('.nav-link[data-nav="tools"]').innerText()).includes('Challenges'));
   await p.goto(B + '/challenges'); await p.waitForTimeout(1500);
-  check('12 missions in 3 levels', await p.locator('.ch-card').count() === 12 && await p.locator('.ch-level').count() === 3);
-  await p.click('[data-ch-open="first-look"]'); await p.waitForTimeout(300);
-  for (const c of ['ls', 'cat welcome.txt', 'submit PENGUIN-42']) { await p.fill('#chIn', c); await p.press('#chIn', 'Enter'); await p.waitForTimeout(150); }
+  check('8 topic cards', await p.locator('.chx-card').count() === 8);
+  await p.click('.chx-card[data-ch-topic="linux"]'); await p.waitForTimeout(500);
+  check('topic page: 9 missions in 3 levels, URL /challenges/linux', await p.locator('.chx-mission').count() === 9 && await p.locator('.chx-lane').count() === 3 && /\/challenges\/linux$/.test(p.url()));
+  const before = await p.locator('.chx-path').innerText();
+  await p.click('[data-ch-newset="linux"]'); await p.waitForTimeout(300); await p.click('[data-ch-newset-go="linux"]'); await p.waitForTimeout(400);
+  check('New set gives different missions', (await p.locator('.chx-path').innerText()) !== before && await p.locator('.chx-mission').count() === 9);
+  await p.goto(B + '/challenges/linux/first-look'); await p.waitForTimeout(1500);
+  const fl = await p.evaluate(() => window.__dpCh.v());
+  for (const c of ['ls', 'cat ' + fl.file, 'submit ' + fl.code]) { await p.fill('#chIn', c); await p.press('#chIn', 'Enter'); await p.waitForTimeout(150); }
   check('mission can be solved', await p.locator('.ch-win').isVisible());
   const toastTxt = (await p.locator('#toastStack').innerText()).trim();
   check('XP pop-up still shows (' + toastTxt.replace(/\n/g, ' ') + ')', /\+20 XP/.test(toastTxt));

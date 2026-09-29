@@ -127,7 +127,20 @@
       return o;
     },
     'fn-drills-v1': function(a, b){ return dpMergeDeep(a, b); },
-    'fn-challenges-v1': function(a, b){ var o = dpMergeDeep(a, b); o.done = o.done || {}; Object.keys(o.done).forEach(function(k){ o.done[k] = Math.min((a.done || {})[k] || Infinity, (b.done || {})[k] || Infinity); }); return o; },
+    // Challenges: "ever solved" is a union (earliest time wins). Per topic, the same set (seed) merges
+    // its done list; different sets keep whichever was started most recently.
+    'fn-challenges-v1': function(a, b){
+      var up = function(x){ x = x || {}; if(x.v === 2) return x; var o = {v: 2, ever: {}, topics: {}}; Object.keys(x.done || {}).forEach(function(id){ o.ever['linux:' + id] = x.done[id]; }); return o; };
+      a = up(a); b = up(b);
+      var minT = function(p, q){ var o = {}; Object.keys(p || {}).concat(Object.keys(q || {})).forEach(function(k){ o[k] = Math.min((p || {})[k] || Infinity, (q || {})[k] || Infinity); }); return o; };
+      var out = {v: 2, ever: minT(a.ever, b.ever), topics: {}};
+      Object.keys(a.topics || {}).concat(Object.keys(b.topics || {})).forEach(function(t){
+        var x = (a.topics || {})[t], y = (b.topics || {})[t];
+        if(!x || !y){ out.topics[t] = x || y; return; }
+        out.topics[t] = x.seed === y.seed ? {seed: x.seed, since: Math.min(x.since || 0, y.since || 0), done: minT(x.done, y.done)} : ((x.since || 0) >= (y.since || 0) ? x : y);
+      });
+      return out;
+    },
     // Notifications: keep every item once, and "read" wins; badges already announced on any
     // device stay announced (so signing in never re-notifies you).
     'fn-notifs-v1': function(a, b){
