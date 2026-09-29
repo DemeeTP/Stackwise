@@ -219,8 +219,6 @@
   try { dpSyncCovered = sessionStorage.getItem('dp-signing-in') === '1'; sessionStorage.removeItem('dp-signing-in'); } catch(e){}
   if(dpSyncCovered){
     document.documentElement.classList.add('dp-sync-cover');
-    var dpSyncMsg = document.createElement('div'); dpSyncMsg.className = 'dp-sync-msg'; dpSyncMsg.setAttribute('role', 'status');
-    dpSyncMsg.innerHTML = '<i></i><span>Loading your progress</span>'; document.body.appendChild(dpSyncMsg);
     setTimeout(function(){ dpSyncUncover(); }, 8000);
   }
   function dpSyncUncover(){ document.documentElement.classList.remove('dp-sync-cover'); }

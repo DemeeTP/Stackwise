@@ -3785,12 +3785,7 @@
   .ch-term, .ch-editor textarea{font-size:0.8rem;}
 
   /* ---------- Right after signing in: cover the page while progress merges ---------- */
-  html.dp-sync-cover main, html.dp-sync-cover .site-footer{visibility:hidden;}
   html.dp-sync-cover body{cursor:progress;}
-  .dp-sync-msg{display:none;}
-  html.dp-sync-cover .dp-sync-msg{display:flex; position:fixed; inset:0; z-index:5; align-items:center; justify-content:center; gap:12px; color:var(--ink-soft); font-weight:600; pointer-events:none;}
-  .dp-sync-msg i{width:18px; height:18px; border-radius:50%; border:2.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-top-color:var(--g2); animation:dpSpin .8s linear infinite;}
-  @keyframes dpSpin{to{transform:rotate(360deg);}}
 
   /* ---------- Guests: top-bar pages are a look-only preview ---------- */
   body.guest-preview main > section.page.active{cursor:pointer;}
@@ -3837,6 +3832,9 @@
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
+<style>html.dp-sync-cover main, html.dp-sync-cover .site-footer{visibility:hidden;}
+html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; left:0; right:0; top:50%; text-align:center; font:600 15px/1.4 system-ui, sans-serif; color:#9CA3AF; pointer-events:none;}</style>
+<script>try { if(sessionStorage.getItem('dp-signing-in') === '1') document.documentElement.classList.add('dp-sync-cover'); } catch(e){}</script>
 </head>
 <body>
 
@@ -21209,8 +21207,6 @@ function pyRunSource(source, globalsEnv, printFn){
   try { dpSyncCovered = sessionStorage.getItem('dp-signing-in') === '1'; sessionStorage.removeItem('dp-signing-in'); } catch(e){}
   if(dpSyncCovered){
     document.documentElement.classList.add('dp-sync-cover');
-    var dpSyncMsg = document.createElement('div'); dpSyncMsg.className = 'dp-sync-msg'; dpSyncMsg.setAttribute('role', 'status');
-    dpSyncMsg.innerHTML = '<i></i><span>Loading your progress</span>'; document.body.appendChild(dpSyncMsg);
     setTimeout(function(){ dpSyncUncover(); }, 8000);
   }
   function dpSyncUncover(){ document.documentElement.classList.remove('dp-sync-cover'); }

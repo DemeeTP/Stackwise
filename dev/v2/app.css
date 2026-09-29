@@ -2785,12 +2785,7 @@
   .ch-term, .ch-editor textarea{font-size:0.8rem;}
 
   /* ---------- Right after signing in: cover the page while progress merges ---------- */
-  html.dp-sync-cover main, html.dp-sync-cover .site-footer{visibility:hidden;}
   html.dp-sync-cover body{cursor:progress;}
-  .dp-sync-msg{display:none;}
-  html.dp-sync-cover .dp-sync-msg{display:flex; position:fixed; inset:0; z-index:5; align-items:center; justify-content:center; gap:12px; color:var(--ink-soft); font-weight:600; pointer-events:none;}
-  .dp-sync-msg i{width:18px; height:18px; border-radius:50%; border:2.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-top-color:var(--g2); animation:dpSpin .8s linear infinite;}
-  @keyframes dpSpin{to{transform:rotate(360deg);}}
 
   /* ---------- Guests: top-bar pages are a look-only preview ---------- */
   body.guest-preview main > section.page.active{cursor:pointer;}
