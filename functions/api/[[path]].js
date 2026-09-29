@@ -10,7 +10,12 @@ const PROGRESS_KEY_RE = /^fn-[A-Za-z0-9-]{1,60}$/;
 const PROGRESS_SKIP = new Set(["fn-page", "fn-edit-mode", "fn-edit-undo-stack", "fn-content-overrides", "fn-sync-meta", "fn-channels-v1", "fn-static-version", "fn-avatar-v1", "fn-profile-v1", "fn-profile-banner"]);
 const MAX_VALUE = 300 * 1024;
 const MAX_KEYS = 300;
+const MAX_TOTAL = 4 * 1024 * 1024;
 const SUMMARY_FIELDS = ["xp", "level", "streak", "bestStreak", "docsRead", "videosWatched", "coursesFinished", "testsPassed", "examsTaken", "bestExam", "badges"];
+// Server-only row in the progress table (not "fn-", so the page can never write or read it).
+const XP_LEDGER_KEY = "srv-xp";
+const XP_PER_DAY = 4000;          // more than a very busy honest day; stops "set my XP to a million"
+const DAY = 86400000;
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -183,15 +188,17 @@ export async function onRequest(context) {
     if (path === "progress") {
       if (!me) return error(401, "Sign in first");
       if (method === "GET") {
-        const rows = await db.prepare("SELECT key, value, updated_at FROM progress WHERE user_id = ?").bind(me.id).all();
+        const rows = await db.prepare("SELECT key, value, updated_at FROM progress WHERE user_id = ? AND key LIKE 'fn-%'").bind(me.id).all();
         const items = {};
         for (const r of rows.results) items[r.key] = { v: r.value, t: r.updated_at };
         return json({ items });
       }
       if (method === "POST") {
         const incoming = body.items && typeof body.items === "object" ? body.items : {};
-        const existing = await db.prepare("SELECT key, updated_at FROM progress WHERE user_id = ?").bind(me.id).all();
+        const existing = await db.prepare("SELECT key, updated_at, LENGTH(value) AS size FROM progress WHERE user_id = ? AND key LIKE 'fn-%'").bind(me.id).all();
         const have = new Map(existing.results.map((r) => [r.key, r.updated_at]));
+        const sizes = new Map(existing.results.map((r) => [r.key, r.size || 0]));
+        let total = existing.results.reduce((a, r) => a + (r.size || 0), 0);
         const stmts = [];
         let count = have.size;
         for (const [key, item] of Object.entries(incoming)) {
@@ -199,17 +206,27 @@ export async function onRequest(context) {
           if (!item || typeof item.v !== "string" || item.v.length > MAX_VALUE) continue;
           const t = Math.min(Number(item.t) || now(), now() + 60000);
           if (have.has(key) && have.get(key) >= t) continue;
+          // One account can't fill the database: all of its saved progress together stays under MAX_TOTAL.
+          const grow = item.v.length - (sizes.get(key) || 0);
+          if (grow > 0 && total + grow > MAX_TOTAL) continue;
           if (!have.has(key)) { if (count >= MAX_KEYS) continue; count++; }
+          total += grow; sizes.set(key, item.v.length);
           stmts.push(db.prepare("INSERT INTO progress (user_id, key, value, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
             .bind(me.id, key, item.v, t));
         }
+        let ledgerStmt = null;
         if (body.summary && typeof body.summary === "object") {
           const s = {};
           for (const f of SUMMARY_FIELDS) { const n = Math.floor(Number(body.summary[f])); if (Number.isFinite(n)) s[f] = Math.max(0, Math.min(n, 10000000)); }
-          stmts.push(db.prepare("UPDATE users SET summary = ? WHERE id = ?").bind(JSON.stringify(s), me.id));
+          const checked = await checkSummary(context, db, me, s);
+          stmts.push(db.prepare("UPDATE users SET summary = ? WHERE id = ?").bind(JSON.stringify(checked.summary), me.id));
+          ledgerStmt = db.prepare("INSERT INTO progress (user_id, key, value, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+            .bind(me.id, XP_LEDGER_KEY, JSON.stringify(checked.ledger), now());
         }
+        const saved = stmts.length;
+        if (ledgerStmt) stmts.push(ledgerStmt);
         if (stmts.length) await db.batch(stmts);
-        return json({ ok: true, saved: stmts.length });
+        return json({ ok: true, saved });
       }
     }
 
@@ -308,7 +325,10 @@ export async function onRequest(context) {
         const n = Math.ceil(dur / B);
         let bits = (row ? row.buckets : "").padEnd(n, "0").slice(0, n).split("");
         const elapsed = row ? Math.max(0, t - row.updated_at) : 30000;
-        let budget = Math.floor((Math.min(elapsed, 120000) / 1000 * 2.1 + 12) / B) + 1;   // buckets this report may add
+        // Buckets this report may add: only as much as real time allows at up to 2x speed. Rapid-fire
+        // requests get nothing (and don't move the clock), so a script can't finish a video in seconds.
+        let budget = Math.floor(Math.min(elapsed, 120000) / 1000 * 2.1 / B + 0.5);
+        if (row && budget < 1) return json({ ok: true, pct: Math.min(100, Math.round((row.buckets.match(/1/g) || []).length / Math.max(1, row.buckets.length) * 100)), done: !!row.completed_at, added: 0 });
         let added = 0, lastPos = row ? row.last_pos : 0;
         for (const sg of segs) {
           const a = Math.max(0, Math.floor(Number(sg && sg[0]))), z = Math.min(dur, Math.ceil(Number(sg && sg[1])));
@@ -558,6 +578,58 @@ export async function onRequest(context) {
   } catch (e) {
     return error(500, "Something went wrong on the server.");
   }
+}
+
+// The page reports its own stats, so everything public (profile, friends, admin) is checked here first:
+// - XP can only grow XP_PER_DAY per UTC day, and level always comes from that XP;
+// - videos count only when the server's watch tracking says they were watched;
+// - streaks can't be longer than the account is old; counts can't pass what the site has.
+async function checkSummary(context, db, me, s) {
+  const t = now(), today = new Date(t).toISOString().slice(0, 10);
+  let ledger = null;
+  try {
+    const row = await db.prepare("SELECT value FROM progress WHERE user_id = ? AND key = ?").bind(me.id, XP_LEDGER_KEY).first();
+    if (row) ledger = JSON.parse(row.value);
+  } catch (e) {}
+  if (!ledger || typeof ledger.xp !== "number") {
+    // First check for this account: what it already had is the starting point.
+    const old = safeJson(me.summary);
+    ledger = { xp: Math.max(0, Math.min(Number(old.xp) || 0, 10000000)), day: today, gain: 0 };
+  }
+  if (ledger.day !== today) { ledger.day = today; ledger.gain = 0; }
+  const claimed = s.xp || 0;
+  let xp = ledger.xp;
+  if (claimed < xp) xp = claimed;                                      // going down (reset) is always fine
+  else {
+    const add = Math.min(claimed - xp, Math.max(0, XP_PER_DAY - ledger.gain));
+    xp += add; ledger.gain += add;
+  }
+  ledger.xp = xp;
+  const out = { ...s, xp };
+  let level = 1;
+  while (50 * (level + 1) * level <= xp) level++;
+  out.level = level;
+
+  let verified = null;
+  try {
+    const w = await db.prepare("SELECT COUNT(*) AS n FROM watch_progress WHERE user_id = ? AND completed_at IS NOT NULL").bind(me.id).first();
+    verified = w ? w.n || 0 : 0;
+  } catch (e) {}
+  let udemy = 0;
+  try { const keys = await libraryKeys(context); for (const k of keys) if (k.startsWith("udemy:")) udemy++; } catch (e) {}
+  const cap = (f, n) => { if (out[f] !== undefined) out[f] = Math.max(0, Math.min(out[f], n)); };
+  if (verified !== null) cap("videosWatched", verified);
+  cap("coursesFinished", (out.videosWatched || 0) + udemy);
+  const ageDays = Math.floor((t - (me.created_at || t)) / DAY) + 1;
+  cap("streak", ageDays);
+  cap("bestStreak", ageDays);
+  if ((out.streak || 0) > (out.bestStreak || 0)) out.bestStreak = out.streak;
+  cap("docsRead", 80);
+  cap("testsPassed", 80);
+  cap("examsTaken", ageDays * 60);
+  cap("bestExam", 100);
+  cap("badges", 60);
+  return { summary: out, ledger };
 }
 
 function brief(u) { return { username: u.username, name: u.name || u.username, avatar: u.avatar || "", summary: safeJson(u.summary) }; }

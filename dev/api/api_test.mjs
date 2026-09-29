@@ -56,6 +56,8 @@ r = await alice.req('/api/progress', { method: 'POST', body: { items: { 'fn-xp-v
 check('progress saved (skips device-only and bad keys)', r.status === 200 && r.data.saved === 2);
 r = await alice.req('/api/progress');
 check('progress comes back', r.data.items['fn-xp-v1'].v === '{"total":42}' && !r.data.items['fn-page']);
+check('server-only rows never come back to the page', !Object.keys(r.data.items).some((k) => !k.startsWith('fn-')));
+
 await alice.req('/api/progress', { method: 'POST', body: { items: { 'fn-xp-v1': { v: '{"total":1}', t: 500 } } } });
 r = await alice.req('/api/progress');
 check('older write does not overwrite newer', r.data.items['fn-xp-v1'].v === '{"total":42}');
@@ -77,6 +79,17 @@ r = await alice.req('/api/profile', { method: 'PUT', body: { banner: 'nope' } })
 check('unknown banner rejected', r.status === 400);
 r = await guest.req('/api/users/' + aName);
 check('public profile visible to guests, email never included', r.status === 200 && r.data.canSee && r.data.user.summary.xp === 42 && !('email' in r.data.user) && !JSON.stringify(r.data).includes('@example.test'));
+// cheating: the page can claim anything, the public numbers stay honest
+await alice.req('/api/progress', { method: 'POST', body: { items: {}, summary: { xp: 9999999, level: 99, streak: 500, bestStreak: 900, videosWatched: 50, coursesFinished: 60, bestExam: 400 } } });
+{
+  const sum = (await alice.req('/api/users/' + aName)).data.user.summary;
+  check('cheated XP is capped per day, level follows XP', sum.xp <= 4042 && sum.level <= 9);
+  check("a streak can't be older than the account", sum.streak <= 1 && sum.bestStreak <= 1);
+  check('videos count only when the server saw them watched', sum.videosWatched === 0);
+  check('exam score is at most 100', sum.bestExam === 100);
+}
+r = await alice.req('/api/progress', { method: 'POST', body: { items: { 'fn-big-a': { v: 'x'.repeat(290000), t: Date.now() } } } });
+check('big progress values still save', r.data.saved === 1);
 
 // reviews
 r = await alice.req('/api/reviews', { method: 'POST', body: { item: 'yt:notinlibrry', stars: 5, body: 'x' } });
@@ -179,6 +192,9 @@ r = await alice.req('/api/watch', { method: 'POST', body: { vid: 'nope', dur: 30
 check('watch: bad video id refused', r.status === 400);
 r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[0, 300]] } });
 check('watch: a jump to the end counts for nothing', r.status === 200 && r.data.added === 0 && !r.data.done);
+r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[0, 15]] } });
+check('watch: rapid-fire reports add nothing', r.status === 200 && r.data.added === 0);
+await new Promise((ok) => setTimeout(ok, 6000));
 r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[0, 15]] } });
 check('watch: really played seconds count', r.data.added >= 1 && r.data.pct > 0);
 r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[15, 40], [40, 65], [65, 90], [90, 115], [115, 140]] } });
