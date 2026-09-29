@@ -16,7 +16,6 @@
     if(!box) return;
     var up = dpSignInMode !== 'login';
     box.innerHTML = '<div class="si-card">' +
-      '<div class="si-tabs" role="tablist"><button type="button" role="tab" data-si-mode="signup" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '">Sign up</button><button type="button" role="tab" data-si-mode="login" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '">Log in</button><i class="si-tab-ink"></i></div>' +
       (dpSignInNotice ? '<div class="si-notice">' + DP_ICONS.lock + '<span>' + dpEsc(dpSignInNotice) + '</span></div>' :
         dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>' + (up ? 'Sign up' : 'Log in') + ' to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
       '<h2>' + (up ? 'Create your free account' : 'Welcome back') + '</h2>' +
@@ -28,7 +27,7 @@
         '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
         '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and Challenges</span></li>' +
         '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
-      '</ul>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
+      '</ul><p class="si-switch">Already have an account? <button type="button" class="linkish" data-si-mode="login">Log in</button></p>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
       '<p class="si-legal">' + (up ? 'By signing up you agree to the ' : 'By continuing you agree to the ') + '<button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
     var b1 = document.getElementById('signInBtn'), b2 = document.getElementById('logInBtn');
     if(b1) b1.setAttribute('aria-expanded', up ? 'true' : 'false');

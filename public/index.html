@@ -3784,6 +3784,59 @@
   .ch-term, .ch-editor textarea, .chx-term-body, .chx-tools{font-family:'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;}
   .ch-term, .ch-editor textarea{font-size:0.8rem;}
 
+  /* ---------- Guest "look inside" previews (mock UI, no real content) ---------- */
+  .peek-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;}
+  .peek{display:flex; flex-direction:column; gap:14px; text-align:left; padding:14px; border-radius:18px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; cursor:pointer; transition:transform .2s var(--ease), border-color .2s, box-shadow .2s;}
+  .peek:hover{transform:translateY(-3px); border-color:color-mix(in srgb, var(--c) 55%, var(--line)); box-shadow:var(--shadow-2);}
+  .peek:focus-visible{outline:2px solid var(--c); outline-offset:2px;}
+  .peek-wide{grid-column:span 2;}
+  .peek-txt{display:flex; flex-direction:column; gap:4px; padding:0 4px 4px;}
+  .peek-txt b{font-size:1rem;}
+  .peek-txt span{font-size:0.86rem; color:var(--ink-soft); line-height:1.45;}
+  .peek-win{position:relative; display:block; height:150px; border-radius:12px; overflow:hidden; padding:26px 14px 14px; background:color-mix(in srgb, var(--c) 7%, var(--paper)); border:1px solid color-mix(in srgb, var(--c) 18%, var(--line));}
+  .peek-win::before{content:""; position:absolute; top:10px; left:12px; width:6px; height:6px; border-radius:50%; background:#EF4444; box-shadow:10px 0 0 #F59E0B, 20px 0 0 #22C55E; opacity:.8;}
+  .peek-win i{display:block; height:7px; border-radius:4px; background:color-mix(in srgb, var(--ink) 14%, transparent);}
+  .peek-win i.short{width:55%;}
+  .peek-win .pk-h{height:10px; width:60%; background:color-mix(in srgb, var(--c) 55%, transparent);}
+  .pk-docs{display:grid; grid-template-columns:90px 1fr; gap:14px; height:100%;}
+  .pk-side{display:flex; flex-direction:column; gap:9px; padding-right:12px; border-right:1px solid color-mix(in srgb, var(--ink) 10%, transparent);}
+  .pk-side i.on{background:var(--c);}
+  .pk-main{display:flex; flex-direction:column; gap:8px;}
+  .pk-code{display:flex; flex-direction:column; gap:6px; padding:8px; border-radius:8px; background:#0B1020;}
+  .peek-win .pk-code i{background:rgba(148,163,184,.4);}
+  .pk-video{position:relative; display:block; height:78px; border-radius:8px; background:linear-gradient(135deg, color-mix(in srgb, var(--c) 40%, #111), #111);}
+  .pk-play{position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:rgba(255,255,255,.9);}
+  .pk-play::after{content:""; position:absolute; left:12px; top:9px; border:6px solid transparent; border-left:9px solid #111;}
+  .pk-bar{position:absolute; left:8px; right:8px; bottom:7px; height:4px; border-radius:2px; background:rgba(255,255,255,.25);}
+  .peek-win .pk-bar i{height:4px; width:40%; background:var(--c);}
+  .pk-chips{display:flex; gap:6px; margin-top:12px;}
+  .peek-win .pk-chips i{flex:1; height:16px; border-radius:8px;}
+  .pk-quiz{display:flex; flex-direction:column; gap:7px;}
+  .pk-opt{display:block; height:15px; border-radius:6px; border:1px solid color-mix(in srgb, var(--ink) 16%, transparent);}
+  .pk-opt.ok{border-color:var(--c); background:color-mix(in srgb, var(--c) 22%, transparent);}
+  .pk-exam{display:flex; align-items:center; gap:16px; height:100%;}
+  .pk-ring{flex:none; width:78px; height:78px; border-radius:50%; background:conic-gradient(var(--c) 0 70%, color-mix(in srgb, var(--ink) 12%, transparent) 0); -webkit-mask:radial-gradient(circle 29px, transparent 98%, #000); mask:radial-gradient(circle 29px, transparent 98%, #000);}
+  .pk-dots{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; flex:1;}
+  .peek-win .pk-dots i{height:14px;}
+  .peek-win .pk-dots i.d{background:var(--c);}
+  .peek-win .pk-dots i.x{background:#EF4444;}
+  .peek-win.pk-dark{background:#0B1020; border-color:#1E293B;}
+  .pk-term{display:flex; flex-direction:column; gap:7px; font:0.78rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:#E2E8F0;}
+  .pk-term em{font-style:normal; color:var(--c);}
+  .pk-term .dim{color:#64748B;}
+  .pk-term u{display:inline-block; width:7px; height:13px; vertical-align:-2px; background:#E2E8F0; text-decoration:none; animation:pkBlink 1s steps(1) infinite;}
+  @keyframes pkBlink{50%{opacity:0;}}
+  .pk-dash{display:flex; flex-direction:column; gap:14px;}
+  .pk-lvl{display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--grad); color:#fff; font-size:0.8rem; font-weight:700;}
+  .pk-xp{display:block; height:10px; border-radius:5px; background:color-mix(in srgb, var(--ink) 12%, transparent);}
+  .peek-win .pk-xp i{height:10px; width:62%; background:var(--grad);}
+  .pk-streak{display:flex; gap:6px;}
+  .peek-win .pk-streak i{flex:1; height:16px; border-radius:5px; background:var(--flame);}
+  .peek-win .pk-streak i.off{background:color-mix(in srgb, var(--ink) 12%, transparent);}
+  @media (max-width:900px){ .peek-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .peek-grid{grid-template-columns:1fr;} .peek-wide{grid-column:auto;} }
+  @media (prefers-reduced-motion: reduce){ .pk-term u{animation:none;} .peek{transition:none;} }
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -3994,6 +4047,56 @@
           </div>
         </div>
         <div class="jb-grid" id="homeContinue"></div>
+      </div>
+      <div class="home-block guest-only">
+        <div class="section-head">
+          <div>
+            <h2>A look inside</h2>
+            <p>How each part works. Sign up to open the real thing.</p>
+          </div>
+        </div>
+        <div class="peek-grid">
+          <button type="button" class="peek peek-wide" data-action="signin" style="--c:#6366F1">
+            <span class="peek-win" aria-hidden="true">
+              <span class="pk-docs">
+                <span class="pk-side"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="pk-main"><i class="pk-h"></i><i></i><i></i><i class="short"></i><span class="pk-code"><i></i><i class="short"></i></span><i></i><i class="short"></i></span>
+              </span>
+            </span>
+            <span class="peek-txt"><b>Docs</b><span>Chapters in a sidebar, diagrams and real commands you can copy.</span></span>
+          </button>
+          <button type="button" class="peek" data-action="signin" style="--c:#EF4444">
+            <span class="peek-win" aria-hidden="true">
+              <span class="pk-video"><span class="pk-play"></span><span class="pk-bar"><i></i></span></span>
+              <span class="pk-chips"><i></i><i></i><i></i></span>
+            </span>
+            <span class="peek-txt"><b>Videos</b><span>Plays on the site and remembers where you stopped.</span></span>
+          </button>
+          <button type="button" class="peek" data-action="signin" style="--c:#14B8A6">
+            <span class="peek-win" aria-hidden="true">
+              <span class="pk-quiz"><i class="pk-h"></i><span class="pk-opt"></span><span class="pk-opt ok"></span><span class="pk-opt"></span><span class="pk-opt"></span></span>
+            </span>
+            <span class="peek-txt"><b>Video tests</b><span>Five questions per video. Miss one and jump to the moment it was explained.</span></span>
+          </button>
+          <button type="button" class="peek" data-action="signin" style="--c:#F59E0B">
+            <span class="peek-win" aria-hidden="true">
+              <span class="pk-exam"><span class="pk-ring"></span><span class="pk-dots"><i class="d"></i><i class="d"></i><i class="d"></i><i class="x"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            </span>
+            <span class="peek-txt"><b>The exam</b><span>30 fresh questions, 20 minutes, a new mix every time.</span></span>
+          </button>
+          <button type="button" class="peek" data-action="signin" style="--c:#22C55E">
+            <span class="peek-win pk-dark" aria-hidden="true">
+              <span class="pk-term"><span><em>$</em> ls -la</span><span class="dim">drwxr-xr-x  ...</span><span><em>$</em> grep ...</span><span><em>$</em> <u></u></span></span>
+            </span>
+            <span class="peek-txt"><b>Challenges</b><span>A real-feeling terminal with missions to find and fix.</span></span>
+          </button>
+          <button type="button" class="peek" data-action="signin" style="--c:#8B5CF6">
+            <span class="peek-win" aria-hidden="true">
+              <span class="pk-dash"><span class="pk-lvl">Lv</span><span class="pk-xp"><i></i></span><span class="pk-streak"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></span>
+            </span>
+            <span class="peek-txt"><b>Your dashboard</b><span>XP, levels, streaks and badges, saved to your account.</span></span>
+          </button>
+        </div>
       </div>
       <div class="home-block guest-only">
         <div class="guest-cta">
@@ -22423,7 +22526,6 @@ function pyRunSource(source, globalsEnv, printFn){
     if(!box) return;
     var up = dpSignInMode !== 'login';
     box.innerHTML = '<div class="si-card">' +
-      '<div class="si-tabs" role="tablist"><button type="button" role="tab" data-si-mode="signup" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '">Sign up</button><button type="button" role="tab" data-si-mode="login" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '">Log in</button><i class="si-tab-ink"></i></div>' +
       (dpSignInNotice ? '<div class="si-notice">' + DP_ICONS.lock + '<span>' + dpEsc(dpSignInNotice) + '</span></div>' :
         dpSignInFor && DP_PAGE_LABEL[dpSignInFor] ? '<div class="si-for">' + DP_ICONS.lock + '<span>' + (up ? 'Sign up' : 'Log in') + ' to open ' + dpEsc(DP_PAGE_LABEL[dpSignInFor]) + '</span></div>' : '') +
       '<h2>' + (up ? 'Create your free account' : 'Welcome back') + '</h2>' +
@@ -22435,7 +22537,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
         '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and Challenges</span></li>' +
         '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
-      '</ul>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
+      '</ul><p class="si-switch">Already have an account? <button type="button" class="linkish" data-si-mode="login">Log in</button></p>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
       '<p class="si-legal">' + (up ? 'By signing up you agree to the ' : 'By continuing you agree to the ') + '<button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
     var b1 = document.getElementById('signInBtn'), b2 = document.getElementById('logInBtn');
     if(b1) b1.setAttribute('aria-expanded', up ? 'true' : 'false');
