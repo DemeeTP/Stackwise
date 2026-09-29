@@ -63,18 +63,18 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   const [tab] = await Promise.all([a.context().waitForEvent('page', {timeout: 5000}).catch(() => null), a.click('#brandHomeBtn', {button: 'middle'})]);
   check('middle-clicking the logo opens Home in a new tab', !!tab && /\/$/.test(tab.url()));
   if (tab) await tab.close();
-  // Sign up vs Log in: the dropdown has both; Log in never creates an account
+  // Sign up vs Log in: the header only has Sign up; the dropdown links to Log in. Log in never creates an account
   await a.goto(B + '/'); await a.waitForTimeout(1200);
-  await a.click('#logInBtn'); await a.waitForTimeout(300);
-  check('Log in opens the dropdown on the Log in tab with log-in links', await a.locator('#signinDrop .si-tabs [data-si-mode="login"].on').count() === 1 && /mode=login/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')) && /Log in with Google/.test(await a.locator('#signinDrop .oauth-google').innerText()));
-  await a.click('#signinDrop .si-tabs [data-si-mode="signup"]'); await a.waitForTimeout(200);
-  check('switching to Sign up changes the links and the dropdown stays open', await a.isVisible('#signinDrop') && /mode=signup/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')) && /Sign up with Google/.test(await a.locator('#signinDrop .oauth-google').innerText()));
-  await a.click('#signinDrop .si-tabs [data-si-mode="login"]'); await a.waitForTimeout(200);
+  check('the header has no separate Log in button', await a.locator('#logInBtn').count() === 0);
+  await a.click('#signInBtn'); await a.waitForTimeout(300);
+  check('Sign up opens the dropdown with sign-up links and no tabs', /mode=signup/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')) && /Sign up with Google/.test(await a.locator('#signinDrop .oauth-google').innerText()) && await a.locator('#signinDrop .si-tabs').count() === 0);
+  await a.click('#signinDrop .si-switch [data-si-mode="login"]'); await a.waitForTimeout(200);
+  check('"Log in" switches to log-in links and the dropdown stays open', await a.isVisible('#signinDrop') && /mode=login/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')) && /Log in with Google/.test(await a.locator('#signinDrop .oauth-google').innerText()));
   await a.click('#signinDrop .si-switch [data-si-mode="signup"]'); await a.waitForTimeout(200);
-  check('"Create an account" switches to Sign up and keeps it open', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .si-tabs [data-si-mode="signup"].on').count() === 1);
+  check('"Create an account" switches back to Sign up and keeps it open', await a.isVisible('#signinDrop') && /mode=signup/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
   await a.keyboard.press('Escape');
   await a.goto(B + '/auth/dev?user=ghost&mode=login&next=/'); await a.waitForTimeout(3000);
-  check('logging in with no account: not signed in, told to sign up first', await a.isVisible('#signInBtn') && await a.isVisible('#signinDrop') && /Sign up first/i.test(await a.locator('#signinDrop .si-notice').innerText()) && await a.locator('#signinDrop .si-tabs [data-si-mode="signup"].on').count() === 1);
+  check('logging in with no account: not signed in, told to sign up first', await a.isVisible('#signInBtn') && await a.isVisible('#signinDrop') && /Sign up first/i.test(await a.locator('#signinDrop .si-notice').innerText()) && /Create your free account/.test(await a.locator('#signinDrop h2').innerText()));
   const ghost = await a.evaluate(() => fetch('/api/users/ghost').then(r => r.status));
   check('...and no account was created', ghost === 404);
   await a.keyboard.press('Escape');

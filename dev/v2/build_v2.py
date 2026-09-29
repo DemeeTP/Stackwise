@@ -133,7 +133,6 @@ right = '''    <div class="topbar-right">
         <div class="notif-panel" id="notifPanel" hidden></div>
       </div>
       <div class="signin-wrap">
-        <button type="button" class="btn btn-sm btn-ghost login-btn" id="logInBtn" data-signin-mode="login" hidden aria-haspopup="dialog" aria-expanded="false">Log in</button>
         <button type="button" class="btn btn-sm btn-grad signin-btn" id="signInBtn" data-signin-mode="signup" hidden aria-haspopup="dialog" aria-expanded="false">Sign up</button>
         <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
       </div>
