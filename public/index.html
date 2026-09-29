@@ -3796,6 +3796,43 @@
   body.guest-preview main > section.page.active{cursor:pointer;}
   body.guest-preview main > section.page.active *{cursor:inherit;}
 
+  /* ---------- Guests: Courses shows one free video ---------- */
+  body.guest-courses #resources > :not(.guest-free){display:none !important;}
+  .guest-free{max-width:760px; margin:0 auto; padding:24px 0 48px; cursor:auto;}
+  .guest-free *{cursor:auto;}
+  .guest-free button{cursor:pointer;}
+  .gf-head h1{margin:0 0 6px;}
+  .gf-head p{margin:0 0 20px; color:var(--ink-soft);}
+  .gf-card{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); width:100%; text-align:left; padding:0; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; transition:transform .2s var(--ease), box-shadow .2s;}
+  .gf-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-2);}
+  .gf-thumb{position:relative; display:block; aspect-ratio:16/9; background:#111;}
+  .gf-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .gf-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.92); color:#111;}
+  .gf-play svg{width:24px; height:24px; margin-left:3px;}
+  .gf-body{display:flex; flex-direction:column; justify-content:center; gap:8px; padding:20px 22px;}
+  .gf-tag{align-self:flex-start; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:99px; color:var(--g3); background:color-mix(in srgb, var(--g3) 14%, transparent);}
+  .gf-body b{font-size:1.1rem; line-height:1.3;}
+  .gf-by{color:var(--ink-soft); font-size:0.88rem;}
+  .gf-more{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; padding:16px 18px; border-radius:14px; border:1px dashed var(--line); color:var(--ink-soft); font-size:0.9rem;}
+  .gf-more > span{display:flex; align-items:center; gap:8px;}
+  .gf-more svg{width:16px; height:16px; flex:none;}
+  @media (max-width:640px){ .gf-card{grid-template-columns:1fr;} .gf-more{flex-direction:column; align-items:stretch; text-align:center;} .gf-more > span{justify-content:center;} }
+
+  /* ---------- Guest tour ---------- */
+  .hero-tour-btn{display:none !important;}
+  body.guest .hero-tour-btn{display:inline-flex !important;}
+  body.guest .hero-exam-btn{display:none !important;}
+  .tour-spot{position:fixed; z-index:9998; border-radius:14px; pointer-events:none; box-shadow:0 0 0 9999px rgba(0,0,0,.55); outline:2px solid var(--g2); transition:all .25s var(--ease);}
+  .tour-card{position:fixed; z-index:9999; padding:16px 18px; border-radius:16px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.35); transition:top .25s var(--ease), left .25s var(--ease);}
+  .tour-card h3{margin:6px 0 6px; font-size:1.05rem;}
+  .tour-card p{margin:0 0 14px; color:var(--ink-soft); font-size:0.9rem; line-height:1.5;}
+  .tour-head{display:flex; align-items:center; justify-content:space-between;}
+  .tour-count{font-size:0.75rem; font-weight:700; color:var(--g2);}
+  .tour-x{border:0; background:none; color:var(--ink-soft); font-size:1.4rem; line-height:1; cursor:pointer; padding:0 2px;}
+  .tour-actions{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .tour-actions .btn svg{width:14px; height:14px;}
+  @media (prefers-reduced-motion: reduce){ .tour-spot, .tour-card{transition:none;} }
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -3908,7 +3945,11 @@
               <span id="heroContinueLabel">Check out all the courses</span>
               <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
             </button>
-            <button type="button" class="btn btn-lg" data-go="exam">
+            <button type="button" class="btn btn-lg hero-tour-btn" data-action="tour">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 15.5 12 10 15.5 10 8.5"/></svg>
+              Take the tour
+            </button>
+            <button type="button" class="btn btn-lg member-only hero-exam-btn" data-go="exam">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
               Take the exam
             </button>
@@ -22133,6 +22174,22 @@ function pyRunSource(source, globalsEnv, printFn){
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
   var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1};
   var DP_TOPBAR = '.topbar, #resourcesMega';
+  // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
+  var DP_FREE_VID = 'CLh2ACdXNbc';
+  function dpGuestFreeBlock(){
+    var sec = document.getElementById('resources');
+    if(!sec || sec.querySelector('.guest-free')) return;
+    var v = (DP.videos && DP.videos[DP_FREE_VID]) || {};
+    var box = document.createElement('div');
+    box.className = 'guest-free';
+    box.innerHTML = '<div class="gf-head"><h1>Courses</h1><p>Every course plays right here and remembers where you stopped. Here is one to try, free.</p></div>' +
+      '<button type="button" class="gf-card" data-play="' + DP_FREE_VID + '" data-play-t="0">' +
+        '<span class="gf-thumb"><img alt="" src="https://i.ytimg.com/vi/' + DP_FREE_VID + '/hqdefault.jpg" onerror="this.remove()"><span class="gf-play">' + DP_ICONS.play + '</span></span>' +
+        '<span class="gf-body"><span class="gf-tag">Free to watch</span><b>' + dpEsc(v.t || 'Linux commands for DevOps') + '</b><span class="gf-by">' + dpEsc(v.a || '') + (v.len ? ' · ' + Math.round(v.len / 60) + ' min' : '') + '</span></span>' +
+      '</button>' +
+      '<div class="gf-more"><span>' + DP_ICONS.lock + ' The rest of the courses, their tests and the exam open when you sign up.</span><button type="button" class="btn btn-grad" data-action="signin">Sign up free</button></div>';
+    sec.insertBefore(box, sec.firstChild);
+  }
   var dpSignInNext = '', dpSignInFor = '';
   var AUTH_HINT_KEY = 'fn-auth-hint';
   function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
@@ -22140,11 +22197,14 @@ function pyRunSource(source, globalsEnv, printFn){
 
   // Called first thing in dpOnPage. Returns true when it sent the visitor to the sign-in page instead.
   function dpGate(id){
-    if(!DP_GATED[id]){ document.body.classList.remove('on-gated', 'guest-preview'); return false; }
+    if(!DP_GATED[id]){ document.body.classList.remove('on-gated', 'guest-preview', 'guest-courses'); return false; }
     document.body.classList.add('on-gated');
     var preview = dpIsGuestWalled() && !!DP_PREVIEW[id];
+    var freeWatch = dpIsGuestWalled() && id === 'watch' && dpWatchVid === DP_FREE_VID;
     document.body.classList.toggle('guest-preview', preview);
-    if(preview) return false;
+    document.body.classList.toggle('guest-courses', preview && id === 'resources');
+    if(preview && id === 'resources') dpGuestFreeBlock();
+    if(preview || freeWatch) return false;
     if(dpIsGuestWalled()){
       // Stay where you were (or Home) and open the sign-in dropdown.
       var back = dpCurrentPage && !DP_GATED[dpCurrentPage] && dpCurrentPage !== id ? dpCurrentPage : 'home';
@@ -22163,7 +22223,7 @@ function pyRunSource(source, globalsEnv, printFn){
   function dpGateAfterAuth(){
     document.body.classList.remove('auth-pending');
     try { if(dpMe) localStorage.setItem(AUTH_HINT_KEY, '1'); else localStorage.removeItem(AUTH_HINT_KEY); } catch(e){}
-    if(dpMe){ dpHideSignIn(); document.body.classList.remove('guest-preview'); }
+    if(dpMe){ dpHideSignIn(); document.body.classList.remove('guest-preview', 'guest-courses'); }
     if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
   }
 
@@ -22188,6 +22248,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var dest = dpDestPage(el);
     if(!dest || !DP_GATED[dest]) return;
     if(DP_PREVIEW[dest] && el.closest(DP_TOPBAR) && !el.closest('#searchResults')) return;
+    if(dest === 'watch' && el.getAttribute('data-play') === DP_FREE_VID) return;
     e.preventDefault(); e.stopImmediatePropagation();
     dpSignInFor = dest;
     dpSignInNext = dpHrefFor(el) || (DP_PAGE_PATH[dest] || '');
@@ -22196,7 +22257,7 @@ function pyRunSource(source, globalsEnv, printFn){
   // Inside a preview page nothing works for guests: a click opens the sign-up dropdown instead.
   function dpPreviewBlock(e){
     if(!document.body.classList.contains('guest-preview') || !dpIsGuestWalled()) return;
-    if(!(e.target.closest && e.target.closest('main > section.page.active'))) return;
+    if(!(e.target.closest && e.target.closest('main > section.page.active')) || e.target.closest('.guest-free')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if(e.type === 'focusin' && e.target.blur) e.target.blur();
     if(e.type !== 'click') return;
@@ -23991,6 +24052,96 @@ function pyRunSource(source, globalsEnv, printFn){
     var onPage = dpOnPage;
     dpOnPage = function(id){ var r = onPage.apply(this, arguments); setTimeout(dpPaintAds, 30); return r; };
   })();
+
+  // ---------- Guest tour: a short walk through the site that ends on the free intro video ----------
+  var DP_TOUR_STEPS = [
+    {sel: '#resourcesNavLink', title: 'Everything lives up here', text: 'Resources opens the Docs, cheat sheets, courses, the exam and Challenges.'},
+    {sel: '#homeSlides', title: 'Eight topics', text: 'Linux to Kubernetes. Each one has docs, a cheat sheet, videos and tests.'},
+    {sel: '.home-block .path', title: 'The loop', text: 'Read the docs, watch the video, take its test, then pass the exam. Every step earns XP.'},
+    {sel: '#siteSearch', title: 'Search anything', text: 'Type a command, a tool or a topic and jump straight to it.'},
+    {sel: '#signInBtn', title: 'Save your progress', text: 'Sign up free with Google or GitHub to unlock every chapter, course and test.'},
+    {sel: null, title: 'Start with the intro video', text: 'One video is open to everyone. Watch it here, no account needed.', last: true}
+  ];
+  var dpTourIdx = -1, dpTourEl = null, dpTourSpot = null, dpTourBusy = false;
+  function dpTourTarget(){
+    var s = DP_TOUR_STEPS[dpTourIdx];
+    var el = s && s.sel ? document.querySelector(s.sel) : null;
+    return el && el.getClientRects().length ? el : null;
+  }
+  function dpTourPlace(){
+    if(dpTourIdx < 0 || !dpTourEl) return;
+    var el = dpTourTarget(), pad = 8, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var bw = Math.min(340, vw - 32);
+    dpTourEl.style.width = bw + 'px';
+    if(!el){
+      dpTourSpot.style.cssText = 'left:50%; top:50%; width:0; height:0;';
+      dpTourEl.style.left = Math.round((vw - bw) / 2) + 'px';
+      dpTourEl.style.top = Math.round(Math.max(16, (vh - dpTourEl.offsetHeight) / 2)) + 'px';
+      return;
+    }
+    var r = el.getBoundingClientRect();
+    dpTourSpot.style.cssText = 'left:' + (r.left - pad) + 'px; top:' + (r.top - pad) + 'px; width:' + (r.width + pad * 2) + 'px; height:' + (r.height + pad * 2) + 'px;';
+    var bh = dpTourEl.offsetHeight;
+    var top = r.bottom + pad + 12;
+    if(top + bh > vh - 12) top = Math.max(12, r.top - pad - 12 - bh);
+    var left = Math.min(Math.max(16, r.left + r.width / 2 - bw / 2), vw - bw - 16);
+    dpTourEl.style.left = Math.round(left) + 'px';
+    dpTourEl.style.top = Math.round(top) + 'px';
+  }
+  function dpTourRender(){
+    var s = DP_TOUR_STEPS[dpTourIdx];
+    dpTourEl.innerHTML = '<div class="tour-head"><span class="tour-count">' + (dpTourIdx + 1) + ' / ' + DP_TOUR_STEPS.length + '</span><button type="button" class="tour-x" data-tour="end" aria-label="Close the tour">&times;</button></div>' +
+      '<h3 id="tourTitle">' + s.title + '</h3><p>' + s.text + '</p>' +
+      '<div class="tour-actions">' + (dpTourIdx > 0 ? '<button type="button" class="btn btn-sm btn-ghost" data-tour="back">Back</button>' : '<span></span>') +
+      (s.last ? '<button type="button" class="btn btn-sm btn-grad" data-tour="watch">' + DP_ICONS.play + ' Watch it now</button>'
+              : '<button type="button" class="btn btn-sm btn-grad" data-tour="next">Next</button>') + '</div>';
+    var el = dpTourTarget();
+    if(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollTo({top: Math.max(0, window.scrollY + r.top - 140), behavior: 'instant' in window ? 'instant' : 'auto'});
+    }
+    dpTourPlace();
+    var f = dpTourEl.querySelector('[data-tour="next"], [data-tour="watch"]');
+    if(f) try { f.focus({preventScroll: true}); } catch(e){}
+  }
+  function dpTourStart(){
+    if(dpTourIdx >= 0) return;
+    if(dpCurrentPage !== 'home') goToPage('home');
+    dpHideSignIn(); closeAllNavDropdowns();
+    dpTourSpot = document.createElement('div'); dpTourSpot.className = 'tour-spot';
+    dpTourEl = document.createElement('div'); dpTourEl.className = 'tour-card'; dpTourEl.setAttribute('role', 'dialog'); dpTourEl.setAttribute('aria-labelledby', 'tourTitle');
+    document.body.appendChild(dpTourSpot); document.body.appendChild(dpTourEl);
+    document.body.classList.add('touring');
+    dpTourIdx = 0;
+    dpTourRender();
+  }
+  function dpTourEnd(){
+    if(dpTourIdx < 0) return;
+    dpTourIdx = -1;
+    if(dpTourEl) dpTourEl.remove(); if(dpTourSpot) dpTourSpot.remove();
+    dpTourEl = dpTourSpot = null;
+    document.body.classList.remove('touring');
+    try { localStorage.setItem('fn-tour-done', '1'); } catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('[data-action="tour"]')){ e.preventDefault(); dpTourStart(); return; }
+    var b = e.target.closest('.tour-card [data-tour]');
+    if(!b || dpTourBusy) return;
+    dpTourBusy = true; setTimeout(function(){ dpTourBusy = false; }, 150);
+    var a = b.getAttribute('data-tour');
+    if(a === 'end') dpTourEnd();
+    else if(a === 'back' && dpTourIdx > 0){ dpTourIdx--; dpTourRender(); }
+    else if(a === 'next' && dpTourIdx < DP_TOUR_STEPS.length - 1){ dpTourIdx++; dpTourRender(); }
+    else if(a === 'watch'){ dpTourEnd(); dpOpenWatch(DP_FREE_VID, 0, 'home'); }
+  });
+  // Clicking outside the card during the tour does nothing (so a stray click can't open a page under it).
+  window.addEventListener('click', function(e){
+    if(dpTourIdx < 0 || e.target.closest('.tour-card')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpTourIdx >= 0) dpTourEnd(); });
+  window.addEventListener('resize', dpTourPlace);
+  window.addEventListener('scroll', dpTourPlace, {passive: true});
 
   // ---------- Page hooks + init ----------
   var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise'};

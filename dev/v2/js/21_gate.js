@@ -6,6 +6,22 @@
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
   var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1};
   var DP_TOPBAR = '.topbar, #resourcesMega';
+  // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
+  var DP_FREE_VID = 'CLh2ACdXNbc';
+  function dpGuestFreeBlock(){
+    var sec = document.getElementById('resources');
+    if(!sec || sec.querySelector('.guest-free')) return;
+    var v = (DP.videos && DP.videos[DP_FREE_VID]) || {};
+    var box = document.createElement('div');
+    box.className = 'guest-free';
+    box.innerHTML = '<div class="gf-head"><h1>Courses</h1><p>Every course plays right here and remembers where you stopped. Here is one to try, free.</p></div>' +
+      '<button type="button" class="gf-card" data-play="' + DP_FREE_VID + '" data-play-t="0">' +
+        '<span class="gf-thumb"><img alt="" src="https://i.ytimg.com/vi/' + DP_FREE_VID + '/hqdefault.jpg" onerror="this.remove()"><span class="gf-play">' + DP_ICONS.play + '</span></span>' +
+        '<span class="gf-body"><span class="gf-tag">Free to watch</span><b>' + dpEsc(v.t || 'Linux commands for DevOps') + '</b><span class="gf-by">' + dpEsc(v.a || '') + (v.len ? ' · ' + Math.round(v.len / 60) + ' min' : '') + '</span></span>' +
+      '</button>' +
+      '<div class="gf-more"><span>' + DP_ICONS.lock + ' The rest of the courses, their tests and the exam open when you sign up.</span><button type="button" class="btn btn-grad" data-action="signin">Sign up free</button></div>';
+    sec.insertBefore(box, sec.firstChild);
+  }
   var dpSignInNext = '', dpSignInFor = '';
   var AUTH_HINT_KEY = 'fn-auth-hint';
   function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
@@ -13,11 +29,14 @@
 
   // Called first thing in dpOnPage. Returns true when it sent the visitor to the sign-in page instead.
   function dpGate(id){
-    if(!DP_GATED[id]){ document.body.classList.remove('on-gated', 'guest-preview'); return false; }
+    if(!DP_GATED[id]){ document.body.classList.remove('on-gated', 'guest-preview', 'guest-courses'); return false; }
     document.body.classList.add('on-gated');
     var preview = dpIsGuestWalled() && !!DP_PREVIEW[id];
+    var freeWatch = dpIsGuestWalled() && id === 'watch' && dpWatchVid === DP_FREE_VID;
     document.body.classList.toggle('guest-preview', preview);
-    if(preview) return false;
+    document.body.classList.toggle('guest-courses', preview && id === 'resources');
+    if(preview && id === 'resources') dpGuestFreeBlock();
+    if(preview || freeWatch) return false;
     if(dpIsGuestWalled()){
       // Stay where you were (or Home) and open the sign-in dropdown.
       var back = dpCurrentPage && !DP_GATED[dpCurrentPage] && dpCurrentPage !== id ? dpCurrentPage : 'home';
@@ -36,7 +55,7 @@
   function dpGateAfterAuth(){
     document.body.classList.remove('auth-pending');
     try { if(dpMe) localStorage.setItem(AUTH_HINT_KEY, '1'); else localStorage.removeItem(AUTH_HINT_KEY); } catch(e){}
-    if(dpMe){ dpHideSignIn(); document.body.classList.remove('guest-preview'); }
+    if(dpMe){ dpHideSignIn(); document.body.classList.remove('guest-preview', 'guest-courses'); }
     if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
   }
 
@@ -61,6 +80,7 @@
     var dest = dpDestPage(el);
     if(!dest || !DP_GATED[dest]) return;
     if(DP_PREVIEW[dest] && el.closest(DP_TOPBAR) && !el.closest('#searchResults')) return;
+    if(dest === 'watch' && el.getAttribute('data-play') === DP_FREE_VID) return;
     e.preventDefault(); e.stopImmediatePropagation();
     dpSignInFor = dest;
     dpSignInNext = dpHrefFor(el) || (DP_PAGE_PATH[dest] || '');
@@ -69,7 +89,7 @@
   // Inside a preview page nothing works for guests: a click opens the sign-up dropdown instead.
   function dpPreviewBlock(e){
     if(!document.body.classList.contains('guest-preview') || !dpIsGuestWalled()) return;
-    if(!(e.target.closest && e.target.closest('main > section.page.active'))) return;
+    if(!(e.target.closest && e.target.closest('main > section.page.active')) || e.target.closest('.guest-free')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if(e.type === 'focusin' && e.target.blur) e.target.blur();
     if(e.type !== 'click') return;
