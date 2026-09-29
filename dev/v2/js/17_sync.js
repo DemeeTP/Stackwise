@@ -213,12 +213,23 @@
   function dpSyncFlush(){ return dpSyncActive ? dpSyncPush() : Promise.resolve(); }
   function dpSyncStop(){ dpSyncActive = false; clearTimeout(dpSyncTimer); dpSyncDirty = {}; }
 
+  // Coming back from Google/GitHub: keep the page covered until the account's progress is merged in,
+  // so the one-time reload after the merge doesn't look like a random refresh.
+  var dpSyncCovered = false;
+  try { dpSyncCovered = sessionStorage.getItem('dp-signing-in') === '1'; sessionStorage.removeItem('dp-signing-in'); } catch(e){}
+  if(dpSyncCovered){
+    document.documentElement.classList.add('dp-sync-cover');
+    var dpSyncMsg = document.createElement('div'); dpSyncMsg.className = 'dp-sync-msg'; dpSyncMsg.setAttribute('role', 'status');
+    dpSyncMsg.innerHTML = '<i></i><span>Loading your progress</span>'; document.body.appendChild(dpSyncMsg);
+    setTimeout(function(){ dpSyncUncover(); }, 8000);
+  }
+  function dpSyncUncover(){ document.documentElement.classList.remove('dp-sync-cover'); }
   var dpSyncSettling = false;   // true until the account's copy has been merged in (no badge alerts meanwhile)
   function dpSyncStart(){
     if(!dpMe) return;
     dpSyncSettling = true;
     dpApi('GET', '/api/progress').then(function(res){
-      if(!res.ok){ dpSyncSettling = false; dpMaybeWelcome(); return; }
+      if(!res.ok){ dpSyncSettling = false; dpSyncUncover(); dpMaybeWelcome(); return; }
       var server = (res.data && res.data.items) || {};
       var owner = null; try { owner = localStorage.getItem('fn-sync-owner'); } catch(e){}
       var keys = {};
@@ -260,7 +271,7 @@
             location.reload();
           }
         }
-        if(!reloading){ dpSyncSettling = false; if(typeof dpCheckMilestones === 'function') dpCheckMilestones(); dpMaybeWelcome(); }
+        if(!reloading){ dpSyncUncover(); dpSyncSettling = false; if(typeof dpCheckMilestones === 'function') dpCheckMilestones(); dpMaybeWelcome(); }
       });
     });
   }

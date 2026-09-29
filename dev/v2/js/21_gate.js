@@ -3,6 +3,9 @@
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
   var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1};
   var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes'};
+  // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
+  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1};
+  var DP_TOPBAR = '.topbar, #resourcesMega';
   var dpSignInNext = '', dpSignInFor = '';
   var AUTH_HINT_KEY = 'fn-auth-hint';
   function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
@@ -10,8 +13,11 @@
 
   // Called first thing in dpOnPage. Returns true when it sent the visitor to the sign-in page instead.
   function dpGate(id){
-    if(!DP_GATED[id]){ document.body.classList.remove('on-gated'); return false; }
+    if(!DP_GATED[id]){ document.body.classList.remove('on-gated', 'guest-preview'); return false; }
     document.body.classList.add('on-gated');
+    var preview = dpIsGuestWalled() && !!DP_PREVIEW[id];
+    document.body.classList.toggle('guest-preview', preview);
+    if(preview) return false;
     if(dpIsGuestWalled()){
       // Stay where you were (or Home) and open the sign-in dropdown.
       var back = dpCurrentPage && !DP_GATED[dpCurrentPage] && dpCurrentPage !== id ? dpCurrentPage : 'home';
@@ -30,7 +36,7 @@
   function dpGateAfterAuth(){
     document.body.classList.remove('auth-pending');
     try { if(dpMe) localStorage.setItem(AUTH_HINT_KEY, '1'); else localStorage.removeItem(AUTH_HINT_KEY); } catch(e){}
-    if(dpMe) dpHideSignIn();
+    if(dpMe){ dpHideSignIn(); document.body.classList.remove('guest-preview'); }
     if(dpCurrentPage && DP_GATED[dpCurrentPage] && dpIsGuestWalled()) dpGate(dpCurrentPage);
   }
 
@@ -54,11 +60,24 @@
     if(!el || el.closest('#signinDrop')) return;
     var dest = dpDestPage(el);
     if(!dest || !DP_GATED[dest]) return;
+    if(DP_PREVIEW[dest] && el.closest(DP_TOPBAR) && !el.closest('#searchResults')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     dpSignInFor = dest;
     dpSignInNext = dpHrefFor(el) || (DP_PAGE_PATH[dest] || '');
     dpOpenSignIn('', true);
   }
+  // Inside a preview page nothing works for guests: a click opens the sign-up dropdown instead.
+  function dpPreviewBlock(e){
+    if(!document.body.classList.contains('guest-preview') || !dpIsGuestWalled()) return;
+    if(!(e.target.closest && e.target.closest('main > section.page.active'))) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(e.type === 'focusin' && e.target.blur) e.target.blur();
+    if(e.type !== 'click') return;
+    dpSignInFor = dpCurrentPage;
+    dpSignInNext = DP_ROUTING ? dpCurrentPath() : '';
+    dpOpenSignIn('', true);
+  }
+  ['click', 'auxclick', 'mousedown', 'dblclick', 'keydown', 'focusin', 'submit', 'contextmenu'].forEach(function(t){ window.addEventListener(t, dpPreviewBlock, true); });
   window.addEventListener('click', dpGuestIntercept, true);
   window.addEventListener('auxclick', dpGuestIntercept, true);
   window.addEventListener('mousedown', function(e){ if(e.button === 1 && dpIsGuestWalled() && e.target.closest && e.target.closest(DP_DEST_SEL)) e.preventDefault(); }, true);

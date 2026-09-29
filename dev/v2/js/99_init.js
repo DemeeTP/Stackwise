@@ -55,7 +55,7 @@
   }
   // Accounts: who's signed in, then pull their saved progress. Review ratings load for everyone.
   // XP for the daily visit only counts for people who can actually use the site (not guests at the sign-in wall).
-  dpLoadMe().then(function(me){ if(me || !dpAuth.available){ dpMarkVisit(); dpRefreshChrome(); } if(me) dpSyncStart(); });
+  dpLoadMe().then(function(me){ if(me || !dpAuth.available){ dpMarkVisit(); dpRefreshChrome(); } if(me) dpSyncStart(); else dpSyncUncover(); });
   dpLoadReviewSummary();
   // Read-only hooks for the automated smoke tests (no effect on the page).
   window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, level: dpLevelInfo, splitComment: dpSplitComment};

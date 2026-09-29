@@ -21,13 +21,7 @@
       '<h2>' + (up ? 'Create your free account' : 'Welcome back') + '</h2>' +
       '<p class="si-sub">' + (up ? 'One click with Google or GitHub. Then pick your username.' : 'Log in to the account you signed up with.') + '</p>' +
       (dpAuth.available ? '<div class="oauth-list si-oauth">' + dpSignInButtonsHtml() + '</div>' : '<p class="si-note">Sign-in works on study.demee.cc.</p>') +
-      (up ? '<div class="si-divider"><span>Free, forever</span></div>' +
-      '<ul class="si-perks">' +
-        '<li>' + DP_ICONS.book + '<span><b>' + dpDocsTotals().total + ' Docs chapters</b> from Linux to Kubernetes</span></li>' +
-        '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
-        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and Challenges</span></li>' +
-        '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
-      '</ul><p class="si-switch">Already have an account? <button type="button" class="linkish" data-si-mode="login">Log in</button></p>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
+      (up ? '<p class="si-switch">Already have an account? <button type="button" class="linkish" data-si-mode="login">Log in</button></p>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
       '<p class="si-legal">' + (up ? 'By signing up you agree to the ' : 'By continuing you agree to the ') + '<button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
     var b1 = document.getElementById('signInBtn'), b2 = document.getElementById('logInBtn');
     if(b1) b1.setAttribute('aria-expanded', up ? 'true' : 'false');
@@ -41,6 +35,10 @@
     dpSignInMode = t.getAttribute('data-si-mode');
     dpSignInNotice = '';
     dpRenderSignIn();
+  });
+  // Leaving for Google/GitHub: the page we come back to covers itself until progress is merged (see 17_sync).
+  document.addEventListener('click', function(e){
+    if(e.target.closest('#signinDrop a.oauth-btn')){ try { sessionStorage.setItem('dp-signing-in', '1'); } catch(err){} }
   });
   function dpSignInOpen(){ var d = document.getElementById('signinDrop'); return d && !d.hidden; }
   function dpShowSignIn(highlight){
