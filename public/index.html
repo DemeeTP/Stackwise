@@ -3830,6 +3830,10 @@
   .tour-actions .btn svg{width:14px; height:14px;}
   @media (prefers-reduced-motion: reduce){ .tour-spot, .tour-card{transition:none;} }
 
+  /* ---------- Finished videos ---------- */
+  .watch-done-pill{display:inline-flex; align-items:center; gap:8px; padding:0 16px; height:42px; border-radius:12px; font-weight:700; font-size:0.92rem; color:var(--correct); background:var(--correct-soft); border:1px solid color-mix(in srgb, var(--correct) 35%, transparent);}
+  .watch-done-pill svg{width:16px; height:16px;}
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -5594,7 +5598,7 @@
         <details data-cat="account"><summary>How do I delete my account?</summary><p>Settings → Account → Delete. You'll be asked to type your username to confirm. This permanently deletes your account, synced progress, notes, reviews and replies. It can't be undone.</p></details>
         <details data-cat="progress"><summary>How do I earn XP?</summary><p>Reading Docs chapters (+10), watching videos (+15), finishing Udemy lectures (+2 each) and courses (+25), passing tests (+20), exams, essays, Challenges, reviews, and a small bonus for your first visit each day. XP adds up to levels.</p></details>
         <details data-cat="progress"><summary>When does a Docs chapter count as read?</summary><p>When you reach the end of the chapter (the Previous / Next buttons) and you've been on it for a few seconds, or when you press Next after spending at least 20 seconds on it. A green "Read" tag appears next to the chapter title.</p></details>
-        <details data-cat="progress"><summary>What counts as a finished course?</summary><p>A YouTube course counts when you've watched about 90% of it on the Watch page, or when you press "Mark watched". A Udemy course counts when you track all of its lectures with the + button on its card.</p></details>
+        <details data-cat="progress"><summary>What counts as a finished course?</summary><p>A YouTube course counts when you've watched about 90% of it on the Watch page. It then shows "Course completed". Skipping ahead doesn't count. A Udemy course counts when you track all of its lectures with the + button on its card.</p></details>
         <details data-cat="progress"><summary>How do streaks work?</summary><p>Do anything that earns XP on a day and that day counts. Study on consecutive days to grow your streak. Missing a day starts it again from 1; your best streak is kept.</p></details>
         <details data-cat="progress"><summary>Where can I see my achievements?</summary><p>On your Profile, under Achievements. Each badge shows what it takes to earn it, and new ones also appear in your notifications.</p></details>
         <details data-cat="learn"><summary>How many questions does a video test have?</summary><p>It depends on the video's length: about 3 questions for a short clip, 5–7 for a 20–40 minute video and up to 14 for a multi-hour course. Each retake picks fresh questions first.</p></details>
@@ -16435,7 +16439,7 @@ function pyRunSource(source, globalsEnv, printFn){
         (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' : '') +
         '<span class="src-play">' + DP_ICONS.play + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
-        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Watched</b></span>' : '') +
+        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Course completed</b></span>' : '') +
         (vid ? dpThumbBarHtml(vid) : '') +
       '</a>';
     } else if(kind === 'udemy'){
@@ -16482,8 +16486,7 @@ function pyRunSource(source, globalsEnv, printFn){
           (hasTest ? '<button type="button" class="btn-test' + (tr && dpTestPassed(tr) ? ' is-passed' : '') + '" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>' + (tr ? 'Retake · best ' + tr.best + '/' + (tr.of || 5) : 'Take a test') + '</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
-          (kind === 'youtube' && dpWatchLocked() ? dpWatchStatusBtn(row, vid, i) :
-           kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
+          (kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
           (item ? '<button type="button" class="mini-btn rev" data-open-reviews="' + escapeAttr(item) + '">' + DP_ICONS.chat + '<span>Reviews' + (sumN ? ' (' + sumN + ')' : '') + '</span></button>' : '') +
         '</div>' +
       '</div></article>';
@@ -19859,7 +19862,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var itemKey = 'yt:' + vid, rsum = dpSummaryOf(itemKey);
     document.getElementById('watchActions').innerHTML =
       (hasTest ? '<button type="button" class="btn btn-grad" data-test-video="' + vid + '">' + DP_ICONS.test + (tr ? 'Retake test · best ' + tr.best + '/' + tr.of : 'Take a test') + '</button>' : '') +
-      (i > -1 ? (dpWatchLocked() ? dpWatchStatusBtn(row, vid, i, true) : '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>') : '') +
+      (row && row.watched ? '<span class="watch-done-pill" role="status">' + DP_ICONS.check + 'Course completed</span>' : '') +
       '<button type="button" class="btn btn-reviews" data-open-reviews="' + itemKey + '">' + DP_ICONS.chat + 'Reviews' + (rsum.n ? ' <span class="rating-inline">' + DP_ICONS.star + rsum.avg.toFixed(1) + ' · ' + rsum.n + '</span>' : '') + '</button>' +
       '';
 
@@ -21253,7 +21256,7 @@ function pyRunSource(source, globalsEnv, printFn){
         if(changedLocal){
           var last = 0; try { last = parseInt(sessionStorage.getItem('dp-sync-reload') || '0', 10); } catch(e){}
           if(Date.now() - last > 15000){
-            try { sessionStorage.setItem('dp-sync-reload', String(Date.now())); sessionStorage.setItem('dp-sync-toast', '1'); } catch(e){}
+            try { sessionStorage.setItem('dp-sync-reload', String(Date.now())); sessionStorage.setItem('dp-sync-toast', '1'); sessionStorage.setItem('dp-signing-in', '1'); } catch(e){}
             reloading = true;
             location.reload();
           }

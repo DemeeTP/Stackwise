@@ -266,7 +266,7 @@
         if(changedLocal){
           var last = 0; try { last = parseInt(sessionStorage.getItem('dp-sync-reload') || '0', 10); } catch(e){}
           if(Date.now() - last > 15000){
-            try { sessionStorage.setItem('dp-sync-reload', String(Date.now())); sessionStorage.setItem('dp-sync-toast', '1'); } catch(e){}
+            try { sessionStorage.setItem('dp-sync-reload', String(Date.now())); sessionStorage.setItem('dp-sync-toast', '1'); sessionStorage.setItem('dp-signing-in', '1'); } catch(e){}
             reloading = true;
             location.reload();
           }

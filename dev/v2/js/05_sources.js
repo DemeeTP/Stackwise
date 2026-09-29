@@ -219,7 +219,7 @@
         (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" onerror="this.remove()">' : '') +
         '<span class="src-play">' + DP_ICONS.play + '</span>' +
         (row.duration ? '<span class="src-dur">' + dpEsc(row.duration) + '</span>' : '') +
-        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Watched</b></span>' : '') +
+        (row.watched ? '<span class="src-done-veil"><span class="src-done-badge">' + DP_ICONS.check + '</span><b>Course completed</b></span>' : '') +
         (vid ? dpThumbBarHtml(vid) : '') +
       '</a>';
     } else if(kind === 'udemy'){
@@ -266,8 +266,7 @@
           (hasTest ? '<button type="button" class="btn-test' + (tr && dpTestPassed(tr) ? ' is-passed' : '') + '" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>' + (tr ? 'Retake · best ' + tr.best + '/' + (tr.of || 5) : 'Take a test') + '</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
-          (kind === 'youtube' && dpWatchLocked() ? dpWatchStatusBtn(row, vid, i) :
-           kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
+          (kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
           (item ? '<button type="button" class="mini-btn rev" data-open-reviews="' + escapeAttr(item) + '">' + DP_ICONS.chat + '<span>Reviews' + (sumN ? ' (' + sumN + ')' : '') + '</span></button>' : '') +
         '</div>' +
       '</div></article>';
