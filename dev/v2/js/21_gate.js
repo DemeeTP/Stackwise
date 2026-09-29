@@ -74,7 +74,9 @@
     return el.getAttribute('data-go') || el.getAttribute('data-mega-page') || el.getAttribute('data-open-page') || el.getAttribute('data-target') || null;
   }
   function dpGuestIntercept(e){
+    if(document.body.classList.contains('touring')) return;
     if(!dpIsGuestWalled() || (e.type === 'auxclick' && e.button !== 1)) return;
+    if(e.type === 'click' && e.target.closest && e.target.closest('#heroContinueBtn')){ e.preventDefault(); e.stopImmediatePropagation(); dpTourStart(); return; }
     var el = e.target.closest && e.target.closest(DP_DEST_SEL);
     if(!el || el.closest('#signinDrop')) return;
     var dest = dpDestPage(el);
@@ -88,6 +90,7 @@
   }
   // Inside a preview page nothing works for guests: a click opens the sign-up dropdown instead.
   function dpPreviewBlock(e){
+    if(document.body.classList.contains('touring')) return;
     if(!document.body.classList.contains('guest-preview') || !dpIsGuestWalled()) return;
     if(!(e.target.closest && e.target.closest('main > section.page.active')) || e.target.closest('.guest-free')) return;
     e.preventDefault(); e.stopImmediatePropagation();

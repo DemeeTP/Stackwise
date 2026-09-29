@@ -3819,9 +3819,6 @@
   @media (max-width:640px){ .gf-card{grid-template-columns:1fr;} .gf-more{flex-direction:column; align-items:stretch; text-align:center;} .gf-more > span{justify-content:center;} }
 
   /* ---------- Guest tour ---------- */
-  .hero-tour-btn{display:none !important;}
-  body.guest .hero-tour-btn{display:inline-flex !important;}
-  body.guest .hero-exam-btn{display:none !important;}
   .tour-spot{position:fixed; z-index:9998; border-radius:14px; pointer-events:none; box-shadow:0 0 0 9999px rgba(0,0,0,.55); outline:2px solid var(--g2); transition:all .25s var(--ease);}
   .tour-card{position:fixed; z-index:9999; padding:16px 18px; border-radius:16px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.35); transition:top .25s var(--ease), left .25s var(--ease);}
   .tour-card h3{margin:6px 0 6px; font-size:1.05rem;}
@@ -3945,11 +3942,7 @@
               <span id="heroContinueLabel">Check out all the courses</span>
               <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
             </button>
-            <button type="button" class="btn btn-lg hero-tour-btn" data-action="tour">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 15.5 12 10 15.5 10 8.5"/></svg>
-              Take the tour
-            </button>
-            <button type="button" class="btn btn-lg member-only hero-exam-btn" data-go="exam">
+            <button type="button" class="btn btn-lg" data-go="exam">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
               Take the exam
             </button>
@@ -20918,6 +20911,7 @@ function pyRunSource(source, globalsEnv, printFn){
   }
   // Sign in = a dropdown under the Sign in button. highlight makes the Google button pulse.
   function dpOpenSignIn(why, highlight){
+    if(document.body.classList.contains('touring')) return;
     if(!dpAuth.available){ dpToast('<span>Sign-in works on study.demee.cc.</span>', 3200); return; }
     if(!dpSignInFor){ dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
     dpCloseModal(); closeAllNavDropdowns(); dpCloseProfileMenu();
@@ -22242,7 +22236,9 @@ function pyRunSource(source, globalsEnv, printFn){
     return el.getAttribute('data-go') || el.getAttribute('data-mega-page') || el.getAttribute('data-open-page') || el.getAttribute('data-target') || null;
   }
   function dpGuestIntercept(e){
+    if(document.body.classList.contains('touring')) return;
     if(!dpIsGuestWalled() || (e.type === 'auxclick' && e.button !== 1)) return;
+    if(e.type === 'click' && e.target.closest && e.target.closest('#heroContinueBtn')){ e.preventDefault(); e.stopImmediatePropagation(); dpTourStart(); return; }
     var el = e.target.closest && e.target.closest(DP_DEST_SEL);
     if(!el || el.closest('#signinDrop')) return;
     var dest = dpDestPage(el);
@@ -22256,6 +22252,7 @@ function pyRunSource(source, globalsEnv, printFn){
   }
   // Inside a preview page nothing works for guests: a click opens the sign-up dropdown instead.
   function dpPreviewBlock(e){
+    if(document.body.classList.contains('touring')) return;
     if(!document.body.classList.contains('guest-preview') || !dpIsGuestWalled()) return;
     if(!(e.target.closest && e.target.closest('main > section.page.active')) || e.target.closest('.guest-free')) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -24124,7 +24121,6 @@ function pyRunSource(source, globalsEnv, printFn){
     try { localStorage.setItem('fn-tour-done', '1'); } catch(e){}
   }
   document.addEventListener('click', function(e){
-    if(e.target.closest('[data-action="tour"]')){ e.preventDefault(); dpTourStart(); return; }
     var b = e.target.closest('.tour-card [data-tour]');
     if(!b || dpTourBusy) return;
     dpTourBusy = true; setTimeout(function(){ dpTourBusy = false; }, 150);
@@ -24139,7 +24135,6 @@ function pyRunSource(source, globalsEnv, printFn){
     if(dpTourIdx < 0 || e.target.closest('.tour-card')) return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpTourIdx >= 0) dpTourEnd(); });
   window.addEventListener('resize', dpTourPlace);
   window.addEventListener('scroll', dpTourPlace, {passive: true});
 

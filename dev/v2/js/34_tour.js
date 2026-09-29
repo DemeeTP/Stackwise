@@ -70,7 +70,6 @@
     try { localStorage.setItem('fn-tour-done', '1'); } catch(e){}
   }
   document.addEventListener('click', function(e){
-    if(e.target.closest('[data-action="tour"]')){ e.preventDefault(); dpTourStart(); return; }
     var b = e.target.closest('.tour-card [data-tour]');
     if(!b || dpTourBusy) return;
     dpTourBusy = true; setTimeout(function(){ dpTourBusy = false; }, 150);
@@ -85,6 +84,5 @@
     if(dpTourIdx < 0 || e.target.closest('.tour-card')) return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dpTourIdx >= 0) dpTourEnd(); });
   window.addEventListener('resize', dpTourPlace);
   window.addEventListener('scroll', dpTourPlace, {passive: true});

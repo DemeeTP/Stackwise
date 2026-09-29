@@ -133,6 +133,7 @@
   }
   // Sign in = a dropdown under the Sign in button. highlight makes the Google button pulse.
   function dpOpenSignIn(why, highlight){
+    if(document.body.classList.contains('touring')) return;
     if(!dpAuth.available){ dpToast('<span>Sign-in works on study.demee.cc.</span>', 3200); return; }
     if(!dpSignInFor){ dpSignInNext = DP_ROUTING ? dpCurrentPath() : ''; }
     dpCloseModal(); closeAllNavDropdowns(); dpCloseProfileMenu();
