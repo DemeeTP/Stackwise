@@ -51,3 +51,20 @@
     var respin = document.getElementById('essayRespinBtn');
     if(respin) respin.addEventListener('click', function(){ setTimeout(paint, 50); });
   })();
+
+  // ---------- Sample answer: hide / show (remembered) ----------
+  (function(){
+    var panel = document.querySelector('.essay-sample-panel'), head = panel && panel.querySelector('.essay-sample-head');
+    if(!panel || !head) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'essay-sample-toggle'; btn.id = 'essaySampleToggle';
+    head.insertAdjacentElement('afterend', btn);
+    function paint(){
+      var hidden = !!dpLoad('fn-essay-sample-hidden', false);
+      panel.classList.toggle('sample-hidden', hidden);
+      btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      btn.innerHTML = hidden ? DP_ICONS.eye + '<span>Show sample answer</span>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg><span>Hide</span>';
+    }
+    btn.addEventListener('click', function(){ dpSave('fn-essay-sample-hidden', !dpLoad('fn-essay-sample-hidden', false)); paint(); });
+    paint();
+  })();

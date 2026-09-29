@@ -42,7 +42,7 @@ const J = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/json
   await bob.evaluate((id) => fetch('/api/reviews/' + id + '/vote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value: 1 }) }), rid);
   await u.goto(B + '/'); await u.waitForTimeout(3000);
   const toasts = await u.locator('.toast').allInnerTexts();
-  check('like shows as a pop-up (' + toasts.join(' | ').replace(/\n/g, ' ') + ')', toasts.some(t => /bob/.test(t) && /liked/.test(t)));
+  check('a like makes no pop-up (only XP pop-ups show)', !toasts.some(t => /liked/.test(t)));
   await u.reload(); await u.waitForTimeout(3000);
   check('pop-up only once', !(await u.locator('.toast').allInnerTexts()).some(t => /liked/.test(t)));
   check('bell still has no social items', !(await u.locator('#notifPanel').innerHTML()).includes('liked'));
@@ -67,6 +67,8 @@ const J = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/json
   await u.mouse.click(bBox.x + 10, bBox.y + 10);
   const anims = await u.evaluate(() => new Promise(r => requestAnimationFrame(() => r(document.getAnimations().filter(a => a.playState === 'running' && /fadeUp|fadeIn|pop|slideIn/.test(a.animationName || '')).length))));
   check('switching level: no entrance replay (' + anims + ')', anims === 0);
+  // (videos are locked until really watched since v144, so this uses a GitHub project's "Mark explored")
+  await u.goto(B + '/sources/all/github'); await u.waitForTimeout(2000);
   const wBtn = u.locator('#srcGrid button[data-watch-row][aria-pressed="false"]').first();
   const before = await wBtn.innerText();
   const attr = await wBtn.evaluate(el => [...el.attributes].filter(a => a.name.startsWith('data-')).map(a => '[' + a.name + '="' + a.value + '"]').join(''));
@@ -74,7 +76,7 @@ const J = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/json
   for (let i = 0; i < 6; i++) await u.mouse.click(wb.x + 8, wb.y + 8);
   await u.waitForTimeout(400);
   const after = await u.locator('#srcGrid button' + attr).first().getAttribute('aria-pressed');
-  check('spamming Mark watched flips it once (pressed=' + after + ')', after === 'true');
+  check('spamming Mark explored flips it once (pressed=' + after + ')', after === 'true');
 
   // --- watch: chapters strip + notes ---
   const withCh = await u.evaluate(() => { const v = window.__DP_DATA && window.__DP_DATA.videos; return v ? Object.keys(v).find(k => (v[k].ch || []).length > 5) : null; });

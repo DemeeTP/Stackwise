@@ -114,3 +114,22 @@ CREATE TABLE IF NOT EXISTS news_reads (
   news_id INTEGER NOT NULL,
   PRIMARY KEY (user_id, news_id)
 );
+
+CREATE TABLE IF NOT EXISTS user_meta (
+  user_id INTEGER PRIMARY KEY,
+  signup_country TEXT, signup_region TEXT, signup_city TEXT, signup_tz TEXT,
+  signup_device TEXT, signup_browser TEXT, signup_os TEXT, signup_ref TEXT, signup_landing TEXT, signup_provider TEXT,
+  last_country TEXT, last_city TEXT, last_device TEXT, last_browser TEXT, last_os TEXT, last_seen INTEGER,
+  visits INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS page_hits (
+  day TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL, ref TEXT NOT NULL, device TEXT NOT NULL, signed INTEGER NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, path, country, ref, device, signed)
+);
+CREATE TABLE IF NOT EXISTS watch_progress (
+  user_id INTEGER NOT NULL, video_id TEXT NOT NULL, duration INTEGER NOT NULL DEFAULT 0, buckets TEXT NOT NULL DEFAULT '',
+  watched_secs INTEGER NOT NULL DEFAULT 0, last_pos INTEGER NOT NULL DEFAULT 0,
+  started_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, completed_at INTEGER,
+  PRIMARY KEY (user_id, video_id)
+);

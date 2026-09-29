@@ -6,7 +6,7 @@
   var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
   var DP_SEARCH_PAGES = [
     ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
-    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Terminal Labs', 'Type the command'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Challenges', 'Solve missions in a Linux terminal'], ['notes', 'My notes', 'Everything you wrote down'],
     ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
     ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
   ];
@@ -24,10 +24,10 @@
       var td = L[tp]; if(!td) return;
       td.chapters.forEach(function(ch, i){
         var at = 'data-docs-topic="' + tp + '" data-docs-ch="' + i + '"';
-        idx.push({kind: 'doc', title: ch.title, sub: tp + ' · Docs chapter ' + (i + 1), attrs: at, w: 6, body: dpSearchText(ch.html).toLowerCase(), bodyRaw: null, html: ch.html});
+        idx.push({kind: 'doc', tp: tp, title: ch.title, sub: tp + ' › Chapter ' + (i + 1), attrs: at, w: 6, body: dpSearchText(ch.html).toLowerCase(), bodyRaw: null, html: ch.html});
         (String(ch.html || '').match(/<h[34][^>]*>[\s\S]*?<\/h[34]>/g) || []).forEach(function(h){
           var t = dpSearchText(h);
-          if(t) idx.push({kind: 'section', title: t, sub: tp + ' · ' + ch.title, attrs: at, w: 3, heading: t});
+          if(t) idx.push({kind: 'section', tp: tp, title: t, sub: tp + ' › Ch ' + (i + 1) + ': ' + ch.title, attrs: at, w: 3, heading: t});
         });
       });
     });
@@ -36,7 +36,7 @@
       (cheats[tp] || []).forEach(function(sec){
         (sec[1] || []).forEach(function(line){
           var cmd = String(line[0] || '').replace(/^`/, '');
-          idx.push({kind: 'cheat', title: cmd, sub: (line[1] || '') + ' · ' + tp + ' cheat sheet', attrs: 'data-cs-topic="' + tp + '"', w: 0, code: /^`/.test(line[0] || '')});
+          idx.push({kind: 'cheat', tp: tp, title: cmd, sub: tp + ' cheat sheet' + (line[1] ? ' · ' + dpSearchText(line[1]) : ''), attrs: 'data-cs-topic="' + tp + '" data-search-line="' + escapeAttr(cmd) + '"', w: 0, code: /^`/.test(line[0] || '')});
         });
       });
     });
@@ -46,10 +46,10 @@
       var who = row.creator ? row.creator + ' · ' : '';
       if(kind === 'youtube'){
         var vid = youTubeId(row.resource);
-        if(vid) idx.push({kind: 'video', title: title, sub: who + normalizeBookmarkTopic(row.topic) + ' · YouTube', attrs: 'data-play="' + vid + '"', w: 2});
+        if(vid) idx.push({kind: 'video', tp: normalizeBookmarkTopic(row.topic), title: title, sub: who + normalizeBookmarkTopic(row.topic) + ' · YouTube video', attrs: 'data-play="' + vid + '"', w: 2});
       } else {
         var href = dpHref(row);
-        if(href) idx.push({kind: kind === 'udemy' ? 'course' : 'repo', title: title, sub: who + normalizeBookmarkTopic(row.topic) + (kind === 'udemy' ? ' · Udemy' : ' · GitHub'), href: href, w: 1});
+        if(href) idx.push({kind: kind === 'udemy' ? 'course' : 'repo', tp: normalizeBookmarkTopic(row.topic), title: title, sub: who + normalizeBookmarkTopic(row.topic) + (kind === 'udemy' ? ' · Udemy' : ' · GitHub'), href: href, w: 1});
       }
     });
     idx.forEach(function(it){ it.t = it.title.toLowerCase(); it.s = (it.sub || '').toLowerCase(); });
@@ -68,7 +68,8 @@
     else if(it.body && toks.every(function(w){ return dpTokIn(it.body, w); })) sc = 9;
     return sc ? sc + it.w - Math.min(t.length, 80) / 40 : 0;
   }
-  var DP_SEARCH_KIND = {page: ['Page', 'grid'], doc: ['Docs', 'book'], section: ['Docs', 'book'], cheat: ['Cheat sheet', 'cards'], video: ['Video', 'play'], course: ['Course', 'course'], repo: ['GitHub', 'repo']};
+  var DP_SEARCH_KIND = {page: ['Page', 'grid'], doc: ['Chapter', 'book'], section: ['Section', 'book'], cheat: ['Command', 'cards'], video: ['Video', 'play'], course: ['Udemy', 'course'], repo: ['GitHub', 'repo']};
+  var DP_SEARCH_GROUP = {page: 'Pages', doc: 'Docs', section: 'Docs', cheat: 'Cheat sheets', video: 'Videos', course: 'Courses & projects', repo: 'Courses & projects'};
   function dpSearchHl(text, toks){
     var out = dpEsc(text);
     toks.forEach(function(w){
@@ -99,17 +100,29 @@
     var seen = {}, list = [];
     hits.forEach(function(h){
       var key = h.it.kind + '|' + h.it.title + '|' + (h.it.attrs || h.it.href);
-      if(seen[key] || list.length >= 10) return;
+      if(seen[key] || list.length >= 12) return;
       seen[key] = 1; list.push(h);
     });
-    dpSearchHits = list;
-    dpSearchSel = list.length ? 0 : -1;
-    box.innerHTML = list.length ? list.map(function(h, k){
-      var it = h.it, kd = DP_SEARCH_KIND[it.kind];
-      var sub = h.s < 20 && it.kind === 'doc' ? dpSnippet(it, toks, q) : it.sub;
-      var open = it.href ? '<a class="sr-item" role="option" id="sr' + k + '" href="' + escapeAttr(it.href) + '" target="_blank" rel="noopener noreferrer" data-gated="resources"' : '<button type="button" class="sr-item" role="option" id="sr' + k + '" ' + it.attrs + (it.heading ? ' data-search-h="' + escapeAttr(it.heading) + '"' : '');
-      return open + (k === 0 ? ' aria-selected="true"' : '') + '><span class="sr-ic">' + DP_ICONS[kd[1]] + '</span><span class="sr-txt"><b' + (it.code ? ' class="mono"' : '') + '>' + dpSearchHl(it.title, toks) + '</b><small>' + dpSearchHl(sub, toks) + '</small></span><span class="sr-kind">' + kd[0] + '</span>' + (it.href ? '</a>' : '</button>');
-    }).join('') : '<div class="sr-empty">No results for <b>' + dpEsc(inp.value.trim()) + '</b></div>';
+    // Grouped by what it is, best group first, so you can tell at a glance what each result opens.
+    var groups = [], gi = {};
+    list.forEach(function(h){ var g = DP_SEARCH_GROUP[h.it.kind]; if(!(g in gi)){ gi[g] = groups.length; groups.push({name: g, hits: []}); } groups[gi[g]].hits.push(h); });
+    dpSearchHits = [];
+    groups.forEach(function(g){ g.hits.forEach(function(h){ dpSearchHits.push(h); }); });
+    dpSearchSel = dpSearchHits.length ? 0 : -1;
+    var k = -1;
+    box.innerHTML = dpSearchHits.length ? groups.map(function(g){
+      return '<div class="sr-group"><div class="sr-group-head"><span>' + g.name + '</span><i>' + g.hits.length + '</i></div>' + g.hits.map(function(h){
+        k++;
+        var it = h.it, kd = DP_SEARCH_KIND[it.kind];
+        var snip = (it.kind === 'doc' && h.s < 30) ? dpSnippet(it, toks, q) : '';
+        var open = it.href ? '<a class="sr-item" role="option" id="sr' + k + '" href="' + escapeAttr(it.href) + '" target="_blank" rel="noopener noreferrer" data-gated="resources"' : '<button type="button" class="sr-item" role="option" id="sr' + k + '" ' + it.attrs + (it.heading ? ' data-search-h="' + escapeAttr(it.heading) + '"' : '') + (snip ? ' data-search-q="' + escapeAttr(q) + '"' : '');
+        var ic = it.tp && typeof catIcon === 'function' && DP_TOPICS.indexOf(it.tp) > -1 ? catIcon(it.tp) : DP_ICONS[kd[1]];
+        return open + '><span class="sr-ic">' + ic + '</span><span class="sr-txt"><b' + (it.code ? ' class="mono"' : '') + '>' + dpSearchHl(it.title, toks) + '</b>' +
+          '<small class="sr-path">' + dpSearchHl(it.sub, toks) + '</small>' + (snip ? '<small class="sr-snip">' + dpSearchHl(snip, toks) + '</small>' : '') + '</span>' +
+          '<span class="sr-kind k-' + it.kind + '">' + kd[0] + '</span>' + (it.href ? '</a>' : '</button>');
+      }).join('') + '</div>';
+    }).join('') + '<div class="sr-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>'
+      : '<div class="sr-empty">No results for <b>' + dpEsc(inp.value.trim()) + '</b><small>Try a command like <code>chmod</code> or a topic like <code>docker volumes</code>.</small></div>';
     box.hidden = false;
     inp.setAttribute('aria-expanded', 'true');
     dpSearchPaintSel();
@@ -165,15 +178,20 @@
     // Docs section, scroll to its heading once the chapter is open.
     box.addEventListener('click', function(e){
       var it = e.target.closest('.sr-item'); if(!it) return;
-      var h = it.getAttribute('data-search-h');
+      var h = it.getAttribute('data-search-h'), sq = it.getAttribute('data-search-q'), line = it.getAttribute('data-search-line');
       setTimeout(function(){ dpCloseSearch(true); inp.blur(); }, 0);
+      if(sq && !h) setTimeout(function(){ if(dpCurrentPage === 'learn') dpSearchMarkIn(document.getElementById('learnContent'), sq); }, 400);
+      if(line) setTimeout(function(){ if(dpCurrentPage === 'cheatsheets') dpSearchFlashLine(line); }, 450);
       if(h) setTimeout(function(){
         if(dpCurrentPage !== 'learn') return;
         var hs = document.querySelectorAll('#learnContent h3, #learnContent h4');
         for(var i = 0; i < hs.length; i++){ if(hs[i].textContent.replace(/\s+/g, ' ').trim() === h){ hs[i].scrollIntoView({behavior: 'smooth', block: 'start'}); hs[i].classList.add('search-flash'); break; } }
       }, 350);
     });
-    document.addEventListener('click', function(e){ if(!e.target.closest('#siteSearch')) dpCloseSearch(false); });
+    // Any press outside the search closes it straight away (even if another handler swallows the click),
+    // and so does tabbing away.
+    document.addEventListener('pointerdown', function(e){ if(!e.target.closest('#siteSearch')){ dpCloseSearch(false); if(document.activeElement === inp) inp.blur(); } }, true);
+    wrap.addEventListener('focusout', function(e){ if(!e.relatedTarget || !wrap.contains(e.relatedTarget)) setTimeout(function(){ if(!wrap.contains(document.activeElement)) dpCloseSearch(false); }, 0); });
     document.addEventListener('keydown', function(e){
       var tag = (document.activeElement || {}).tagName || '';
       if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
@@ -183,3 +201,32 @@
       }
     });
   })();
+
+  // After opening a result: highlight where the words are.
+  function dpSearchMarkIn(root, q){
+    if(!root || !q) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, words = q.split(' ').filter(Boolean).sort(function(a, b){ return b.length - a.length; });
+    var needle = q;
+    while((n = walker.nextNode())){
+      var low = n.nodeValue.toLowerCase(), at = low.indexOf(needle);
+      if(at < 0 && words.length) { needle = words[0]; at = low.indexOf(needle); }
+      if(at < 0) { needle = q; continue; }
+      var r = document.createRange(); r.setStart(n, at); r.setEnd(n, at + needle.length);
+      var m = document.createElement('mark'); m.className = 'search-hit';
+      try { r.surroundContents(m); } catch(e){ return; }
+      m.scrollIntoView({behavior: 'smooth', block: 'center'});
+      setTimeout(function(){ if(m.parentNode){ m.replaceWith(document.createTextNode(m.textContent)); } }, 4500);
+      return;
+    }
+  }
+  function dpSearchFlashLine(cmd){
+    var rows = document.querySelectorAll('#cheatsheets .cs-row .cs-term');
+    for(var i = 0; i < rows.length; i++){
+      if(rows[i].textContent.replace(/\s+/g, ' ').trim() === cmd.trim()){
+        var row = rows[i].closest('tr, li, .cs-row') || rows[i];
+        row.scrollIntoView({behavior: 'smooth', block: 'center'}); row.classList.add('search-flash');
+        setTimeout(function(){ row.classList.remove('search-flash'); }, 1800);
+        return;
+      }
+    }
+  }

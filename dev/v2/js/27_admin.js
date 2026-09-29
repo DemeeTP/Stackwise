@@ -26,6 +26,18 @@
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p * 4;
   }
   function dpAdmEl(id){ return document.getElementById(id); }
+  var dpAdmRegion = null;
+  try { dpAdmRegion = new Intl.DisplayNames(['en'], {type: 'region'}); } catch(e){}
+  function dpAdmCountry(cc){ if(!cc) return ''; try { return (dpAdmRegion && dpAdmRegion.of(cc)) || cc; } catch(e){ return cc; } }
+  function dpAdmCC(cc){ return cc ? '<i class="adm-cc">' + dpEsc(cc) + '</i>' : ''; }
+  function dpAdmPlace(cc, city){ var c = dpAdmCountry(cc); return city ? city + ', ' + c : c; }
+  function dpAdmRefLabel(r){ return !r || r === 'direct' ? 'Direct / bookmark' : r === 'internal' ? 'Inside the site' : r; }
+  function dpAdmDevIcon(d){
+    return d === 'mobile' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+      : d === 'tablet' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+  }
+  function dpAdmMins(secs){ secs = secs || 0; return secs >= 3600 ? (secs / 3600).toFixed(1) + ' h' : Math.round(secs / 60) + ' min'; }
 
   function dpRenderAdmin(){
     var root = dpAdmEl('admRoot');
@@ -43,6 +55,7 @@
     var root = dpAdmEl('admRoot'); if(!root) return;
     var ex = dpAdmEl('admExport'); if(ex) ex.hidden = true;
     var rf = dpAdmEl('admRefresh'); if(rf) rf.hidden = true;
+    var at = dpAdmEl('admAdToggle'); if(at) at.hidden = true;
     root.innerHTML = '<div class="panel adm-denied"><span class="adm-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>' +
       '<b>' + dpEsc(text) + '</b><button type="button" class="btn btn-sm" data-go="home">Go to Home</button></div>';
   }
@@ -89,6 +102,7 @@
             '<div class="panel"><div class="adm-panel-head"><h3>Last seen</h3></div><div id="admSeen"></div></div>' +
           '</div>' +
         '</div>' +
+        '<div class="panel" id="admTrafficPanel"><div class="adm-panel-head"><h3>Visitors</h3><small class="stat-sub">Anonymous page views, everyone included</small></div><div id="admTraffic"></div></div>' +
         '<div class="panel"><div class="adm-panel-head"><h3>Learning across the site</h3><small class="stat-sub" id="admLearnSub"></small></div><div id="admLearn"></div></div>' +
         '<div class="panel adm-users-panel" id="admUsersPanel"><div class="adm-panel-head"><h3>Users <small class="adm-count" id="admUsersCount"></small></h3>' +
           '<div class="adm-toggles"><label class="adm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="admUserQ" placeholder="Search name or email" autocomplete="off" aria-label="Search users"></label>' +
@@ -107,7 +121,7 @@
         '</div>';
       dpAdmEl('admUserQ').value = dpAdm.q;
     }
-    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
+    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintTraffic(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
     dpAdmPaintUpdated();
   }
   function dpAdmPaintUpdated(){
@@ -265,22 +279,24 @@
     if(!all.length){ el.innerHTML = '<p class="adm-empty">Nobody has signed up yet.</p>'; return; }
     if(!list.length){ el.innerHTML = '<p class="adm-empty">No user matches “' + dpEsc(dpAdm.q) + '”.</p>'; return; }
     var rows = list.slice(0, dpAdm.shown).map(function(u){
-      var s = u.summary || {}, fresh = t - u.created < DP_ADM_DAY, online = t - u.lastActive < 10 * 60000;
-      var provs = u.providers.map(function(p){ var m = DP_ADM_PROVIDERS[p] || [p, '#F59E0B']; return '<span class="adm-prov" style="--c:' + m[1] + '">' + dpEsc(m[0]) + '</span>'; }).join('');
-      return '<tr>' +
-        '<td><div class="adm-user">' + dpUserLink(u, dpUserAvatarHtml(u, 'avatar-sm') + (online ? '<i class="adm-live" title="Online now"></i>' : '')) +
-          '<div>' + dpUserLink(u, '<b>' + dpEsc(u.username) + '</b>') + (fresh ? '<span class="adm-new">New</span>' : '') + (u.name && u.name !== u.username ? '<small>' + dpEsc(u.name) + '</small>' : '') + '</div></div></td>' +
-        '<td class="adm-email">' + (u.email ? '<a href="mailto:' + escapeAttr(u.email) + '">' + dpEsc(u.email) + '</a>' : '<span class="adm-muted">none</span>') + '</td>' +
+      var s = u.summary || {}, m = u.meta || {}, fresh = t - u.created < DP_ADM_DAY, online = t - u.lastActive < 10 * 60000;
+      var from = m.signup_country || m.last_country ? dpAdmPlace(m.signup_country || m.last_country, m.signup_city || m.last_city) : '';
+      var dev = m.signup_device || m.last_device;
+      return '<tr class="adm-urow" data-adm-user="' + u.id + '" tabindex="0" title="Open details">' +
+        '<td><div class="adm-user"><span class="adm-av">' + dpUserAvatarHtml(u, 'avatar-sm') + (online ? '<i class="adm-live" title="Online now"></i>' : '') + '</span>' +
+          '<div><b>' + dpEsc(u.username) + '</b>' + (fresh ? '<span class="adm-new">New</span>' : '') + '<small>' + dpEsc(u.name && u.name !== u.username ? u.name : u.providers.map(function(p){ return (DP_ADM_PROVIDERS[p] || [p])[0]; }).join(' + ')) + '</small></div></div></td>' +
+        '<td class="adm-email">' + (u.email ? dpEsc(u.email) : '<span class="adm-muted">none</span>') + '</td>' +
+        '<td>' + (from ? '<span class="adm-place">' + dpAdmCC(m.signup_country || m.last_country) + dpEsc(from) + '</span>' + (m.signup_country ? '' : '<small>last seen</small>') : '<span class="adm-muted">Not tracked yet</span>') + '</td>' +
+        '<td>' + (dev ? '<span class="adm-dev">' + dpAdmDevIcon(dev) + dpEsc([m.signup_browser || m.last_browser, m.signup_os || m.last_os].filter(Boolean).join(' · ')) + '</span>' : '<span class="adm-muted">—</span>') + '</td>' +
+        '<td>' + (m.signup_ref ? dpEsc(dpAdmRefLabel(m.signup_ref)) : '<span class="adm-muted">' + (u.meta ? '—' : 'Before tracking') + '</span>') + '</td>' +
         '<td title="' + escapeAttr(dpAdmDate(u.created, true)) + '">' + dpEsc(dpAdmDate(u.created)) + '<small>' + dpRelTime(u.created) + '</small></td>' +
-        '<td title="' + escapeAttr(dpAdmDate(u.lastActive, true)) + '">' + (online ? '<span class="adm-online">Online now</span>' : dpRelTime(u.lastActive)) + '</td>' +
+        '<td title="' + escapeAttr(dpAdmDate(u.lastActive, true)) + '">' + (online ? '<span class="adm-online">Online now</span>' : dpRelTime(u.lastActive)) + (m.visits ? '<small>' + m.visits + ' visit' + (m.visits === 1 ? '' : 's') + '</small>' : '') + '</td>' +
         '<td><b>Lv ' + (Number(s.level) || 1) + '</b><small>' + dpAdmNum(s.xp || 0) + ' XP' + (s.streak ? ' · ' + s.streak + 'd streak' : '') + '</small></td>' +
-        '<td>' + (provs || '<span class="adm-muted">none</span>') + '</td>' +
-        '<td class="num">' + (u.reviews || '<span class="adm-muted">0</span>') + '</td>' +
       '</tr>';
     }).join('');
     var more = list.length > dpAdm.shown ? '<button type="button" class="btn btn-sm adm-more" data-adm-more="users">Show ' + Math.min(25, list.length - dpAdm.shown) + ' more</button>' : '';
     var capped = dpAdm.data.counts.users > all.length ? '<p class="adm-note">Showing the newest ' + dpAdmNum(all.length) + ' accounts.</p>' : '';
-    el.innerHTML = '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>User</th><th>Email</th><th>Joined</th><th>Last active</th><th>Progress</th><th>Signs in with</th><th class="num">Reviews</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + more + capped;
+    el.innerHTML = '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>User</th><th>Email</th><th>Signed up from</th><th>Device</th><th>Came from</th><th>Joined</th><th>Last active</th><th>Progress</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + more + capped;
   }
   function dpAdmPaintInbox(){
     var fb = dpAdm.data.feedback, open = fb.filter(function(f){ return !f.handled; }).length;
@@ -325,6 +341,84 @@
           '<button type="button" class="btn btn-xs adm-del' + (confirming ? ' confirm' : '') + '" data-adm-delrev="' + r.id + '">' + (confirming ? 'Delete for good?' : 'Delete') + '</button></div></div>' +
       '</li>';
     }).join('') + '</ul>' + (rv.length > dpAdm.revShown ? '<button type="button" class="btn btn-sm adm-more" data-adm-more="reviews">Show more</button>' : '');
+  }
+
+  // ---------- one user, everything we know ----------
+  function dpAdmOpenUser(id){
+    var u = (dpAdm.data.users || []).filter(function(x){ return x.id === id; })[0];
+    if(!u) return;
+    var s = u.summary || {}, m = u.meta || {}, w = u.watch || {}, t = Date.now(), online = t - u.lastActive < 10 * 60000;
+    var row = function(k, v){ return '<div class="ud-row"><span>' + k + '</span><b>' + (v === '' || v == null ? '<span class="adm-muted">—</span>' : v) + '</b></div>'; };
+    var devTxt = function(d, b, o){ return d ? dpAdmDevIcon(d) + dpEsc([d.charAt(0).toUpperCase() + d.slice(1), b, o].filter(Boolean).join(' · ')) : ''; };
+    var provs = u.providers.map(function(p){ var mm = DP_ADM_PROVIDERS[p] || [p, '#F59E0B']; return '<span class="adm-prov" style="--c:' + mm[1] + '">' + dpEsc(mm[0]) + '</span>'; }).join(' ');
+    dpOpenModal('<div class="ud">' +
+      '<div class="ud-head">' + dpUserAvatarHtml(u, 'avatar-md ud-av') + '<div><h3 id="appModalTitle">' + dpEsc(u.username) + (online ? ' <span class="adm-online">· online now</span>' : '') + '</h3><p>' + dpEsc(u.name || '') + (u.email ? ' · <a href="mailto:' + escapeAttr(u.email) + '">' + dpEsc(u.email) + '</a>' : '') + '</p>' +
+        '<div class="ud-tags">' + provs + '<span class="adm-prov" style="--c:' + (u.isPublic ? '#22C55E' : '#94A3B8') + '">' + (u.isPublic ? 'Public profile' : 'Private profile') + '</span></div></div></div>' +
+      '<div class="ud-grid">' +
+        '<section><h4>Sign-up</h4>' +
+          row('Joined', dpEsc(dpAdmDate(u.created, true))) +
+          (u.meta && m.signup_country ? row('From', dpAdmCC(m.signup_country) + dpEsc(dpAdmPlace(m.signup_country, m.signup_city)) + (m.signup_region && m.signup_region !== m.signup_city ? '<small> ' + dpEsc(m.signup_region) + '</small>' : '')) +
+            row('Time zone', dpEsc(m.signup_tz || '')) + row('Device', devTxt(m.signup_device, m.signup_browser, m.signup_os)) +
+            row('Came from', dpEsc(dpAdmRefLabel(m.signup_ref))) + row('First page', m.signup_landing ? '<code>' + dpEsc(m.signup_landing) + '</code>' : '') + row('Signed up with', dpEsc((DP_ADM_PROVIDERS[m.signup_provider] || [m.signup_provider || ''])[0]))
+            : '<p class="adm-empty">Joined before sign-up tracking was switched on.</p>') +
+        '</section>' +
+        '<section><h4>Last seen</h4>' +
+          row('When', online ? '<span class="adm-online">Online now</span>' : dpEsc(dpRelTime(u.lastActive)) + ' <small>(' + dpEsc(dpAdmDate(u.lastActive, true)) + ')</small>') +
+          (u.meta && m.last_country ? row('Where', dpAdmCC(m.last_country) + dpEsc(dpAdmPlace(m.last_country, m.last_city))) + row('Device', devTxt(m.last_device, m.last_browser, m.last_os)) + row('Visits', dpAdmNum(m.visits || 0)) : row('Where', '')) +
+        '</section>' +
+        '<section><h4>Learning</h4>' +
+          row('Level', 'Lv ' + (Number(s.level) || 1) + ' · ' + dpAdmNum(s.xp || 0) + ' XP') + row('Streak', (s.streak || 0) + ' days <small>(best ' + (s.bestStreak || 0) + ')</small>') +
+          row('Docs chapters read', dpAdmNum(s.docsRead || 0)) + row('Videos watched', dpAdmNum(s.videosWatched || 0)) + row('Courses finished', dpAdmNum(s.coursesFinished || 0)) +
+          row('Video tests passed', dpAdmNum(s.testsPassed || 0)) + row('Exams', dpAdmNum(s.examsTaken || 0) + (s.bestExam ? ' <small>(best ' + s.bestExam + '%)</small>' : '')) + row('Achievements', dpAdmNum(s.badges || 0) + ' of 36') +
+        '</section>' +
+        '<section><h4>Watching &amp; community</h4>' +
+          (dpAdm.data.tracking && dpAdm.data.tracking.watch ? row('Time actually watched', dpAdmMins(w.secs)) + row('Videos started', dpAdmNum(w.started || 0)) + row('Videos finished (90%+)', dpAdmNum(w.done || 0)) : '<p class="adm-empty">Watch tracking isn\'t set up yet.</p>') +
+          row('Reviews written', dpAdmNum(u.reviews || 0)) +
+        '</section>' +
+      '</div>' +
+      '<div class="modal-actions">' + (u.email ? '<a class="btn" href="mailto:' + escapeAttr(u.email) + '">Email</a>' : '') + '<button type="button" class="btn btn-grad" data-user="' + escapeAttr(u.username) + '">Open profile</button></div>' +
+    '</div>', {wide: true});
+  }
+
+  // ---------- traffic: anonymous page views ----------
+  function dpAdmPaintTraffic(){
+    var el = dpAdmEl('admTraffic'); if(!el) return;
+    var d = dpAdm.data;
+    if(!d.tracking || !d.tracking.traffic){ el.innerHTML = '<p class="adm-empty">Visitor tracking needs the v144 SQL (see SETUP-ACCOUNTS.md). Run it once in the D1 console and this fills up.</p>'; return; }
+    var hits = d.traffic, days = 30, byDay = {}, agg = function(){ return {}; }, pages = agg(), countries = agg(), refs = agg(), devs = agg(), total = 0, today = 0, guests = 0;
+    var todayKey = new Date().toISOString().slice(0, 10), from = new Date(Date.now() - (days - 1) * DP_ADM_DAY).toISOString().slice(0, 10);
+    hits.forEach(function(h){
+      if(h.day < from) return;
+      var b = byDay[h.day] || (byDay[h.day] = {s: 0, g: 0}); if(h.signed) b.s += h.n; else b.g += h.n;
+      total += h.n; if(h.day === todayKey) today += h.n; if(!h.signed) guests += h.n;
+      pages[h.path] = (pages[h.path] || 0) + h.n; devs[h.device] = (devs[h.device] || 0) + h.n;
+      if(h.country) countries[h.country] = (countries[h.country] || 0) + h.n;
+      if(h.ref !== 'internal') refs[h.ref] = (refs[h.ref] || 0) + h.n;
+    });
+    var cols = [], max = 1;
+    for(var i = days - 1; i >= 0; i--){ var k = new Date(Date.now() - i * DP_ADM_DAY).toISOString().slice(0, 10), v = byDay[k] || {s: 0, g: 0}; cols.push({k: k, s: v.s, g: v.g}); max = Math.max(max, v.s + v.g); }
+    max = dpAdmNice(max);
+    var top = function(o, n){ return Object.keys(o).map(function(k){ return [k, o[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, n); };
+    var list = function(items, label, sum){
+      if(!items.length) return '<p class="adm-empty">Nothing yet.</p>';
+      var mx = items[0][1] || 1;
+      return '<ul class="adm-bars">' + items.map(function(x){ return '<li><span class="ab-name">' + label(x[0]) + '</span><span class="ab-track"><i style="width:' + (x[1] / mx * 100).toFixed(1) + '%"></i></span><b>' + dpAdmNum(x[1]) + '</b><small>' + Math.round(x[1] / (sum || 1) * 100) + '%</small></li>'; }).join('') + '</ul>';
+    };
+    var refSum = Object.keys(refs).reduce(function(a, k){ return a + refs[k]; }, 0);
+    el.innerHTML =
+      '<div class="adm-traffic-top"><div><b>' + dpAdmNum(today) + '</b><small>page views today</small></div><div><b>' + dpAdmNum(total) + '</b><small>last 30 days</small></div><div><b>' + (total ? Math.round(guests / total * 100) : 0) + '%</b><small>from guests (not signed in)</small></div>' +
+        '<div class="adm-legend-inline"><span><i style="background:var(--g1)"></i>Signed in</span><span><i style="background:#94A3B8"></i>Guests</span></div></div>' +
+      '<div class="adm-chart adm-chart-sm"><div class="adm-yaxis"><span>' + dpAdmNum(max) + '</span><span>' + dpAdmNum(max / 2) + '</span><span>0</span></div>' +
+        '<div class="adm-plot"><div class="adm-grid"><i></i><i></i><i></i></div><div class="adm-cols">' + cols.map(function(c, i){
+          var lab = new Date(c.k + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+          return '<div class="adm-col adm-stackcol" data-tip="' + escapeAttr(lab + ' · ' + (c.s + c.g) + ' views (' + c.g + ' guests)') + '"><b class="g" style="height:' + (c.g / max * 100).toFixed(2) + '%"></b><b class="s" style="height:' + (c.s / max * 100).toFixed(2) + '%"></b></div>';
+        }).join('') + '</div><div class="adm-tip" id="admTip2" hidden></div></div><div class="adm-xaxis">' + [0, 7, 14, 21, 29].map(function(i){ var lab = new Date(cols[i].k + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); return '<span style="left:' + ((i + 0.5) / days * 100).toFixed(2) + '%">' + lab + '</span>'; }).join('') + '</div></div>' +
+      '<div class="adm-traffic-grid">' +
+        '<div><h4>Top pages</h4>' + list(top(pages, 7), function(p){ return '<code>' + dpEsc(p) + '</code>'; }, total) + '</div>' +
+        '<div><h4>Countries</h4>' + list(top(countries, 7), function(c){ return dpAdmCC(c) + dpEsc(dpAdmCountry(c)); }, total) + '</div>' +
+        '<div><h4>Where visits start</h4>' + list(top(refs, 7), function(r){ return dpEsc(dpAdmRefLabel(r)); }, refSum) + '</div>' +
+        '<div><h4>Devices</h4>' + list(top(devs, 3), function(dv){ return dpAdmDevIcon(dv) + dpEsc(dv.charAt(0).toUpperCase() + dv.slice(1)); }, total) + '</div>' +
+      '</div>';
   }
 
   // ---------- news ----------
@@ -392,6 +486,7 @@
       if(b.getAttribute('data-adm-more') === 'users'){ dpAdm.shown += 25; dpAdmPaintUsers(); } else { dpAdm.revShown += 8; dpAdmPaintReviews(); }
       return;
     }
+    if((b = e.target.closest('[data-adm-user]')) && !e.target.closest('a')){ dpAdmOpenUser(parseInt(b.getAttribute('data-adm-user'), 10)); return; }
     if((b = e.target.closest('[data-adm-openrev]'))){
       var key = b.getAttribute('data-adm-openrev'), row = dpRowByItem(key);
       dpOpenReviews(key, row ? row.title : key, row ? row.creator : '');
@@ -458,16 +553,17 @@
   // Chart tooltip: follows whichever day/week the pointer is over.
   document.addEventListener('mouseover', function(e){
     var col = e.target.closest && e.target.closest('.adm-col');
-    var tip = dpAdmEl('admTip');
+    if(!col){ if(!e.target.closest || !e.target.closest('.adm-plot')) document.querySelectorAll('#admin .adm-tip').forEach(function(t){ t.hidden = true; }); return; }
+    var plot = col.closest('.adm-plot'), tip = plot && plot.querySelector('.adm-tip');
     if(!tip) return;
-    if(!col){ if(!e.target.closest || !e.target.closest('.adm-plot')) tip.hidden = true; return; }
-    var plot = col.closest('.adm-plot'), pr = plot.getBoundingClientRect(), cr = col.getBoundingClientRect();
+    var pr = plot.getBoundingClientRect(), cr = col.getBoundingClientRect();
     tip.textContent = col.getAttribute('data-tip');
     tip.hidden = false;
     var x = cr.left - pr.left + cr.width / 2, w = tip.offsetWidth;
     tip.style.left = Math.max(w / 2, Math.min(pr.width - w / 2, x)) + 'px';
   });
-  document.addEventListener('mouseleave', function(){ var tip = dpAdmEl('admTip'); if(tip) tip.hidden = true; });
+  document.addEventListener('keydown', function(e){ var r = e.key === 'Enter' && e.target.closest && e.target.closest('tr[data-adm-user]'); if(r) dpAdmOpenUser(parseInt(r.getAttribute('data-adm-user'), 10)); });
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.ud [data-user]')) dpCloseModal(); }, true);
 
   function dpAdmExport(){
     if(!dpAdm.data) return;

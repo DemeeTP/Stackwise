@@ -127,6 +127,7 @@
       return o;
     },
     'fn-drills-v1': function(a, b){ return dpMergeDeep(a, b); },
+    'fn-challenges-v1': function(a, b){ var o = dpMergeDeep(a, b); o.done = o.done || {}; Object.keys(o.done).forEach(function(k){ o.done[k] = Math.min((a.done || {})[k] || Infinity, (b.done || {})[k] || Infinity); }); return o; },
     // Notifications: keep every item once, and "read" wins; badges already announced on any
     // device stay announced (so signing in never re-notifies you).
     'fn-notifs-v1': function(a, b){

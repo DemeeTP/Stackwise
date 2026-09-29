@@ -1,6 +1,6 @@
 
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps practice', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Terminal Labs · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps', admin: 'Dashboard · DevOps'};
+  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps practice', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Challenges · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps', admin: 'Dashboard · DevOps', notes: 'My notes · DevOps'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;
@@ -13,9 +13,10 @@
     if(id === 'settings') dpFillProfileForm();
     if(id === 'user') dpRenderUser();
     if(id === 'admin') dpRenderAdmin();
+    if(id === 'notes') dpRenderNotes();
     if(id === 'cheatsheets') dpRenderCheats();
     if(id === 'resources') renderSources();
-    if(id === 'tools') dpRenderDrills();
+    if(id === 'tools') dpRenderChallenges();
     if(id === 'exam') dpExamAfterRender();
     if(id === 'watch') dpRenderWatch(true);
     else if(prev === 'watch') dpLeaveWatch();
@@ -57,4 +58,4 @@
   dpLoadMe().then(function(me){ if(me || !dpAuth.available){ dpMarkVisit(); dpRefreshChrome(); } if(me) dpSyncStart(); });
   dpLoadReviewSummary();
   // Read-only hooks for the automated smoke tests (no effect on the page).
-  window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, drillMatch: dpDrillMatch, level: dpLevelInfo, splitComment: dpSplitComment};
+  window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, level: dpLevelInfo, splitComment: dpSplitComment};

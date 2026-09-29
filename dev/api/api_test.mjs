@@ -172,6 +172,21 @@ check('admin sees who read it', mine && mine.reads >= 1);
 r = await carol.req('/api/admin/news/' + mine.id, { method: 'DELETE', body: {} });
 check('admin deletes news', r.status === 200 && !(await alice.req('/api/notifications')).data.items.some(n => n.id === post.id));
 
+// watch tracking: the server decides when a video is watched
+r = await guest.req('/api/watch');
+check('guests have no watch progress', r.status === 401);
+r = await alice.req('/api/watch', { method: 'POST', body: { vid: 'nope', dur: 300, segs: [[0, 10]] } });
+check('watch: bad video id refused', r.status === 400);
+r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[0, 300]] } });
+check('watch: a jump to the end counts for nothing', r.status === 200 && r.data.added === 0 && !r.data.done);
+r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[0, 15]] } });
+check('watch: really played seconds count', r.data.added >= 1 && r.data.pct > 0);
+r = await alice.req('/api/watch', { method: 'POST', body: { vid: '7aRjGIhwyQM', dur: 300, segs: [[15, 40], [40, 65], [65, 90], [90, 115], [115, 140]] } });
+check('watch: can\'t claim more than the time that passed', r.data.pct < 60 && !r.data.done);
+check('watch: progress comes back', (await alice.req('/api/watch')).data.items['7aRjGIhwyQM'].pct > 0);
+r = await guest.req('/api/hit', { method: 'POST', body: { path: '/docs/linux/3', ref: 'https://reddit.com/', entry: true } });
+check('page views accepted for guests', r.status === 200);
+
 // logout + account deletion
 r = await carol.req('/auth/logout', { method: 'POST', body: {} });
 check('logout clears session', r.status === 200 && !carol.jar().sid && (await carol.req('/api/me')).data.user === null);

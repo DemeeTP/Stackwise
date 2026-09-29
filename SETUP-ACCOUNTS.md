@@ -92,3 +92,17 @@ CREATE TABLE IF NOT EXISTS news_reads (user_id INTEGER NOT NULL, news_id INTEGER
 ```
 
 Links in a post can be a page on the site (`/docs/kubernetes/1`) or a full `https://` address. Everything personal (XP, level ups, achievements, likes, replies, friend requests) is a pop-up in the bottom-right corner instead, shown once.
+
+## Dashboard origin, visitors and real watch tracking (v144)
+
+Run this once in Cloudflare → D1 → `devops-study` → **Console**:
+
+```sql
+CREATE TABLE IF NOT EXISTS user_meta (user_id INTEGER PRIMARY KEY, signup_country TEXT, signup_region TEXT, signup_city TEXT, signup_tz TEXT, signup_device TEXT, signup_browser TEXT, signup_os TEXT, signup_ref TEXT, signup_landing TEXT, signup_provider TEXT, last_country TEXT, last_city TEXT, last_device TEXT, last_browser TEXT, last_os TEXT, last_seen INTEGER, visits INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS page_hits (day TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL, ref TEXT NOT NULL, device TEXT NOT NULL, signed INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, path, country, ref, device, signed));
+CREATE TABLE IF NOT EXISTS watch_progress (user_id INTEGER NOT NULL, video_id TEXT NOT NULL, duration INTEGER NOT NULL DEFAULT 0, buckets TEXT NOT NULL DEFAULT '', watched_secs INTEGER NOT NULL DEFAULT 0, last_pos INTEGER NOT NULL DEFAULT 0, started_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, completed_at INTEGER, PRIMARY KEY (user_id, video_id));
+```
+
+- **user_meta**: where each person signed up from (country/city from Cloudflare, never the IP), device, browser, OS, the site that sent them and their first page, plus where they were last seen. People who joined before v144 get "last seen" data on their next visit.
+- **page_hits**: anonymous daily page-view counts (page, country, source, device). No ids.
+- **watch_progress**: what each person actually played of each YouTube video, in 10-second pieces. A video counts as watched at 90%, and the Watched button stays locked until then. Until this table exists, the site falls back to the old behaviour.

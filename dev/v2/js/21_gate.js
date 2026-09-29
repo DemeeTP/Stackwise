@@ -1,8 +1,8 @@
 
   // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
-  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1};
-  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Terminal Labs', profile: 'your profile', settings: 'Settings', admin: 'the dashboard'};
+  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes'};
   var dpSignInNext = '', dpSignInFor = '';
   var AUTH_HINT_KEY = 'fn-auth-hint';
   function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
@@ -108,7 +108,7 @@
   // ---------- Clicking the same link again does nothing until you click something else ----------
   // (spamming a button used to re-render the page every time)
   var DP_NAV_ONCE = '#brandHomeBtn, #homeNavLink, [data-go], [data-open-page], [data-mega-page], [data-mega-kind], .mega-tile, [data-docs-topic], [data-src-topic], [data-src-kind], [data-cs-topic], [data-cs-topic2], .src-topic, .src-tab, [data-play], .learn-chapter-item, [data-jb-udemy], .path-step';
-  var dpLastNavKey = null;
+  var dpLastNavKey = null, dpLastNavAt = 0;
   function dpNavKey(el){
     var k = el.tagName + '|' + (el.id || '');
     for(var i = 0; i < el.attributes.length; i++){ var a = el.attributes[i]; if(/^data-|^href$/.test(a.name)) k += '|' + a.name + '=' + a.value; }
@@ -118,7 +118,10 @@
     if(e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
     var el = e.target.closest(DP_NAV_ONCE);
     if(!el){ dpLastNavKey = null; return; }
-    var key = dpNavKey(el);
-    if(key === dpLastNavKey){ e.preventDefault(); e.stopImmediatePropagation(); return; }
-    dpLastNavKey = key;
+    // Only a quick repeat (a double-click or spam) is swallowed; after a second, or after the
+    // browser's Back/Forward, the same link works again.
+    var key = dpNavKey(el), now = Date.now();
+    if(key === dpLastNavKey && now - dpLastNavAt < 1000){ dpLastNavAt = now; e.preventDefault(); e.stopImmediatePropagation(); return; }
+    dpLastNavKey = key; dpLastNavAt = now;
   }, true);
+  window.addEventListener('popstate', function(){ dpLastNavKey = null; });

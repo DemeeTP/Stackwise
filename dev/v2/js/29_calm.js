@@ -4,7 +4,7 @@
   // 2) An on/off button clicked again within a blink is ignored, so spamming it flips it once.
   // 3) Once a page has settled, anything a click re-draws appears instantly instead of replaying
   //    the page's entrance animations (that replay is what made lists look like they reloaded).
-  var DP_RADIO_SEL = '#srcTopicList .src-topic, #srcTabs .src-tab, [data-src-level], [data-cs-topic2], [data-cs-filter], [data-drill-topic], [data-drill-level], [data-help-cat], [data-adm-mode], [data-adm-range], [data-adm-sort], [data-adm-fb], [data-sp-topic], [data-vis]';
+  var DP_RADIO_SEL = '#srcTopicList .src-topic, #srcTabs .src-tab, [data-src-level], [data-cs-topic2], [data-cs-filter], [data-drill-topic], [data-drill-level], [data-help-cat], [data-adm-mode], [data-adm-range], [data-adm-sort], [data-adm-fb], [data-sp-topic], [data-vis], [data-nt-tab]';
   var DP_TOGGLE_SEL = '[aria-pressed], [data-watch-row], [data-watch-toggle], [data-cs-know], [data-vote], #themeToggle, #wcCC';
   var DP_SPAM_MS = 280, dpLastClick = {key: null, at: 0};
   function dpClickKey(b){
@@ -49,3 +49,15 @@
     dpOnPage = function(id){ if(id !== dpCurrentPage) dpCalmReset(); return onPage.apply(this, arguments); };
   })();
   dpCalmReset();
+
+  // Docs: after opening a topic, bring it to the top of the topic list so its chapters are in view.
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#learn .learn-topic-btn');
+    if(!b) return;
+    setTimeout(function(){
+      var side = document.querySelector('#learn .docs-sidebar'), btn = document.querySelector('#learn .learn-topic-btn[aria-expanded="true"]');
+      if(!side || !btn || side.scrollHeight <= side.clientHeight) return;
+      var top = btn.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop - 8;
+      try { side.scrollTo({top: Math.max(0, top), behavior: 'smooth'}); } catch(err){ side.scrollTop = top; }
+    }, 60);
+  });

@@ -266,7 +266,8 @@
           (hasTest ? '<button type="button" class="btn-test' + (tr && dpTestPassed(tr) ? ' is-passed' : '') + '" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>' + (tr ? 'Retake · best ' + tr.best + '/' + (tr.of || 5) : 'Take a test') + '</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
-          (kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
+          (kind === 'youtube' && dpWatchLocked() ? dpWatchStatusBtn(row, vid, i) :
+           kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
           (item ? '<button type="button" class="mini-btn rev" data-open-reviews="' + escapeAttr(item) + '">' + DP_ICONS.chat + '<span>Reviews' + (sumN ? ' (' + sumN + ')' : '') + '</span></button>' : '') +
         '</div>' +
       '</div></article>';
@@ -274,6 +275,7 @@
 
   function dpToggleWatched(i){
     var row = bookmarkRows[i]; if(!row) return;
+    if(dpKindOf(row) === 'youtube' && dpWatchLocked()) return;      // videos count as watched only when the server says so
     row.watched = !row.watched; if(row.watched) row.watchedAt = Date.now();
     saveBookmarks();
     if(row.watched){

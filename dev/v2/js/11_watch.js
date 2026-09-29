@@ -100,7 +100,7 @@
     w.ts = Date.now();
     dpWatchData[vid] = w;
     var d = w.dur || dpVideoDuration(vid);
-    if(d && !w.done && w.max >= d * 0.9){
+    if(d && !w.done && w.max >= d * 0.9 && !dpWatchLocked()){      // offline/older setups only; normally the server decides
       w.done = true;
       var row = dpVideoRow(vid);
       if(row && !row.watched){
@@ -314,7 +314,7 @@
     var itemKey = 'yt:' + vid, rsum = dpSummaryOf(itemKey);
     document.getElementById('watchActions').innerHTML =
       (hasTest ? '<button type="button" class="btn btn-grad" data-test-video="' + vid + '">' + DP_ICONS.test + (tr ? 'Retake test · best ' + tr.best + '/' + tr.of : 'Take a test') + '</button>' : '') +
-      (i > -1 ? '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>' : '') +
+      (i > -1 ? (dpWatchLocked() ? dpWatchStatusBtn(row, vid, i, true) : '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>') : '') +
       '<button type="button" class="btn btn-reviews" data-open-reviews="' + itemKey + '">' + DP_ICONS.chat + 'Reviews' + (rsum.n ? ' <span class="rating-inline">' + DP_ICONS.star + rsum.avg.toFixed(1) + ' · ' + rsum.n + '</span>' : '') + '</button>' +
       '';
 
@@ -370,6 +370,7 @@
       }
       return;
     }
+    if((el = e.target.closest('[data-watch-toggle]')) && dpWatchLocked()) return;
     if((el = e.target.closest('[data-watch-toggle]'))){ dpToggleWatched(parseInt(el.getAttribute('data-watch-toggle'), 10)); dpRenderWatch(false); return; }
     if(e.target.closest('#watchBack')){ dpGo(dpWatchFrom && dpWatchFrom !== 'watch' ? dpWatchFrom : 'resources'); return; }
   });

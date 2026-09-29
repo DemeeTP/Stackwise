@@ -105,9 +105,11 @@
     setTimeout(function(){ el.style.height = '0px'; el.style.marginTop = '-8px'; el.style.paddingTop = el.style.paddingBottom = '0px'; }, 180);
     setTimeout(function(){ el.remove(); }, 480);
   }
+  // Only "+N XP" pop-ups are shown; everything else stays quiet (by request).
   function dpToast(html, ms){
     var stack = document.getElementById('toastStack');
     if(!stack) return;
+    if(!/class="xp">\+\d+ XP</.test(String(html))) return;
     if(Date.now() - dpToastBoot < 4000){ if(dpToastBootShown >= 1) return; dpToastBootShown++; }
     var live = Array.prototype.filter.call(stack.children, function(t){ return !t._gone; });
     for(var i = 0; i < live.length; i++){

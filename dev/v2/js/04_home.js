@@ -96,7 +96,7 @@
     }
     dpPaintLastCompleted();
     var mini = document.getElementById('heroMini');
-    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> terminal commands</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
+    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + DP_MISSIONS.length + '</b> terminal challenges</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
 
     var badge = document.getElementById('heroBadge');
     if(badge){
@@ -195,12 +195,12 @@
         '<span class="muted">' + (lastExam ? (eh.length + ' exam' + (eh.length === 1 ? '' : 's') + ' taken · ' + dpRelTime(lastExam.ts)) : '5 fresh questions from every topic.') + '</span>' +
         '<span class="go">' + (lastExam ? 'Beat it' : 'Start exam') + ' ' + arrow + '</span></button>');
       if(cards.length < 4){
-        var drills = dpLoad('fn-drills-v1', {});
+        var chDone = dpChDoneCount();
         cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
-          '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> docker ps -a</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> git log --oneline<i class="caret"></i></span></span></span>' +
-          '<span class="jb-chip">' + (DP.drills || []).length + ' drills</span></span>' +
-          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Terminal Labs</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
-          '<span class="muted">Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
+          '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>lab</em></span><span class="mock-term-body"><span><em>$</em> grep ERROR app.log</span><span class="ok">✓ mission complete +30 XP</span><span><em>$</em> chmod +x deploy.sh<i class="caret"></i></span></span></span>' +
+          '<span class="jb-chip">' + DP_MISSIONS.length + ' missions</span></span>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Challenges</span><b>' + (chDone ? chDone + ' of ' + DP_MISSIONS.length + ' missions done' : 'Solve missions in a terminal') + '</b>' +
+          '<span class="muted">Beginner to advanced: logs, permissions, pipes and more.</span><span class="go">' + (chDone ? 'Keep going' : 'Start a mission') + ' ' + arrow + '</span></button>');
       }
       cont.innerHTML = cards.slice(0, 4).join('');
     }
@@ -235,7 +235,7 @@
         '</div></div>' +
         '<div class="slide-visual"><div class="slide-logo">' + catIcon(tp, 'lg') + '</div>' +
           '<div class="slide-meter"><div class="slide-meter-row"><span>Docs read</span><b>' + d.read + ' / ' + d.total + '</b></div><div class="bar"><i data-w="' + pct + '"></i></div>' +
-          '<div class="slide-meter-row"><span>Videos watched</span><b>' + watched + ' / ' + vids.length + '</b></div></div></div>' +
+          '<div class="slide-meter-row"><span>Videos watched</span><b>' + watched + ' / ' + vids.length + '</b></div><div class="bar"><i data-w="' + (vids.length ? Math.round(watched / vids.length * 100) : 0) + '"></i></div></div></div>' +
       '</div>';
     }).join('');
     dotsEl.innerHTML = DP_TOPICS.map(function(tp, i){ return '<button type="button" class="slides-dot" aria-label="' + tp + '" data-i="' + i + '"></button>'; }).join('');

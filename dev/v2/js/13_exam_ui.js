@@ -115,11 +115,20 @@
       if(top < -10 || top > window.innerHeight * 0.5) window.scrollTo({top: Math.max(0, window.scrollY + top - 80), behavior: 'smooth'});
     }
   }
+  // 20 minutes per exam, counting down. At 0:00 it hands in what you have.
+  var DP_EXAM_LIMIT = 20 * 60;
   function dpExamStartTimer(){
     if(dpExamTimer) return;
     var paint = function(){
-      var el = document.getElementById('examTimerText');
-      if(el) el.textContent = dpClock(dpExamSecs());
+      var el = document.getElementById('examTimerText'), box = document.getElementById('examTimer');
+      var left = Math.max(0, DP_EXAM_LIMIT - dpExamSecs());
+      if(el) el.textContent = dpClock(left);
+      if(box){ box.classList.toggle('low', left <= 60); box.title = 'Time left'; }
+      if(left <= 0 && dpExamMode() === 'run'){
+        dpExamStopTimer();
+        dpExamConfirmed = true; dpExamEndSecs = DP_EXAM_LIMIT;
+        try { examSubmitBtn.click(); } finally { dpExamConfirmed = false; }
+      }
     };
     paint();
     dpExamTimer = setInterval(paint, 1000);
@@ -195,6 +204,7 @@
     var prev = hist[1];
     var delta = prev ? pct - Math.round(prev.correct / prev.total * 100) : null;
     el.innerHTML =
+      '<button type="button" class="exam-back" id="examBackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>Back to exam</button>' +
       '<div class="exam-result-hero">' +
         '<div class="exam-result-ring"><span class="ring huge" style="--p:0" data-p="' + pct + '"><b>' + pct + '%</b><small>' + correct + ' / ' + n + '</small></span></div>' +
         '<div class="exam-result-copy">' +
@@ -282,6 +292,7 @@
         if(fb) window.scrollTo({top: window.scrollY + fb.getBoundingClientRect().top - 80, behavior: 'smooth'});
         return;
       }
+      if(e.target.closest('#examBackBtn')){ document.getElementById('examCloseBtn').click(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
       if(e.target.closest('#examAgainBtn')){ examStartBtn.click(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
     }, true);
     // Close exam (after results) goes back to the landing view.

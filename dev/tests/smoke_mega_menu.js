@@ -19,7 +19,7 @@ const path = require('path');
   // ---- top bar ----
   const navLabels = (await page.locator('.topbar-nav > .nav-item > .nav-link, .topbar-nav > .nav-link').allTextContents()).map(t => t.trim());
   console.log('  nav:', navLabels);
-  check('top bar is Home, Resources (Exam lives in Resources)', JSON.stringify(navLabels) === JSON.stringify(['Home', 'Resources']));
+  check('top bar: Home, Docs, Courses, Exam, Challenges, Resources', JSON.stringify(navLabels) === JSON.stringify(['Home', 'Docs', 'Courses', 'Exam', 'Challenges', 'Resources']));
   check('no Practice item in the top bar', await page.locator('#practiceNavItem').count() === 0);
   check('menu starts closed', await page.locator('#resourcesMega').isHidden());
 
@@ -56,12 +56,12 @@ const path = require('path');
   check('Practice tools panel shows', await page.locator('#megaPanel-practice').isVisible());
   check('Practice tools sits right under Docs', (await page.locator('.mega-side-item').nth(1).textContent()).trim() === 'Practice tools');
   const cardTitles = (await page.locator('#megaCards-practice .mega-kind-title').allTextContents()).map(t => t.trim());
-  check('cards are Exam, Cheat sheets, Essay, Command drills', JSON.stringify(cardTitles) === JSON.stringify(['Exam', 'Cheat sheets', 'Essay', 'Command drills']));
+  check('cards are Exam, Cheat sheets, Essay, Challenges', JSON.stringify(cardTitles) === JSON.stringify(['Exam', 'Cheat sheets', 'Essay', 'Challenges']));
   check('every card has an icon, a count and a description (styled like the Sources boxes)', await page.locator('#megaCards-practice .mega-kind-icon svg').count() === 4 && await page.locator('#megaCards-practice .mega-kind-count').count() === 4 && (await page.locator('#megaCards-practice .mega-kind-desc').allTextContents()).every(t => t.trim().length > 20));
   const c0 = await page.locator('#megaCards-practice .mega-kind').nth(0).boundingBox();
   const c1 = await page.locator('#megaCards-practice .mega-kind').nth(1).boundingBox();
   check('cards sit two per row', Math.abs(c0.y - c1.y) < 2 && c1.x > c0.x);
-  for (const [title, pageId] of [['Exam', 'exam'], ['Cheat sheets', 'cheatsheets'], ['Essay', 'essay'], ['Command drills', 'tools']]) {
+  for (const [title, pageId] of [['Exam', 'exam'], ['Cheat sheets', 'cheatsheets'], ['Essay', 'essay'], ['Challenges', 'tools']]) {
     if (await page.locator('#resourcesMega').isHidden()) await page.click('#resourcesNavLink');
     await page.click('.mega-side-item[data-mega-tab="practice"]');
     await page.locator('#megaCards-practice .mega-kind', { hasText: title }).click();
@@ -70,7 +70,7 @@ const path = require('path');
   }
   // the menu opens on the tab for the page you're on, with that item marked
   await page.click('#resourcesNavLink');
-  check('on Command drills the menu opens on Practice tools', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Practice tools');
+  check('on Challenges the menu opens on Practice tools', (await page.locator('.mega-side-item.active').textContent()).trim() === 'Practice tools');
   check('the current page is marked', await page.locator('#megaCards-practice .mega-kind.is-current[data-mega-page="tools"]').count() === 1);
   check('Resources is lit in the top bar', await page.locator('#resourcesNavLink.active').count() === 1 && await page.locator('#homeNavLink.active').count() === 0);
   await page.click('#resourcesNavLink');

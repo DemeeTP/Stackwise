@@ -36,12 +36,12 @@ let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL '
   check('6 KPI cards', await a.locator('.adm-kpi').count() === 6);
   const kpi = await a.locator('.adm-kpi-users b').innerText();
   check('total users shown (' + kpi + ')', Number(kpi.replace(/\D/g, '')) >= 2);
-  check('30 day columns', await a.locator('.adm-col').count() === 30);
-  await a.click('[data-adm-range="7"]'); check('7d range', await a.locator('.adm-col').count() === 7);
-  await a.click('[data-adm-range="365"]'); check('1y = 52 weeks', await a.locator('.adm-col').count() === 52);
+  check('30 day columns', await a.locator('#admChart .adm-col').count() === 30);
+  await a.click('[data-adm-range="7"]'); check('7d range', await a.locator('#admChart .adm-col').count() === 7);
+  await a.click('[data-adm-range="365"]'); check('1y = 52 weeks', await a.locator('#admChart .adm-col').count() === 52);
   await a.click('[data-adm-mode="total"]'); check('total mode draws a line', await a.locator('.adm-area .adm-line').count() === 1);
   await a.click('[data-adm-range="30"]');
-  await a.locator('.adm-col').last().hover(); await a.waitForTimeout(100);
+  await a.locator('#admChart .adm-col').last().hover(); await a.waitForTimeout(100);
   check('tooltip on hover', /users/.test(await a.locator('#admTip').innerText()) && await a.locator('#admTip').isVisible());
   await a.click('[data-adm-mode="new"]');
   const rows = await a.locator('.adm-table tbody tr').count();

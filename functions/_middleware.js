@@ -10,6 +10,7 @@
 //              ADMIN_EMAILS (your email; can delete any review or reply)
 
 import { userFromRequest, now, cookie } from "../lib/util.js";
+import { touchUser } from "../lib/meta.js";
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -29,6 +30,7 @@ export async function onRequest(context) {
       // "Last active" is written at most every 5 minutes.
       if (user && now() - (user.last_active || 0) > 300000) {
         context.waitUntil(env.DB.prepare("UPDATE users SET last_active = ? WHERE id = ?").bind(now(), user.id).run());
+        context.waitUntil(touchUser(env, request, user.id));
       }
     } catch (e) {
       context.data.user = null;

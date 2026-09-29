@@ -181,7 +181,7 @@
     Tests: ['#0EA5E9', '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'],
     Exam: ['#8B5CF6', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'],
     Writing: ['#EC4899', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'],
-    'Terminal Labs': ['#22C55E', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'],
+    'Challenges': ['#22C55E', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'],
     Streaks: ['#F97316', '<path d="M12 2c1 3.5 4.5 5.5 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8C7.5 9 10 8 12 2z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-3-4-3-4s-3 2-3 4a3 3 0 0 0 3 3z"/>'],
     Levels: ['#F59E0B', '<polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.3 5.8 21 7.2 14 2 9.3 8.9 8.6 12 2"/>'],
     Community: ['#14B8A6', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
@@ -473,11 +473,11 @@
   }
   var dpResetBtn = document.getElementById('resetProgressBtn');
   if(dpResetBtn) dpResetBtn.addEventListener('click', function(){
-    dpOpenModal('<h3 id="appModalTitle">Reset your progress?</h3><p class="modal-sub">This clears XP, streak, chapters read, watched videos and courses, test scores, exam and essay history and drill stats. Your profile, photo, notes and reviews stay. It can\'t be undone' + (dpMe ? ', and it clears your account\'s copy too' : '') + '.</p>' +
+    dpOpenModal('<h3 id="appModalTitle">Reset your progress?</h3><p class="modal-sub">This clears XP, streak, chapters read, watched videos and courses, test scores, exam and essay history and challenges. Your profile, photo, notes and reviews stay. It can\'t be undone' + (dpMe ? ', and it clears your account\'s copy too' : '') + '.</p>' +
       '<div class="modal-actions"><button type="button" class="btn" id="resetCancel">Cancel</button><button type="button" class="btn btn-danger" id="resetConfirm">Reset progress</button></div>');
     document.getElementById('resetCancel').addEventListener('click', dpCloseModal);
     document.getElementById('resetConfirm').addEventListener('click', function(){
-      ['fn-xp-v1', 'fn-docs-read', 'fn-video-tests', 'fn-video-test-seen', 'fn-exam-history', 'fn-essay-history', 'fn-drills-v1', 'fn-exam-seen', 'fn-udemy-v1', 'fn-watch-v1'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+      ['fn-xp-v1', 'fn-docs-read', 'fn-video-tests', 'fn-video-test-seen', 'fn-exam-history', 'fn-essay-history', 'fn-drills-v1', 'fn-challenges-v1', 'fn-exam-seen', 'fn-udemy-v1', 'fn-watch-v1'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
       try { var rows = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); rows.forEach(function(r){ r.watched = false; }); localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(rows)); } catch(e){}
       dpSyncFlush().then(function(){ location.reload(); });
     });

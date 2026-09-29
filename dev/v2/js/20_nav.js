@@ -7,7 +7,7 @@
     if(pb) pb.classList.toggle('active', id === 'profile' || id === 'settings');
     var home = document.getElementById('homeNavLink');
     if(home) home.classList.toggle('active', id === 'home');
-    // Direct tabs (Docs, Courses, Exam, Terminal Labs) light up for their page; Resources for the rest.
+    // Direct tabs (Docs, Courses, Exam, Challenges) light up for their page; Resources for the rest.
     var direct = false;
     document.querySelectorAll('.nav-link[data-nav]').forEach(function(l){ var on = (' ' + l.getAttribute('data-nav') + ' ').indexOf(' ' + id + ' ') > -1 && getComputedStyle(l).display !== 'none'; l.classList.toggle('active', on); if(on) direct = true; });
     var res = document.getElementById('resourcesNavLink');
@@ -38,7 +38,7 @@
     var csItems = 0; Object.keys(DP.cheats || {}).forEach(function(tp){ (DP.cheats[tp] || []).forEach(function(b){ csItems += b[1].length; }); });
     var known = Object.keys(dpLoad('fn-cs-known-v1', {}) || {}).length;
     var essays = (dpLoad('fn-essay-history', []) || []).length;
-    var drills = dpLoad('fn-drills-v1', {}) || {};
+    var chDone = Object.keys((dpLoad('fn-challenges-v1', {}) || {}).done || {}).length;
     var list = [
       {page: 'exam', color: '#F59E0B', title: 'Exam', icon: '<circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/>',
         count: eh.length ? eh.length + ' taken · best ' + best + '%' : '30 questions', desc: 'Fresh questions from every topic. Miss one and jump to the video moment that explains it.'},
@@ -46,8 +46,8 @@
         count: csItems + ' lines' + (known ? ' · ' + known + ' known' : ''), desc: 'Every command at a glance, with flashcards, a quick quiz and one-click copy.'},
       {page: 'essay', color: '#8B5CF6', title: 'Essay', icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
         count: essays ? essays + ' written' : '20 prompts', desc: 'Write 200-250 words, get instant feedback, compare with a model answer.'},
-      {page: 'tools', color: '#22C55E', title: 'Terminal Labs', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
-        count: drills.best ? 'Best round ' + drills.best + '/10' : (DP.drills || []).length + ' drills', desc: 'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'}
+      {page: 'tools', color: '#22C55E', title: 'Challenges', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+        count: chDone ? chDone + ' of ' + DP_MISSIONS.length + ' done' : DP_MISSIONS.length + ' missions', desc: 'Missions on a pretend Linux server: dig through logs, fix permissions, clean up. Three levels.'}
     ];
     box.className = 'mega-kinds four';
     box.innerHTML = list.map(function(c, k){

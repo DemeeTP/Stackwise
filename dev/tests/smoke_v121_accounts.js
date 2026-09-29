@@ -51,7 +51,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   const y0 = await a.evaluate(() => window.scrollY);
   await a.locator('#loopNodes .loop-node[aria-label^="Deploy:"]').click(); await a.waitForTimeout(500);
   check('guest click on a loop stage: dropdown only, no scroll jump or page change', await a.isVisible('#signinDrop') && await a.evaluate(() => window.scrollY) === y0 && new URL(a.url()).pathname === '/' && await a.evaluate(() => window.__stay) === 1 && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
-  check('...and it remembers where you were headed', /next=%2Fdocs%2Fdevops%2F2/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
+  check('...and it remembers where you were headed', /next=%2Fdocs%2Fkubernetes%2F3/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
   const box = await a.locator('#signinDrop').boundingBox();
   check('the dropdown is on screen (sticky top bar)', box && box.y >= 0 && box.y < 200);
   await a.keyboard.press('Escape');
@@ -136,7 +136,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   // alice: likes and replies show once as pop-ups; the bell is only for news
   await a.goto(B + '/'); await a.waitForTimeout(2500);
   const tt = (await a.locator('.toast').allInnerTexts()).join(' | ');
-  check('like/reply arrive as a pop-up (' + tt.replace(/\n/g, ' ') + ')', /bob|new things/.test(tt));
+  check('likes/replies make no pop-up (only XP does)', !/bob|new things|liked|replied/.test(tt));
   await a.click('#notifBtn'); await a.waitForTimeout(700);
   const ntxt = await a.locator('#notifPanel').innerText();
   check('bell has news only, no tabs', /News/.test(ntxt) && !/liked your review/.test(ntxt) && await a.locator('.notif-tabs').count() === 0);
@@ -159,7 +159,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   // private profile: guests can't see, friends can
   await a.goto(B + '/settings'); await a.waitForTimeout(1200);
   await a.click('[data-vis="private"]'); await a.waitForTimeout(900);
-  check('Private is picked, with a designed toast', await a.locator('[data-vis="private"].on').count() === 1 && await a.locator('.toast .toast-icon.priv').count() === 1);
+  check('Private is picked (no pop-up: only XP pop-ups show)', await a.locator('[data-vis="private"].on').count() === 1 && await a.locator('.toast .toast-icon.priv').count() === 0);
   await a.screenshot({ path: SH + 'vis_private.png' });
   await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
   check('guest sees a private profile, no reviews', await guest.locator('.user-private').count() === 1 && !(/systemd/.test(await guest.locator('#userPage').innerText())));

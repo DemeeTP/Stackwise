@@ -3454,10 +3454,257 @@
 
   /* ---------- v143: Docs topic list: no divider line, scrollbar only while you hover it ---------- */
   .docs-sidebar, .learn-chapternav{border-right:none !important;}
-  .docs-sidebar::-webkit-scrollbar{width:6px;}
-  .docs-sidebar::-webkit-scrollbar-thumb{background-color:transparent; border:0;}
-  .docs-sidebar:hover::-webkit-scrollbar-thumb{background-color:color-mix(in srgb, var(--ink) 20%, transparent);}
-  @supports (-moz-appearance:none){ .docs-sidebar{scrollbar-color:transparent transparent;} .docs-sidebar:hover{scrollbar-color:color-mix(in srgb, var(--ink) 25%, transparent) transparent;} }
+  .docs-sidebar{scrollbar-width:none; -ms-overflow-style:none;}
+  .docs-sidebar::-webkit-scrollbar{display:none; width:0; height:0;}
+
+  /* ---------- v144: small fixes ---------- */
+  /* footer: same colour as the page, a line between */
+  .site-footer{background:transparent !important; border-top:1px solid var(--line);}
+  /* exam: countdown + back button on the results */
+  .exam-timer.low{color:var(--warn); animation:examLow 1s steps(2) infinite;}
+  @keyframes examLow{50%{opacity:.55;}}
+  .exam-back{display:inline-flex; align-items:center; gap:6px; border:none; background:none; color:var(--ink-soft); font:inherit; font-size:0.88rem; font-weight:600; cursor:pointer; padding:4px 0; margin:0 0 12px;}
+  .exam-back:hover{color:var(--ink);}
+  .exam-back svg{width:16px; height:16px;}
+  /* essay: hide/show the sample answer */
+  .essay-sample-toggle{position:absolute; top:8px; right:10px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); font:inherit; font-size:0.76rem; font-weight:700; cursor:pointer;}
+  .essay-sample-toggle:hover{color:var(--ink); border-color:var(--ink-soft);}
+  .essay-sample-toggle svg{width:14px; height:14px;}
+  .essay-sample-panel.sample-hidden .essay-sample-body{display:none;}
+  .essay-sample-panel.sample-hidden{padding-bottom:14px;}
+  /* home loop: the topic each stage opens appears under it on hover */
+  .loop-node .loop-sub{font-size:10.5px; font-weight:700; fill:var(--g1); opacity:0; transition:opacity .18s; pointer-events:none; paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round;}
+  :root[data-theme="dark"] .loop-node .loop-sub{fill:#A5B4FC;}
+  .loop-node:hover .loop-sub, .loop-node:focus-visible .loop-sub{opacity:1;}
+  .loop-node[data-docs-topic]:hover text.loop-sub{fill:var(--g1);}
+  /* the focus ring stays off after a mouse click (keyboard focus still shows it) */
+  .loop-node:focus:not(:focus-visible) circle{stroke:var(--line); stroke-width:1.5;}
+  /* search: grouped, labelled results */
+  .search-results{width:min(520px, 94vw); padding:6px 6px 0;}
+  .sr-group + .sr-group{margin-top:4px; border-top:1px solid var(--line); padding-top:4px;}
+  .sr-group-head{display:flex; align-items:center; gap:8px; padding:8px 10px 4px; font-size:0.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-soft);}
+  .sr-group-head i{font-style:normal; font-weight:700; padding:0 6px; border-radius:99px; background:var(--paper-raised); border:1px solid var(--line); letter-spacing:0;}
+  .sr-item{align-items:flex-start;}
+  .sr-ic .cat-icon{width:17px; height:17px;}
+  .sr-txt .sr-path{color:var(--ink-soft);}
+  .sr-txt .sr-snip{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:var(--ink); opacity:.8; line-height:1.4; margin-top:2px;}
+  .sr-kind{align-self:center; padding:2px 7px; border-radius:6px; border:1px solid var(--line); background:var(--paper-raised);}
+  .sr-kind.k-doc, .sr-kind.k-section{color:#6366F1;} .sr-kind.k-cheat{color:#14B8A6;} .sr-kind.k-video{color:#EF4444;} .sr-kind.k-course{color:#A435F0;} .sr-kind.k-page{color:var(--ink-soft);}
+  :root[data-theme="dark"] .sr-kind.k-doc, :root[data-theme="dark"] .sr-kind.k-section{color:#A5B4FC;}
+  .sr-foot{position:sticky; bottom:0; display:flex; gap:14px; justify-content:flex-end; padding:8px 10px; margin:6px -6px 0; border-top:1px solid var(--line); background:var(--paper); font-size:0.7rem; color:var(--ink-soft);}
+  .sr-foot kbd{font-family:var(--mono); font-size:0.66rem; padding:1px 5px; margin-right:3px; border-radius:4px; border:1px solid var(--line); background:var(--paper-raised);}
+  .sr-empty{display:flex; flex-direction:column; gap:6px; padding:22px 12px 26px;}
+  .sr-empty small code{font-family:var(--mono); padding:1px 5px; border-radius:4px; background:var(--paper-raised);}
+  mark.search-hit{background:color-mix(in srgb, var(--gold) 45%, transparent); color:inherit; border-radius:3px; padding:0 2px; box-shadow:0 0 0 3px color-mix(in srgb, var(--gold) 25%, transparent); transition:background .6s;}
+  /* watched: a locked status until the server confirms you watched 90% */
+  .watch-status{cursor:default !important; user-select:none; position:relative;}
+  .watch-status.locked{color:var(--ink-soft); border-style:dashed !important;}
+  .watch-status.locked svg{opacity:.8;}
+  .watch-status .ws-bar{display:block; position:absolute; left:10px; right:10px; bottom:3px; height:2px; border-radius:2px; background:var(--line); overflow:hidden;}
+  .watch-status .ws-bar i{display:block; height:100%; background:var(--grad);}
+  span.btn.watch-status{display:inline-flex; align-items:center; gap:8px;}
+  span.mini-btn.watch-status{display:inline-flex; align-items:center; gap:6px;}
+  /* dashboard: users with origin/device, details window, visitors */
+  .adm-table{min-width:1080px;}
+  .adm-urow{cursor:pointer;}
+  .adm-urow:focus-visible{outline:2px solid var(--g1); outline-offset:-2px;}
+  .adm-av{position:relative; display:inline-flex;}
+  .adm-av .adm-live{position:absolute; right:-3px; bottom:-1px; margin:0; border:2px solid var(--paper); width:10px; height:10px;}
+  .adm-cc{display:inline-grid; place-items:center; font-style:normal; font-family:var(--mono); font-size:0.64rem; font-weight:800; min-width:22px; height:16px; padding:0 3px; margin-right:6px; border-radius:4px; background:var(--paper-raised); border:1px solid var(--line); color:var(--ink-soft); vertical-align:1px;}
+  .adm-place{white-space:nowrap;}
+  .adm-dev{display:inline-flex; align-items:center; gap:6px; white-space:nowrap;}
+  .adm-dev svg, .ud-row svg, .adm-bars svg{width:14px; height:14px; color:var(--ink-soft); flex:none; vertical-align:-2px; margin-right:5px;}
+  .ud{min-width:0;}
+  .ud-head{display:flex; gap:14px; align-items:center; margin-bottom:18px;}
+  .ud-head h3{margin:0; font-size:1.25rem;}
+  .ud-head p{margin:2px 0 8px; color:var(--ink-soft); font-size:0.88rem;}
+  .ud-head p a{color:inherit;}
+  .ud-tags{display:flex; gap:6px; flex-wrap:wrap;}
+  .ud-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .ud-grid section{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--paper-raised);}
+  .ud-grid h4{margin:0 0 8px; font-size:0.74rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);}
+  .ud-row{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:0.84rem;}
+  .ud-row:last-child{border-bottom:0;}
+  .ud-row > span{color:var(--ink-soft); white-space:nowrap;}
+  .ud-row > b{font-weight:600; text-align:right; overflow-wrap:anywhere;}
+  .ud-row small{color:var(--ink-soft); font-weight:500;}
+  .ud-row code{font-family:var(--mono); font-size:0.76rem;}
+  @media (max-width:700px){ .ud-grid{grid-template-columns:1fr;} }
+  .adm-traffic-top{display:flex; gap:28px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px;}
+  .adm-traffic-top > div b{display:block; font-size:1.5rem; font-variant-numeric:tabular-nums; line-height:1.1;}
+  .adm-traffic-top > div small{font-size:0.76rem; color:var(--ink-soft);}
+  .adm-legend-inline{margin-left:auto; display:flex; gap:12px; font-size:0.76rem; color:var(--ink-soft);}
+  .adm-legend-inline i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px;}
+  .adm-chart-sm{grid-template-rows:150px auto;}
+  .adm-stackcol{flex-direction:column-reverse; justify-content:flex-start; align-items:center;}
+  .adm-stackcol b{width:min(100%, 22px); animation:none; border-radius:0;}
+  .adm-stackcol b.g{background:#94A3B8; border-radius:0 0 2px 2px;}
+  .adm-stackcol b.s{background:linear-gradient(180deg, var(--g2), var(--g1)); border-radius:4px 4px 0 0;}
+  .adm-traffic-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:22px; margin-top:22px;}
+  .adm-traffic-grid h4{margin:0 0 10px; font-size:0.82rem; color:var(--ink-soft);}
+  .adm-bars{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .adm-bars li{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto 34px; gap:8px; align-items:center; font-size:0.82rem;}
+  .ab-name{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ab-name code{font-family:var(--mono); font-size:0.76rem;}
+  .ab-track{height:6px; border-radius:99px; background:var(--paper-raised); overflow:hidden;}
+  .ab-track i{display:block; height:100%; border-radius:inherit; background:var(--grad);}
+  .adm-bars b{font-variant-numeric:tabular-nums;}
+  .adm-bars small{color:var(--ink-soft); text-align:right;}
+  @media (max-width:1180px){ .adm-traffic-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:640px){ .adm-traffic-grid{grid-template-columns:minmax(0,1fr);} }
+  .ud-head .ud-av{width:60px !important; height:60px !important; flex:none;}
+  .ud-head .ud-av img, .ud-head .ud-av svg{width:100%; height:100%;}
+  .ud-grid{align-items:start;}
+
+  /* ---------- v144: My notes ---------- */
+  .notes-page{max-width:1240px;}
+  .nt-head{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin:6px 0 18px;}
+  .nt-head h2{font-size:2rem; margin:12px 0 6px; letter-spacing:-.02em; border:0; padding:0;}
+  .nt-lead{margin:0; color:var(--ink-soft); max-width:560px;}
+  .nt-search{display:flex; align-items:center; gap:8px; height:40px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--paper-raised); width:min(300px, 100%);}
+  .nt-search svg{width:16px; height:16px; color:var(--ink-soft); flex:none;}
+  .nt-search input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; color:var(--ink);}
+  .nt-search:focus-within{border-color:var(--g2); box-shadow:0 0 0 3px color-mix(in srgb, var(--g2) 20%, transparent);}
+  .nt-bar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;}
+  .nt-bar .adm-seg button i{background:var(--line); color:var(--ink-soft);}
+  .nt-bar .adm-seg button.on i{background:var(--g1); color:#fff;}
+  .nt-count{font-size:0.82rem; color:var(--ink-soft);}
+  .nt-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px;}
+  .nt-card{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:16px; background:var(--paper); box-shadow:var(--shadow-1); overflow:hidden; cursor:pointer; transition:transform .18s var(--ease), box-shadow .18s, border-color .18s;}
+  .nt-card:hover, .nt-card:focus-visible{transform:translateY(-3px); box-shadow:var(--shadow-2); border-color:color-mix(in srgb, var(--g1) 45%, var(--line)); outline:none;}
+  .nt-thumb{position:relative; display:grid; place-items:center; height:120px; background:linear-gradient(135deg, color-mix(in srgb, var(--g1) 30%, var(--paper-raised)), color-mix(in srgb, var(--g3) 25%, var(--paper-raised))); overflow:hidden;}
+  .nt-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .nt-thumb i{position:relative; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:rgba(0,0,0,.55); color:#fff; backdrop-filter:blur(4px);}
+  .nt-thumb i svg{width:16px; height:16px; margin-left:2px;}
+  .nt-thumb.doc{height:84px;}
+  .nt-thumb.doc .cat-icon{width:36px; height:36px;}
+  .nt-body{display:flex; flex-direction:column; gap:6px; padding:14px 16px 12px; flex:1;}
+  .nt-meta{display:flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  .nt-meta time{margin-left:auto; text-transform:none; letter-spacing:0; font-weight:600;}
+  .nt-topic{display:inline-block; padding:2px 8px; border-radius:99px; background:color-mix(in srgb, var(--g1) 14%, transparent); color:var(--g1); font-size:0.7rem; font-weight:800; text-transform:none; letter-spacing:0;}
+  :root[data-theme="dark"] .nt-topic{color:#A5B4FC;}
+  .nt-body h3{margin:2px 0 0; font-size:0.98rem; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .nt-sub{font-size:0.78rem; color:var(--ink-soft);}
+  .nt-preview{display:flex; flex-direction:column; gap:3px; margin-top:6px; padding:10px 12px; border-radius:10px; background:var(--paper-raised); border:1px solid var(--line); font-size:0.82rem; line-height:1.5; max-height:9.5em; overflow:hidden; position:relative;
+    -webkit-mask-image:linear-gradient(180deg, #000 70%, transparent); mask-image:linear-gradient(180deg, #000 70%, transparent);}
+  .nt-preview span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .nt-preview mark{background:color-mix(in srgb, var(--gold) 45%, transparent); color:inherit; border-radius:3px;}
+  .nt-ts{font-style:normal; font-family:var(--mono); font-size:0.74rem; padding:0 5px; border-radius:5px; background:color-mix(in srgb, var(--g1) 14%, transparent); color:var(--g1);}
+  :root[data-theme="dark"] .nt-ts{color:#A5B4FC;}
+  .nt-foot{display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:8px; font-size:0.76rem; color:var(--ink-soft);}
+  .nt-edit{display:inline-flex; align-items:center; gap:4px; font-weight:700; color:var(--g1);}
+  :root[data-theme="dark"] .nt-edit{color:#A5B4FC;}
+  .nt-edit svg{width:13px; height:13px;}
+  .nt-empty{grid-column:1 / -1; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; padding:60px 20px; border:1px dashed var(--line); border-radius:18px;}
+  .nt-empty-art{width:64px; height:64px; border-radius:18px; display:grid; place-items:center; background:var(--grad); color:#fff; box-shadow:var(--shadow-2);}
+  .nt-empty-art svg{width:30px; height:30px;}
+  .nt-empty p{margin:0; max-width:420px; color:var(--ink-soft);}
+  .nt-editor{display:flex; flex-direction:column; gap:12px;}
+  .nt-ed-head{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding-right:40px;}
+  .nt-ed-head h3{margin:6px 0 2px; font-size:1.15rem;}
+  .nt-ed-head small{color:var(--ink-soft);}
+  .nt-ed-head .btn{display:inline-flex; align-items:center; gap:6px; flex:none;}
+  .nt-ed-head .btn svg{width:14px; height:14px;}
+  .nt-text{min-height:min(52vh, 460px);}
+  .nt-ed-foot{display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  .nt-ed-foot .wn-jumps{margin:0;}
+  .nt-body h3, .nt-ed-head h3{color:var(--ink); font-family:var(--sans);}
+  .nt-thumb.doc{height:120px;}
+
+  /* ---------- v144: Challenges (terminal missions) ---------- */
+  .challenges-page{max-width:1240px;}
+  .ch-hero{display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin:6px 0 26px;}
+  .ch-hero h2{font-size:2.1rem; margin:12px 0 8px; letter-spacing:-.02em; border:0; padding:0;}
+  .ch-hero p{margin:0; max-width:620px; color:var(--ink-soft); line-height:1.6;}
+  .ch-ring{position:relative; width:120px; height:120px; display:grid; place-items:center; text-align:center;}
+  .ch-ring svg{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg);}
+  .ch-ring circle{fill:none; stroke-width:7;}
+  .ch-ring .bg{stroke:var(--line);}
+  .ch-ring .fg{stroke:#22C55E; stroke-linecap:round; transition:stroke-dashoffset .8s var(--ease);}
+  .ch-ring b{font-size:1.7rem; line-height:1; margin-top:-8px;}
+  .ch-ring b small{font-size:0.9rem; color:var(--ink-soft);}
+  .ch-ring span{position:absolute; bottom:26px; font-size:0.66rem; color:var(--ink-soft); font-weight:700; text-transform:uppercase; letter-spacing:.05em;}
+  .ch-levels{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px;}
+  .ch-level{border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow-1); padding:16px; border-top:3px solid var(--lv);}
+  .ch-level header{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .ch-lv-dot{width:12px; height:12px; border-radius:50%; background:var(--lv); box-shadow:0 0 0 4px color-mix(in srgb, var(--lv) 20%, transparent);}
+  .ch-level h3{margin:0; font-size:1.05rem; color:var(--ink); font-family:var(--sans);}
+  .ch-level header small{color:var(--ink-soft); font-size:0.78rem;}
+  .ch-level header em{margin-left:auto; font-style:normal; font-weight:800; font-size:0.8rem; color:var(--lv);}
+  .ch-cards{display:flex; flex-direction:column; gap:8px;}
+  .ch-card{display:flex; align-items:center; gap:12px; width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--paper-raised); color:var(--ink); font:inherit; text-align:left; cursor:pointer; transition:transform .15s var(--ease), border-color .15s;}
+  .ch-card:hover{transform:translateY(-2px); border-color:var(--lv);}
+  .ch-num{width:30px; height:30px; flex:none; border-radius:9px; display:grid; place-items:center; font-weight:800; font-size:0.82rem; background:color-mix(in srgb, var(--lv) 16%, transparent); color:var(--lv);}
+  .ch-card.done .ch-num{background:var(--lv); color:#fff;}
+  .ch-num svg{width:15px; height:15px;}
+  .ch-card-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .ch-card-txt b{font-size:0.9rem;}
+  .ch-card-txt small{font-size:0.74rem; color:var(--ink-soft);}
+  .ch-go{display:inline-flex; align-items:center; gap:4px; font-size:0.76rem; font-weight:700; color:var(--ink-soft);}
+  .ch-go svg{width:13px; height:13px;}
+  .ch-card:hover .ch-go{color:var(--lv);}
+  .ch-foot{margin-top:18px; color:var(--ink-soft); font-size:0.86rem;}
+  .ch-foot code, .ch-brief code, .t-hint code{font-family:var(--mono); font-size:0.85em; padding:1px 6px; border-radius:5px; background:var(--paper-raised); border:1px solid var(--line);}
+  .ch-play{display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:20px; align-items:start;}
+  .ch-brief{position:sticky; top:84px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow-1); padding:18px; border-top:3px solid var(--lv);}
+  .ch-tag{font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--lv);}
+  .ch-brief h2{font-size:1.35rem; margin:8px 0 8px; border:0; padding:0;}
+  .ch-brief > p{margin:0 0 14px; color:var(--ink-soft); line-height:1.6; font-size:0.9rem;}
+  .ch-task{padding:12px 14px; border-radius:12px; background:color-mix(in srgb, var(--lv) 10%, var(--paper-raised)); border:1px solid color-mix(in srgb, var(--lv) 30%, var(--line));}
+  .ch-task b{font-size:0.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--lv);}
+  .ch-task p{margin:4px 0 0; font-size:0.9rem; line-height:1.55;}
+  .ch-hints{display:flex; flex-direction:column; gap:8px; margin:14px 0 0;}
+  .ch-hint{padding:10px 12px; border-radius:10px; border:1px dashed var(--line); font-size:0.86rem; line-height:1.5;}
+  .ch-hint b{color:var(--gold); margin-right:4px;}
+  .ch-hints .btn, .ch-btns .btn{display:inline-flex; align-items:center; gap:6px; align-self:flex-start;}
+  .ch-hints .btn svg, .ch-btns .btn svg{width:14px; height:14px;}
+  .ch-btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .ch-win{display:flex; gap:12px; align-items:center; margin-top:14px; padding:12px 14px; border-radius:12px; background:color-mix(in srgb, #22C55E 14%, transparent); border:1px solid color-mix(in srgb, #22C55E 40%, transparent); animation:pop .35s var(--ease);}
+  .ch-win > span{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:#22C55E; color:#fff; flex:none;}
+  .ch-win > span svg{width:18px; height:18px;}
+  .ch-win small{display:block; color:var(--ink-soft);}
+  .ch-term-wrap{border-radius:16px; overflow:hidden; border:1px solid #1E293B; box-shadow:var(--shadow-2); background:#0B1120;}
+  .ch-term-bar{display:flex; align-items:center; gap:7px; padding:10px 14px; background:#111827; border-bottom:1px solid #1E293B;}
+  .ch-term-bar i{width:11px; height:11px; border-radius:50%; background:#EF4444;} .ch-term-bar i:nth-child(2){background:#F59E0B;} .ch-term-bar i:nth-child(3){background:#22C55E;}
+  .ch-term-bar span{margin-left:8px; font-family:var(--mono); font-size:0.74rem; color:#94A3B8;}
+  .ch-term{height:min(62vh, 560px); overflow:auto; padding:14px 16px 18px; font-family:var(--mono); font-size:0.84rem; line-height:1.55; color:#E2E8F0; cursor:text;}
+  .ch-term .t-line{white-space:pre-wrap; word-break:break-word;}
+  .t-user{color:#4ADE80; font-weight:700;} .t-path{color:#60A5FA; font-weight:700;} .t-dir{color:#60A5FA; font-weight:700;} .t-exe{color:#4ADE80; font-weight:700;}
+  .t-err{color:#F87171;} .t-ok{color:#4ADE80; font-weight:700;} .t-dim{color:#94A3B8;} .t-hint{color:#FCD34D;}
+  .t-hint code{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.15); color:#FDE68A;}
+  .t-cmd{color:#E2E8F0;}
+  .ch-inline{display:flex; gap:8px; align-items:center;}
+  .ch-inline input{flex:1; min-width:0; background:transparent; border:0; outline:0; color:#F8FAFC; font:inherit; caret-color:#4ADE80; padding:0;}
+  @media (max-width:1000px){ .ch-levels{grid-template-columns:minmax(0,1fr);} .ch-play{grid-template-columns:minmax(0,1fr);} .ch-brief{position:static;} }
+  #tools.challenges-page{max-width:none !important;}
+  .ch-ring-wrap{display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .ch-ring b{margin-top:0;}
+  .ch-ring-label{font-size:0.7rem; color:var(--ink-soft); font-weight:700; text-transform:uppercase; letter-spacing:.05em;}
+
+  /* ---------- v144: ad preview (admins only) ---------- */
+  #adRails{display:none;}
+  @media (min-width:1640px){
+    #adRails{display:block;}
+    .ad-rail{position:fixed; top:96px; width:min(160px, calc((100vw - 1400px) / 2 - 36px)); display:flex; flex-direction:column; gap:14px; z-index:5; transition:opacity .3s, transform .3s;}
+    .ad-rail.left{left:calc((100vw - 1400px) / 4 - min(160px, calc((100vw - 1400px) / 2 - 36px)) / 2);}
+    .ad-rail.right{right:calc((100vw - 1400px) / 4 - min(160px, calc((100vw - 1400px) / 2 - 36px)) / 2);}
+    #adRails.quiet .ad-rail{opacity:0; pointer-events:none; transform:translateY(8px);}
+  }
+  .fake-ad{position:relative; display:flex; flex-direction:column; gap:6px; padding:14px 12px 12px; border-radius:14px; text-decoration:none; color:var(--ink); border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow-1); overflow:hidden; opacity:.9; transition:opacity .2s, transform .2s;}
+  .fake-ad:hover{opacity:1; transform:translateY(-2px);}
+  .fake-ad::before{content:''; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg, var(--a1), var(--a2));}
+  .fake-ad.tall{min-height:420px;}
+  .fake-ad.tall .fa-logo{width:52px; height:52px; margin:18px 0 8px;}
+  .fa-label{align-self:flex-end; font-size:0.6rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); border:1px solid var(--line); border-radius:4px; padding:0 5px;}
+  .fa-logo{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--a1), var(--a2));}
+  .fa-logo svg{width:55%; height:55%;}
+  .fa-brand{font-size:0.95rem;}
+  .fa-head{font-weight:700; font-size:0.84rem; line-height:1.3;}
+  .fa-body{font-size:0.76rem; color:var(--ink-soft); line-height:1.4;}
+  .fa-cta{margin-top:auto; padding-top:8px; font-size:0.78rem; font-weight:800; color:var(--a1);}
+  .adm-ad-toggle{display:inline-flex; align-items:center; gap:7px;}
+  .adm-ad-dot{width:8px; height:8px; border-radius:50%; background:var(--line);}
+  .adm-ad-toggle.on .adm-ad-dot{background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.25);}
 
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
@@ -3475,7 +3722,7 @@
       <a class="nav-link nav-extra" data-target="learn" data-nav="learn"><span>Docs</span></a>
       <a class="nav-link nav-extra" data-target="resources" data-nav="resources watch"><span>Courses</span></a>
       <a class="nav-link nav-extra" data-target="exam" data-nav="exam"><span>Exam</span></a>
-      <a class="nav-link nav-extra" data-target="tools" data-nav="tools"><span>Terminal Labs</span></a>
+      <a class="nav-link nav-extra" data-target="tools" data-nav="tools"><span>Challenges</span></a>
       <div class="nav-item" id="resourcesNavItem">
         <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn practice cheatsheets essay tools resources exam watch" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
       </div>
@@ -3507,6 +3754,7 @@
           <div class="profile-menu-head"><span class="avatar avatar-md" id="menuAvatar"></span><div><b id="menuName"></b><small id="menuSub"></small></div></div>
           <button type="button" class="menu-item" role="menuitem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</button>
           <button type="button" class="menu-item" role="menuitem" data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+          <button type="button" class="menu-item" role="menuitem" data-go="notes" id="menuNotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>My notes</button>
           <button type="button" class="menu-item" role="menuitem" data-go="admin" id="menuAdmin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
           <button type="button" class="menu-item" role="menuitem" id="themeToggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>Dark mode<span class="switch" id="themeSwitchDot"></span></button>
           <button type="button" class="menu-item" role="menuitem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help center</button>
@@ -3530,7 +3778,7 @@
     </div>
     <div class="mega-panel" id="megaPanel-practice" data-mega-panel="practice" role="tabpanel" hidden>
       <h3 class="mega-title">Practice tools</h3>
-      <p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and drill real commands.</p>
+      <p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and solve missions in a terminal.</p>
       <div class="mega-cards" id="megaCards-practice">
         <button type="button" class="mega-card" data-open-page="exam">
           <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg></span><span class="mega-card-title">Exam</span></span>
@@ -3545,8 +3793,8 @@
           <span class="mega-card-desc">Write 200-250 words on a tech topic, get instant feedback, and compare with a model answer.</span>
         </button>
         <button type="button" class="mega-card" data-open-page="tools">
-          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="mega-card-title">Terminal Labs</span></span>
-          <span class="mega-card-desc">Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.</span>
+          <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="mega-card-title">Challenges</span></span>
+          <span class="mega-card-desc">Missions on a pretend Linux server: dig through logs, fix permissions, clean up. Three levels.</span>
         </button>
       </div>
     </div>
@@ -3590,14 +3838,14 @@
             <path id="loopPath" class="loop-track" d="M280 200 C230 120 100 120 100 200 C100 280 230 280 280 200 C330 120 460 120 460 200 C460 280 330 280 280 200 Z"/>
             <path class="loop-flow" d="M280 200 C230 120 100 120 100 200 C100 280 230 280 280 200 C330 120 460 120 460 200 C460 280 330 280 280 200 Z"/>
             <g id="loopNodes">
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="2" aria-label="Plan: open DevOps docs, Concepts &amp; practices" data-i="0" transform="translate(171 140)"><title>Plan → DevOps: Concepts &amp; practices</title><circle r="27"/><text y="4">Plan</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="1" aria-label="Code: open Git docs, Core workflow" data-i="1" transform="translate(100 200)"><title>Code → Git: Core workflow</title><circle r="27"/><text y="4">Code</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Docker" data-docs-ch="0" aria-label="Build: open Docker docs, Containers &amp; images" data-i="2" transform="translate(171 260)"><title>Build → Docker: Containers &amp; images</title><circle r="27"/><text y="4">Build</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="5" aria-label="Test: open Git docs, Automating with GitHub Actions &amp; GitLab CI" data-i="3" transform="translate(231 245)"><title>Test → Git: Automating with GitHub Actions &amp; GitLab CI</title><circle r="24"/><text y="4">Test</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="7" aria-label="Release: open Git docs, Ignoring files, tags &amp; releases" data-i="4" transform="translate(329 155)"><title>Release → Git: Ignoring files, tags &amp; releases</title><circle r="27"/><text y="4" style="font-size:12px">Release</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="1" aria-label="Deploy: open DevOps docs, CI/CD &amp; deployment" data-i="5" transform="translate(389 140)"><title>Deploy → DevOps: CI/CD &amp; deployment</title><circle r="27"/><text y="4">Deploy</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Kubernetes" data-docs-ch="2" aria-label="Operate: open Kubernetes docs, Deployments, rollouts &amp; scaling" data-i="6" transform="translate(460 200)"><title>Operate → Kubernetes: Deployments, rollouts &amp; scaling</title><circle r="27"/><text y="4" style="font-size:12px">Operate</text></g>
-              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="6" aria-label="Monitor: open DevOps docs, Monitoring, logging &amp; alerting" data-i="7" transform="translate(389 260)"><title>Monitor → DevOps: Monitoring, logging &amp; alerting</title><circle r="27"/><text y="4" style="font-size:12px">Monitor</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="2" aria-label="Plan: open DevOps docs, Concepts &amp; practices" data-i="0" transform="translate(171 140)"><title>Plan → DevOps: Concepts &amp; practices</title><circle r="27"/><text y="4">Plan</text><text class="loop-sub" y="44">DevOps</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Python" data-docs-ch="0" aria-label="Code: open Python docs, Syntax, types &amp; variables" data-i="1" transform="translate(100 200)"><title>Code → Python: Syntax, types &amp; variables</title><circle r="27"/><text y="4">Code</text><text class="loop-sub" y="44">Python</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Docker" data-docs-ch="2" aria-label="Build: open Docker docs, Writing better Dockerfiles" data-i="2" transform="translate(171 260)"><title>Build → Docker: Writing better Dockerfiles</title><circle r="27"/><text y="4">Build</text><text class="loop-sub" y="44">Docker</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="1" aria-label="Test: open DevOps docs, CI/CD &amp; deployment" data-i="3" transform="translate(231 245)"><title>Test → DevOps: CI/CD &amp; deployment</title><circle r="24"/><text y="4">Test</text><text class="loop-sub" y="41">DevOps</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Git" data-docs-ch="7" aria-label="Release: open Git docs, Ignoring files, tags &amp; releases" data-i="4" transform="translate(329 155)"><title>Release → Git: Ignoring files, tags &amp; releases</title><circle r="27"/><text y="4" style="font-size:12px">Release</text><text class="loop-sub" y="44">Git</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Kubernetes" data-docs-ch="2" aria-label="Deploy: open Kubernetes docs, Deployments, rollouts &amp; scaling" data-i="5" transform="translate(389 140)"><title>Deploy → Kubernetes: Deployments, rollouts &amp; scaling</title><circle r="27"/><text y="4">Deploy</text><text class="loop-sub" y="44">Kubernetes</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="Linux" data-docs-ch="2" aria-label="Operate: open Linux docs, Processes and services" data-i="6" transform="translate(460 200)"><title>Operate → Linux: Processes and services</title><circle r="27"/><text y="4" style="font-size:12px">Operate</text><text class="loop-sub" y="44">Linux</text></g>
+              <g class="loop-node" role="link" tabindex="0" data-docs-topic="DevOps" data-docs-ch="6" aria-label="Monitor: open DevOps docs, Monitoring, logging &amp; alerting" data-i="7" transform="translate(389 260)"><title>Monitor → DevOps: Monitoring, logging &amp; alerting</title><circle r="27"/><text y="4" style="font-size:12px">Monitor</text><text class="loop-sub" y="44">DevOps</text></g>
             </g>
             <circle id="loopGlow" r="14" fill="url(#packetGlow)" opacity=".8" pointer-events="none" cx="280" cy="200"/>
             <circle id="loopDot" r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5" pointer-events="none" cx="280" cy="200"/>
@@ -3675,7 +3923,7 @@
           <div class="guest-cta-text">
             <span class="si-eyebrow"><span class="dot"></span>Free forever</span>
             <h2>Your DevOps journey starts with one click.</h2>
-            <p>Sign in with Google or GitHub to open every chapter, video, test and drill. Your progress is saved wherever you learn.</p>
+            <p>Sign in with Google or GitHub to open every chapter, video, test and challenge. Your progress is saved wherever you learn.</p>
             <button type="button" class="btn btn-grad btn-lg" data-action="signin">Start learning free <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
           </div>
         </div>
@@ -4946,7 +5194,7 @@
             <div class="exam-chips">
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>30 questions</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>6 topics</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>About 15 minutes</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>20 minute limit</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 19 10 12 10 13 2"/></svg>Up to 70 XP</span>
             </div>
             <div class="exam-cta">
@@ -4981,7 +5229,7 @@
           <div class="exam-run-top"><b id="examPos">Question 1 of 30</b><span class="qgen-status" id="examStatus"></span></div>
           <div class="exam-progress"><i id="examProgFill"></i></div>
         </div>
-        <span class="exam-timer" id="examTimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="9" y1="2" x2="15" y2="2"/></svg><span id="examTimerText">0:00</span></span>
+        <span class="exam-timer" id="examTimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="9" y1="2" x2="15" y2="2"/></svg><span id="examTimerText">20:00</span></span>
         <button class="btn btn-grad" id="examSubmitBtn" style="display:none;" data-i18n="exam_submit">Submit exam</button>
       </div>
       <div class="exam-nav" id="examNav" hidden></div>
@@ -5008,17 +5256,8 @@
       </div>
     </section>
 
-    <section id="tools" class="page">
-      <div class="section-head">
-        <div>
-          <h2 style="font-size:1.9rem">Terminal Labs</h2>
-          <p>Real tasks, typed as real commands. Rounds of 10, picked from 120 drills, with the ones you miss coming back more often.</p>
-        </div>
-      </div>
-      <div class="drill-top" id="drillTopics"></div>
-      <div class="drill-top" id="drillLevels"></div>
-      <div class="drill-stage" id="drillStage"></div>
-      <div class="mastery" id="drillMastery"></div>
+    <section id="tools" class="page challenges-page">
+      <div id="chRoot"></div>
     </section>
 
     <section id="essay" class="page">
@@ -5222,7 +5461,7 @@
         <button type="button" data-help-cat="trouble">Troubleshooting</button>
       </div>
       <div class="help-list" id="helpList">
-        <details data-cat="start"><summary>What is DevOps practice?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and Terminal Labs, where you type real commands.</p></details>
+        <details data-cat="start"><summary>What is DevOps practice?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and Challenges, missions you solve in a pretend Linux terminal.</p></details>
         <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
         <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
         <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
@@ -5230,7 +5469,7 @@
         <details data-cat="account"><summary>How do I change my username or picture?</summary><p>Open your picture in the top right, then Settings. You can change your username, picture, banner, bio, location and GitHub or LinkedIn usernames.</p></details>
         <details data-cat="account"><summary>How do I log out?</summary><p>Open your picture in the top right and choose Log out. Your progress stays saved in your account; this browser forgets it until you log in again.</p></details>
         <details data-cat="account"><summary>How do I delete my account?</summary><p>Settings → Account → Delete. You'll be asked to type your username to confirm. This permanently deletes your account, synced progress, notes, reviews and replies. It can't be undone.</p></details>
-        <details data-cat="progress"><summary>How do I earn XP?</summary><p>Reading Docs chapters (+10), watching videos (+15), finishing Udemy lectures (+2 each) and courses (+25), passing tests (+20), exams, essays, Terminal Labs rounds, reviews, and a small bonus for your first visit each day. XP adds up to levels.</p></details>
+        <details data-cat="progress"><summary>How do I earn XP?</summary><p>Reading Docs chapters (+10), watching videos (+15), finishing Udemy lectures (+2 each) and courses (+25), passing tests (+20), exams, essays, Challenges, reviews, and a small bonus for your first visit each day. XP adds up to levels.</p></details>
         <details data-cat="progress"><summary>When does a Docs chapter count as read?</summary><p>When you reach the end of the chapter (the Previous / Next buttons) and you've been on it for a few seconds, or when you press Next after spending at least 20 seconds on it. A green "Read" tag appears next to the chapter title.</p></details>
         <details data-cat="progress"><summary>What counts as a finished course?</summary><p>A YouTube course counts when you've watched about 90% of it on the Watch page, or when you press "Mark watched". A Udemy course counts when you track all of its lectures with the + button on its card.</p></details>
         <details data-cat="progress"><summary>How do streaks work?</summary><p>Do anything that earns XP on a day and that day counts. Study on consecutive days to grow your streak. Missing a day starts it again from 1; your best streak is kept.</p></details>
@@ -5238,7 +5477,7 @@
         <details data-cat="learn"><summary>How many questions does a video test have?</summary><p>It depends on the video's length: about 3 questions for a short clip, 5–7 for a 20–40 minute video and up to 14 for a multi-hour course. Each retake picks fresh questions first.</p></details>
         <details data-cat="learn"><summary>What score do I need to pass a test?</summary><p>80% or more. Missed questions link to the exact part of the video that explains the answer.</p></details>
         <details data-cat="learn"><summary>Do the videos play on this site?</summary><p>Yes, in YouTube's privacy-enhanced player. Your place is saved as you watch, and captions (CC) can be turned on in the player bar.</p></details>
-        <details data-cat="learn"><summary>What are Terminal Labs?</summary><p>Short rounds where you read what needs doing and type the real command, like on a terminal. It's the fastest way to make common commands stick.</p></details>
+        <details data-cat="learn"><summary>What are Challenges?</summary><p>Missions on a pretend Linux server. You read the task, then use real commands (ls, cd, grep, find, chmod, pipes...) to find a hidden code or fix the files. There are three levels, and every mission has hints.</p></details>
         <details data-cat="learn"><summary>How is the exam built?</summary><p>Every exam pulls a fresh mix of questions from the topics you choose, with a timer. Your history shows your scores over time.</p></details>
         <details data-cat="community"><summary>Who can see my reviews?</summary><p>Written reviews are public and show your username and picture. A star rating without any words just counts towards the video's score and isn't shown on its own, so it can't be liked or replied to.</p></details>
         <details data-cat="community"><summary>Can I make my profile private?</summary><p>Yes: Settings → Who can see your profile → Private. Only you will see your stats. Your written reviews still show under the videos you reviewed.</p></details>
@@ -5256,7 +5495,7 @@
 
     <section id="privacy" class="page legal">
       <h1>Privacy Policy</h1>
-      <div class="updated">Last updated: 28 September 2026</div>
+      <div class="updated">Last updated: 29 September 2026</div>
       <div class="legal-note"><b>In short:</b> you need an account to use the learning pages. Your account stores your username, email, picture and progress so it follows you across devices. Your email is never shown to anyone. Written reviews and (if you allow it) your profile are public. There are no ads, no tracking cookies and no selling of data.</div>
       <nav class="legal-toc" aria-label="On this page">
         <a href="#pp-who">Who we are</a><a href="#pp-collect">What we collect</a><a href="#pp-use">How we use it</a><a href="#pp-public">What others can see</a><a href="#pp-store">Where it's stored</a><a href="#pp-keep">How long we keep it</a><a href="#pp-rights">Your rights</a><a href="#pp-third">Third parties</a><a href="#pp-kids">Children</a><a href="#pp-changes">Changes &amp; contact</a>
@@ -5269,10 +5508,13 @@
         <tr><td>Google or GitHub account ID</td><td>The sign-in provider you choose</td><td>So the same person gets the same account next time</td></tr>
         <tr><td>Email address</td><td>The sign-in provider</td><td>Signing you in and linking Google and GitHub to one account. Never shown publicly</td></tr>
         <tr><td>Username, picture, banner, bio, location, GitHub and LinkedIn usernames</td><td>You (the picture may start as your provider's picture)</td><td>Your profile and reviews</td></tr>
-        <tr><td>Progress: XP, streaks, chapters read, videos watched, test, exam and essay results, Terminal Labs stats, notes</td><td>Your use of the site</td><td>Saving your progress to your account and showing your stats</td></tr>
+        <tr><td>Progress: XP, streaks, chapters read, videos watched, test, exam and essay results, Challenges done, notes</td><td>Your use of the site</td><td>Saving your progress to your account and showing your stats</td></tr>
         <tr><td>Reviews, replies and likes</td><td>You</td><td>Showing them to other learners</td></tr>
         <tr><td>Support messages (the email you enter, topic, message, the page you were on and your browser type)</td><td>You, via Contact support</td><td>Answering you and fixing problems</td></tr>
         <tr><td>Technical data (IP address, browser, request times)</td><td>Your browser, through our host</td><td>Delivering pages, security and preventing abuse</td></tr>
+        <tr><td>Where you signed up from and what you use: approximate country, region and city (worked out by our host from your connection; the IP address itself is not stored), time zone, device type, browser, operating system, the site that sent you and the first page you opened</td><td>Your browser, when you sign up and when you come back</td><td>Understanding who the site reaches and keeping it working on every device. Only the site owner sees it</td></tr>
+        <tr><td>Video watching: which parts of each YouTube video actually played on this site</td><td>The video player on this site</td><td>Counting a video as watched only once you've really watched it</td></tr>
+        <tr><td>Anonymous page views: the page, day, country, device type and the site a visit started from (no account, IP or ID attached)</td><td>Every visitor, signed in or not</td><td>Knowing which pages people use so we can improve them</td></tr>
       </table>
       <p>We never receive your Google or GitHub password.</p>
       <h2 id="pp-use">3. How we use it</h2>
@@ -5321,13 +5563,14 @@
 
     <section id="cookies" class="page legal">
       <h1>Cookie Policy</h1>
-      <div class="updated">Last updated: 28 September 2026</div>
+      <div class="updated">Last updated: 29 September 2026</div>
       <div class="legal-note"><b>In short:</b> the site uses two strictly necessary cookies to keep you signed in, plus your browser's local storage to save your progress and settings. No advertising or tracking cookies. Because these are all strictly necessary, there's no cookie banner.</div>
       <h2>Cookies we set</h2>
       <table class="legal-table">
         <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lifetime</th></tr>
         <tr><td><code>sid</code></td><td>Keeps you signed in. Holds a random session token; the server stores only a hash of it.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax</td><td>30 days, or until you log out</td></tr>
         <tr><td><code>oauth_state</code></td><td>Protects signing in with Google or GitHub against forged requests while you're on their sign-in page.</td><td>Strictly necessary, first-party. HttpOnly, Secure, SameSite=Lax, only sent to /auth</td><td>10 minutes</td></tr>
+        <tr><td><code>dp_src</code></td><td>Remembers which site you first came from and the first page you opened, so it can be kept with your account if you sign up.</td><td>First-party, no tracking across other sites. Secure, SameSite=Lax</td><td>30 days</td></tr>
       </table>
       <h2>Local storage</h2>
       <p>The site saves some things in your browser's local storage (not cookies, and never sent to other sites):</p>
@@ -5382,7 +5625,7 @@
       </ul>
       <h2 id="tos-ours">5. Our content</h2>
       <ul>
-        <li>The Docs, cheat sheets, tests, Terminal Labs rounds, exam questions, design and code of the site belong to DevOps practice. You may use them for your own personal learning.</li>
+        <li>The Docs, cheat sheets, tests, Challenges, exam questions, design and code of the site belong to DevOps practice. You may use them for your own personal learning.</li>
         <li>The material is written to be accurate, but it's study material, not professional advice. Always check official documentation before running commands on real systems, especially commands that delete or change things.</li>
         <li>Essay scores come from an automatic checklist and XP, levels and badges have no monetary value.</li>
       </ul>
@@ -5403,11 +5646,24 @@
           <p class="adm-lead" id="admUpdated">Sign-ups, activity, messages and reviews in one place.</p>
         </div>
         <div class="adm-head-actions">
+          <button type="button" class="btn btn-sm adm-ad-toggle" id="admAdToggle" aria-pressed="false" title="Show made-up ads in the side gutters (only you see them)"><i class="adm-ad-dot"></i>Ad preview: off</button>
           <button type="button" class="btn btn-sm" id="admExport" hidden>Export users (CSV)</button>
           <button type="button" class="btn btn-sm btn-grad" id="admRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>Refresh</button>
         </div>
       </div>
       <div id="admRoot" class="adm-root"></div>
+    </section>
+    <section id="notes" class="page notes-page">
+      <div class="nt-head">
+        <div>
+          <span class="hero-eyebrow"><span class="dot"></span><span>Private to you</span></span>
+          <h2>My notes</h2>
+          <p class="nt-lead">Everything you wrote down while watching and reading, in one place. Saved to your account, never shown to anyone.</p>
+        </div>
+        <label class="nt-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="notesQ" placeholder="Search your notes" autocomplete="off" aria-label="Search your notes"></label>
+      </div>
+      <div class="nt-bar"><div class="adm-seg" id="notesTabs" role="group" aria-label="Show"></div><span class="nt-count" id="notesCount"></span></div>
+      <div class="nt-grid" id="notesGrid"></div>
     </section>
   </main>
   <footer class="site-footer">
@@ -5422,7 +5678,7 @@
         <h4>Practice</h4>
         <a data-go="exam">Exam</a>
         <a data-go="essay">Essay</a>
-        <a data-go="tools">Terminal Labs</a>
+        <a data-go="tools">Challenges</a>
       </div>
       <div class="footer-col">
         <h4>Topics</h4>
@@ -14650,9 +14906,11 @@ function pyRunSource(source, globalsEnv, printFn){
     setTimeout(function(){ el.style.height = '0px'; el.style.marginTop = '-8px'; el.style.paddingTop = el.style.paddingBottom = '0px'; }, 180);
     setTimeout(function(){ el.remove(); }, 480);
   }
+  // Only "+N XP" pop-ups are shown; everything else stays quiet (by request).
   function dpToast(html, ms){
     var stack = document.getElementById('toastStack');
     if(!stack) return;
+    if(!/class="xp">\+\d+ XP</.test(String(html))) return;
     if(Date.now() - dpToastBoot < 4000){ if(dpToastBootShown >= 1) return; dpToastBootShown++; }
     var live = Array.prototype.filter.call(stack.children, function(t){ return !t._gone; });
     for(var i = 0; i < live.length; i++){
@@ -14832,6 +15090,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var vt = typeof dpVideoTestStats === 'function' ? dpVideoTestStats() : {passed: 0};
     var cs = typeof dpCourseStats === 'function' ? dpCourseStats() : {done: 0};
     var lv = dpLevelInfo(dpProg.total).level, best = dpBestStreak();
+    var chN = typeof dpChDoneCount === 'function' ? dpChDoneCount() : 0, chAll = typeof DP_MISSIONS !== 'undefined' ? DP_MISSIONS.length : 12;
     var hours = (dpProg.log || []).map(function(l){ return new Date(l.ts).getHours(); });
     var firstMonth = Object.keys(dpProg.days).some(function(k){ var d = new Date(k + 'T12:00:00'); return d >= DP_LAUNCH && d - DP_LAUNCH < 31 * 86400000; });
     var c = function(id, cat, name, desc, cur, goal){ return {id: id, cat: cat, name: name, desc: desc, ok: cur >= goal, cur: Math.min(cur, goal), goal: goal}; };
@@ -14857,9 +15116,10 @@ function pyRunSource(source, globalsEnv, printFn){
       c('exams-5', 'Exam', 'Exam veteran', 'Submit 5 exams', st.examsTaken || 0, 5),
       c('essay', 'Writing', 'Wordsmith', 'Submit an essay', st.essays || 0, 1),
       c('essays-5', 'Writing', 'Author', 'Submit 5 essays', st.essays || 0, 5),
-      c('drills-10', 'Terminal Labs', 'Warm-up', 'Get 10 Terminal Labs commands right', st.drillsCorrect || 0, 10),
-      c('drills-50', 'Terminal Labs', 'Terminal native', 'Get 50 Terminal Labs commands right', st.drillsCorrect || 0, 50),
-      c('drills-200', 'Terminal Labs', 'Shell wizard', 'Get 200 Terminal Labs commands right', st.drillsCorrect || 0, 200),
+      // (older Terminal Labs drill counts still count, so nobody loses a badge)
+      c('drills-10', 'Challenges', 'Warm-up', 'Finish 3 challenges', (st.drillsCorrect || 0) >= 10 ? 3 : chN, 3),
+      c('drills-50', 'Challenges', 'Terminal native', 'Finish 8 challenges', (st.drillsCorrect || 0) >= 50 ? 8 : chN, 8),
+      c('drills-200', 'Challenges', 'Shell wizard', 'Finish all ' + chAll + ' challenges', (st.drillsCorrect || 0) >= 200 ? chAll : chN, chAll),
       c('streak-3', 'Streaks', 'On a roll', '3-day streak', best, 3),
       c('streak-7', 'Streaks', 'Week warrior', '7-day streak', best, 7),
       c('streak-14', 'Streaks', 'Fortnight', '14-day streak', best, 14),
@@ -15081,7 +15341,7 @@ function pyRunSource(source, globalsEnv, printFn){
     Tests: ['#0EA5E9', '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'],
     Exam: ['#8B5CF6', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'],
     Writing: ['#EC4899', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'],
-    'Terminal Labs': ['#22C55E', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'],
+    'Challenges': ['#22C55E', '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'],
     Streaks: ['#F97316', '<path d="M12 2c1 3.5 4.5 5.5 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8C7.5 9 10 8 12 2z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-3-4-3-4s-3 2-3 4a3 3 0 0 0 3 3z"/>'],
     Levels: ['#F59E0B', '<polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.3 5.8 21 7.2 14 2 9.3 8.9 8.6 12 2"/>'],
     Community: ['#14B8A6', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
@@ -15373,11 +15633,11 @@ function pyRunSource(source, globalsEnv, printFn){
   }
   var dpResetBtn = document.getElementById('resetProgressBtn');
   if(dpResetBtn) dpResetBtn.addEventListener('click', function(){
-    dpOpenModal('<h3 id="appModalTitle">Reset your progress?</h3><p class="modal-sub">This clears XP, streak, chapters read, watched videos and courses, test scores, exam and essay history and drill stats. Your profile, photo, notes and reviews stay. It can\'t be undone' + (dpMe ? ', and it clears your account\'s copy too' : '') + '.</p>' +
+    dpOpenModal('<h3 id="appModalTitle">Reset your progress?</h3><p class="modal-sub">This clears XP, streak, chapters read, watched videos and courses, test scores, exam and essay history and challenges. Your profile, photo, notes and reviews stay. It can\'t be undone' + (dpMe ? ', and it clears your account\'s copy too' : '') + '.</p>' +
       '<div class="modal-actions"><button type="button" class="btn" id="resetCancel">Cancel</button><button type="button" class="btn btn-danger" id="resetConfirm">Reset progress</button></div>');
     document.getElementById('resetCancel').addEventListener('click', dpCloseModal);
     document.getElementById('resetConfirm').addEventListener('click', function(){
-      ['fn-xp-v1', 'fn-docs-read', 'fn-video-tests', 'fn-video-test-seen', 'fn-exam-history', 'fn-essay-history', 'fn-drills-v1', 'fn-exam-seen', 'fn-udemy-v1', 'fn-watch-v1'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+      ['fn-xp-v1', 'fn-docs-read', 'fn-video-tests', 'fn-video-test-seen', 'fn-exam-history', 'fn-essay-history', 'fn-drills-v1', 'fn-challenges-v1', 'fn-exam-seen', 'fn-udemy-v1', 'fn-watch-v1'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
       try { var rows = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); rows.forEach(function(r){ r.watched = false; }); localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(rows)); } catch(e){}
       dpSyncFlush().then(function(){ location.reload(); });
     });
@@ -15480,7 +15740,7 @@ function pyRunSource(source, globalsEnv, printFn){
     }
     dpPaintLastCompleted();
     var mini = document.getElementById('heroMini');
-    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + (DP.drills || []).length + '</b> terminal commands</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
+    if(mini) mini.innerHTML = '<span><b>' + docs.total + '</b> chapters</span><span><b>' + Object.keys(dpTestsByVideo).length + '</b> video tests</span><span><b>' + DP_MISSIONS.length + '</b> terminal challenges</span><span><b>' + DP_TOPICS.length + '</b> topics</span>';
 
     var badge = document.getElementById('heroBadge');
     if(badge){
@@ -15579,12 +15839,12 @@ function pyRunSource(source, globalsEnv, printFn){
         '<span class="muted">' + (lastExam ? (eh.length + ' exam' + (eh.length === 1 ? '' : 's') + ' taken · ' + dpRelTime(lastExam.ts)) : '5 fresh questions from every topic.') + '</span>' +
         '<span class="go">' + (lastExam ? 'Beat it' : 'Start exam') + ' ' + arrow + '</span></button>');
       if(cards.length < 4){
-        var drills = dpLoad('fn-drills-v1', {});
+        var chDone = dpChDoneCount();
         cards.push('<button type="button" class="jb-card jb-drills" data-go="tools">' +
-          '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>drills</em></span><span class="mock-term-body"><span><em>$</em> docker ps -a</span><span class="ok">✓ correct +3 XP</span><span><em>$</em> git log --oneline<i class="caret"></i></span></span></span>' +
-          '<span class="jb-chip">' + (DP.drills || []).length + ' drills</span></span>' +
-          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Terminal Labs</span><b>' + (drills.best ? 'Best round: ' + drills.best + ' / 10' : 'Type real commands, fast') + '</b>' +
-          '<span class="muted">Linux, Git, Docker, Kubernetes, Networking and Python.</span><span class="go">Play a round ' + arrow + '</span></button>');
+          '<span class="jb-media jb-media-dark"><span class="mock-win mock-term"><span class="mock-bar"><i></i><i></i><i></i><em>lab</em></span><span class="mock-term-body"><span><em>$</em> grep ERROR app.log</span><span class="ok">✓ mission complete +30 XP</span><span><em>$</em> chmod +x deploy.sh<i class="caret"></i></span></span></span>' +
+          '<span class="jb-chip">' + DP_MISSIONS.length + ' missions</span></span>' +
+          '<span class="continue-kicker">' + DP_ICONS.terminal + 'Challenges</span><b>' + (chDone ? chDone + ' of ' + DP_MISSIONS.length + ' missions done' : 'Solve missions in a terminal') + '</b>' +
+          '<span class="muted">Beginner to advanced: logs, permissions, pipes and more.</span><span class="go">' + (chDone ? 'Keep going' : 'Start a mission') + ' ' + arrow + '</span></button>');
       }
       cont.innerHTML = cards.slice(0, 4).join('');
     }
@@ -15619,7 +15879,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '</div></div>' +
         '<div class="slide-visual"><div class="slide-logo">' + catIcon(tp, 'lg') + '</div>' +
           '<div class="slide-meter"><div class="slide-meter-row"><span>Docs read</span><b>' + d.read + ' / ' + d.total + '</b></div><div class="bar"><i data-w="' + pct + '"></i></div>' +
-          '<div class="slide-meter-row"><span>Videos watched</span><b>' + watched + ' / ' + vids.length + '</b></div></div></div>' +
+          '<div class="slide-meter-row"><span>Videos watched</span><b>' + watched + ' / ' + vids.length + '</b></div><div class="bar"><i data-w="' + (vids.length ? Math.round(watched / vids.length * 100) : 0) + '"></i></div></div></div>' +
       '</div>';
     }).join('');
     dotsEl.innerHTML = DP_TOPICS.map(function(tp, i){ return '<button type="button" class="slides-dot" aria-label="' + tp + '" data-i="' + i + '"></button>'; }).join('');
@@ -16095,7 +16355,8 @@ function pyRunSource(source, globalsEnv, printFn){
           (hasTest ? '<button type="button" class="btn-test' + (tr && dpTestPassed(tr) ? ' is-passed' : '') + '" data-test-video="' + vid + '">' + DP_ICONS.test + '<span>' + (tr ? 'Retake · best ' + tr.best + '/' + (tr.of || 5) : 'Take a test') + '</span></button>' : '') +
         '</div>' +
         '<div class="src-mini">' +
-          (kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
+          (kind === 'youtube' && dpWatchLocked() ? dpWatchStatusBtn(row, vid, i) :
+           kind === 'youtube' || kind === 'github' ? '<button type="button" class="mini-btn' + (row.watched ? ' on' : '') + '" data-watch-row="' + i + '" aria-pressed="' + (row.watched ? 'true' : 'false') + '">' + DP_ICONS.check + '<span>' + (row.watched ? (kind === 'github' ? 'Explored' : 'Watched') : (kind === 'github' ? 'Mark explored' : 'Mark watched')) + '</span></button>' : '') +
           (item ? '<button type="button" class="mini-btn rev" data-open-reviews="' + escapeAttr(item) + '">' + DP_ICONS.chat + '<span>Reviews' + (sumN ? ' (' + sumN + ')' : '') + '</span></button>' : '') +
         '</div>' +
       '</div></article>';
@@ -16103,6 +16364,7 @@ function pyRunSource(source, globalsEnv, printFn){
 
   function dpToggleWatched(i){
     var row = bookmarkRows[i]; if(!row) return;
+    if(dpKindOf(row) === 'youtube' && dpWatchLocked()) return;      // videos count as watched only when the server says so
     row.watched = !row.watched; if(row.watched) row.watchedAt = Date.now();
     saveBookmarks();
     if(row.watched){
@@ -16792,198 +17054,521 @@ function pyRunSource(source, globalsEnv, printFn){
       }).join('');
   }
 
-  // ---------- Command drills (replaces the old one-off tools sorting game) ----------
-  var DRILL_KEY = 'fn-drills-v1';
-  var DRILL_TOPICS = ['Linux', 'Git', 'Docker', 'Kubernetes', 'Networking', 'Python'];
-  var dpDrillState = dpLoad(DRILL_KEY, {});
-  dpDrillState.solved = dpDrillState.solved || {};
-  dpDrillState.missed = dpDrillState.missed || {};
-  dpDrillState.topic = dpDrillState.topic || 'All';
-  dpDrillState.level = dpDrillState.level || 0;
-  var dpDrillRound = null;
-  var dpDrillCompiled = {};
-  function dpDrillSave(){ dpSave(DRILL_KEY, dpDrillState); }
-  function dpDrillNorm(s){ return String(s || '').trim().replace(/\s+/g, ' ').replace(/^\$ ?/, '').replace(/^sudo /, ''); }
-  function dpDrillMatch(d, input){
-    var v = dpDrillNorm(input);
-    if(!dpDrillCompiled[d.id]) dpDrillCompiled[d.id] = (d.accept || []).map(function(p){ try { return new RegExp(p); } catch(e){ return null; } }).filter(Boolean);
-    return dpDrillCompiled[d.id].some(function(re){ return re.test(v); });
+  // ---------- Challenges: missions in a pretend Linux terminal ----------
+  // Each mission builds a small file system; you solve it with real commands (ls, cd, cat, grep,
+  // find, chmod, rm, mv, pipes...). Some end when you `submit` the code you found, others finish by
+  // themselves once the files look right. Progress: fn-challenges-v1 {done: {id: time}}.
+  var CH_KEY = 'fn-challenges-v1', CH_HOME = '/home/learner';
+  var dpCh = dpLoad(CH_KEY, {}) || {};
+  if(!dpCh.done || typeof dpCh.done !== 'object') dpCh.done = {};
+  var dpChState = {mission: null, fs: null, cwd: CH_HOME, hist: [], hi: -1, hints: 0, solved: false, lines: []};
+  var DP_CH_LEVELS = [['beginner', 'Beginner', 'Moving around and reading files', '#22C55E'], ['intermediate', 'Intermediate', 'Searching, counting and permissions', '#F59E0B'], ['advanced', 'Advanced', 'Pipes, logs and cleaning up', '#EF4444']];
+  var DP_CH_XP = {beginner: 20, intermediate: 30, advanced: 40};
+
+  // ----- tiny file system -----
+  function chF(content, mode){ return {t: 'f', c: content || '', m: mode || 'rw-r--r--', at: Date.now()}; }
+  function chD(kids){ return {t: 'd', k: kids || {}, m: 'rwxr-xr-x', at: Date.now()}; }
+  function chBase(extraHome, extraRoot){
+    var home = Object.assign({'.bashrc': chF('# ~/.bashrc\nalias ll="ls -la"\n')}, extraHome || {});
+    var root = {home: chD({learner: chD(home)}), etc: chD({hostname: chF('lab\n'), passwd: chF('root:x:0:0:root:/root:/bin/bash\nlearner:x:1000:1000::/home/learner:/bin/bash\n')}), tmp: chD(), var: chD({log: chD()}), srv: chD()};
+    Object.keys(extraRoot || {}).forEach(function(k){ root[k] = extraRoot[k]; });
+    return chD(root);
   }
-  function dpDrillPool(){
-    return (DP.drills || []).filter(function(d){
-      return (dpDrillState.topic === 'All' || d.topic === dpDrillState.topic) && (!dpDrillState.level || d.level === dpDrillState.level);
-    });
+  function chLines(n, fn){ var a = []; for(var i = 0; i < n; i++) a.push(fn(i)); return a.join('\n') + '\n'; }
+  function chPad(n){ return (n < 10 ? '0' : '') + n; }
+
+  // ----- the missions -----
+  var DP_MISSIONS = [
+    {id: 'first-look', level: 'beginner', title: 'First look around', brief: 'You just logged in to a new server. Somewhere in your home folder is a welcome message with a code in it.',
+      task: 'Find the code and send it with <code>submit CODE</code>.', answer: 'PENGUIN-42',
+      hints: ['<code>ls</code> lists the files in the folder you are in.', '<code>cat welcome.txt</code> prints a file.'],
+      fs: function(){ return chBase({'welcome.txt': chF('Welcome to the lab server!\nYour first code is: PENGUIN-42\n'), 'todo.md': chF('- learn ls\n- learn cat\n')}); }},
+    {id: 'hidden', level: 'beginner', title: 'Hidden in plain sight', brief: 'The last admin left a note for you, but <code>ls</code> shows nothing useful. On Linux, files whose names start with a dot are hidden.',
+      task: 'Find the hidden note, read the code, and <code>submit</code> it.', answer: 'DOTFILE-7',
+      hints: ['<code>ls -a</code> shows hidden files too.', 'The note is called <code>.secret_note</code>. Read it with <code>cat</code>.'],
+      fs: function(){ return chBase({'readme.txt': chF('Nothing to see here... or is there?\n'), '.secret_note': chF('Nice find. The code is DOTFILE-7\n')}); }},
+    {id: 'deep-dive', level: 'beginner', title: 'Go deeper', brief: 'The web app keeps its settings a few folders down inside <code>projects</code>. A teammate left the code in a notes file next to the config.',
+      task: 'Move into the right folder, read the notes, and <code>submit</code> the code.', answer: 'NESTED-19',
+      hints: ['<code>cd projects</code> moves into a folder, <code>cd ..</code> goes back up, <code>pwd</code> tells you where you are.', 'Try <code>cd projects/webapp/config</code> then <code>ls</code>.', '<code>cat notes.txt</code>'],
+      fs: function(){ return chBase({projects: chD({blog: chD({'index.html': chF('<h1>blog</h1>\n')}), webapp: chD({src: chD({'app.py': chF('print("hi")\n')}), config: chD({'app.yml': chF('port: 8080\n'), 'notes.txt': chF('Remember: the deploy code is NESTED-19\n')})})})}); }},
+    {id: 'make-room', level: 'beginner', title: 'Make room for backups', brief: 'Backups need a home. Create a folder called <code>backups</code> in your home folder, and an empty file <code>today.log</code> inside it.',
+      task: 'The mission completes itself as soon as both exist.', check: function(fs){ var d = chGet(fs, CH_HOME + '/backups'); return d && d.t === 'd' && d.k['today.log'] && d.k['today.log'].t === 'f'; },
+      hints: ['<code>mkdir backups</code> makes a folder.', '<code>touch backups/today.log</code> makes an empty file.'],
+      fs: function(){ return chBase({'notes.txt': chF('backups go in ~/backups\n')}); }},
+
+    {id: 'log-hunt', level: 'intermediate', title: 'Find the error', brief: 'Users say the app broke once last night. The log is long, but only one line says <code>ERROR</code>. It has a <code>request_id</code>.',
+      task: 'Find the request id on the ERROR line and <code>submit</code> it.', answer: '7f3a9c',
+      hints: ['The log is <code>/var/log/app.log</code>.', '<code>grep ERROR /var/log/app.log</code> shows only matching lines.'],
+      fs: function(){ var ids = ['a1b2c3', 'd4e5f6', '0c9d8e', 'b7a6f5', 'e4d3c2']; return chBase({}, {var: chD({log: chD({'app.log': chF(chLines(42, function(i){ return i === 29 ? '2026-09-28 02:' + chPad(i) + ':11 ERROR payment failed request_id=7f3a9c user=318' : '2026-09-28 02:' + chPad(i) + ':0' + (i % 10) + ' INFO request ok request_id=' + ids[i % 5] + (i % 7) + ' status=200'; }))})})}); }},
+    {id: 'lost-key', level: 'intermediate', title: 'Where did the key go?', brief: 'The deploy script needs <code>deploy.key</code>, but nobody remembers where it was saved. It is somewhere under <code>/srv</code>.',
+      task: 'Find the file, read the key inside, and <code>submit</code> it.', answer: 'KEY-5521',
+      hints: ['<code>find /srv -name deploy.key</code> searches every folder below /srv.', 'Then <code>cat</code> the path that find printed.'],
+      fs: function(){ return chBase({}, {srv: chD({www: chD({html: chD({'index.html': chF('<h1>hi</h1>\n')})}), apps: chD({shop: chD({current: chD({'app.js': chF('run()\n')}), releases: chD({v12: chD({keys: chD({'deploy.key': chF('KEY-5521\n')})}), v11: chD({'notes.txt': chF('old release\n')})})})}), backups: chD({'db.sql.gz': chF('...binary...\n')})})}); }},
+    {id: 'count-admins', level: 'intermediate', title: 'Count the admins', brief: 'Security wants to know how many accounts have the <code>admin</code> role. The list is in <code>~/data/users.csv</code>.',
+      task: 'Count the admin accounts and <code>submit</code> the number.', answer: '6',
+      hints: ['<code>grep admin data/users.csv</code> shows the admin lines.', 'Pipe it into <code>wc -l</code> to count lines: <code>grep admin data/users.csv | wc -l</code>'],
+      fs: function(){ var names = ['maria', 'giorgi', 'nino', 'luka', 'ana', 'sandro', 'tamar', 'dato', 'eka', 'levan', 'mari', 'nika', 'salome', 'irakli', 'keti', 'beka', 'lela', 'zura', 'natia', 'gio', 'sopo', 'temo', 'ia', 'saba'];
+        return chBase({data: chD({'users.csv': chF('name,email,role\n' + names.map(function(n, i){ return n + ',' + n + '@corp.test,' + ([2, 5, 9, 13, 18, 21].indexOf(i) > -1 ? 'admin' : i % 3 ? 'developer' : 'viewer'); }).join('\n') + '\n')})}); }},
+    {id: 'executable', level: 'intermediate', title: 'Make it runnable', brief: 'Your deploy script is ready, but running it gives <code>Permission denied</code>. Scripts need the execute (x) permission.',
+      task: 'Make <code>~/scripts/deploy.sh</code> executable. The mission completes by itself.', check: function(fs){ var f = chGet(fs, CH_HOME + '/scripts/deploy.sh'); return f && f.m.charAt(2) === 'x'; },
+      hints: ['<code>ls -l scripts</code> shows the permissions (look for an x).', '<code>chmod +x scripts/deploy.sh</code>'],
+      fs: function(){ return chBase({scripts: chD({'deploy.sh': chF('#!/bin/bash\necho "deploying..."\n'), 'backup.sh': chF('#!/bin/bash\ntar czf backup.tgz ~/data\n', 'rwxr-xr-x')})}); }},
+
+    {id: 'latest-release', level: 'advanced', title: 'What is live right now?', brief: 'Every deploy adds a line to <code>/var/log/deploy.log</code>. The newest line is at the bottom, and that version is what users see.',
+      task: 'Find the version of the last deploy (like <code>v1.2.3</code>) and <code>submit</code> it.', answer: 'v2.14.3',
+      hints: ['<code>tail /var/log/deploy.log</code> shows the last 10 lines.', '<code>tail -n 1 /var/log/deploy.log</code> shows only the last one.'],
+      fs: function(){ return chBase({}, {var: chD({log: chD({'deploy.log': chF(chLines(35, function(i){ var v = i === 34 ? 'v2.14.3' : 'v2.' + Math.floor(i / 3) + '.' + (i % 3); return '2026-09-' + chPad(1 + Math.floor(i / 2)) + ' deployed version ' + v + ' by ci-bot'; }))})})}); }},
+    {id: 'unique-visitors', level: 'advanced', title: 'How many visitors?', brief: 'The web server logs one line per request in <code>/var/log/nginx/access.log</code>. The first word on each line is the visitor\'s IP address. The same visitor shows up many times.',
+      task: 'Count the different IP addresses and <code>submit</code> the number.', answer: '7',
+      hints: ['<code>cut -d " " -f 1 FILE</code> keeps only the first word of each line.', '<code>sort -u</code> removes duplicates, <code>wc -l</code> counts lines.', '<code>cut -d " " -f 1 /var/log/nginx/access.log | sort -u | wc -l</code>'],
+      fs: function(){ var ips = ['10.0.0.4', '172.16.2.9', '10.0.0.4', '192.168.1.20', '10.0.0.8', '172.16.2.9', '203.0.113.5', '10.0.0.4', '198.51.100.7', '192.168.1.20', '10.0.0.8', '203.0.113.5', '10.0.0.4', '172.16.2.9', '198.51.100.7', '10.0.0.15'];
+        var paths = ['/', '/docs', '/api/me', '/exam', '/login'];
+        return chBase({}, {var: chD({log: chD({nginx: chD({'access.log': chF(chLines(32, function(i){ return ips[i % ips.length] + ' - - [28/Sep/2026:10:' + chPad(i) + ':00] "GET ' + paths[i % 5] + ' HTTP/1.1" 200 ' + (500 + i * 13); }))})})})}); }},
+    {id: 'clean-cache', level: 'advanced', title: 'Clear the cache', brief: 'The disk is filling up with temporary files in <code>~/cache</code>. Delete every <code>.tmp</code> file there, but keep the <code>.keep</code> files.',
+      task: 'The mission completes once no <code>.tmp</code> files are left and the <code>.keep</code> files are still there.',
+      check: function(fs){ var d = chGet(fs, CH_HOME + '/cache'); if(!d || d.t !== 'd') return false; var names = Object.keys(d.k); return !names.some(function(n){ return /\.tmp$/.test(n); }) && names.filter(function(n){ return /\.keep$/.test(n); }).length === 2; },
+      hints: ['<code>ls cache</code> to see what is there.', 'A star matches any name: <code>rm cache/*.tmp</code>'],
+      fs: function(){ var k = {'.keep': chF(''), 'readme.keep': chF('do not delete\n')}; for(var i = 1; i <= 8; i++) k['session-' + i + '.tmp'] = chF('x'.repeat(40) + '\n'); return chBase({cache: chD(k)}); }},
+    {id: 'fix-config', level: 'advanced', title: 'Restore the config', brief: 'The app won\'t start: it looks for <code>/etc/app/config.yml</code>, but someone renamed it to <code>config.yml.bak</code> and left a broken empty <code>config.yml</code> behind.',
+      task: 'Put the backup back as <code>/etc/app/config.yml</code> (no <code>.bak</code> file left). It completes by itself.',
+      check: function(fs){ var d = chGet(fs, '/etc/app'); return d && d.k['config.yml'] && /port: 8080/.test(d.k['config.yml'].c) && !d.k['config.yml.bak']; },
+      hints: ['<code>cat /etc/app/config.yml.bak</code> shows the good version.', '<code>mv SOURCE TARGET</code> renames a file (and replaces the target).', '<code>mv /etc/app/config.yml.bak /etc/app/config.yml</code>'],
+      fs: function(){ var fs = chBase(); fs.k.etc.k.app = chD({'config.yml.bak': chF('name: shop\nport: 8080\ndebug: false\n'), 'config.yml': chF('')}); return fs; }}
+  ];
+  function dpChMission(id){ return DP_MISSIONS.filter(function(m){ return m.id === id; })[0]; }
+  function dpChDoneCount(){ return DP_MISSIONS.filter(function(m){ return dpCh.done[m.id]; }).length; }
+
+  // ----- paths -----
+  function chNorm(p, cwd){
+    p = String(p || '');
+    if(p === '~' || p.indexOf('~/') === 0) p = CH_HOME + p.slice(1);
+    var parts = (p.charAt(0) === '/' ? p : cwd + '/' + p).split('/'), out = [];
+    parts.forEach(function(x){ if(!x || x === '.') return; if(x === '..') out.pop(); else out.push(x); });
+    return '/' + out.join('/');
   }
-  function dpDrillPick(n){
-    var pool = dpDrillPool().map(function(d){
-      var w = 1 + (dpDrillState.missed[d.id] || 0) * 2 - Math.min(dpDrillState.solved[d.id] || 0, 3) * 0.25;
-      return {d: d, w: Math.max(0.3, w)};
-    });
-    var out = [];
-    while(out.length < n && pool.length){
-      var sum = pool.reduce(function(a, x){ return a + x.w; }, 0), r = Math.random() * sum, k = 0;
-      for(; k < pool.length; k++){ r -= pool[k].w; if(r <= 0) break; }
-      out.push(pool.splice(Math.min(k, pool.length - 1), 1)[0].d);
+  function chGet(fs, abs){
+    if(abs === '/') return fs;
+    var node = fs, parts = abs.split('/').filter(Boolean);
+    for(var i = 0; i < parts.length; i++){ if(!node || node.t !== 'd') return null; node = node.k[parts[i]]; }
+    return node || null;
+  }
+  function chParent(fs, abs){ var i = abs.lastIndexOf('/'); return {dir: chGet(fs, abs.slice(0, i) || '/'), name: abs.slice(i + 1)}; }
+  function chShort(abs){ return abs === CH_HOME ? '~' : abs.indexOf(CH_HOME + '/') === 0 ? '~' + abs.slice(CH_HOME.length) : abs; }
+  function chGlobRe(g){ return new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$'); }
+  function chExpand(tok, cwd, fs){
+    if(!/[*?]/.test(tok)) return [tok];
+    var i = tok.lastIndexOf('/'), dirPart = i > -1 ? tok.slice(0, i) || '/' : '.', pat = tok.slice(i + 1);
+    var dir = chGet(fs, chNorm(dirPart, cwd));
+    if(!dir || dir.t !== 'd') return [tok];
+    var re = chGlobRe(pat), hits = Object.keys(dir.k).filter(function(n){ return re.test(n) && (n.charAt(0) !== '.' || pat.charAt(0) === '.'); }).sort();
+    return hits.length ? hits.map(function(n){ return (i > -1 ? tok.slice(0, i + 1) : '') + n; }) : [tok];
+  }
+  function chTokens(s){
+    var out = [], cur = '', q = null, had = false;
+    for(var i = 0; i < s.length; i++){
+      var c = s.charAt(i);
+      if(q){ if(c === q) q = null; else cur += c; continue; }
+      if(c === '"' || c === "'"){ q = c; had = true; continue; }
+      if(/\s/.test(c)){ if(cur || had){ out.push({v: cur, q: had}); cur = ''; had = false; } continue; }
+      cur += c;
     }
+    if(cur || had) out.push({v: cur, q: had});
     return out;
   }
-  function dpRenderDrillChips(){
-    var tEl = document.getElementById('drillTopics'), lEl = document.getElementById('drillLevels');
-    if(!tEl) return;
-    tEl.innerHTML = ['All'].concat(DRILL_TOPICS).map(function(tp){
-      var n = tp === 'All' ? (DP.drills || []).length : (DP.drills || []).filter(function(d){ return d.topic === tp; }).length;
-      return '<button type="button" class="chip' + (dpDrillState.topic === tp ? ' on' : '') + '" data-drill-topic="' + tp + '">' + (tp === 'All' ? '' : catIcon(tp)) + tp + ' <span style="opacity:.6">' + n + '</span></button>';
-    }).join('');
-    lEl.innerHTML = [0, 1, 2, 3].map(function(lv){
-      return '<button type="button" class="chip' + (dpDrillState.level === lv ? ' on' : '') + '" data-drill-level="' + lv + '">' + (lv ? 'Level ' + lv + (lv === 1 ? ' · basics' : lv === 2 ? ' · everyday' : ' · advanced') : 'All levels') + '</button>';
-    }).join('');
+  function chFlags(args, allowed){
+    var flags = {}, rest = [], numN = null;
+    for(var i = 0; i < args.length; i++){
+      var a = args[i];
+      if(a === '-n' && allowed.indexOf('n:') > -1){ numN = parseInt(args[++i], 10); continue; }
+      if(/^-\d+$/.test(a) && allowed.indexOf('n:') > -1){ numN = parseInt(a.slice(1), 10); continue; }
+      if(/^-[A-Za-z]+$/.test(a)){ a.slice(1).split('').forEach(function(f){ flags[f] = true; }); continue; }
+      rest.push(a);
+    }
+    return {f: flags, a: rest, n: numN};
   }
-  function dpRenderMastery(){
-    var el = document.getElementById('drillMastery');
-    if(!el) return;
-    el.innerHTML = DRILL_TOPICS.map(function(tp){
-      var all = (DP.drills || []).filter(function(d){ return d.topic === tp; });
-      var done = all.filter(function(d){ return dpDrillState.solved[d.id]; }).length;
-      var pct = all.length ? Math.round(done / all.length * 100) : 0;
-      return '<div class="mastery-item"><div><span style="display:flex;gap:8px;align-items:center">' + catIcon(tp) + tp + '</span><span>' + done + ' / ' + all.length + '</span></div><div class="bar"><i data-w="' + pct + '"></i></div></div>';
-    }).join('');
-    dpAnimateBars(el);
+  function chListDir(fs, abs){ var d = chGet(fs, abs); return d && d.t === 'd' ? Object.keys(d.k).sort() : []; }
+  function chLsLong(name, node){
+    var size = node.t === 'f' ? node.c.length : 4096;
+    var d = new Date(node.at || Date.now());
+    return (node.t === 'd' ? 'd' : '-') + node.m + ' 1 learner learner ' + String(size).padStart(5) + ' ' + d.toLocaleDateString('en-US', {month: 'short'}) + ' ' + String(d.getDate()).padStart(2) + ' ' + chPad(d.getHours()) + ':' + chPad(d.getMinutes()) + ' ' + name;
   }
-  function dpDrillIdle(){
-    var st = document.getElementById('drillStage');
-    if(!st) return;
-    var pool = dpDrillPool();
-    st.innerHTML = '<div class="drill-body" style="text-align:center;padding:44px 24px">' +
-      '<div style="width:64px;height:64px;border-radius:18px;margin:0 auto 14px;background:#0B1020;color:#4ADE80;display:flex;align-items:center;justify-content:center">' + DP_ICONS.terminal.replace('<svg ', '<svg width="30" height="30" ') + '</div>' +
-      '<h3 style="font-size:1.4rem;margin:0 0 6px;color:var(--ink)">Ready for a round?</h3>' +
-      '<p class="stat-sub" style="margin:0 auto 20px;max-width:34em">10 tasks from ' + pool.length + ' drills (' + dpEsc(dpDrillState.topic === 'All' ? 'all topics' : dpDrillState.topic) + (dpDrillState.level ? ', level ' + dpDrillState.level : '') + '). Type the command, press Enter. Hints are free; answers cost the point.</p>' +
-      '<button type="button" class="btn btn-grad btn-lg" id="drillStart"' + (pool.length ? '' : ' disabled') + '>Start round ' + DP_ICONS.arrow + '</button>' +
-      (dpDrillState.best ? '<p class="stat-sub" style="margin-top:14px">Best round: ' + dpDrillState.best + ' / 10 · ' + (dpDrillState.rounds || 0) + ' rounds played</p>' : '') +
-      '</div>';
-    var b = document.getElementById('drillStart');
-    if(b) b.addEventListener('click', dpDrillStart);
+  function chWalk(fs, abs, fn){
+    var n = chGet(fs, abs); if(!n) return;
+    fn(abs, n);
+    if(n.t === 'd') Object.keys(n.k).sort().forEach(function(k){ chWalk(fs, abs === '/' ? '/' + k : abs + '/' + k, fn); });
   }
-  function dpDrillStart(){
-    var picks = dpDrillPick(10);
-    if(!picks.length) return;
-    dpDrillRound = {items: picks, i: 0, score: 0, combo: 0, bestCombo: 0, tries: 0, revealed: false, done: false, missed: [], xp: 0, hinted: false};
-    dpDrillRender();
+
+  // ----- commands: (args, stdin) -> {out, err} -----
+  var DP_CH_CMDS = {
+    help: function(){ return {out: 'Commands you can use:\n  ls [-a -l] [path]     list files        cd [path]      change folder\n  pwd                   where am I         cat FILE       print a file\n  head/tail [-n N]      first/last lines   grep [-i -n -v -c -r] TEXT FILE\n  find PATH -name NAME  search by name     wc [-l]        count lines/words\n  mkdir [-p] DIR        new folder         touch FILE     new empty file\n  rm [-r] PATH          delete             mv / cp SRC DEST\n  chmod +x FILE         permissions        sort [-u -n -r], uniq [-c], cut -d X -f N\n  echo TEXT [> FILE]    write text         tree [path], clear, history\nMission commands: hint, submit ANSWER, reset\nPipes work too:  grep ERROR app.log | wc -l'}; },
+    pwd: function(){ return {out: dpChState.cwd}; },
+    whoami: function(){ return {out: 'learner'}; },
+    hostname: function(){ return {out: 'lab'}; },
+    echo: function(a){ return {out: a.join(' ')}; },
+    clear: function(){ dpChState.lines = []; return {out: '', cleared: true}; },
+    history: function(){ return {out: dpChState.hist.slice().reverse().map(function(h, i){ return String(i + 1).padStart(4) + '  ' + h; }).join('\n')}; },
+    cd: function(a){
+      var abs = chNorm(a[0] || '~', dpChState.cwd), n = chGet(dpChState.fs, abs);
+      if(!n) return {err: 'cd: no such file or directory: ' + a[0]};
+      if(n.t !== 'd') return {err: 'cd: not a directory: ' + a[0]};
+      dpChState.cwd = abs; return {out: ''};
+    },
+    ls: function(args){
+      var o = chFlags(args, ''), paths = o.a.length ? o.a : ['.'], blocks = [], htmlBlocks = [];
+      paths.forEach(function(p){
+        var abs = chNorm(p, dpChState.cwd), n = chGet(dpChState.fs, abs);
+        if(!n){ blocks.push('ls: cannot access \'' + p + '\': No such file or directory'); htmlBlocks.push('<span class="t-err">' + dpEsc(blocks[blocks.length - 1]) + '</span>'); return; }
+        var names = n.t === 'd' ? chListDir(dpChState.fs, abs).filter(function(x){ return o.f.a || x.charAt(0) !== '.'; }) : [p];
+        if(n.t === 'd' && o.f.a) names = ['.', '..'].concat(names);
+        var kid = function(x){ return n.t !== 'd' ? n : x === '.' ? n : x === '..' ? chGet(dpChState.fs, chNorm('..', abs)) : n.k[x]; };
+        var head = paths.length > 1 && n.t === 'd' ? p + ':\n' : '';
+        var tag = function(x){ var k = kid(x); return k && k.t === 'd' ? '<span class="t-dir">' + dpEsc(x) + '</span>' : k && k.m.charAt(2) === 'x' ? '<span class="t-exe">' + dpEsc(x) + '</span>' : dpEsc(x); };
+        if(o.f.l){
+          blocks.push(head + (n.t === 'd' ? 'total ' + names.length + '\n' : '') + names.map(function(x){ return chLsLong(x, kid(x)); }).join('\n'));
+          htmlBlocks.push(dpEsc(head) + (n.t === 'd' ? 'total ' + names.length + '\n' : '') + names.map(function(x){ var line = chLsLong(x, kid(x)); return dpEsc(line.slice(0, line.length - x.length)) + tag(x); }).join('\n'));
+        } else {
+          blocks.push(head + names.join('  '));
+          htmlBlocks.push(dpEsc(head) + names.map(tag).join('  '));
+        }
+      });
+      return {out: blocks.join('\n\n'), html: htmlBlocks.join('\n\n')};
+    },
+    tree: function(a){
+      var abs = chNorm(a[0] || '.', dpChState.cwd), root = chGet(dpChState.fs, abs);
+      if(!root || root.t !== 'd') return {err: 'tree: ' + (a[0] || '.') + ': not a folder'};
+      var out = [chShort(abs)];
+      (function rec(n, pre){
+        var ks = Object.keys(n.k).filter(function(x){ return x.charAt(0) !== '.'; }).sort();
+        ks.forEach(function(k, i){ var last = i === ks.length - 1; out.push(pre + (last ? '└── ' : '├── ') + k + (n.k[k].t === 'd' ? '/' : '')); if(n.k[k].t === 'd') rec(n.k[k], pre + (last ? '    ' : '│   ')); });
+      })(root, '');
+      return {out: out.join('\n')};
+    },
+    cat: function(a, stdin){
+      if(!a.length) return {out: stdin || ''};
+      var out = [], err = [];
+      a.forEach(function(p){ var n = chGet(dpChState.fs, chNorm(p, dpChState.cwd)); if(!n) err.push('cat: ' + p + ': No such file or directory'); else if(n.t === 'd') err.push('cat: ' + p + ': Is a directory'); else out.push(n.c.replace(/\n$/, '')); });
+      return {out: out.join('\n'), err: err.join('\n')};
+    },
+    head: function(a, stdin){ return chHeadTail(a, stdin, true); },
+    tail: function(a, stdin){ return chHeadTail(a, stdin, false); },
+    grep: function(args, stdin){
+      var o = chFlags(args, ''), pat = o.a[0], files = o.a.slice(1);
+      if(pat === undefined) return {err: 'usage: grep [-i -n -v -c -r] TEXT [FILE...]'};
+      var re; try { re = new RegExp(pat, o.f.i ? 'i' : ''); } catch(e){ re = new RegExp(pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o.f.i ? 'i' : ''); }
+      var sources = [], err = [];
+      if(!files.length){ if(o.f.r || o.f.R) files = ['.']; else sources.push({name: '', text: stdin || ''}); }
+      files.forEach(function(p){
+        var abs = chNorm(p, dpChState.cwd), n = chGet(dpChState.fs, abs);
+        if(!n){ err.push('grep: ' + p + ': No such file or directory'); return; }
+        if(n.t === 'd'){ if(o.f.r || o.f.R) chWalk(dpChState.fs, abs, function(ap, x){ if(x.t === 'f') sources.push({name: chShort(ap).replace(/^~\//, ''), text: x.c}); }); else err.push('grep: ' + p + ': Is a directory'); return; }
+        sources.push({name: p, text: n.c});
+      });
+      var multi = sources.length > 1 || o.f.r || o.f.R, out = [];
+      sources.forEach(function(s){
+        var cnt = 0;
+        s.text.replace(/\n$/, '').split('\n').forEach(function(line, i){
+          if(re.test(line) === !o.f.v){ cnt++; if(!o.f.c) out.push((multi ? s.name + ':' : '') + (o.f.n ? (i + 1) + ':' : '') + line); }
+        });
+        if(o.f.c) out.push((multi ? s.name + ':' : '') + cnt);
+      });
+      return {out: out.join('\n'), err: err.join('\n')};
+    },
+    find: function(args){
+      var start = args[0] && args[0].charAt(0) !== '-' ? args.shift() : '.', name = null, type = null, ci = false;
+      for(var i = 0; i < args.length; i++){ if(args[i] === '-name' || args[i] === '-iname'){ ci = args[i] === '-iname'; name = args[++i]; } else if(args[i] === '-type') type = args[++i]; }
+      var abs = chNorm(start, dpChState.cwd);
+      if(!chGet(dpChState.fs, abs)) return {err: 'find: \'' + start + '\': No such file or directory'};
+      var re = name ? new RegExp(chGlobRe(name).source, ci ? 'i' : '') : null, out = [];
+      chWalk(dpChState.fs, abs, function(ap, n){
+        var base = ap.slice(ap.lastIndexOf('/') + 1) || '/';
+        if(re && !re.test(base)) return;
+        if(type && ((type === 'f') !== (n.t === 'f'))) return;
+        out.push(start === '.' ? '.' + ap.slice(abs.length) || '.' : start.replace(/\/$/, '') + ap.slice(abs.length));
+      });
+      return {out: out.join('\n')};
+    },
+    wc: function(args, stdin){
+      var o = chFlags(args, ''), res = [];
+      var count = function(t){ t = t || ''; return {l: (t.match(/\n/g) || []).length + (t && !/\n$/.test(t) ? 1 : 0), w: (t.match(/\S+/g) || []).length, c: t.length}; };
+      var fmt = function(c, name){ var only = o.f.l || o.f.w || o.f.c; var parts = only ? [o.f.l ? c.l : null, o.f.w ? c.w : null, o.f.c ? c.c : null].filter(function(x){ return x !== null; }) : [c.l, c.w, c.c]; return parts.join(' ') + (name ? ' ' + name : ''); };
+      if(!o.a.length) return {out: fmt(count(stdin), '')};
+      var err = [];
+      o.a.forEach(function(p){ var n = chGet(dpChState.fs, chNorm(p, dpChState.cwd)); if(!n || n.t !== 'f') err.push('wc: ' + p + ': No such file'); else res.push(fmt(count(n.c), p)); });
+      return {out: res.join('\n'), err: err.join('\n')};
+    },
+    sort: function(args, stdin){
+      var o = chFlags(args, ''), text = o.a.length ? (chGet(dpChState.fs, chNorm(o.a[0], dpChState.cwd)) || {c: ''}).c : stdin || '';
+      var lines = text.replace(/\n$/, '').split('\n').filter(function(x, i, arr){ return !(x === '' && arr.length === 1); });
+      lines.sort(o.f.n ? function(a, b){ return parseFloat(a) - parseFloat(b); } : undefined);
+      if(o.f.r) lines.reverse();
+      if(o.f.u) lines = lines.filter(function(x, i){ return i === 0 || x !== lines[i - 1]; });
+      return {out: lines.join('\n')};
+    },
+    uniq: function(args, stdin){
+      var o = chFlags(args, ''), lines = (stdin || '').replace(/\n$/, '').split('\n'), out = [], prev = null, n = 0;
+      lines.forEach(function(l){ if(l === prev) n++; else { if(prev !== null) out.push(o.f.c ? String(n).padStart(7) + ' ' + prev : prev); prev = l; n = 1; } });
+      if(prev !== null && prev !== '') out.push(o.f.c ? String(n).padStart(7) + ' ' + prev : prev);
+      return {out: out.join('\n')};
+    },
+    cut: function(args, stdin){
+      var d = '\t', fields = null, files = [];
+      for(var i = 0; i < args.length; i++){
+        var a = args[i];
+        if(a === '-d') d = args[++i]; else if(/^-d./.test(a)) d = a.slice(2);
+        else if(a === '-f') fields = args[++i]; else if(/^-f./.test(a)) fields = a.slice(2);
+        else files.push(a);
+      }
+      if(!fields) return {err: 'cut: you must specify a list of fields (-f)'};
+      var want = fields.split(',').map(function(x){ return parseInt(x, 10); });
+      var text = files.length ? (chGet(dpChState.fs, chNorm(files[0], dpChState.cwd)) || {c: ''}).c : stdin || '';
+      return {out: text.replace(/\n$/, '').split('\n').map(function(l){ var p = l.split(d || ' '); return want.map(function(k){ return p[k - 1] || ''; }).join(d); }).join('\n')};
+    },
+    mkdir: function(args){
+      var o = chFlags(args, ''), err = [];
+      o.a.forEach(function(p){
+        var abs = chNorm(p, dpChState.cwd);
+        if(chGet(dpChState.fs, abs)){ if(!o.f.p) err.push('mkdir: cannot create directory \'' + p + '\': File exists'); return; }
+        if(o.f.p){ var node = dpChState.fs; abs.split('/').filter(Boolean).forEach(function(part){ if(!node.k[part]) node.k[part] = chD(); node = node.k[part]; }); return; }
+        var pr = chParent(dpChState.fs, abs);
+        if(!pr.dir || pr.dir.t !== 'd') err.push('mkdir: cannot create directory \'' + p + '\': No such file or directory'); else pr.dir.k[pr.name] = chD();
+      });
+      return {out: '', err: err.join('\n')};
+    },
+    touch: function(args){
+      var err = [];
+      args.forEach(function(p){ var abs = chNorm(p, dpChState.cwd), n = chGet(dpChState.fs, abs); if(n){ n.at = Date.now(); return; } var pr = chParent(dpChState.fs, abs); if(!pr.dir || pr.dir.t !== 'd') err.push('touch: cannot touch \'' + p + '\': No such file or directory'); else pr.dir.k[pr.name] = chF(''); });
+      return {out: '', err: err.join('\n')};
+    },
+    rm: function(args){
+      var o = chFlags(args, ''), err = [];
+      if(!o.a.length) return {err: 'rm: missing operand'};
+      o.a.forEach(function(p){
+        var abs = chNorm(p, dpChState.cwd), n = chGet(dpChState.fs, abs);
+        if(!n){ if(!o.f.f) err.push('rm: cannot remove \'' + p + '\': No such file or directory'); return; }
+        if(abs === '/' || abs === CH_HOME){ err.push('rm: refusing to remove \'' + p + '\''); return; }
+        if(n.t === 'd' && !(o.f.r || o.f.R)){ err.push('rm: cannot remove \'' + p + '\': Is a directory'); return; }
+        var pr = chParent(dpChState.fs, abs); delete pr.dir.k[pr.name];
+      });
+      return {out: '', err: err.join('\n')};
+    },
+    mv: function(a){ return chMoveCopy(a, true); },
+    cp: function(a){ return chMoveCopy(a, false); },
+    chmod: function(args){
+      if(args.length < 2) return {err: 'chmod: missing operand'};
+      var mode = args[0], err = [];
+      args.slice(1).forEach(function(p){
+        var n = chGet(dpChState.fs, chNorm(p, dpChState.cwd));
+        if(!n){ err.push('chmod: cannot access \'' + p + '\': No such file or directory'); return; }
+        if(/^[0-7]{3}$/.test(mode)){ n.m = mode.split('').map(function(d){ d = +d; return (d & 4 ? 'r' : '-') + (d & 2 ? 'w' : '-') + (d & 1 ? 'x' : '-'); }).join(''); return; }
+        var ok = true;
+        mode.split(',').forEach(function(part){
+          var m = part.match(/^([ugoa]*)([+\-=])([rwx]*)$/); if(!m){ ok = false; return; }
+          var who = m[1] || 'a', bits = n.m.split('');
+          [['u', 0], ['g', 3], ['o', 6]].forEach(function(w){
+            if(who.indexOf(w[0]) < 0 && who.indexOf('a') < 0) return;
+            ['r', 'w', 'x'].forEach(function(b, k){
+              var idx = w[1] + k;
+              if(m[2] === '=') bits[idx] = m[3].indexOf(b) > -1 ? b : '-';
+              else if(m[3].indexOf(b) > -1) bits[idx] = m[2] === '+' ? b : '-';
+            });
+          });
+          n.m = bits.join('');
+        });
+        if(!ok) err.push('chmod: invalid mode: \'' + mode + '\'');
+      });
+      return {out: '', err: err.join('\n')};
+    },
+    sudo: function(){ return {err: 'learner is not in the sudoers file. Nice try though.'}; },
+    hint: function(){
+      var m = dpChState.mission; if(!m) return {out: ''};
+      if(dpChState.hints >= m.hints.length) return {out: 'No more hints. You have got this!'};
+      dpChState.hints++; dpChPaintBrief();
+      return {html: '<span class="t-hint">Hint ' + dpChState.hints + ': ' + m.hints[dpChState.hints - 1] + '</span>', out: ''};
+    },
+    reset: function(){ dpChStart(dpChState.mission.id, true); return {out: '', cleared: true}; },
+    submit: function(a){
+      var m = dpChState.mission;
+      if(!m.answer) return {out: 'This mission has nothing to submit: it finishes by itself when the files look right.'};
+      if(!a.length) return {err: 'usage: submit ANSWER'};
+      if(a.join(' ').trim().toLowerCase() === m.answer.toLowerCase()){ dpChSolved(); return {html: '<span class="t-ok">✔ Correct! Mission complete.</span>', out: ''}; }
+      return {html: '<span class="t-err">✘ Not quite. Keep looking.</span>', out: ''};
+    }
+  };
+  DP_CH_CMDS.ll = function(a){ return DP_CH_CMDS.ls(['-la'].concat(a)); };
+  function chHeadTail(args, stdin, head){
+    var o = chFlags(args, 'n:'), n = o.n === null || isNaN(o.n) ? 10 : o.n;
+    var text = stdin || '', err = '';
+    if(o.a.length){ var f = chGet(dpChState.fs, chNorm(o.a[0], dpChState.cwd)); if(!f || f.t !== 'f') return {err: (head ? 'head' : 'tail') + ': ' + o.a[0] + ': No such file'}; text = f.c; }
+    var lines = text.replace(/\n$/, '').split('\n');
+    return {out: (head ? lines.slice(0, n) : lines.slice(Math.max(0, lines.length - n))).join('\n'), err: err};
   }
-  function dpDrillRender(){
-    var st = document.getElementById('drillStage');
-    var r = dpDrillRound;
-    if(!st || !r) return;
-    if(r.i >= r.items.length){ dpDrillEnd(); return; }
-    var d = r.items[r.i];
-    st.innerHTML = '<div class="drill-bar"><span><b>' + (r.i + 1) + '</b> / ' + r.items.length + '</span><div class="bar"><i style="width:' + Math.round(r.i / r.items.length * 100) + '%"></i></div>' +
-      '<span>Score <b>' + r.score + '</b></span>' + (r.combo > 1 ? '<span class="combo">' + DP_ICONS.flame + r.combo + ' in a row</span>' : '') + '</div>' +
-      '<div class="drill-body"><div class="drill-meta">' + catIcon(d.topic) + '<span>' + d.topic + ' · level ' + d.level + '</span></div>' +
-      '<div class="drill-task">' + dpEsc(d.task) + '</div>' +
-      '<div class="drill-term" id="drillTerm"><span>$</span><input id="drillInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your command" placeholder="type the command"></div>' +
-      '<div class="drill-actions"><button type="button" class="btn btn-primary" id="drillCheck">Check</button><button type="button" class="btn" id="drillHint">Hint</button><button type="button" class="btn btn-ghost" id="drillReveal">Show answer</button><span style="flex:1"></span><button type="button" class="btn btn-grad" id="drillNext" hidden>Next ' + DP_ICONS.arrow + '</button></div>' +
-      '<div class="drill-feedback" id="drillFeedback"></div></div>';
-    r.tries = 0; r.revealed = false; r.done = false; r.hinted = false;
-    var inp = document.getElementById('drillInput');
+  function chMoveCopy(args, move){
+    var o = chFlags(args, ''), a = o.a, name = move ? 'mv' : 'cp';
+    if(a.length < 2) return {err: name + ': missing destination'};
+    var dest = chNorm(a[a.length - 1], dpChState.cwd), dn = chGet(dpChState.fs, dest), err = [];
+    a.slice(0, -1).forEach(function(src){
+      var sabs = chNorm(src, dpChState.cwd), sn = chGet(dpChState.fs, sabs);
+      if(!sn){ err.push(name + ': cannot stat \'' + src + '\': No such file or directory'); return; }
+      if(sn.t === 'd' && !move && !(o.f.r || o.f.R)){ err.push('cp: -r not specified; omitting directory \'' + src + '\''); return; }
+      var target = dn && dn.t === 'd' ? {dir: dn, name: sabs.slice(sabs.lastIndexOf('/') + 1)} : chParent(dpChState.fs, dest);
+      if(!target.dir || target.dir.t !== 'd'){ err.push(name + ': cannot move to \'' + a[a.length - 1] + '\': No such directory'); return; }
+      var copy = JSON.parse(JSON.stringify(sn));
+      target.dir.k[target.name] = move ? sn : copy;
+      if(move){ var sp = chParent(dpChState.fs, sabs); if(sp.dir.k[sp.name] === sn && !(sp.dir === target.dir && sp.name === target.name)) delete sp.dir.k[sp.name]; }
+    });
+    return {out: '', err: err.join('\n')};
+  }
+
+  // ----- running a command line -----
+  function dpChRun(line){
+    var raw = line.trim();
+    if(!raw) return {out: ''};
+    // split on pipes outside quotes
+    var segs = [], cur = '', q = null;
+    for(var i = 0; i < raw.length; i++){ var c = raw.charAt(i); if(q){ if(c === q) q = null; cur += c; continue; } if(c === '"' || c === "'"){ q = c; cur += c; continue; } if(c === '|'){ segs.push(cur); cur = ''; continue; } cur += c; }
+    segs.push(cur);
+    var redirect = null, last = segs[segs.length - 1], m = last.match(/^(.*?)(>>?)\s*(\S+)\s*$/);
+    if(m && !/["']/.test(m[3])){ segs[segs.length - 1] = m[1]; redirect = {append: m[2] === '>>', path: m[3]}; }
+    var stdin = null, res = {out: ''}, errs = [];
+    for(var s = 0; s < segs.length; s++){
+      var toks = chTokens(segs[s]);
+      if(!toks.length){ return {err: 'syntax error near unexpected token `|\''}; }
+      var cmd = toks[0].v, args = [];
+      toks.slice(1).forEach(function(t){ (t.q ? [t.v] : chExpand(t.v, dpChState.cwd, dpChState.fs)).forEach(function(x){ args.push(x); }); });
+      var fn = DP_CH_CMDS[cmd];
+      if(!fn){ return {err: cmd + ': command not found' + (/^(vim?|nano|less|more|man|apt|yum|ssh|top)$/.test(cmd) ? ' (not available in this lab)' : '. Type help for the list.')}; }
+      res = fn(args, stdin) || {out: ''};
+      if(res.err) errs.push(res.err);
+      stdin = (res.out || '') + (res.out ? '\n' : '');
+    }
+    if(redirect){
+      var abs = chNorm(redirect.path, dpChState.cwd), n = chGet(dpChState.fs, abs), text = (res.out || '') + (res.out ? '\n' : '');
+      if(n && n.t === 'd') return {err: 'bash: ' + redirect.path + ': Is a directory'};
+      if(n){ n.c = redirect.append ? n.c + text : text; n.at = Date.now(); }
+      else { var pr = chParent(dpChState.fs, abs); if(!pr.dir || pr.dir.t !== 'd') return {err: 'bash: ' + redirect.path + ': No such file or directory'}; pr.dir.k[pr.name] = chF(text); }
+      return {out: '', err: errs.join('\n')};
+    }
+    return {out: res.out, html: segs.length === 1 ? res.html : null, err: errs.join('\n'), cleared: res.cleared};
+  }
+
+  // ----- UI -----
+  function dpRenderChallenges(){
+    var root = document.getElementById('chRoot'); if(!root) return;
+    if(dpChState.mission){ dpChPaintMission(); return; }
+    var done = dpChDoneCount(), total = DP_MISSIONS.length, C = 2 * Math.PI * 34;
+    root.innerHTML =
+      '<div class="ch-hero"><div class="ch-hero-copy"><span class="hero-eyebrow"><span class="dot"></span><span>Hands-on</span></span><h2>Challenges</h2>' +
+        '<p>Real missions on a pretend Linux server. No multiple choice: look around, dig through logs, fix permissions and clean up, using the same commands you would use at work.</p></div>' +
+        '<div class="ch-ring-wrap"><div class="ch-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="bg"/><circle cx="40" cy="40" r="34" class="fg" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + (C * (1 - done / total)).toFixed(1) + '"/></svg><b>' + done + '<small>/' + total + '</small></b></div><span class="ch-ring-label">missions done</span></div>' +
+      '<div class="ch-levels">' + DP_CH_LEVELS.map(function(lv){
+        var ms = DP_MISSIONS.filter(function(m){ return m.level === lv[0]; }), d = ms.filter(function(m){ return dpCh.done[m.id]; }).length;
+        return '<section class="ch-level" style="--lv:' + lv[3] + '"><header><span class="ch-lv-dot"></span><div><h3>' + lv[1] + '</h3><small>' + lv[2] + '</small></div><em>' + d + ' / ' + ms.length + '</em></header>' +
+          '<div class="ch-cards">' + ms.map(function(m, k){
+            var ok = !!dpCh.done[m.id];
+            return '<button type="button" class="ch-card' + (ok ? ' done' : '') + '" data-ch-open="' + m.id + '"><span class="ch-num">' + (ok ? DP_ICONS.check : (DP_MISSIONS.indexOf(m) + 1)) + '</span>' +
+              '<span class="ch-card-txt"><b>' + dpEsc(m.title) + '</b><small>' + (m.answer ? 'Find it and submit' : 'Change the files') + ' · +' + DP_CH_XP[m.level] + ' XP</small></span><span class="ch-go">' + (ok ? 'Replay' : 'Start') + ' ' + DP_ICONS.arrow + '</span></button>';
+          }).join('') + '</div></section>';
+      }).join('') + '</div>' +
+      '<p class="ch-foot">Stuck? Every mission has hints (type <code>hint</code>), and <code>help</code> lists every command the lab understands.</p>';
+  }
+  function dpChStart(id, keepOpen){
+    var m = dpChMission(id); if(!m) return;
+    dpChState = {mission: m, fs: m.fs(), cwd: CH_HOME, hist: keepOpen ? dpChState.hist : [], hi: -1, hints: 0, solved: false, lines: [], wasDone: !!dpCh.done[m.id]};
+    dpChPrint('<span class="t-dim">Mission: ' + dpEsc(m.title) + '. Type <b>help</b> for commands, <b>hint</b> if you get stuck.</span>');
+    dpChPaintMission();
+  }
+  function dpChPrint(html){ dpChState.lines.push(html); if(dpChState.lines.length > 400) dpChState.lines.splice(0, dpChState.lines.length - 400); }
+  function dpChPrompt(){ return '<span class="t-user">learner@lab</span>:<span class="t-path">' + dpEsc(chShort(dpChState.cwd)) + '</span>$'; }
+  function dpChPaintMission(){
+    var root = document.getElementById('chRoot'), m = dpChState.mission; if(!root || !m) return;
+    var lv = DP_CH_LEVELS.filter(function(l){ return l[0] === m.level; })[0], idx = DP_MISSIONS.indexOf(m);
+    if(!document.getElementById('chTerm')){
+      root.innerHTML = '<button type="button" class="exam-back" data-ch-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>All challenges</button>' +
+        '<div class="ch-play"><aside class="ch-brief" id="chBrief"></aside>' +
+        '<div class="ch-term-wrap"><div class="ch-term-bar"><i></i><i></i><i></i><span>learner@lab: bash</span></div><div class="ch-term" id="chTerm"><div id="chOut"></div><label class="ch-inline"><span id="chPrompt"></span><input id="chIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input"></label></div></div></div>';
+    }
+    dpChPaintBrief();
+    document.getElementById('chOut').innerHTML = dpChState.lines.map(function(l){ return '<div class="t-line">' + l + '</div>'; }).join('');
+    document.getElementById('chPrompt').innerHTML = dpChPrompt();
+    var term = document.getElementById('chTerm'); term.scrollTop = term.scrollHeight;
+    var inp = document.getElementById('chIn'); inp.disabled = false;
     setTimeout(function(){ try { inp.focus({preventScroll: true}); } catch(e){} }, 30);
-    inp.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){ e.preventDefault(); if(r.done) dpDrillNext(); else dpDrillCheck(); }
-    });
-    document.getElementById('drillCheck').addEventListener('click', dpDrillCheck);
-    document.getElementById('drillHint').addEventListener('click', function(){
-      if(r.hinted) return;
-      r.hinted = true;
-      document.getElementById('drillFeedback').insertAdjacentHTML('afterbegin', '<div class="drill-hint"><b>Hint:</b> ' + dpEsc(d.hint) + '</div>');
-      inp.focus();
-    });
-    document.getElementById('drillReveal').addEventListener('click', function(){ dpDrillFinishItem(false, true); });
-    document.getElementById('drillNext').addEventListener('click', dpDrillNext);
   }
-  function dpDrillCheck(){
-    var r = dpDrillRound; if(!r || r.done) return;
-    var d = r.items[r.i];
-    var inp = document.getElementById('drillInput');
-    if(!inp.value.trim()) return;
-    var term = document.getElementById('drillTerm');
-    if(dpDrillMatch(d, inp.value)){
-      term.classList.remove('bad'); term.classList.add('ok');
-      dpDrillFinishItem(true, false);
-    } else {
-      r.tries++;
-      term.classList.remove('bad'); void term.offsetWidth; term.classList.add('bad');
-      var fbEl = document.getElementById('drillFeedback');
-      var old = fbEl.querySelector('.drill-try'); if(old) old.remove();
-      fbEl.insertAdjacentHTML('beforeend', '<div class="drill-try stat-sub" style="margin-top:10px;color:var(--incorrect)">Not quite' + (r.tries >= 2 ? '. Try the hint, or show the answer.' : ', try again.') + '</div>');
-      inp.select();
+  function dpChPaintBrief(){
+    var b = document.getElementById('chBrief'), m = dpChState.mission; if(!b || !m) return;
+    var lv = DP_CH_LEVELS.filter(function(l){ return l[0] === m.level; })[0], idx = DP_MISSIONS.indexOf(m), next = DP_MISSIONS[idx + 1];
+    b.style.setProperty('--lv', lv[3]);
+    b.innerHTML = '<span class="ch-tag">' + lv[1] + ' · Mission ' + (idx + 1) + ' of ' + DP_MISSIONS.length + (dpChState.wasDone ? ' · done before' : '') + '</span>' +
+      '<h2>' + dpEsc(m.title) + '</h2><p>' + m.brief + '</p>' +
+      '<div class="ch-task"><b>Your task</b><p>' + m.task + '</p></div>' +
+      (dpChState.solved ? '<div class="ch-win"><span>' + DP_ICONS.trophy + '</span><div><b>Mission complete!</b><small>' + (dpChState.awarded ? '+' + DP_CH_XP[m.level] + ' XP' : 'Already counted, nice replay.') + '</small></div></div>' +
+        '<div class="ch-btns">' + (next ? '<button type="button" class="btn btn-grad" data-ch-open="' + next.id + '">Next: ' + dpEsc(next.title) + ' ' + DP_ICONS.arrow + '</button>' : '<button type="button" class="btn btn-grad" data-ch-back>All done! Back to challenges</button>') + '</div>'
+      : '<div class="ch-hints">' + m.hints.slice(0, dpChState.hints).map(function(h, i){ return '<div class="ch-hint"><b>Hint ' + (i + 1) + '</b> ' + h + '</div>'; }).join('') +
+        (dpChState.hints < m.hints.length ? '<button type="button" class="btn btn-sm" data-ch-hint>' + DP_ICONS.eye + 'Show a hint (' + (m.hints.length - dpChState.hints) + ' left)</button>' : '') + '</div>' +
+        '<div class="ch-btns"><button type="button" class="btn btn-sm" data-ch-reset>Reset mission</button></div>');
+  }
+  function dpChSolved(){
+    if(dpChState.solved) return;
+    dpChState.solved = true;
+    var m = dpChState.mission, first = !dpCh.done[m.id];
+    dpChState.awarded = first;
+    if(first){ dpCh.done[m.id] = Date.now(); dpSave(CH_KEY, dpCh); dpStat('challenges'); dpAwardXp(DP_CH_XP[m.level], 'Challenge: ' + m.title, 'challenge:' + m.id); }
+    dpChPaintBrief();
+  }
+  function dpChExec(line){
+    var inp = document.getElementById('chIn');
+    dpChPrint('<span class="t-cmd">' + dpChPrompt() + ' ' + dpEsc(line) + '</span>');
+    if(line.trim()){ dpChState.hist.unshift(line); if(dpChState.hist.length > 100) dpChState.hist.pop(); }
+    dpChState.hi = -1;
+    var r;
+    try { r = dpChRun(line); } catch(e){ r = {err: 'bash: something went wrong running that'}; }
+    if(r.cleared && !r.out) { dpChPaintMission(); if(inp) inp.value = ''; return; }
+    if(r.html) dpChPrint(r.html); else if(r.out) dpChPrint(dpEsc(r.out));
+    if(r.err) dpChPrint('<span class="t-err">' + dpEsc(r.err) + '</span>');
+    var m = dpChState.mission;
+    if(m && m.check && !dpChState.solved){ var ok = false; try { ok = m.check(dpChState.fs); } catch(e){} if(ok){ dpChPrint('<span class="t-ok">✔ That did it. Mission complete!</span>'); dpChSolved(); } }
+    if(inp) inp.value = '';
+    dpChPaintMission();
+  }
+  function dpChComplete(inp){
+    var v = inp.value, pos = inp.selectionStart, before = v.slice(0, pos), m = before.match(/(\S*)$/), word = m ? m[1] : '';
+    var first = !/\s/.test(before.trim()) && before.indexOf(' ') < 0;
+    var opts = [];
+    if(first) opts = Object.keys(DP_CH_CMDS).filter(function(c){ return c.indexOf(word) === 0; });
+    else {
+      var slash = word.lastIndexOf('/'), dirPart = slash > -1 ? word.slice(0, slash + 1) : '', stem = word.slice(slash + 1);
+      var dir = chGet(dpChState.fs, chNorm(dirPart || '.', dpChState.cwd));
+      if(dir && dir.t === 'd') opts = Object.keys(dir.k).filter(function(n){ return n.indexOf(stem) === 0 && (stem.charAt(0) === '.' || n.charAt(0) !== '.'); }).map(function(n){ return dirPart + n + (dir.k[n].t === 'd' ? '/' : ''); });
+    }
+    if(opts.length === 1){ var add = opts[0] + (first ? ' ' : ''); inp.value = before.slice(0, before.length - word.length) + add + v.slice(pos); inp.setSelectionRange(pos - word.length + add.length, pos - word.length + add.length); }
+    else if(opts.length > 1){
+      var common = opts.reduce(function(a, b){ var i = 0; while(i < a.length && a.charAt(i) === b.charAt(i)) i++; return a.slice(0, i); });
+      if(common.length > word.length){ inp.value = before.slice(0, before.length - word.length) + common + v.slice(pos); }
+      else { dpChPrint('<span class="t-cmd">' + dpChPrompt() + ' ' + dpEsc(v) + '</span>'); dpChPrint(dpEsc(opts.join('  '))); dpChPaintMission(); inp.value = v; }
     }
   }
-  function dpDrillFinishItem(ok, revealed){
-    var r = dpDrillRound; if(!r || r.done) return;
-    var d = r.items[r.i];
-    r.done = true;
-    var inp = document.getElementById('drillInput');
-    inp.disabled = true;
-    ['drillCheck', 'drillHint', 'drillReveal'].forEach(function(id){ var b = document.getElementById(id); if(b) b.disabled = true; });
-    if(ok){
-      r.score++; r.combo++; r.bestCombo = Math.max(r.bestCombo, r.combo);
-      var first = !dpDrillState.solved[d.id];
-      dpDrillState.solved[d.id] = (dpDrillState.solved[d.id] || 0) + 1;
-      if(dpDrillState.missed[d.id]) dpDrillState.missed[d.id] = Math.max(0, dpDrillState.missed[d.id] - 1);
-      dpStat('drillsCorrect');
-      r.xp += dpAwardXp(r.tries === 0 && !r.hinted ? 2 : 1, 'Drill: ' + d.task.slice(0, 48), null, true);
-      if(first) r.xp += dpAwardXp(1, 'New drill solved', null, true);
-    } else {
-      r.combo = 0;
-      dpDrillState.missed[d.id] = (dpDrillState.missed[d.id] || 0) + 1;
-      r.missed.push(d);
-    }
-    dpDrillSave();
-    document.getElementById('drillFeedback').insertAdjacentHTML('beforeend',
-      '<div class="test-feedback ' + (ok ? 'ok' : 'bad') + '"><b class="v">' + (ok ? 'Correct!' : (revealed ? 'Here\'s the answer' : 'Not quite')) + '</b>' +
-      (ok && dpDrillNorm(inp.value) !== d.answer ? '<div class="stat-sub">Also common: <code>' + dpEsc(d.answer) + '</code></div>' : '') +
-      (!ok ? '<div class="drill-answer">$ ' + dpEsc(d.answer) + '</div>' : '') +
-      '<div style="margin-top:8px">' + dpEsc(d.explain) + '</div></div>');
-    var nx = document.getElementById('drillNext');
-    nx.hidden = false;
-    nx.textContent = '';
-    nx.insertAdjacentHTML('beforeend', (r.i === r.items.length - 1 ? 'Finish round ' : 'Next ') + DP_ICONS.arrow);
-    setTimeout(function(){ try { nx.focus({preventScroll: true}); } catch(e){} }, 30);
-  }
-  function dpDrillNext(){ var r = dpDrillRound; if(!r || !r.done) return; r.i++; dpDrillRender(); }
-  function dpDrillEnd(){
-    var r = dpDrillRound;
-    var st = document.getElementById('drillStage');
-    dpDrillState.rounds = (dpDrillState.rounds || 0) + 1;
-    var newBest = r.score > (dpDrillState.best || 0);
-    if(newBest) dpDrillState.best = r.score;
-    dpDrillSave();
-    r.xp += dpAwardXp(10 + (r.score >= 8 ? 10 : 0), 'Finished a drill round (' + r.score + '/' + r.items.length + ')', null, true);
-    dpToast('<span class="xp">+' + r.xp + ' XP</span><span>Drill round done</span>');
-    var pct = Math.round(r.score / r.items.length * 100);
-    st.innerHTML = '<div class="drill-body" style="text-align:center">' +
-      '<div class="ring" style="--p:' + pct + '"><b>' + r.score + '/' + r.items.length + '</b></div>' +
-      '<h3 style="margin:0 0 4px;color:var(--ink)">' + (pct === 100 ? 'Flawless round!' : pct >= 80 ? 'Great round.' : pct >= 50 ? 'Solid. Keep drilling.' : 'Tough one. The misses will come back more often.') + '</h3>' +
-      '<p class="stat-sub">+' + r.xp + ' XP' + (r.bestCombo > 2 ? ' · best streak ' + r.bestCombo + ' in a row' : '') + (newBest ? ' · new best!' : '') + '</p>' +
-      (r.missed.length ? '<div style="text-align:left;margin-top:16px">' + r.missed.map(function(d){ return '<div class="test-miss"><div class="q">' + dpEsc(d.task) + '</div><div class="drill-answer">$ ' + dpEsc(d.answer) + '</div><div class="stat-sub" style="margin-top:6px">' + dpEsc(d.explain) + '</div></div>'; }).join('') + '</div>' : '') +
-      '<div class="modal-actions" style="justify-content:center;margin-top:20px"><button type="button" class="btn btn-grad btn-lg" id="drillAgain">Play again ' + DP_ICONS.arrow + '</button></div></div>';
-    document.getElementById('drillAgain').addEventListener('click', dpDrillStart);
-    dpDrillRound = null;
-    dpRenderMastery();
-  }
-  (function(){
-    var sec = document.getElementById('tools');
-    if(!sec) return;
-    sec.addEventListener('click', function(e){
-      var t0 = e.target.closest('[data-drill-topic]');
-      if(t0){ dpDrillState.topic = t0.getAttribute('data-drill-topic'); dpDrillSave(); dpRenderDrillChips(); dpDrillRound = null; dpDrillIdle(); return; }
-      var l0 = e.target.closest('[data-drill-level]');
-      if(l0){ dpDrillState.level = parseInt(l0.getAttribute('data-drill-level'), 10); dpDrillSave(); dpRenderDrillChips(); dpDrillRound = null; dpDrillIdle(); }
-    });
-  })();
-  function dpRenderDrills(){
-    dpRenderDrillChips();
-    if(!dpDrillRound) dpDrillIdle();
-    dpRenderMastery();
-  }
+  document.addEventListener('keydown', function(e){
+    if(e.target.id !== 'chIn') return;
+    var inp = e.target;
+    if(e.key === 'Enter'){ e.preventDefault(); dpChExec(inp.value); return; }
+    if(e.key === 'Tab'){ e.preventDefault(); dpChComplete(inp); return; }
+    if(e.key === 'ArrowUp' && dpChState.hist.length){ e.preventDefault(); dpChState.hi = Math.min(dpChState.hist.length - 1, dpChState.hi + 1); inp.value = dpChState.hist[dpChState.hi]; return; }
+    if(e.key === 'ArrowDown'){ e.preventDefault(); dpChState.hi = Math.max(-1, dpChState.hi - 1); inp.value = dpChState.hi < 0 ? '' : dpChState.hist[dpChState.hi]; return; }
+    if(e.key === 'l' && e.ctrlKey){ e.preventDefault(); dpChState.lines = []; dpChPaintMission(); }
+  });
+  document.addEventListener('click', function(e){
+    var b;
+    if((b = e.target.closest('[data-ch-open]'))){ dpChStart(b.getAttribute('data-ch-open')); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+    if(e.target.closest('[data-ch-back]')){ dpChState.mission = null; dpRenderChallenges(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+    if(e.target.closest('[data-ch-hint]')){ dpChExec('hint'); return; }
+    if(e.target.closest('[data-ch-reset]')){ dpChStart(dpChState.mission.id, true); dpChPrint('<span class="t-dim">Mission reset. Everything is back to how it started.</span>'); dpChPaintMission(); return; }
+    if(e.target.closest('#chTerm') && !window.getSelection().toString()){ var i = document.getElementById('chIn'); if(i) i.focus({preventScroll: true}); }
+  });
+  // Kept for older callers.
+  function dpRenderDrills(){ dpRenderChallenges(); }
+
+  // Terminal Labs (typed command drills) were replaced by Challenges in v144: see 10_challenges.js.
+  // The old code is kept in dev/retired for reference.
 
   // ---------- Watch page: YouTube's own player inside the site, resume + progress ----------
   // Videos play through the official embedded player (privacy-enhanced youtube-nocookie.com
@@ -17086,7 +17671,7 @@ function pyRunSource(source, globalsEnv, printFn){
     w.ts = Date.now();
     dpWatchData[vid] = w;
     var d = w.dur || dpVideoDuration(vid);
-    if(d && !w.done && w.max >= d * 0.9){
+    if(d && !w.done && w.max >= d * 0.9 && !dpWatchLocked()){      // offline/older setups only; normally the server decides
       w.done = true;
       var row = dpVideoRow(vid);
       if(row && !row.watched){
@@ -17300,7 +17885,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var itemKey = 'yt:' + vid, rsum = dpSummaryOf(itemKey);
     document.getElementById('watchActions').innerHTML =
       (hasTest ? '<button type="button" class="btn btn-grad" data-test-video="' + vid + '">' + DP_ICONS.test + (tr ? 'Retake test · best ' + tr.best + '/' + tr.of : 'Take a test') + '</button>' : '') +
-      (i > -1 ? '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>' : '') +
+      (i > -1 ? (dpWatchLocked() ? dpWatchStatusBtn(row, vid, i, true) : '<button type="button" class="btn' + (row.watched ? ' is-on' : '') + '" data-watch-toggle="' + i + '">' + DP_ICONS.check + (row.watched ? 'Watched' : 'Mark watched') + '</button>') : '') +
       '<button type="button" class="btn btn-reviews" data-open-reviews="' + itemKey + '">' + DP_ICONS.chat + 'Reviews' + (rsum.n ? ' <span class="rating-inline">' + DP_ICONS.star + rsum.avg.toFixed(1) + ' · ' + rsum.n + '</span>' : '') + '</button>' +
       '';
 
@@ -17356,6 +17941,7 @@ function pyRunSource(source, globalsEnv, printFn){
       }
       return;
     }
+    if((el = e.target.closest('[data-watch-toggle]')) && dpWatchLocked()) return;
     if((el = e.target.closest('[data-watch-toggle]'))){ dpToggleWatched(parseInt(el.getAttribute('data-watch-toggle'), 10)); dpRenderWatch(false); return; }
     if(e.target.closest('#watchBack')){ dpGo(dpWatchFrom && dpWatchFrom !== 'watch' ? dpWatchFrom : 'resources'); return; }
   });
@@ -17471,11 +18057,11 @@ function pyRunSource(source, globalsEnv, printFn){
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/drills', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';
-  DP_PATH_PAGE['learn'] = 'learn'; DP_PATH_PAGE['cheatsheets'] = 'cheatsheets'; DP_PATH_PAGE['tools'] = 'tools'; DP_PATH_PAGE['resources'] = 'resources';
+  DP_PATH_PAGE['learn'] = 'learn'; DP_PATH_PAGE['cheatsheets'] = 'cheatsheets'; DP_PATH_PAGE['tools'] = 'tools'; DP_PATH_PAGE['drills'] = 'tools'; DP_PATH_PAGE['resources'] = 'resources';
   var dpApplyingRoute = false, dpRouteTimer = null;
 
   function dpSlug(topic){ return String(topic || '').toLowerCase(); }
@@ -17698,11 +18284,20 @@ function pyRunSource(source, globalsEnv, printFn){
       if(top < -10 || top > window.innerHeight * 0.5) window.scrollTo({top: Math.max(0, window.scrollY + top - 80), behavior: 'smooth'});
     }
   }
+  // 20 minutes per exam, counting down. At 0:00 it hands in what you have.
+  var DP_EXAM_LIMIT = 20 * 60;
   function dpExamStartTimer(){
     if(dpExamTimer) return;
     var paint = function(){
-      var el = document.getElementById('examTimerText');
-      if(el) el.textContent = dpClock(dpExamSecs());
+      var el = document.getElementById('examTimerText'), box = document.getElementById('examTimer');
+      var left = Math.max(0, DP_EXAM_LIMIT - dpExamSecs());
+      if(el) el.textContent = dpClock(left);
+      if(box){ box.classList.toggle('low', left <= 60); box.title = 'Time left'; }
+      if(left <= 0 && dpExamMode() === 'run'){
+        dpExamStopTimer();
+        dpExamConfirmed = true; dpExamEndSecs = DP_EXAM_LIMIT;
+        try { examSubmitBtn.click(); } finally { dpExamConfirmed = false; }
+      }
     };
     paint();
     dpExamTimer = setInterval(paint, 1000);
@@ -17778,6 +18373,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var prev = hist[1];
     var delta = prev ? pct - Math.round(prev.correct / prev.total * 100) : null;
     el.innerHTML =
+      '<button type="button" class="exam-back" id="examBackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>Back to exam</button>' +
       '<div class="exam-result-hero">' +
         '<div class="exam-result-ring"><span class="ring huge" style="--p:0" data-p="' + pct + '"><b>' + pct + '%</b><small>' + correct + ' / ' + n + '</small></span></div>' +
         '<div class="exam-result-copy">' +
@@ -17865,6 +18461,7 @@ function pyRunSource(source, globalsEnv, printFn){
         if(fb) window.scrollTo({top: window.scrollY + fb.getBoundingClientRect().top - 80, behavior: 'smooth'});
         return;
       }
+      if(e.target.closest('#examBackBtn')){ document.getElementById('examCloseBtn').click(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
       if(e.target.closest('#examAgainBtn')){ examStartBtn.click(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
     }, true);
     // Close exam (after results) goes back to the landing view.
@@ -18535,6 +19132,7 @@ function pyRunSource(source, globalsEnv, printFn){
       return o;
     },
     'fn-drills-v1': function(a, b){ return dpMergeDeep(a, b); },
+    'fn-challenges-v1': function(a, b){ var o = dpMergeDeep(a, b); o.done = o.done || {}; Object.keys(o.done).forEach(function(k){ o.done[k] = Math.min((a.done || {})[k] || Infinity, (b.done || {})[k] || Infinity); }); return o; },
     // Notifications: keep every item once, and "read" wins; badges already announced on any
     // device stay announced (so signing in never re-notifies you).
     'fn-notifs-v1': function(a, b){
@@ -19499,7 +20097,7 @@ function pyRunSource(source, globalsEnv, printFn){
     if(pb) pb.classList.toggle('active', id === 'profile' || id === 'settings');
     var home = document.getElementById('homeNavLink');
     if(home) home.classList.toggle('active', id === 'home');
-    // Direct tabs (Docs, Courses, Exam, Terminal Labs) light up for their page; Resources for the rest.
+    // Direct tabs (Docs, Courses, Exam, Challenges) light up for their page; Resources for the rest.
     var direct = false;
     document.querySelectorAll('.nav-link[data-nav]').forEach(function(l){ var on = (' ' + l.getAttribute('data-nav') + ' ').indexOf(' ' + id + ' ') > -1 && getComputedStyle(l).display !== 'none'; l.classList.toggle('active', on); if(on) direct = true; });
     var res = document.getElementById('resourcesNavLink');
@@ -19530,7 +20128,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var csItems = 0; Object.keys(DP.cheats || {}).forEach(function(tp){ (DP.cheats[tp] || []).forEach(function(b){ csItems += b[1].length; }); });
     var known = Object.keys(dpLoad('fn-cs-known-v1', {}) || {}).length;
     var essays = (dpLoad('fn-essay-history', []) || []).length;
-    var drills = dpLoad('fn-drills-v1', {}) || {};
+    var chDone = Object.keys((dpLoad('fn-challenges-v1', {}) || {}).done || {}).length;
     var list = [
       {page: 'exam', color: '#F59E0B', title: 'Exam', icon: '<circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/>',
         count: eh.length ? eh.length + ' taken · best ' + best + '%' : '30 questions', desc: 'Fresh questions from every topic. Miss one and jump to the video moment that explains it.'},
@@ -19538,8 +20136,8 @@ function pyRunSource(source, globalsEnv, printFn){
         count: csItems + ' lines' + (known ? ' · ' + known + ' known' : ''), desc: 'Every command at a glance, with flashcards, a quick quiz and one-click copy.'},
       {page: 'essay', color: '#8B5CF6', title: 'Essay', icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
         count: essays ? essays + ' written' : '20 prompts', desc: 'Write 200-250 words, get instant feedback, compare with a model answer.'},
-      {page: 'tools', color: '#22C55E', title: 'Terminal Labs', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
-        count: drills.best ? 'Best round ' + drills.best + '/10' : (DP.drills || []).length + ' drills', desc: 'Real tasks, typed as real commands. Rounds of 10 that bring back the ones you miss.'}
+      {page: 'tools', color: '#22C55E', title: 'Challenges', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+        count: chDone ? chDone + ' of ' + DP_MISSIONS.length + ' done' : DP_MISSIONS.length + ' missions', desc: 'Missions on a pretend Linux server: dig through logs, fix permissions, clean up. Three levels.'}
     ];
     box.className = 'mega-kinds four';
     box.innerHTML = list.map(function(c, k){
@@ -19559,8 +20157,8 @@ function pyRunSource(source, globalsEnv, printFn){
 
   // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
-  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1};
-  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Terminal Labs', profile: 'your profile', settings: 'Settings', admin: 'the dashboard'};
+  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes'};
   var dpSignInNext = '', dpSignInFor = '';
   var AUTH_HINT_KEY = 'fn-auth-hint';
   function dpAuthHint(){ try { return localStorage.getItem(AUTH_HINT_KEY) === '1'; } catch(e){ return false; } }
@@ -19666,7 +20264,7 @@ function pyRunSource(source, globalsEnv, printFn){
   // ---------- Clicking the same link again does nothing until you click something else ----------
   // (spamming a button used to re-render the page every time)
   var DP_NAV_ONCE = '#brandHomeBtn, #homeNavLink, [data-go], [data-open-page], [data-mega-page], [data-mega-kind], .mega-tile, [data-docs-topic], [data-src-topic], [data-src-kind], [data-cs-topic], [data-cs-topic2], .src-topic, .src-tab, [data-play], .learn-chapter-item, [data-jb-udemy], .path-step';
-  var dpLastNavKey = null;
+  var dpLastNavKey = null, dpLastNavAt = 0;
   function dpNavKey(el){
     var k = el.tagName + '|' + (el.id || '');
     for(var i = 0; i < el.attributes.length; i++){ var a = el.attributes[i]; if(/^data-|^href$/.test(a.name)) k += '|' + a.name + '=' + a.value; }
@@ -19676,10 +20274,13 @@ function pyRunSource(source, globalsEnv, printFn){
     if(e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
     var el = e.target.closest(DP_NAV_ONCE);
     if(!el){ dpLastNavKey = null; return; }
-    var key = dpNavKey(el);
-    if(key === dpLastNavKey){ e.preventDefault(); e.stopImmediatePropagation(); return; }
-    dpLastNavKey = key;
+    // Only a quick repeat (a double-click or spam) is swallowed; after a second, or after the
+    // browser's Back/Forward, the same link works again.
+    var key = dpNavKey(el), now = Date.now();
+    if(key === dpLastNavKey && now - dpLastNavAt < 1000){ dpLastNavAt = now; e.preventDefault(); e.stopImmediatePropagation(); return; }
+    dpLastNavKey = key; dpLastNavAt = now;
   }, true);
+  window.addEventListener('popstate', function(){ dpLastNavKey = null; });
 
   // ---------- Notifications ----------
   // The bell only carries news from the site team (sent from the /admin dashboard).
@@ -19883,7 +20484,7 @@ function pyRunSource(source, globalsEnv, printFn){
       '<ul class="si-perks">' +
         '<li>' + DP_ICONS.book + '<span><b>' + dpDocsTotals().total + ' Docs chapters</b> from Linux to Kubernetes</span></li>' +
         '<li>' + DP_ICONS.play + '<span><b>Videos &amp; free courses</b> that remember where you stopped</span></li>' +
-        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and Terminal Labs</span></li>' +
+        '<li>' + DP_ICONS.test + '<span><b>Tests, the exam</b> and Challenges</span></li>' +
         '<li>' + DP_ICONS.bolt + '<span><b>XP and streaks</b> saved to your account</span></li>' +
       '</ul>' : '<p class="si-switch">New here? <button type="button" class="linkish" data-si-mode="signup">Create an account</button></p>') +
       '<p class="si-legal">' + (up ? 'By signing up you agree to the ' : 'By continuing you agree to the ') + '<button type="button" class="linkish" data-go="terms">Terms</button> and <button type="button" class="linkish" data-go="privacy">Privacy Policy</button>.</p></div>';
@@ -19974,7 +20575,7 @@ function pyRunSource(source, globalsEnv, printFn){
   var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
   var DP_SEARCH_PAGES = [
     ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
-    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Terminal Labs', 'Type the command'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Challenges', 'Solve missions in a Linux terminal'], ['notes', 'My notes', 'Everything you wrote down'],
     ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
     ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
   ];
@@ -19992,10 +20593,10 @@ function pyRunSource(source, globalsEnv, printFn){
       var td = L[tp]; if(!td) return;
       td.chapters.forEach(function(ch, i){
         var at = 'data-docs-topic="' + tp + '" data-docs-ch="' + i + '"';
-        idx.push({kind: 'doc', title: ch.title, sub: tp + ' · Docs chapter ' + (i + 1), attrs: at, w: 6, body: dpSearchText(ch.html).toLowerCase(), bodyRaw: null, html: ch.html});
+        idx.push({kind: 'doc', tp: tp, title: ch.title, sub: tp + ' › Chapter ' + (i + 1), attrs: at, w: 6, body: dpSearchText(ch.html).toLowerCase(), bodyRaw: null, html: ch.html});
         (String(ch.html || '').match(/<h[34][^>]*>[\s\S]*?<\/h[34]>/g) || []).forEach(function(h){
           var t = dpSearchText(h);
-          if(t) idx.push({kind: 'section', title: t, sub: tp + ' · ' + ch.title, attrs: at, w: 3, heading: t});
+          if(t) idx.push({kind: 'section', tp: tp, title: t, sub: tp + ' › Ch ' + (i + 1) + ': ' + ch.title, attrs: at, w: 3, heading: t});
         });
       });
     });
@@ -20004,7 +20605,7 @@ function pyRunSource(source, globalsEnv, printFn){
       (cheats[tp] || []).forEach(function(sec){
         (sec[1] || []).forEach(function(line){
           var cmd = String(line[0] || '').replace(/^`/, '');
-          idx.push({kind: 'cheat', title: cmd, sub: (line[1] || '') + ' · ' + tp + ' cheat sheet', attrs: 'data-cs-topic="' + tp + '"', w: 0, code: /^`/.test(line[0] || '')});
+          idx.push({kind: 'cheat', tp: tp, title: cmd, sub: tp + ' cheat sheet' + (line[1] ? ' · ' + dpSearchText(line[1]) : ''), attrs: 'data-cs-topic="' + tp + '" data-search-line="' + escapeAttr(cmd) + '"', w: 0, code: /^`/.test(line[0] || '')});
         });
       });
     });
@@ -20014,10 +20615,10 @@ function pyRunSource(source, globalsEnv, printFn){
       var who = row.creator ? row.creator + ' · ' : '';
       if(kind === 'youtube'){
         var vid = youTubeId(row.resource);
-        if(vid) idx.push({kind: 'video', title: title, sub: who + normalizeBookmarkTopic(row.topic) + ' · YouTube', attrs: 'data-play="' + vid + '"', w: 2});
+        if(vid) idx.push({kind: 'video', tp: normalizeBookmarkTopic(row.topic), title: title, sub: who + normalizeBookmarkTopic(row.topic) + ' · YouTube video', attrs: 'data-play="' + vid + '"', w: 2});
       } else {
         var href = dpHref(row);
-        if(href) idx.push({kind: kind === 'udemy' ? 'course' : 'repo', title: title, sub: who + normalizeBookmarkTopic(row.topic) + (kind === 'udemy' ? ' · Udemy' : ' · GitHub'), href: href, w: 1});
+        if(href) idx.push({kind: kind === 'udemy' ? 'course' : 'repo', tp: normalizeBookmarkTopic(row.topic), title: title, sub: who + normalizeBookmarkTopic(row.topic) + (kind === 'udemy' ? ' · Udemy' : ' · GitHub'), href: href, w: 1});
       }
     });
     idx.forEach(function(it){ it.t = it.title.toLowerCase(); it.s = (it.sub || '').toLowerCase(); });
@@ -20036,7 +20637,8 @@ function pyRunSource(source, globalsEnv, printFn){
     else if(it.body && toks.every(function(w){ return dpTokIn(it.body, w); })) sc = 9;
     return sc ? sc + it.w - Math.min(t.length, 80) / 40 : 0;
   }
-  var DP_SEARCH_KIND = {page: ['Page', 'grid'], doc: ['Docs', 'book'], section: ['Docs', 'book'], cheat: ['Cheat sheet', 'cards'], video: ['Video', 'play'], course: ['Course', 'course'], repo: ['GitHub', 'repo']};
+  var DP_SEARCH_KIND = {page: ['Page', 'grid'], doc: ['Chapter', 'book'], section: ['Section', 'book'], cheat: ['Command', 'cards'], video: ['Video', 'play'], course: ['Udemy', 'course'], repo: ['GitHub', 'repo']};
+  var DP_SEARCH_GROUP = {page: 'Pages', doc: 'Docs', section: 'Docs', cheat: 'Cheat sheets', video: 'Videos', course: 'Courses & projects', repo: 'Courses & projects'};
   function dpSearchHl(text, toks){
     var out = dpEsc(text);
     toks.forEach(function(w){
@@ -20067,17 +20669,29 @@ function pyRunSource(source, globalsEnv, printFn){
     var seen = {}, list = [];
     hits.forEach(function(h){
       var key = h.it.kind + '|' + h.it.title + '|' + (h.it.attrs || h.it.href);
-      if(seen[key] || list.length >= 10) return;
+      if(seen[key] || list.length >= 12) return;
       seen[key] = 1; list.push(h);
     });
-    dpSearchHits = list;
-    dpSearchSel = list.length ? 0 : -1;
-    box.innerHTML = list.length ? list.map(function(h, k){
-      var it = h.it, kd = DP_SEARCH_KIND[it.kind];
-      var sub = h.s < 20 && it.kind === 'doc' ? dpSnippet(it, toks, q) : it.sub;
-      var open = it.href ? '<a class="sr-item" role="option" id="sr' + k + '" href="' + escapeAttr(it.href) + '" target="_blank" rel="noopener noreferrer" data-gated="resources"' : '<button type="button" class="sr-item" role="option" id="sr' + k + '" ' + it.attrs + (it.heading ? ' data-search-h="' + escapeAttr(it.heading) + '"' : '');
-      return open + (k === 0 ? ' aria-selected="true"' : '') + '><span class="sr-ic">' + DP_ICONS[kd[1]] + '</span><span class="sr-txt"><b' + (it.code ? ' class="mono"' : '') + '>' + dpSearchHl(it.title, toks) + '</b><small>' + dpSearchHl(sub, toks) + '</small></span><span class="sr-kind">' + kd[0] + '</span>' + (it.href ? '</a>' : '</button>');
-    }).join('') : '<div class="sr-empty">No results for <b>' + dpEsc(inp.value.trim()) + '</b></div>';
+    // Grouped by what it is, best group first, so you can tell at a glance what each result opens.
+    var groups = [], gi = {};
+    list.forEach(function(h){ var g = DP_SEARCH_GROUP[h.it.kind]; if(!(g in gi)){ gi[g] = groups.length; groups.push({name: g, hits: []}); } groups[gi[g]].hits.push(h); });
+    dpSearchHits = [];
+    groups.forEach(function(g){ g.hits.forEach(function(h){ dpSearchHits.push(h); }); });
+    dpSearchSel = dpSearchHits.length ? 0 : -1;
+    var k = -1;
+    box.innerHTML = dpSearchHits.length ? groups.map(function(g){
+      return '<div class="sr-group"><div class="sr-group-head"><span>' + g.name + '</span><i>' + g.hits.length + '</i></div>' + g.hits.map(function(h){
+        k++;
+        var it = h.it, kd = DP_SEARCH_KIND[it.kind];
+        var snip = (it.kind === 'doc' && h.s < 30) ? dpSnippet(it, toks, q) : '';
+        var open = it.href ? '<a class="sr-item" role="option" id="sr' + k + '" href="' + escapeAttr(it.href) + '" target="_blank" rel="noopener noreferrer" data-gated="resources"' : '<button type="button" class="sr-item" role="option" id="sr' + k + '" ' + it.attrs + (it.heading ? ' data-search-h="' + escapeAttr(it.heading) + '"' : '') + (snip ? ' data-search-q="' + escapeAttr(q) + '"' : '');
+        var ic = it.tp && typeof catIcon === 'function' && DP_TOPICS.indexOf(it.tp) > -1 ? catIcon(it.tp) : DP_ICONS[kd[1]];
+        return open + '><span class="sr-ic">' + ic + '</span><span class="sr-txt"><b' + (it.code ? ' class="mono"' : '') + '>' + dpSearchHl(it.title, toks) + '</b>' +
+          '<small class="sr-path">' + dpSearchHl(it.sub, toks) + '</small>' + (snip ? '<small class="sr-snip">' + dpSearchHl(snip, toks) + '</small>' : '') + '</span>' +
+          '<span class="sr-kind k-' + it.kind + '">' + kd[0] + '</span>' + (it.href ? '</a>' : '</button>');
+      }).join('') + '</div>';
+    }).join('') + '<div class="sr-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>'
+      : '<div class="sr-empty">No results for <b>' + dpEsc(inp.value.trim()) + '</b><small>Try a command like <code>chmod</code> or a topic like <code>docker volumes</code>.</small></div>';
     box.hidden = false;
     inp.setAttribute('aria-expanded', 'true');
     dpSearchPaintSel();
@@ -20133,15 +20747,20 @@ function pyRunSource(source, globalsEnv, printFn){
     // Docs section, scroll to its heading once the chapter is open.
     box.addEventListener('click', function(e){
       var it = e.target.closest('.sr-item'); if(!it) return;
-      var h = it.getAttribute('data-search-h');
+      var h = it.getAttribute('data-search-h'), sq = it.getAttribute('data-search-q'), line = it.getAttribute('data-search-line');
       setTimeout(function(){ dpCloseSearch(true); inp.blur(); }, 0);
+      if(sq && !h) setTimeout(function(){ if(dpCurrentPage === 'learn') dpSearchMarkIn(document.getElementById('learnContent'), sq); }, 400);
+      if(line) setTimeout(function(){ if(dpCurrentPage === 'cheatsheets') dpSearchFlashLine(line); }, 450);
       if(h) setTimeout(function(){
         if(dpCurrentPage !== 'learn') return;
         var hs = document.querySelectorAll('#learnContent h3, #learnContent h4');
         for(var i = 0; i < hs.length; i++){ if(hs[i].textContent.replace(/\s+/g, ' ').trim() === h){ hs[i].scrollIntoView({behavior: 'smooth', block: 'start'}); hs[i].classList.add('search-flash'); break; } }
       }, 350);
     });
-    document.addEventListener('click', function(e){ if(!e.target.closest('#siteSearch')) dpCloseSearch(false); });
+    // Any press outside the search closes it straight away (even if another handler swallows the click),
+    // and so does tabbing away.
+    document.addEventListener('pointerdown', function(e){ if(!e.target.closest('#siteSearch')){ dpCloseSearch(false); if(document.activeElement === inp) inp.blur(); } }, true);
+    wrap.addEventListener('focusout', function(e){ if(!e.relatedTarget || !wrap.contains(e.relatedTarget)) setTimeout(function(){ if(!wrap.contains(document.activeElement)) dpCloseSearch(false); }, 0); });
     document.addEventListener('keydown', function(e){
       var tag = (document.activeElement || {}).tagName || '';
       if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
@@ -20151,6 +20770,35 @@ function pyRunSource(source, globalsEnv, printFn){
       }
     });
   })();
+
+  // After opening a result: highlight where the words are.
+  function dpSearchMarkIn(root, q){
+    if(!root || !q) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, words = q.split(' ').filter(Boolean).sort(function(a, b){ return b.length - a.length; });
+    var needle = q;
+    while((n = walker.nextNode())){
+      var low = n.nodeValue.toLowerCase(), at = low.indexOf(needle);
+      if(at < 0 && words.length) { needle = words[0]; at = low.indexOf(needle); }
+      if(at < 0) { needle = q; continue; }
+      var r = document.createRange(); r.setStart(n, at); r.setEnd(n, at + needle.length);
+      var m = document.createElement('mark'); m.className = 'search-hit';
+      try { r.surroundContents(m); } catch(e){ return; }
+      m.scrollIntoView({behavior: 'smooth', block: 'center'});
+      setTimeout(function(){ if(m.parentNode){ m.replaceWith(document.createTextNode(m.textContent)); } }, 4500);
+      return;
+    }
+  }
+  function dpSearchFlashLine(cmd){
+    var rows = document.querySelectorAll('#cheatsheets .cs-row .cs-term');
+    for(var i = 0; i < rows.length; i++){
+      if(rows[i].textContent.replace(/\s+/g, ' ').trim() === cmd.trim()){
+        var row = rows[i].closest('tr, li, .cs-row') || rows[i];
+        row.scrollIntoView({behavior: 'smooth', block: 'center'}); row.classList.add('search-flash');
+        setTimeout(function(){ row.classList.remove('search-flash'); }, 1800);
+        return;
+      }
+    }
+  }
 
   // ---------- Help center: search, categories, table-of-contents links ----------
   (function(){
@@ -20301,6 +20949,23 @@ function pyRunSource(source, globalsEnv, printFn){
     if(respin) respin.addEventListener('click', function(){ setTimeout(paint, 50); });
   })();
 
+  // ---------- Sample answer: hide / show (remembered) ----------
+  (function(){
+    var panel = document.querySelector('.essay-sample-panel'), head = panel && panel.querySelector('.essay-sample-head');
+    if(!panel || !head) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'essay-sample-toggle'; btn.id = 'essaySampleToggle';
+    head.insertAdjacentElement('afterend', btn);
+    function paint(){
+      var hidden = !!dpLoad('fn-essay-sample-hidden', false);
+      panel.classList.toggle('sample-hidden', hidden);
+      btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      btn.innerHTML = hidden ? DP_ICONS.eye + '<span>Show sample answer</span>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg><span>Hide</span>';
+    }
+    btn.addEventListener('click', function(){ dpSave('fn-essay-sample-hidden', !dpLoad('fn-essay-sample-hidden', false)); paint(); });
+    paint();
+  })();
+
   // ---------- Owner dashboard (/admin) ----------
   // Only for emails in ADMIN_EMAILS (the server checks every request; the page just hides the menu item).
   // Data comes from GET /api/admin/overview; messages and reviews can be handled right here.
@@ -20328,6 +20993,18 @@ function pyRunSource(source, globalsEnv, printFn){
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p * 4;
   }
   function dpAdmEl(id){ return document.getElementById(id); }
+  var dpAdmRegion = null;
+  try { dpAdmRegion = new Intl.DisplayNames(['en'], {type: 'region'}); } catch(e){}
+  function dpAdmCountry(cc){ if(!cc) return ''; try { return (dpAdmRegion && dpAdmRegion.of(cc)) || cc; } catch(e){ return cc; } }
+  function dpAdmCC(cc){ return cc ? '<i class="adm-cc">' + dpEsc(cc) + '</i>' : ''; }
+  function dpAdmPlace(cc, city){ var c = dpAdmCountry(cc); return city ? city + ', ' + c : c; }
+  function dpAdmRefLabel(r){ return !r || r === 'direct' ? 'Direct / bookmark' : r === 'internal' ? 'Inside the site' : r; }
+  function dpAdmDevIcon(d){
+    return d === 'mobile' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+      : d === 'tablet' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+  }
+  function dpAdmMins(secs){ secs = secs || 0; return secs >= 3600 ? (secs / 3600).toFixed(1) + ' h' : Math.round(secs / 60) + ' min'; }
 
   function dpRenderAdmin(){
     var root = dpAdmEl('admRoot');
@@ -20345,6 +21022,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var root = dpAdmEl('admRoot'); if(!root) return;
     var ex = dpAdmEl('admExport'); if(ex) ex.hidden = true;
     var rf = dpAdmEl('admRefresh'); if(rf) rf.hidden = true;
+    var at = dpAdmEl('admAdToggle'); if(at) at.hidden = true;
     root.innerHTML = '<div class="panel adm-denied"><span class="adm-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>' +
       '<b>' + dpEsc(text) + '</b><button type="button" class="btn btn-sm" data-go="home">Go to Home</button></div>';
   }
@@ -20391,6 +21069,7 @@ function pyRunSource(source, globalsEnv, printFn){
             '<div class="panel"><div class="adm-panel-head"><h3>Last seen</h3></div><div id="admSeen"></div></div>' +
           '</div>' +
         '</div>' +
+        '<div class="panel" id="admTrafficPanel"><div class="adm-panel-head"><h3>Visitors</h3><small class="stat-sub">Anonymous page views, everyone included</small></div><div id="admTraffic"></div></div>' +
         '<div class="panel"><div class="adm-panel-head"><h3>Learning across the site</h3><small class="stat-sub" id="admLearnSub"></small></div><div id="admLearn"></div></div>' +
         '<div class="panel adm-users-panel" id="admUsersPanel"><div class="adm-panel-head"><h3>Users <small class="adm-count" id="admUsersCount"></small></h3>' +
           '<div class="adm-toggles"><label class="adm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="admUserQ" placeholder="Search name or email" autocomplete="off" aria-label="Search users"></label>' +
@@ -20409,7 +21088,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '</div>';
       dpAdmEl('admUserQ').value = dpAdm.q;
     }
-    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
+    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintTraffic(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
     dpAdmPaintUpdated();
   }
   function dpAdmPaintUpdated(){
@@ -20567,22 +21246,24 @@ function pyRunSource(source, globalsEnv, printFn){
     if(!all.length){ el.innerHTML = '<p class="adm-empty">Nobody has signed up yet.</p>'; return; }
     if(!list.length){ el.innerHTML = '<p class="adm-empty">No user matches “' + dpEsc(dpAdm.q) + '”.</p>'; return; }
     var rows = list.slice(0, dpAdm.shown).map(function(u){
-      var s = u.summary || {}, fresh = t - u.created < DP_ADM_DAY, online = t - u.lastActive < 10 * 60000;
-      var provs = u.providers.map(function(p){ var m = DP_ADM_PROVIDERS[p] || [p, '#F59E0B']; return '<span class="adm-prov" style="--c:' + m[1] + '">' + dpEsc(m[0]) + '</span>'; }).join('');
-      return '<tr>' +
-        '<td><div class="adm-user">' + dpUserLink(u, dpUserAvatarHtml(u, 'avatar-sm') + (online ? '<i class="adm-live" title="Online now"></i>' : '')) +
-          '<div>' + dpUserLink(u, '<b>' + dpEsc(u.username) + '</b>') + (fresh ? '<span class="adm-new">New</span>' : '') + (u.name && u.name !== u.username ? '<small>' + dpEsc(u.name) + '</small>' : '') + '</div></div></td>' +
-        '<td class="adm-email">' + (u.email ? '<a href="mailto:' + escapeAttr(u.email) + '">' + dpEsc(u.email) + '</a>' : '<span class="adm-muted">none</span>') + '</td>' +
+      var s = u.summary || {}, m = u.meta || {}, fresh = t - u.created < DP_ADM_DAY, online = t - u.lastActive < 10 * 60000;
+      var from = m.signup_country || m.last_country ? dpAdmPlace(m.signup_country || m.last_country, m.signup_city || m.last_city) : '';
+      var dev = m.signup_device || m.last_device;
+      return '<tr class="adm-urow" data-adm-user="' + u.id + '" tabindex="0" title="Open details">' +
+        '<td><div class="adm-user"><span class="adm-av">' + dpUserAvatarHtml(u, 'avatar-sm') + (online ? '<i class="adm-live" title="Online now"></i>' : '') + '</span>' +
+          '<div><b>' + dpEsc(u.username) + '</b>' + (fresh ? '<span class="adm-new">New</span>' : '') + '<small>' + dpEsc(u.name && u.name !== u.username ? u.name : u.providers.map(function(p){ return (DP_ADM_PROVIDERS[p] || [p])[0]; }).join(' + ')) + '</small></div></div></td>' +
+        '<td class="adm-email">' + (u.email ? dpEsc(u.email) : '<span class="adm-muted">none</span>') + '</td>' +
+        '<td>' + (from ? '<span class="adm-place">' + dpAdmCC(m.signup_country || m.last_country) + dpEsc(from) + '</span>' + (m.signup_country ? '' : '<small>last seen</small>') : '<span class="adm-muted">Not tracked yet</span>') + '</td>' +
+        '<td>' + (dev ? '<span class="adm-dev">' + dpAdmDevIcon(dev) + dpEsc([m.signup_browser || m.last_browser, m.signup_os || m.last_os].filter(Boolean).join(' · ')) + '</span>' : '<span class="adm-muted">—</span>') + '</td>' +
+        '<td>' + (m.signup_ref ? dpEsc(dpAdmRefLabel(m.signup_ref)) : '<span class="adm-muted">' + (u.meta ? '—' : 'Before tracking') + '</span>') + '</td>' +
         '<td title="' + escapeAttr(dpAdmDate(u.created, true)) + '">' + dpEsc(dpAdmDate(u.created)) + '<small>' + dpRelTime(u.created) + '</small></td>' +
-        '<td title="' + escapeAttr(dpAdmDate(u.lastActive, true)) + '">' + (online ? '<span class="adm-online">Online now</span>' : dpRelTime(u.lastActive)) + '</td>' +
+        '<td title="' + escapeAttr(dpAdmDate(u.lastActive, true)) + '">' + (online ? '<span class="adm-online">Online now</span>' : dpRelTime(u.lastActive)) + (m.visits ? '<small>' + m.visits + ' visit' + (m.visits === 1 ? '' : 's') + '</small>' : '') + '</td>' +
         '<td><b>Lv ' + (Number(s.level) || 1) + '</b><small>' + dpAdmNum(s.xp || 0) + ' XP' + (s.streak ? ' · ' + s.streak + 'd streak' : '') + '</small></td>' +
-        '<td>' + (provs || '<span class="adm-muted">none</span>') + '</td>' +
-        '<td class="num">' + (u.reviews || '<span class="adm-muted">0</span>') + '</td>' +
       '</tr>';
     }).join('');
     var more = list.length > dpAdm.shown ? '<button type="button" class="btn btn-sm adm-more" data-adm-more="users">Show ' + Math.min(25, list.length - dpAdm.shown) + ' more</button>' : '';
     var capped = dpAdm.data.counts.users > all.length ? '<p class="adm-note">Showing the newest ' + dpAdmNum(all.length) + ' accounts.</p>' : '';
-    el.innerHTML = '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>User</th><th>Email</th><th>Joined</th><th>Last active</th><th>Progress</th><th>Signs in with</th><th class="num">Reviews</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + more + capped;
+    el.innerHTML = '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>User</th><th>Email</th><th>Signed up from</th><th>Device</th><th>Came from</th><th>Joined</th><th>Last active</th><th>Progress</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + more + capped;
   }
   function dpAdmPaintInbox(){
     var fb = dpAdm.data.feedback, open = fb.filter(function(f){ return !f.handled; }).length;
@@ -20627,6 +21308,84 @@ function pyRunSource(source, globalsEnv, printFn){
           '<button type="button" class="btn btn-xs adm-del' + (confirming ? ' confirm' : '') + '" data-adm-delrev="' + r.id + '">' + (confirming ? 'Delete for good?' : 'Delete') + '</button></div></div>' +
       '</li>';
     }).join('') + '</ul>' + (rv.length > dpAdm.revShown ? '<button type="button" class="btn btn-sm adm-more" data-adm-more="reviews">Show more</button>' : '');
+  }
+
+  // ---------- one user, everything we know ----------
+  function dpAdmOpenUser(id){
+    var u = (dpAdm.data.users || []).filter(function(x){ return x.id === id; })[0];
+    if(!u) return;
+    var s = u.summary || {}, m = u.meta || {}, w = u.watch || {}, t = Date.now(), online = t - u.lastActive < 10 * 60000;
+    var row = function(k, v){ return '<div class="ud-row"><span>' + k + '</span><b>' + (v === '' || v == null ? '<span class="adm-muted">—</span>' : v) + '</b></div>'; };
+    var devTxt = function(d, b, o){ return d ? dpAdmDevIcon(d) + dpEsc([d.charAt(0).toUpperCase() + d.slice(1), b, o].filter(Boolean).join(' · ')) : ''; };
+    var provs = u.providers.map(function(p){ var mm = DP_ADM_PROVIDERS[p] || [p, '#F59E0B']; return '<span class="adm-prov" style="--c:' + mm[1] + '">' + dpEsc(mm[0]) + '</span>'; }).join(' ');
+    dpOpenModal('<div class="ud">' +
+      '<div class="ud-head">' + dpUserAvatarHtml(u, 'avatar-md ud-av') + '<div><h3 id="appModalTitle">' + dpEsc(u.username) + (online ? ' <span class="adm-online">· online now</span>' : '') + '</h3><p>' + dpEsc(u.name || '') + (u.email ? ' · <a href="mailto:' + escapeAttr(u.email) + '">' + dpEsc(u.email) + '</a>' : '') + '</p>' +
+        '<div class="ud-tags">' + provs + '<span class="adm-prov" style="--c:' + (u.isPublic ? '#22C55E' : '#94A3B8') + '">' + (u.isPublic ? 'Public profile' : 'Private profile') + '</span></div></div></div>' +
+      '<div class="ud-grid">' +
+        '<section><h4>Sign-up</h4>' +
+          row('Joined', dpEsc(dpAdmDate(u.created, true))) +
+          (u.meta && m.signup_country ? row('From', dpAdmCC(m.signup_country) + dpEsc(dpAdmPlace(m.signup_country, m.signup_city)) + (m.signup_region && m.signup_region !== m.signup_city ? '<small> ' + dpEsc(m.signup_region) + '</small>' : '')) +
+            row('Time zone', dpEsc(m.signup_tz || '')) + row('Device', devTxt(m.signup_device, m.signup_browser, m.signup_os)) +
+            row('Came from', dpEsc(dpAdmRefLabel(m.signup_ref))) + row('First page', m.signup_landing ? '<code>' + dpEsc(m.signup_landing) + '</code>' : '') + row('Signed up with', dpEsc((DP_ADM_PROVIDERS[m.signup_provider] || [m.signup_provider || ''])[0]))
+            : '<p class="adm-empty">Joined before sign-up tracking was switched on.</p>') +
+        '</section>' +
+        '<section><h4>Last seen</h4>' +
+          row('When', online ? '<span class="adm-online">Online now</span>' : dpEsc(dpRelTime(u.lastActive)) + ' <small>(' + dpEsc(dpAdmDate(u.lastActive, true)) + ')</small>') +
+          (u.meta && m.last_country ? row('Where', dpAdmCC(m.last_country) + dpEsc(dpAdmPlace(m.last_country, m.last_city))) + row('Device', devTxt(m.last_device, m.last_browser, m.last_os)) + row('Visits', dpAdmNum(m.visits || 0)) : row('Where', '')) +
+        '</section>' +
+        '<section><h4>Learning</h4>' +
+          row('Level', 'Lv ' + (Number(s.level) || 1) + ' · ' + dpAdmNum(s.xp || 0) + ' XP') + row('Streak', (s.streak || 0) + ' days <small>(best ' + (s.bestStreak || 0) + ')</small>') +
+          row('Docs chapters read', dpAdmNum(s.docsRead || 0)) + row('Videos watched', dpAdmNum(s.videosWatched || 0)) + row('Courses finished', dpAdmNum(s.coursesFinished || 0)) +
+          row('Video tests passed', dpAdmNum(s.testsPassed || 0)) + row('Exams', dpAdmNum(s.examsTaken || 0) + (s.bestExam ? ' <small>(best ' + s.bestExam + '%)</small>' : '')) + row('Achievements', dpAdmNum(s.badges || 0) + ' of 36') +
+        '</section>' +
+        '<section><h4>Watching &amp; community</h4>' +
+          (dpAdm.data.tracking && dpAdm.data.tracking.watch ? row('Time actually watched', dpAdmMins(w.secs)) + row('Videos started', dpAdmNum(w.started || 0)) + row('Videos finished (90%+)', dpAdmNum(w.done || 0)) : '<p class="adm-empty">Watch tracking isn\'t set up yet.</p>') +
+          row('Reviews written', dpAdmNum(u.reviews || 0)) +
+        '</section>' +
+      '</div>' +
+      '<div class="modal-actions">' + (u.email ? '<a class="btn" href="mailto:' + escapeAttr(u.email) + '">Email</a>' : '') + '<button type="button" class="btn btn-grad" data-user="' + escapeAttr(u.username) + '">Open profile</button></div>' +
+    '</div>', {wide: true});
+  }
+
+  // ---------- traffic: anonymous page views ----------
+  function dpAdmPaintTraffic(){
+    var el = dpAdmEl('admTraffic'); if(!el) return;
+    var d = dpAdm.data;
+    if(!d.tracking || !d.tracking.traffic){ el.innerHTML = '<p class="adm-empty">Visitor tracking needs the v144 SQL (see SETUP-ACCOUNTS.md). Run it once in the D1 console and this fills up.</p>'; return; }
+    var hits = d.traffic, days = 30, byDay = {}, agg = function(){ return {}; }, pages = agg(), countries = agg(), refs = agg(), devs = agg(), total = 0, today = 0, guests = 0;
+    var todayKey = new Date().toISOString().slice(0, 10), from = new Date(Date.now() - (days - 1) * DP_ADM_DAY).toISOString().slice(0, 10);
+    hits.forEach(function(h){
+      if(h.day < from) return;
+      var b = byDay[h.day] || (byDay[h.day] = {s: 0, g: 0}); if(h.signed) b.s += h.n; else b.g += h.n;
+      total += h.n; if(h.day === todayKey) today += h.n; if(!h.signed) guests += h.n;
+      pages[h.path] = (pages[h.path] || 0) + h.n; devs[h.device] = (devs[h.device] || 0) + h.n;
+      if(h.country) countries[h.country] = (countries[h.country] || 0) + h.n;
+      if(h.ref !== 'internal') refs[h.ref] = (refs[h.ref] || 0) + h.n;
+    });
+    var cols = [], max = 1;
+    for(var i = days - 1; i >= 0; i--){ var k = new Date(Date.now() - i * DP_ADM_DAY).toISOString().slice(0, 10), v = byDay[k] || {s: 0, g: 0}; cols.push({k: k, s: v.s, g: v.g}); max = Math.max(max, v.s + v.g); }
+    max = dpAdmNice(max);
+    var top = function(o, n){ return Object.keys(o).map(function(k){ return [k, o[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, n); };
+    var list = function(items, label, sum){
+      if(!items.length) return '<p class="adm-empty">Nothing yet.</p>';
+      var mx = items[0][1] || 1;
+      return '<ul class="adm-bars">' + items.map(function(x){ return '<li><span class="ab-name">' + label(x[0]) + '</span><span class="ab-track"><i style="width:' + (x[1] / mx * 100).toFixed(1) + '%"></i></span><b>' + dpAdmNum(x[1]) + '</b><small>' + Math.round(x[1] / (sum || 1) * 100) + '%</small></li>'; }).join('') + '</ul>';
+    };
+    var refSum = Object.keys(refs).reduce(function(a, k){ return a + refs[k]; }, 0);
+    el.innerHTML =
+      '<div class="adm-traffic-top"><div><b>' + dpAdmNum(today) + '</b><small>page views today</small></div><div><b>' + dpAdmNum(total) + '</b><small>last 30 days</small></div><div><b>' + (total ? Math.round(guests / total * 100) : 0) + '%</b><small>from guests (not signed in)</small></div>' +
+        '<div class="adm-legend-inline"><span><i style="background:var(--g1)"></i>Signed in</span><span><i style="background:#94A3B8"></i>Guests</span></div></div>' +
+      '<div class="adm-chart adm-chart-sm"><div class="adm-yaxis"><span>' + dpAdmNum(max) + '</span><span>' + dpAdmNum(max / 2) + '</span><span>0</span></div>' +
+        '<div class="adm-plot"><div class="adm-grid"><i></i><i></i><i></i></div><div class="adm-cols">' + cols.map(function(c, i){
+          var lab = new Date(c.k + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+          return '<div class="adm-col adm-stackcol" data-tip="' + escapeAttr(lab + ' · ' + (c.s + c.g) + ' views (' + c.g + ' guests)') + '"><b class="g" style="height:' + (c.g / max * 100).toFixed(2) + '%"></b><b class="s" style="height:' + (c.s / max * 100).toFixed(2) + '%"></b></div>';
+        }).join('') + '</div><div class="adm-tip" id="admTip2" hidden></div></div><div class="adm-xaxis">' + [0, 7, 14, 21, 29].map(function(i){ var lab = new Date(cols[i].k + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); return '<span style="left:' + ((i + 0.5) / days * 100).toFixed(2) + '%">' + lab + '</span>'; }).join('') + '</div></div>' +
+      '<div class="adm-traffic-grid">' +
+        '<div><h4>Top pages</h4>' + list(top(pages, 7), function(p){ return '<code>' + dpEsc(p) + '</code>'; }, total) + '</div>' +
+        '<div><h4>Countries</h4>' + list(top(countries, 7), function(c){ return dpAdmCC(c) + dpEsc(dpAdmCountry(c)); }, total) + '</div>' +
+        '<div><h4>Where visits start</h4>' + list(top(refs, 7), function(r){ return dpEsc(dpAdmRefLabel(r)); }, refSum) + '</div>' +
+        '<div><h4>Devices</h4>' + list(top(devs, 3), function(dv){ return dpAdmDevIcon(dv) + dpEsc(dv.charAt(0).toUpperCase() + dv.slice(1)); }, total) + '</div>' +
+      '</div>';
   }
 
   // ---------- news ----------
@@ -20694,6 +21453,7 @@ function pyRunSource(source, globalsEnv, printFn){
       if(b.getAttribute('data-adm-more') === 'users'){ dpAdm.shown += 25; dpAdmPaintUsers(); } else { dpAdm.revShown += 8; dpAdmPaintReviews(); }
       return;
     }
+    if((b = e.target.closest('[data-adm-user]')) && !e.target.closest('a')){ dpAdmOpenUser(parseInt(b.getAttribute('data-adm-user'), 10)); return; }
     if((b = e.target.closest('[data-adm-openrev]'))){
       var key = b.getAttribute('data-adm-openrev'), row = dpRowByItem(key);
       dpOpenReviews(key, row ? row.title : key, row ? row.creator : '');
@@ -20760,16 +21520,17 @@ function pyRunSource(source, globalsEnv, printFn){
   // Chart tooltip: follows whichever day/week the pointer is over.
   document.addEventListener('mouseover', function(e){
     var col = e.target.closest && e.target.closest('.adm-col');
-    var tip = dpAdmEl('admTip');
+    if(!col){ if(!e.target.closest || !e.target.closest('.adm-plot')) document.querySelectorAll('#admin .adm-tip').forEach(function(t){ t.hidden = true; }); return; }
+    var plot = col.closest('.adm-plot'), tip = plot && plot.querySelector('.adm-tip');
     if(!tip) return;
-    if(!col){ if(!e.target.closest || !e.target.closest('.adm-plot')) tip.hidden = true; return; }
-    var plot = col.closest('.adm-plot'), pr = plot.getBoundingClientRect(), cr = col.getBoundingClientRect();
+    var pr = plot.getBoundingClientRect(), cr = col.getBoundingClientRect();
     tip.textContent = col.getAttribute('data-tip');
     tip.hidden = false;
     var x = cr.left - pr.left + cr.width / 2, w = tip.offsetWidth;
     tip.style.left = Math.max(w / 2, Math.min(pr.width - w / 2, x)) + 'px';
   });
-  document.addEventListener('mouseleave', function(){ var tip = dpAdmEl('admTip'); if(tip) tip.hidden = true; });
+  document.addEventListener('keydown', function(e){ var r = e.key === 'Enter' && e.target.closest && e.target.closest('tr[data-adm-user]'); if(r) dpAdmOpenUser(parseInt(r.getAttribute('data-adm-user'), 10)); });
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.ud [data-user]')) dpCloseModal(); }, true);
 
   function dpAdmExport(){
     if(!dpAdm.data) return;
@@ -20919,7 +21680,7 @@ function pyRunSource(source, globalsEnv, printFn){
   // 2) An on/off button clicked again within a blink is ignored, so spamming it flips it once.
   // 3) Once a page has settled, anything a click re-draws appears instantly instead of replaying
   //    the page's entrance animations (that replay is what made lists look like they reloaded).
-  var DP_RADIO_SEL = '#srcTopicList .src-topic, #srcTabs .src-tab, [data-src-level], [data-cs-topic2], [data-cs-filter], [data-drill-topic], [data-drill-level], [data-help-cat], [data-adm-mode], [data-adm-range], [data-adm-sort], [data-adm-fb], [data-sp-topic], [data-vis]';
+  var DP_RADIO_SEL = '#srcTopicList .src-topic, #srcTabs .src-tab, [data-src-level], [data-cs-topic2], [data-cs-filter], [data-drill-topic], [data-drill-level], [data-help-cat], [data-adm-mode], [data-adm-range], [data-adm-sort], [data-adm-fb], [data-sp-topic], [data-vis], [data-nt-tab]';
   var DP_TOGGLE_SEL = '[aria-pressed], [data-watch-row], [data-watch-toggle], [data-cs-know], [data-vote], #themeToggle, #wcCC';
   var DP_SPAM_MS = 280, dpLastClick = {key: null, at: 0};
   function dpClickKey(b){
@@ -20965,8 +21726,287 @@ function pyRunSource(source, globalsEnv, printFn){
   })();
   dpCalmReset();
 
+  // Docs: after opening a topic, bring it to the top of the topic list so its chapters are in view.
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#learn .learn-topic-btn');
+    if(!b) return;
+    setTimeout(function(){
+      var side = document.querySelector('#learn .docs-sidebar'), btn = document.querySelector('#learn .learn-topic-btn[aria-expanded="true"]');
+      if(!side || !btn || side.scrollHeight <= side.clientHeight) return;
+      var top = btn.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop - 8;
+      try { side.scrollTo({top: Math.max(0, top), behavior: 'smooth'}); } catch(err){ side.scrollTop = top; }
+    }, 60);
+  });
+
+  // ---------- Real watch tracking (server-side) ----------
+  // While a video actually plays (tab visible), the played stretches are sent to /api/watch every
+  // 15 seconds. The server keeps 10-second coverage and marks the video done at 90%. Until then the
+  // "Watched" button is a locked status, so it can't be clicked on. Falls back to the old behaviour
+  // when there's no account/server (or the watch table isn't set up yet).
+  var dpWatchSrv = {ready: false, items: {}}, dpWt = {vid: null, segs: [], cur: null, lastPos: -1, sentAt: 0, busy: false};
+  function dpWatchLocked(){ return !!(dpWatchSrv.ready && dpMe); }
+  function dpWatchSrvInfo(vid){ return (vid && dpWatchSrv.items[vid]) || {pct: 0, done: false}; }
+  function dpWatchStatusBtn(row, vid, i, big){
+    var info = dpWatchSrvInfo(vid), done = row.watched || info.done;
+    var cls = (big ? 'btn watch-status' : 'mini-btn watch-status') + (done ? ' on is-on' : ' locked');
+    var label = done ? 'Watched' : info.pct ? info.pct + '% watched' : 'Watch to unlock';
+    var tip = done ? 'You watched this one.' : 'Watch at least 90% of the video to mark it watched' + (info.pct ? ' (you\'re at ' + info.pct + '%)' : '') + '.';
+    return '<span class="' + cls + '" role="status" title="' + escapeAttr(tip) + '" aria-label="' + escapeAttr(tip) + '" data-watch-status="' + escapeAttr(vid) + '">' +
+      (done ? DP_ICONS.check : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>') +
+      '<span>' + label + '</span>' + (!done && info.pct ? '<i class="ws-bar"><i style="width:' + info.pct + '%"></i></i>' : '') + '</span>';
+  }
+  function dpWatchMarkDone(vid){
+    var row = dpVideoRow(vid);
+    if(!row || row.watched) return;
+    row.watched = true; row.watchedAt = Date.now();
+    saveBookmarks();
+    var key = dpRowKey(row);
+    if(!dpProg.once['watched:' + key]) dpStat('videosWatched');
+    dpAwardXp(15, 'Watched ' + (row.title || 'a video'), 'watched:' + key);
+  }
+  function dpWatchRepaint(vid){
+    if(dpCurrentPage === 'watch' && dpWatchVid === vid) dpRenderWatch(false);
+    if(dpCurrentPage === 'resources'){ var row = dpVideoRow(vid), i = row ? bookmarkRows.indexOf(row) : -1; if(i > -1) dpRefreshCard(i); }
+  }
+  function dpLoadWatchSrv(){
+    if(!dpMe) return;
+    dpApi('GET', '/api/watch').then(function(r){
+      if(!r.ok || !r.data || !r.data.ready) return;
+      dpWatchSrv = {ready: true, items: r.data.items || {}};
+      Object.keys(dpWatchSrv.items).forEach(function(v){ if(dpWatchSrv.items[v].done) dpWatchMarkDone(v); });
+      if(dpCurrentPage === 'resources') renderSources();
+      if(dpCurrentPage === 'watch') dpRenderWatch(false);
+    });
+  }
+  dpWhenMe(function(me){ if(me) dpLoadWatchSrv(); });
+
+  function dpWtClose(){ if(dpWt.cur && dpWt.cur[1] - dpWt.cur[0] >= 1) dpWt.segs.push(dpWt.cur); dpWt.cur = null; dpWt.lastPos = -1; }
+  function dpWtSend(beacon){
+    dpWtClose();
+    var vid = dpWt.vid, segs = dpWt.segs;
+    if(!vid || !segs.length || !dpWatchLocked()) { dpWt.segs = []; return; }
+    var dur = 0;
+    try { if(dpYtPlayer && dpYtPlayerVid === vid) dur = dpYtPlayer.getDuration() || 0; } catch(e){}
+    dur = Math.round(dur || dpVideoDuration(vid) || 0);
+    if(!dur) return;
+    dpWt.segs = []; dpWt.sentAt = Date.now();
+    var body = {vid: vid, dur: dur, segs: segs.map(function(s){ return [Math.floor(s[0]), Math.ceil(s[1])]; })};
+    if(beacon){
+      try { fetch('/api/watch', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); } catch(e){}
+      return;
+    }
+    dpApi('POST', '/api/watch', body).then(function(r){
+      if(!r.ok || !r.data) return;
+      var before = dpWatchSrvInfo(vid);
+      dpWatchSrv.items[vid] = {pct: r.data.pct, done: r.data.done};
+      if(r.data.done && !before.done) dpWatchMarkDone(vid);
+      if(r.data.pct !== before.pct || r.data.done !== before.done) dpWatchRepaint(vid);
+    });
+  }
+  // 1-second sampler: only real playback in a visible tab counts.
+  setInterval(function(){
+    if(!dpWatchLocked()) return;
+    var playing = false, pos = 0, vid = dpYtPlayerVid;
+    try { playing = dpCurrentPage === 'watch' && !document.hidden && dpYtPlayer && dpYtPlayer.getPlayerState && dpYtPlayer.getPlayerState() === 1; if(playing) pos = dpYtPlayer.getCurrentTime(); } catch(e){ playing = false; }
+    if(vid !== dpWt.vid){ if(dpWt.vid) dpWtSend(); dpWt.vid = vid; dpWt.segs = []; dpWt.cur = null; dpWt.lastPos = -1; }
+    if(!playing){ dpWtClose(); }
+    else {
+      var step = pos - dpWt.lastPos;
+      if(dpWt.cur && step > 0 && step < 2.6) dpWt.cur[1] = pos;        // normal playback (up to 2x)
+      else { dpWtClose(); dpWt.cur = [pos, pos]; }                      // started, or jumped
+      dpWt.lastPos = pos;
+    }
+    if(Date.now() - dpWt.sentAt > 15000 && (dpWt.segs.length || (dpWt.cur && dpWt.cur[1] - dpWt.cur[0] >= 10))) dpWtSend();
+  }, 1000);
+  window.addEventListener('pagehide', function(){ dpWtSend(true); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) dpWtSend(false); });
+  (function(){
+    var leave = dpLeaveWatch;
+    dpLeaveWatch = function(){ dpWtSend(false); return leave.apply(this, arguments); };
+  })();
+  // Local test hook (localhost only): lets the automated tests stand in for the YouTube player.
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__dpWtTest = function(player, vid){ dpYtPlayer = player; dpYtPlayerVid = vid; dpWatchFailed = false; };
+
+  // ---------- Page views for the dashboard (anonymous counts, no ids) ----------
+  // dp_src remembers where a visitor first came from (for 30 days) so a sign-up can be credited to it.
+  (function(){
+    if(!/^https?:$/.test(location.protocol)) return;
+    try {
+      if(!/(^|;\s*)dp_src=/.test(document.cookie)){
+        var ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch(e){}
+        if(ref === location.hostname) ref = '';
+        var utm = (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1];
+        var v = JSON.stringify({r: (utm ? decodeURIComponent(utm) : ref || 'direct').slice(0, 80), l: location.pathname.slice(0, 120)});
+        document.cookie = 'dp_src=' + encodeURIComponent(v) + '; Max-Age=' + (30 * 86400) + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      }
+    } catch(e){}
+  })();
+  var dpHitLast = '', dpHitEntry = true;
+  try { dpHitEntry = !sessionStorage.getItem('dp-hit'); sessionStorage.setItem('dp-hit', '1'); } catch(e){}
+  function dpSendHit(id){
+    if(!/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return;
+    setTimeout(function(){
+      var path = (typeof DP_ROUTING !== 'undefined' && DP_ROUTING) ? location.pathname : '/' + (id === 'home' ? '' : id);
+      if(path === dpHitLast) return;
+      dpHitLast = path;
+      var body = {path: path, ref: dpHitEntry ? document.referrer : '', entry: dpHitEntry};
+      dpHitEntry = false;
+      try { fetch('/api/hit', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); } catch(e){} }, 400);
+  }
+  (function(){
+    var onPage = dpOnPage;
+    dpOnPage = function(id){ var r = onPage.apply(this, arguments); if(dpReady && id === dpCurrentPage) dpSendHit(id); return r; };
+  })();
+
+  // ---------- My notes (/notes) ----------
+  // One place for every private note: the Notes box next to each YouTube video (fn-video-notes-v1)
+  // and the older per-topic Docs notes (fn-learn-notes-<Topic>). Nothing here ever deletes a note;
+  // emptying one just leaves it blank.
+  var dpNt = {tab: 'all', q: '', open: null, timer: null};
+  function dpDocNoteKey(tp){ return 'fn-learn-notes-' + tp; }
+  function dpDocNote(tp){
+    var v = '';
+    try { v = localStorage.getItem(dpDocNoteKey(tp)) || ''; } catch(e){}
+    if(/^"[\s\S]*"$/.test(v)){ try { v = JSON.parse(v); } catch(e){} }
+    return String(v || '');
+  }
+  function dpAllNotes(){
+    var out = [];
+    Object.keys(dpVNotes || {}).forEach(function(vid){
+      var n = dpVNotes[vid]; if(!n || !String(n.text || '').trim()) return;
+      var row = dpVideoRow(vid), meta = (DP.videos || {})[vid] || {};
+      out.push({kind: 'video', id: vid, title: (row && row.title) || meta.t || 'Video', sub: (row && row.creator) || meta.a || 'YouTube',
+        topic: row ? normalizeBookmarkTopic(row.topic) : '', text: n.text, t: n.t || 0});
+    });
+    DP_TOPICS.forEach(function(tp){
+      var txt = dpDocNote(tp); if(!txt.trim()) return;
+      var ts = 0; try { var m = JSON.parse(localStorage.getItem('fn-sync-meta') || '{}'); ts = m[dpDocNoteKey(tp)] || 0; } catch(e){}
+      out.push({kind: 'doc', id: tp, title: tp + ' notes', sub: 'Written while reading the Docs', topic: tp, text: txt, t: ts});
+    });
+    return out.sort(function(a, b){ return (b.t || 0) - (a.t || 0); });
+  }
+  function dpNtStamps(text){ return typeof dpVNoteStamps === 'function' ? dpVNoteStamps(text) : []; }
+  function dpNtPreview(text, q){
+    var lines = String(text).split('\n').filter(function(l){ return l.trim(); }).slice(0, 6);
+    return lines.map(function(l){
+      var h = dpEsc(l).replace(/\b(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\b/g, '<i class="nt-ts">$&</i>');
+      if(q) h = h.replace(new RegExp('(' + dpEsc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'ig'), '<mark>$1</mark>');
+      return '<span>' + h + '</span>';
+    }).join('');
+  }
+  function dpRenderNotes(){
+    var grid = document.getElementById('notesGrid'); if(!grid) return;
+    var all = dpAllNotes(), q = dpNt.q.trim().toLowerCase();
+    var nV = all.filter(function(n){ return n.kind === 'video'; }).length, nD = all.length - nV;
+    var tabs = document.getElementById('notesTabs');
+    tabs.innerHTML = [['all', 'All', all.length], ['video', 'Videos', nV], ['doc', 'Docs', nD]].map(function(t){
+      return '<button type="button" data-nt-tab="' + t[0] + '" class="' + (dpNt.tab === t[0] ? 'on' : '') + '" aria-pressed="' + (dpNt.tab === t[0]) + '">' + t[1] + ' <i>' + t[2] + '</i></button>';
+    }).join('');
+    var list = all.filter(function(n){ return (dpNt.tab === 'all' || n.kind === dpNt.tab) && (!q || (n.title + ' ' + n.text + ' ' + n.sub).toLowerCase().indexOf(q) > -1); });
+    var words = list.reduce(function(s, n){ return s + (n.text.trim().match(/\S+/g) || []).length; }, 0);
+    document.getElementById('notesCount').textContent = list.length ? list.length + ' note' + (list.length === 1 ? '' : 's') + ' · ' + dpAdmNum(words) + ' words' : '';
+    if(!all.length){
+      grid.innerHTML = '<div class="nt-empty"><span class="nt-empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>' +
+        '<b>No notes yet</b><p>Open any YouTube course and write in the <b>Notes</b> box next to the video. Timestamps you add there become jump links.</p>' +
+        '<button type="button" class="btn btn-grad" data-src-kind="youtube">Browse YouTube courses</button></div>';
+      return;
+    }
+    if(!list.length){ grid.innerHTML = '<p class="adm-empty">No notes match “' + dpEsc(dpNt.q) + '”.</p>'; return; }
+    grid.innerHTML = list.map(function(n){
+      var stamps = n.kind === 'video' ? dpNtStamps(n.text) : [];
+      var art = n.kind === 'video'
+        ? '<span class="nt-thumb"><img src="https://i.ytimg.com/vi/' + escapeAttr(n.id) + '/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>' + DP_ICONS.play + '</i></span>'
+        : '<span class="nt-thumb doc">' + (typeof catIcon === 'function' ? catIcon(n.topic, 'lg') : DP_ICONS.book) + '</span>';
+      return '<article class="nt-card k-' + n.kind + '" data-nt-open="' + n.kind + ':' + escapeAttr(n.id) + '" tabindex="0">' + art +
+        '<div class="nt-body"><div class="nt-meta">' + (n.topic ? '<span class="nt-topic">' + dpEsc(n.topic) + '</span>' : '') + '<span>' + (n.kind === 'video' ? 'Video' : 'Docs') + '</span>' + (n.t ? '<time>' + dpRelTime(n.t) + '</time>' : '') + '</div>' +
+          '<h3>' + dpEsc(n.title) + '</h3><small class="nt-sub">' + dpEsc(n.sub) + '</small>' +
+          '<div class="nt-preview">' + dpNtPreview(n.text, q) + '</div>' +
+          '<div class="nt-foot"><span>' + (n.text.trim().match(/\S+/g) || []).length + ' words' + (stamps.length ? ' · ' + stamps.length + ' timestamp' + (stamps.length === 1 ? '' : 's') : '') + '</span><span class="nt-edit">Open ' + DP_ICONS.arrow + '</span></div></div></article>';
+    }).join('');
+  }
+  // Editor: a big note pad in a window, saved as you type.
+  function dpNtOpen(kind, id){
+    var n = dpAllNotes().filter(function(x){ return x.kind === kind && x.id === id; })[0];
+    if(!n) return;
+    dpNt.open = {kind: kind, id: id};
+    var stamps = kind === 'video' ? dpNtStamps(n.text) : [];
+    dpOpenModal('<div class="nt-editor">' +
+      '<div class="nt-ed-head"><div><span class="nt-topic">' + dpEsc(n.topic || (kind === 'video' ? 'Video' : 'Docs')) + '</span><h3 id="appModalTitle">' + dpEsc(n.title) + '</h3><small>' + dpEsc(n.sub) + '</small></div>' +
+        (kind === 'video' ? '<button type="button" class="btn btn-sm" data-play="' + escapeAttr(id) + '">' + DP_ICONS.play + 'Open video</button>' : '<button type="button" class="btn btn-sm" data-docs-topic="' + escapeAttr(id) + '">' + DP_ICONS.book + 'Open ' + dpEsc(id) + ' docs</button>') + '</div>' +
+      '<textarea id="ntText" class="wn-text nt-text" maxlength="' + (kind === 'video' ? 5000 : 20000) + '" aria-label="Your note">' + dpEsc(n.text) + '</textarea>' +
+      '<div class="nt-ed-foot"><div class="wn-jumps" id="ntJumps">' + (stamps.length ? '<span>Jump to</span>' + stamps.map(function(s){ return '<button type="button" class="wn-jump" data-play="' + escapeAttr(id) + '" data-play-t="' + s + '">' + dpClock(s) + '</button>'; }).join('') : '') + '</div>' +
+        '<span class="wn-saved" id="ntSaved">Saved</span></div>' +
+    '</div>', {wide: true, onClose: function(){ dpNtFlush(); dpNt.open = null; if(dpCurrentPage === 'notes') dpRenderNotes(); }});
+    setTimeout(function(){ var ta = document.getElementById('ntText'); if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }, 60);
+  }
+  function dpNtFlush(){
+    if(!dpNt.timer || !dpNt.open) return;
+    clearTimeout(dpNt.timer); dpNt.timer = null;
+    var ta = document.getElementById('ntText'); if(!ta) return;
+    var o = dpNt.open, text = ta.value;
+    if(o.kind === 'video'){ dpVNotes[o.id] = {t: Date.now(), text: text}; dpSave(VNOTES_KEY, dpVNotes); if(dpVNoteVid === o.id){ var w = document.getElementById('watchNotes'); if(w && document.activeElement !== w) w.value = text; } }
+    else { try { localStorage.setItem(dpDocNoteKey(o.id), text); } catch(e){} }
+    var s = document.getElementById('ntSaved'); if(s){ s.textContent = 'Saved'; s.className = 'wn-saved on'; }
+  }
+  document.addEventListener('input', function(e){
+    if(e.target.id === 'notesQ'){ dpNt.q = e.target.value; dpRenderNotes(); return; }
+    if(e.target.id !== 'ntText') return;
+    var s = document.getElementById('ntSaved'); if(s){ s.textContent = 'Saving…'; s.className = 'wn-saved'; }
+    clearTimeout(dpNt.timer); dpNt.timer = setTimeout(dpNtFlush, 500);
+  });
+  document.addEventListener('click', function(e){
+    var b;
+    if((b = e.target.closest('[data-nt-tab]'))){ dpNt.tab = b.getAttribute('data-nt-tab'); dpRenderNotes(); return; }
+    if((b = e.target.closest('[data-nt-open]'))){ var p = b.getAttribute('data-nt-open').split(':'); dpNtOpen(p[0], p.slice(1).join(':')); return; }
+    if(e.target.closest('.nt-editor [data-play], .nt-editor [data-docs-topic]')){ dpNtFlush(); dpCloseModal(); }
+  }, false);
+  document.addEventListener('keydown', function(e){ var c = e.key === 'Enter' && e.target.closest && e.target.closest('[data-nt-open]'); if(c && e.target === c){ var p = c.getAttribute('data-nt-open').split(':'); dpNtOpen(p[0], p.slice(1).join(':')); } });
+  window.addEventListener('pagehide', dpNtFlush);
+
+  // ---------- Ad preview (admins only, switched on from the dashboard) ----------
+  // Made-up ads in the empty side gutters of wide screens, to see how real ones would sit.
+  // Nobody else ever sees them. Hidden while an exam, essay, challenge or video is in progress.
+  var DP_FAKE_ADS = [
+    {brand: 'CloudNest', glyph: '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/>', c1: '#6366F1', c2: '#22D3EE', head: 'Ship your app in one click', body: 'Managed servers for side projects. Free tier, no card.', cta: 'Try it free'},
+    {brand: 'LogLion', glyph: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8 11h6M11 8v6"/>', c1: '#F59E0B', c2: '#EF4444', head: 'grep, but for every server', body: 'Search a month of logs in under a second.', cta: 'See the demo'},
+    {brand: 'PodPilot', glyph: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>', c1: '#14B8A6', c2: '#3B82F6', head: 'Kubernetes without the headache', body: 'One dashboard for every cluster you run.', cta: 'Start in 5 min'},
+    {brand: 'ByteForge', glyph: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>', c1: '#A855F7', c2: '#EC4899', head: 'The keyboard devs keep', body: 'Hot-swap switches, 30-day return.', cta: 'Shop now'}
+  ];
+  function dpAdOn(){ return !!(dpMe && dpMe.admin && dpLoad('fn-ad-preview', false)); }
+  function dpAdCard(ad, tall){
+    return '<a class="fake-ad' + (tall ? ' tall' : '') + '" href="#" data-fake-ad style="--a1:' + ad.c1 + ';--a2:' + ad.c2 + '"><span class="fa-label">Sample ad</span>' +
+      '<span class="fa-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ad.glyph + '</svg></span>' +
+      '<b class="fa-brand">' + ad.brand + '</b><span class="fa-head">' + ad.head + '</span><span class="fa-body">' + ad.body + '</span><span class="fa-cta">' + ad.cta + ' →</span></a>';
+  }
+  function dpPaintAds(){
+    var on = dpAdOn(), rails = document.getElementById('adRails');
+    if(!on){ if(rails) rails.remove(); document.body.classList.remove('ad-preview'); return; }
+    if(!rails){
+      rails = document.createElement('div'); rails.id = 'adRails'; rails.setAttribute('aria-hidden', 'true');
+      var k = Math.floor(Date.now() / 60000) % DP_FAKE_ADS.length;
+      rails.innerHTML = '<div class="ad-rail left">' + dpAdCard(DP_FAKE_ADS[k], true) + '</div><div class="ad-rail right">' + dpAdCard(DP_FAKE_ADS[(k + 1) % DP_FAKE_ADS.length], true) + dpAdCard(DP_FAKE_ADS[(k + 2) % DP_FAKE_ADS.length]) + '</div>';
+      document.body.appendChild(rails);
+    }
+    document.body.classList.add('ad-preview');
+    var busy = dpCurrentPage === 'essay' || dpCurrentPage === 'watch' || (dpCurrentPage === 'tools' && typeof dpChState !== 'undefined' && dpChState.mission) ||
+      (dpCurrentPage === 'exam' && document.getElementById('exam') && document.getElementById('exam').classList.contains('exam-mode-run'));
+    rails.classList.toggle('quiet', !!busy);
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('[data-fake-ad]')){ e.preventDefault(); return; }
+    if(e.target.closest('#admAdToggle')){ dpSave('fn-ad-preview', !dpLoad('fn-ad-preview', false)); dpPaintAds(); dpAdToggleLabel(); }
+    setTimeout(dpPaintAds, 50);
+  });
+  function dpAdToggleLabel(){ var b = document.getElementById('admAdToggle'); if(b){ var on = dpLoad('fn-ad-preview', false); b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.lastChild.textContent = on ? 'Ad preview: on' : 'Ad preview: off'; } }
+  dpWhenMe(function(){ dpPaintAds(); dpAdToggleLabel(); });
+  (function(){
+    var onPage = dpOnPage;
+    dpOnPage = function(id){ var r = onPage.apply(this, arguments); setTimeout(dpPaintAds, 30); return r; };
+  })();
+
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps practice', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Terminal Labs · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps', admin: 'Dashboard · DevOps'};
+  var DP_PAGE_TITLES = {watch: 'Watch · DevOps', home: 'DevOps practice', learn: 'Docs · DevOps', cheatsheets: 'Cheat sheets · DevOps', resources: 'Sources · DevOps', exam: 'Exam · DevOps', essay: 'Essay · DevOps', tools: 'Challenges · DevOps', profile: 'Profile · DevOps', settings: 'Settings · DevOps', privacy: 'Privacy Policy · DevOps', cookies: 'Cookie Policy · DevOps', terms: 'Terms of Use · DevOps', help: 'Help center · DevOps', admin: 'Dashboard · DevOps', notes: 'My notes · DevOps'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;
@@ -20979,9 +22019,10 @@ function pyRunSource(source, globalsEnv, printFn){
     if(id === 'settings') dpFillProfileForm();
     if(id === 'user') dpRenderUser();
     if(id === 'admin') dpRenderAdmin();
+    if(id === 'notes') dpRenderNotes();
     if(id === 'cheatsheets') dpRenderCheats();
     if(id === 'resources') renderSources();
-    if(id === 'tools') dpRenderDrills();
+    if(id === 'tools') dpRenderChallenges();
     if(id === 'exam') dpExamAfterRender();
     if(id === 'watch') dpRenderWatch(true);
     else if(prev === 'watch') dpLeaveWatch();
@@ -21023,7 +22064,7 @@ function pyRunSource(source, globalsEnv, printFn){
   dpLoadMe().then(function(me){ if(me || !dpAuth.available){ dpMarkVisit(); dpRefreshChrome(); } if(me) dpSyncStart(); });
   dpLoadReviewSummary();
   // Read-only hooks for the automated smoke tests (no effect on the page).
-  window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, drillMatch: dpDrillMatch, level: dpLevelInfo, splitComment: dpSplitComment};
+  window.__dpTest = {gen: dpGeneratedItem, grade: dpLocalGradeEssay, level: dpLevelInfo, splitComment: dpSplitComment};
 
   // exam + essay glue that needs the exam/essay scope above
   function dpExamFinished(correct, total){

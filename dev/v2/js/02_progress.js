@@ -102,6 +102,7 @@
     var vt = typeof dpVideoTestStats === 'function' ? dpVideoTestStats() : {passed: 0};
     var cs = typeof dpCourseStats === 'function' ? dpCourseStats() : {done: 0};
     var lv = dpLevelInfo(dpProg.total).level, best = dpBestStreak();
+    var chN = typeof dpChDoneCount === 'function' ? dpChDoneCount() : 0, chAll = typeof DP_MISSIONS !== 'undefined' ? DP_MISSIONS.length : 12;
     var hours = (dpProg.log || []).map(function(l){ return new Date(l.ts).getHours(); });
     var firstMonth = Object.keys(dpProg.days).some(function(k){ var d = new Date(k + 'T12:00:00'); return d >= DP_LAUNCH && d - DP_LAUNCH < 31 * 86400000; });
     var c = function(id, cat, name, desc, cur, goal){ return {id: id, cat: cat, name: name, desc: desc, ok: cur >= goal, cur: Math.min(cur, goal), goal: goal}; };
@@ -127,9 +128,10 @@
       c('exams-5', 'Exam', 'Exam veteran', 'Submit 5 exams', st.examsTaken || 0, 5),
       c('essay', 'Writing', 'Wordsmith', 'Submit an essay', st.essays || 0, 1),
       c('essays-5', 'Writing', 'Author', 'Submit 5 essays', st.essays || 0, 5),
-      c('drills-10', 'Terminal Labs', 'Warm-up', 'Get 10 Terminal Labs commands right', st.drillsCorrect || 0, 10),
-      c('drills-50', 'Terminal Labs', 'Terminal native', 'Get 50 Terminal Labs commands right', st.drillsCorrect || 0, 50),
-      c('drills-200', 'Terminal Labs', 'Shell wizard', 'Get 200 Terminal Labs commands right', st.drillsCorrect || 0, 200),
+      // (older Terminal Labs drill counts still count, so nobody loses a badge)
+      c('drills-10', 'Challenges', 'Warm-up', 'Finish 3 challenges', (st.drillsCorrect || 0) >= 10 ? 3 : chN, 3),
+      c('drills-50', 'Challenges', 'Terminal native', 'Finish 8 challenges', (st.drillsCorrect || 0) >= 50 ? 8 : chN, 8),
+      c('drills-200', 'Challenges', 'Shell wizard', 'Finish all ' + chAll + ' challenges', (st.drillsCorrect || 0) >= 200 ? chAll : chN, chAll),
       c('streak-3', 'Streaks', 'On a roll', '3-day streak', best, 3),
       c('streak-7', 'Streaks', 'Week warrior', '7-day streak', best, 7),
       c('streak-14', 'Streaks', 'Fortnight', '14-day streak', best, 14),

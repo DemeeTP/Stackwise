@@ -5,6 +5,7 @@ import {
   json, error, readCookie, cookie, randomToken, sha256, safeNext, now,
   createSession, clearSessionCookie,
 } from "../../lib/util.js";
+import { recordSignup } from "../../lib/meta.js";
 
 const STATE_COOKIE = "oauth_state";
 
@@ -102,6 +103,7 @@ export async function onRequest(context) {
     const handle = (url.searchParams.get("user") || "tester").replace(/[^a-z0-9]/gi, "").slice(0, 20) || "tester";
     const r = await findOrCreateUser(env, "dev", handle, { email: url.searchParams.get("email") || (handle + "@example.test"), name: handle, avatar: "", handle }, url.searchParams.get("mode") !== "login");
     if (!r.id) return redirectHome("nosignup");
+    if (r.isNew) await recordSignup(env, request, r.id, "dev");
     return new Response(null, { status: 303, headers: { Location: withWelcome(safeNext(url.searchParams.get("next")), r.isNew), "Set-Cookie": await createSession(env, r.id) } });
   }
 
@@ -138,6 +140,7 @@ export async function onRequest(context) {
     // "Log in" never creates an account: someone who hasn't signed up is sent back to sign up first.
     const r = await findOrCreateUser(env, provider, prof.id, prof, saved.m !== "login");
     if (!r.id) return redirectHome("nosignup", clearState);
+    if (r.isNew) await recordSignup(env, request, r.id, provider);
     const headers = new Headers({ Location: withWelcome(safeNext(saved.n), r.isNew), "Cache-Control": "no-store" });
     headers.append("Set-Cookie", clearState);
     headers.append("Set-Cookie", await createSession(env, r.id));

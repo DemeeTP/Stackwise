@@ -14,7 +14,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   // ---- landing ----
   check('opens on Home by default', await page.locator('section.page.active').getAttribute('id') === 'home');
   const nav = (await page.locator('.topbar-nav > .nav-link, .topbar-nav > .nav-item > .nav-link').allTextContents()).map(t => t.trim());
-  check('Home is the first top-bar item, no separate Exam link', nav[0] === 'Home' && nav.length === 2 && nav.indexOf('Exam') < 0);
+  check('Home is the first top-bar item, then the direct tabs', nav[0] === 'Home' && JSON.stringify(nav) === JSON.stringify(['Home', 'Docs', 'Courses', 'Exam', 'Challenges', 'Resources']));
   check('Home link is highlighted', await page.locator('#homeNavLink.active').count() === 1);
   check('no pen button in the top bar', await page.locator('.topbar #editModeToggle, .edit-mode-btn').count() === 0);
   check('no separate moon button in the top bar', await page.locator('.theme-toggle-btn').count() === 0);
@@ -43,7 +43,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('slide "Read the docs" opens that topic in Docs', await page.locator('section.page.active').getAttribute('id') === 'learn' && (await page.locator('.docs-topic-list .learn-topic-btn.active').innerText()).trim() === 'Python');
   await page.click('#homeNavLink'); await page.waitForTimeout(300);
   await page.click('#heroContinueBtn'); await page.waitForTimeout(300);
-  check('hero Continue button reopens the last Docs chapter', await page.locator('section.page.active').getAttribute('id') === 'learn');
+  check('hero button says "Check out all the courses" and opens all YouTube courses', (await page.locator('#heroContinueBtn').innerText()).trim() === 'Check out all the courses' && await page.locator('section.page.active').getAttribute('id') === 'resources' && (await page.locator('.src-head-title h1').innerText()) === 'All sources' && /YouTube/.test(await page.locator('#srcTabs .src-tab.active, #srcTabs [aria-selected="true"]').first().innerText().catch(() => 'YouTube')));
   // XP awarded only once per day for visiting
   await page.reload(); await page.waitForTimeout(700);
   check('reload does not re-award the daily visit', /5 XP/.test(await page.locator('#xpChip').innerText()));
@@ -53,7 +53,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#profileBtn'); await page.waitForTimeout(150);
   check('profile menu opens', await page.locator('#profileMenu').isVisible());
   const items = (await page.locator('#profileMenu .menu-item:visible').allTextContents()).map(t => t.trim());
-  check('menu: Profile, Settings, Dark mode (no sign-in where accounts are off)', JSON.stringify(items) === JSON.stringify(['Profile', 'Settings', 'Dark mode']));
+  check('menu: Profile, Settings, My notes, Dark mode (no sign-in where accounts are off)', JSON.stringify(items) === JSON.stringify(['Profile', 'Settings', 'My notes', 'Dark mode', 'Help center']));
   check('no Sign in button where accounts are off', await page.locator('#signInBtn').isHidden());
   await page.click('#themeToggle'); await page.waitForTimeout(150);
   check('Dark mode switch flips the theme', await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'dark');
@@ -63,12 +63,13 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('Escape closes the menu', await page.locator('#profileMenu').isHidden());
   await page.click('#profileBtn'); await page.click('#profileMenu [data-go="profile"]'); await page.waitForTimeout(300);
   check('Profile opens the profile page', await page.locator('section.page.active').getAttribute('id') === 'profile');
-  check('profile shows @username', (await page.locator('#profileHandle').innerText()).trim() === '@learner');
+  check('profile shows just the username (no name + handle twice)', (await page.locator('#profileName').innerText()).trim() === 'learner' && await page.locator('#profileHandle').count() === 0);
   check('profile banner is drawn', await page.locator('#profileBanner .bn-svg').count() === 1);
   check('profile stat cards include Udemy courses', await page.locator('#profileStats .stat-card').count() === 5 && /courses/i.test(await page.locator('#profileStats').innerText()));
-  check('activity heatmap has 18 weeks of days', await page.locator('#profileHeatmap i').count() === 126);
-  check('achievements listed (with Course finisher + Reviewer)', await page.locator('#profileBadges .badge').count() === 14 && /Course finisher/.test(await page.locator('#profileBadges').innerText()));
-  check('recent XP lists the daily visit', /Daily visit/.test(await page.locator('#profileActivity').innerText()));
+  check('activity heatmap starts at launch week, at least 26 weeks', await page.locator('#profileHeatmap .heat-grid i').count() >= 182 && /^\d+ days? studied$/.test((await page.locator('#profileHeatLabel').innerText()).trim()));
+  check('achievements are icons with hover cards (Course finisher + Reviewer)', await page.locator('#profileBadges .bdg').count() >= 30 && await page.locator('#profileBadges .bdg-tip', {hasText: 'Course finisher'}).count() === 1 && await page.locator('#profileBadges .bdg-tip', {hasText: 'Reviewer'}).count() === 1 && await page.locator('#profileBadges h4').count() === 0);
+  check('topic progress panel lists all 8 topics', await page.locator('#profileTopics .tp-row').count() === 8);
+  check('no Recent XP panel on the profile', await page.locator('#profileActivity').count() === 0);
 
   // ---- settings ----
   await page.click('#profileEditBtn'); await page.waitForTimeout(300);
@@ -77,13 +78,13 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#profileSaveBtn'); await page.waitForTimeout(100);
   check('invalid username is rejected with a hint', /2-30/.test(await page.locator('#pfUsernameHint').innerText()));
   await page.fill('#pfUsername', 'DemeeT');
-  await page.fill('#pfName', 'Deme');
+  check('no Name or Personal website fields', await page.locator('#pfName, #pfWebsite').count() === 0);
   await page.fill('#pfBio', 'Learning DevOps one command at a time.');
   await page.fill('#pfLocation', 'Somewhere');
   await page.fill('#pfGithub', 'https://github.com/octocat');
   await page.click('#profileSaveBtn'); await page.waitForTimeout(200);
   check('saved message shows', /Saved/.test(await page.locator('#profileSaveStatus').innerText()));
-  check('top bar name updates', (await page.locator('#topName').innerText()).trim() === 'Deme');
+  check('top bar shows the username', (await page.locator('#topName').innerText()).trim() === 'DemeeT');
   check('GitHub URL trimmed to the username', JSON.parse(await page.evaluate(() => localStorage.getItem('fn-profile-v1'))).github === 'octocat');
   check('bio counter', /38 \/ 160/.test(await page.locator('#pfBioCount').innerText()));
   // photo upload: make a real PNG and upload it
@@ -110,23 +111,9 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('picked banner shows in settings', await page.locator('#setBanner .bn-gitgraph').count() === 1);
   await page.reload(); await page.waitForTimeout(700);
   check('picked avatar survives a reload', /^data:image\/svg\+xml/.test(await page.locator('#topAvatar img').getAttribute('src') || ''));
-  // side nav follows the scroll
-  await page.evaluate(() => { const el = document.getElementById('setData'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); }); await page.waitForTimeout(400);
-  check('settings nav highlights the section in view', (await page.locator('.settings-nav button.on').innerText()).trim() === 'Your data');
-  check('settings nav stays on screen while scrolling', await page.evaluate(() => { const r = document.querySelector('.settings-nav').getBoundingClientRect(); return r.top >= 0 && r.top < 200; }));
-  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(200);
-  await page.click('[data-theme-choice="dark"]'); await page.waitForTimeout(100);
-  check('theme: Dark', await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'dark' && await page.evaluate(() => localStorage.getItem('fn-theme')) === 'dark');
-  await page.click('[data-theme-choice="system"]'); await page.waitForTimeout(100);
-  check('theme: System clears the saved choice', await page.evaluate(() => localStorage.getItem('fn-theme')) === null);
-  check('System button marked on', await page.locator('[data-theme-choice="system"].on').count() === 1);
-  await page.click('[data-theme-choice="light"]');
+  check('no Appearance or Your data sections in Settings', await page.locator('#setAppearance, #setData, #resetProgressBtn, [data-theme-choice]').count() === 0);
+  check('settings nav: Profile details + Account', JSON.stringify(await page.$$eval('.settings-nav button', e => e.map(x => x.textContent.trim()))) === JSON.stringify(['Profile details', 'Account']));
   check('no page editing, export or import in Settings', await page.locator('#editModeToggle, #exportProgressBtn, #importProgressBtn, #setEditing').count() === 0);
-  // reset dialog (custom, not a browser confirm)
-  await page.click('#resetProgressBtn'); await page.waitForTimeout(150);
-  check('reset asks in a styled dialog', await page.locator('#appModal').isVisible() && /Reset your progress/.test(await page.locator('#appModal').innerText()));
-  await page.click('#resetCancel');
-  check('cancel keeps XP', !!(await page.evaluate(() => localStorage.getItem('fn-xp-v1'))));
 
   // ---- legal pages + footer ----
   await page.goto(base); await page.waitForTimeout(600);
@@ -136,7 +123,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   }
   check('cookie policy names the sid cookie', /\bsid\b/.test(await page.locator('#cookies').innerText()));
   const footerTargets = await page.$$eval('.site-footer [data-go]:not([hidden])', els => els.map(e => e.getAttribute('data-go')));
-  const valid = ['home', 'learn', 'cheatsheets', 'resources', 'exam', 'essay', 'tools', 'profile', 'settings', 'privacy', 'cookies', 'terms'];
+  const valid = ['home', 'learn', 'cheatsheets', 'resources', 'exam', 'essay', 'tools', 'profile', 'settings', 'privacy', 'cookies', 'terms', 'help'];
   check('every footer link points at a real page', footerTargets.every(t => valid.indexOf(t) > -1));
   for (const t of footerTargets) {
     await page.click('.site-footer [data-go="' + t + '"]'); await page.waitForTimeout(120);

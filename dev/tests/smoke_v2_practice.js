@@ -130,30 +130,14 @@ const { serve, checker, fresh } = require('./v2_helpers');
   check('grading says it is a checklist, honestly', /writing checklist/.test(await page.locator('#essayResult').innerText()));
   check('essay history uses an eye button', await page.locator('#essayHistory .eye-btn').count() === 1);
 
-  // ---- command drills ----
-  await page.click('.site-footer [data-go="tools"]'); await page.waitForTimeout(300);
-  check('drills page lists topics', await page.locator('#drillTopics .chip').count() === 7);
-  await page.click('#drillTopics [data-drill-topic="Git"]');
-  await page.click('#drillStart'); await page.waitForTimeout(200);
-  check('Next is hidden before answering', await page.locator('#drillNext').isHidden());
-  let solved = 0;
-  for (let k = 0; k < 10; k++) {
-    const task = await page.locator('.drill-task').innerText();
-    const d = await page.evaluate(t => window.__DP_DATA.drills.find(x => x.task === t), task);
-    if (k === 0) {
-      await page.fill('#drillInput', 'rm -rf /'); await page.keyboard.press('Enter'); await page.waitForTimeout(100);
-      check('wrong command shakes and asks to try again', await page.locator('#drillTerm.bad').count() === 1 && /try again/.test(await page.locator('#drillFeedback').innerText()));
-      await page.click('#drillHint');
-      check('hint shows without the answer', (await page.locator('.drill-hint').innerText()).indexOf(d.answer) < 0);
-    }
-    if (k === 1) { await page.click('#drillReveal'); await page.waitForTimeout(100); check('Show answer reveals the command', (await page.locator('.drill-answer').innerText()).indexOf(d.answer) > -1); }
-    else { await page.fill('#drillInput', '$ ' + d.answer); await page.keyboard.press('Enter'); await page.waitForTimeout(100); solved++; }
-    check('drill ' + d.id + ' done', await page.locator('#drillNext').isVisible());
-    await page.keyboard.press('Enter'); await page.waitForTimeout(120);
-  }
-  check('round ends with a score ring', /9\/10/.test(await page.locator('#drillStage .ring').innerText()));
-  check('missed drill listed with its answer', await page.locator('#drillStage .test-miss').count() === 1);
-  check('mastery bars update', /\b9 \/ 25\b|\b\d+ \/ 25\b/.test(await page.locator('#drillMastery').innerText()));
+  // ---- challenges (replaced the command drills in v144) ----
+  await page.goto(base + '/challenges'); await page.waitForTimeout(800);
+  check('challenges page lists 12 missions', await page.locator('.ch-card').count() === 12);
+  await page.click('[data-ch-open="log-hunt"]'); await page.waitForTimeout(200);
+  for (const c of ['submit nope', 'hint', 'grep ERROR /var/log/app.log']) { await page.fill('#chIn', c); await page.press('#chIn', 'Enter'); await page.waitForTimeout(100); }
+  check('wrong answer is refused, hint and grep work', /Not quite/.test(await page.locator('#chOut').innerText()) && /request_id=7f3a9c/.test(await page.locator('#chOut').innerText()) && await page.locator('.ch-hint').count() === 1);
+  await page.fill('#chIn', 'submit 7f3a9c'); await page.press('#chIn', 'Enter'); await page.waitForTimeout(200);
+  check('right answer completes the mission', await page.locator('.ch-win').isVisible());
 
   // ---- docs extras ----
   await page.click('.site-footer [data-docs-topic="Python"]'); await page.waitForTimeout(400);

@@ -2,6 +2,7 @@
 // Every write needs a signed-in user and a same-site request.
 import { json, error, now, publicUser, clampText, isAdmin } from "../../lib/util.js";
 import { libraryKeys } from "../../lib/items.js";
+import { countHit } from "../../lib/meta.js";
 
 const USERNAME_RE = /^[A-Za-z0-9._-]{2,30}$/;
 const BANNERS = ["pipeline", "terminal", "circuit", "constellation", "cloudstack", "gitgraph", "k8swheel", "matrix", "sunset", "aurora", "topo", "blueprint"];
@@ -27,6 +28,16 @@ export async function onRequest(context) {
     });
   }
   if (!env.DB) return error(503, "Accounts are not set up yet");
+
+  // ---------- anonymous page-view counter (guests too) ----------
+  if (path === "hit" && method === "POST") {
+    const origin = request.headers.get("Origin");
+    if (origin && origin !== url.origin) return error(403, "Cross-site request refused");
+    let hb = {};
+    try { hb = JSON.parse((await request.text()).slice(0, 2000)) || {}; } catch (e) {}
+    context.waitUntil(countHit(env, request, hb, !!me));
+    return json({ ok: true });
+  }
 
   // ---------- support / feedback (works signed in or not) ----------
   if (path === "feedback" && method === "POST") {
@@ -92,6 +103,20 @@ export async function onRequest(context) {
           db.prepare("SELECT COUNT(*) AS n, AVG(stars) AS avg, SUM(CASE WHEN TRIM(body) <> '' THEN 1 ELSE 0 END) AS written FROM reviews"),
         ]);
         const c = counts.results[0] || {}, rs = revStats.results[0] || {};
+        // Optional tables (created by the v144 SQL): user origin/devices, page views, watch time.
+        let meta = {}, traffic = [], watch = {};
+        try {
+          const m = await db.prepare("SELECT * FROM user_meta").all();
+          for (const r of m.results) meta[r.user_id] = r;
+        } catch (e) { meta = null; }
+        try {
+          const h = await db.prepare("SELECT day, path, country, ref, device, signed, n FROM page_hits WHERE day >= ? ORDER BY day").bind(new Date(t - 90 * day).toISOString().slice(0, 10)).all();
+          traffic = h.results;
+        } catch (e) { traffic = null; }
+        try {
+          const w = await db.prepare("SELECT user_id, COUNT(*) AS started, SUM(CASE WHEN completed_at IS NOT NULL THEN 1 ELSE 0 END) AS done, SUM(watched_secs) AS secs FROM watch_progress GROUP BY user_id").all();
+          for (const r of w.results) watch[r.user_id] = { started: r.started, done: r.done || 0, secs: r.secs || 0 };
+        } catch (e) { watch = null; }
         return json({
           at: t,
           counts: { ...c, reviews: rs.n || 0, writtenReviews: rs.written || 0, avgStars: rs.avg ? Math.round(rs.avg * 10) / 10 : 0 },
@@ -99,7 +124,11 @@ export async function onRequest(context) {
             id: u.id, username: u.username, name: u.name || "", email: u.email || "", avatar: u.avatar || "", isPublic: !!u.is_public,
             summary: safeJson(u.summary), created: u.created_at, lastActive: u.last_active,
             providers: String(u.providers || "").split(",").filter(Boolean), reviews: u.reviews || 0,
+            meta: meta && meta[u.id] ? (({ user_id, ...rest }) => rest)(meta[u.id]) : null,
+            watch: watch && watch[u.id] ? watch[u.id] : null,
           })),
+          tracking: { meta: meta !== null, traffic: traffic !== null, watch: watch !== null },
+          traffic: traffic || [],
           joins: joins.results.map((r) => r.created_at),
           providers: Object.fromEntries(provs.results.map((r) => [r.provider, r.n])),
           feedback: fb.results.map((f) => ({
@@ -240,7 +269,65 @@ export async function onRequest(context) {
       ]);
       try { await db.prepare("DELETE FROM notifications WHERE user_id = ? OR actor_id = ?").bind(id, id).run(); } catch (e) {}
       try { await db.prepare("DELETE FROM news_reads WHERE user_id = ?").bind(id).run(); } catch (e) {}
+      try { await db.prepare("DELETE FROM user_meta WHERE user_id = ?").bind(id).run(); } catch (e) {}
+      try { await db.prepare("DELETE FROM watch_progress WHERE user_id = ?").bind(id).run(); } catch (e) {}
       return json({ ok: true }, 200, { "Set-Cookie": "sid=; Path=/; Secure; SameSite=Lax; HttpOnly; Max-Age=0" });
+    }
+
+    // ---------- watch tracking: the server decides when a video counts as watched ----------
+    // The page reports what it actually played (segments in seconds, at 1x) every ~15 seconds.
+    // Coverage is kept in 10-second buckets; a report can't cover more than the real time that
+    // passed since the last one (at up to 2x speed), so skipping or faking doesn't count.
+    if (path === "watch") {
+      if (!me) return error(401, "Sign in first");
+      const B = 10;
+      if (method === "GET") {
+        try {
+          const rows = await db.prepare("SELECT video_id, duration, buckets, watched_secs, completed_at FROM watch_progress WHERE user_id = ?").bind(me.id).all();
+          const items = {};
+          for (const r of rows.results) {
+            const n = r.buckets.length || 1, got = (r.buckets.match(/1/g) || []).length;
+            items[r.video_id] = { pct: Math.min(100, Math.round(got / n * 100)), done: !!r.completed_at, secs: r.watched_secs };
+          }
+          return json({ ready: true, items });
+        } catch (e) { return json({ ready: false, items: {} }); }
+      }
+      if (method === "POST") {
+        const vid = String(body.vid || "");
+        if (!/^[\w-]{11}$/.test(vid)) return error(400, "Which video?");
+        const keys = await libraryKeys(context);
+        if (!keys.has("yt:" + vid)) return error(400, "Not a library video.");
+        let dur = Math.round(Number(body.dur) || 0);
+        if (!(dur >= 20 && dur <= 36000)) return error(400, "Bad duration.");
+        const segs = Array.isArray(body.segs) ? body.segs.slice(0, 40) : [];
+        const t = now();
+        let row;
+        try { row = await db.prepare("SELECT * FROM watch_progress WHERE user_id = ? AND video_id = ?").bind(me.id, vid).first(); }
+        catch (e) { return json({ ready: false }); }
+        if (row && Math.abs(row.duration - dur) / row.duration < 0.05) dur = row.duration;
+        const n = Math.ceil(dur / B);
+        let bits = (row ? row.buckets : "").padEnd(n, "0").slice(0, n).split("");
+        const elapsed = row ? Math.max(0, t - row.updated_at) : 30000;
+        let budget = Math.floor((Math.min(elapsed, 120000) / 1000 * 2.1 + 12) / B) + 1;   // buckets this report may add
+        let added = 0, lastPos = row ? row.last_pos : 0;
+        for (const sg of segs) {
+          const a = Math.max(0, Math.floor(Number(sg && sg[0]))), z = Math.min(dur, Math.ceil(Number(sg && sg[1])));
+          if (!(z > a) || z - a > 130) continue;
+          for (let k = Math.floor(a / B); k <= Math.min(n - 1, Math.floor((z - 1) / B)) && budget > 0; k++) {
+            // a bucket counts once at least half of it was played
+            const lo = k * B, hi = Math.min(dur, lo + B), overlap = Math.min(z, hi) - Math.max(a, lo);
+            if (overlap < Math.min(5, (hi - lo) / 2) || bits[k] === "1") continue;
+            bits[k] = "1"; added++; budget--;
+          }
+          lastPos = z;
+        }
+        const str = bits.join(""), got = (str.match(/1/g) || []).length, pct = got / n;
+        const watched = Math.min(dur, got * B), done = (row && row.completed_at) || (pct >= 0.9 ? t : null);
+        await db.prepare("INSERT INTO watch_progress (user_id, video_id, duration, buckets, watched_secs, last_pos, started_at, updated_at, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+          "ON CONFLICT(user_id, video_id) DO UPDATE SET duration = excluded.duration, buckets = excluded.buckets, watched_secs = excluded.watched_secs, last_pos = excluded.last_pos, updated_at = excluded.updated_at, completed_at = COALESCE(watch_progress.completed_at, excluded.completed_at)")
+          .bind(me.id, vid, dur, str, watched, lastPos, row ? row.started_at : t, t, done).run();
+        return json({ ok: true, pct: Math.min(100, Math.round(pct * 100)), done: !!done, added });
+      }
     }
 
     // ---------- notifications ----------
