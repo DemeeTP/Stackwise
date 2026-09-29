@@ -144,7 +144,11 @@
       var keep = {'fn-theme': 1, 'fn-was-member': 1};
       var keys = [];
       for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf('fn-') === 0 && !keep[k]) keys.push(k); }
-      keys.forEach(function(k){ localStorage.removeItem(k); });
+      // Quietly: removing keys here must not stamp them as "deleted just now", or the next sign-in
+      // would delete them from the account too.
+      dpSyncSuppress = true;
+      try { keys.forEach(function(k){ localStorage.removeItem(k); }); } finally { dpSyncSuppress = false; }
+      localStorage.removeItem('fn-sync-meta');
     } catch(e){}
   }
   function dpLogout(){

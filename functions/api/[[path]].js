@@ -191,7 +191,7 @@ export async function onRequest(context) {
         const rows = await db.prepare("SELECT key, value, updated_at FROM progress WHERE user_id = ? AND key LIKE 'fn-%'").bind(me.id).all();
         const items = {};
         for (const r of rows.results) items[r.key] = { v: r.value, t: r.updated_at };
-        return json({ items });
+        return json({ items, user: me.username });
       }
       if (method === "POST") {
         const incoming = body.items && typeof body.items === "object" ? body.items : {};
