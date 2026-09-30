@@ -131,7 +131,7 @@ The local server must be running for most suites.
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v164**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v165**). Put it in the commit message.
 
 ## Current state (end of Sept 2026)
 
