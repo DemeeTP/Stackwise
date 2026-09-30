@@ -31,19 +31,22 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await a.click('.guest-cta [data-action="signin"]'); await a.waitForTimeout(500);
   check('"Start learning free" drops it down and highlights Google', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .oauth-google.pulse').count() === 1);
   await a.keyboard.press('Escape');
-  // the learning pages are behind the sign-in
+  // the learning pages are behind the sign-in: a Docs link shows a read-only preview (v150), any click opens sign up
   await a.goto(B + '/docs/linux/2'); await a.waitForTimeout(1500);
-  check('a Docs link shows Home with the sign-in dropdown open', await a.locator('section.page.active').getAttribute('id') === 'home' && await a.isVisible('#signinDrop') && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
+  check('a Docs link shows the guest preview of the Docs', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')));
+  await a.locator('#learn p').first().click({ force: true }); await a.waitForTimeout(500);
+  check('a click in the preview opens the sign-in dropdown', await a.isVisible('#signinDrop') && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
   check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F2/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
   await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
   check('guests can open the Resources menu', await a.isVisible('#resourcesMega'));
   await a.click('#megaGrid-docs .mega-tile[data-topic="Git"]'); await a.waitForTimeout(500);
-  check('...but a topic in it opens sign in', await a.isVisible('#signinDrop') && await a.locator('section.page.active').getAttribute('id') === 'home');
-  await a.keyboard.press('Escape');
+  check('...and a topic in it opens the read-only Docs preview', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')) && new URL(a.url()).pathname === '/docs/git/1');
+  await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#heroContinueBtn'); await a.waitForTimeout(400);
-  check('home buttons that lead to learning open sign in', await a.isVisible('#signinDrop'));
-  await a.keyboard.press('Escape');
+  check('the home hero button starts the guest tour (v152)', await a.locator('.tour-card').isVisible() && !(await a.isVisible('#signinDrop')));
+  await a.click('.tour-card [data-tour="end"]'); await a.waitForTimeout(300);
+  check('the tour closes with its X', await a.locator('.tour-card').count() === 0);
   // no refresh: page stays put (same scroll, hero not restarted), only the dropdown comes down
   await a.evaluate(() => { window.scrollTo(0, 600); window.__stay = 1; }); await a.waitForTimeout(300);
   const heroBefore = await a.locator('#heroType').innerText();

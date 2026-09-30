@@ -5093,381 +5093,6 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         </div>
       </div>
     </section>
-    <section id="cheatsheetsSourceKa" class="cheat-data-source" aria-hidden="true">
-      <div class="cs-group-label">Linux</div>
-
-      <div class="cs-block">
-        <h3>ფაილური სისტემის სტრუქტურა</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>/</b> Მთელი ფაილური სისტემის ხის ძირეული დირექტორია</div>
-          <div class="cheat-item"><b>/etc</b> Სისტემის საერთო კონფიგურაციის ფაილები</div>
-          <div class="cheat-item"><b>/home</b> Მომხმარებლების საშინაო დირექტორიები</div>
-          <div class="cheat-item"><b>/var</b> Ცვალებადი მონაცემები: ლოგები, spool, ქეშები</div>
-          <div class="cheat-item"><b>/usr</b> Დაინსტალირებული პროგრამები და გაზიარებული რესურსები</div>
-          <div class="cheat-item"><b>/tmp</b> Დროებითი ფაილები, იშლება გადატვირთვისას</div>
-          <div class="cheat-item"><b>/dev</b> Მოწყობილობის ფაილები, რომლებიც წარმოადგენს აპარატურას</div>
-          <div class="cheat-item"><b>/proc</b> Ვირტუალური ფაილური სისტემა, რომელიც რეალურ დროში აჩვენებს ბირთვის და პროცესების ინფორმაციას</div>
-          <div class="cheat-item"><b>swap</b> Ვირტუალური მეხსიერება, რომელიც გამოიყენება როგორც გადავსება, როცა RAM სავსეა</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>წვდომის უფლებები და მომხმარებლები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>rwx</b> Წაკითხვა, ჩაწერა, გაშვება; ეხება მფლობელს, ჯგუფს და დანარჩენებს, ამ თანმიმდევრობით</div>
-          <div class="cheat-item"><code>chmod 755</code> Მფლობელს rwx, ჯგუფს r-x, დანარჩენებს r-x</div>
-          <div class="cheat-item"><code>chmod 644</code> Მფლობელს rw-, ჯგუფს r--, დანარჩენებს r--</div>
-          <div class="cheat-item"><code>chmod +x file</code> Ამატებს გაშვების უფლებას დანარჩენის შეცვლის გარეშე</div>
-          <div class="cheat-item"><b>Octal ციფრები</b> 4=წაკითხვა, 2=ჩაწერა, 1=გაშვება; შეაჯამე თითოეული როლისთვის</div>
-          <div class="cheat-item"><code>chown user:group file</code> Ცვლის როგორც მფლობელს, ისე ჯგუფს</div>
-          <div class="cheat-item"><b>useradd / usermod / userdel</b> Ქმნის, ცვლის ან შლის მომხმარებლის ანგარიშს</div>
-          <div class="cheat-item"><b>passwd</b> Აყენებს ან ცვლის მომხმარებლის პაროლს</div>
-          <div class="cheat-item"><b>/etc/passwd</b> Მომხმარებელთა ანგარიშების ჩანაწერები: სახელი, UID, საშინაო დირექტორია, shell</div>
-          <div class="cheat-item"><b>su</b> vs <b>sudo</b> Მომხმარებლის გადართვა, სჭირდება მათი პაროლი / ერთი ბრძანების გაშვება მოწეული უფლებით, სჭირდება საკუთარი პაროლი</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>პროცესები და სერვისები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>ps aux</code> Ყველა გაშვებული პროცესის მყისიერი სურათი</div>
-          <div class="cheat-item"><b>top / htop</b> Პროცესების ცოცხალი, განახლებადი ხედვა</div>
-          <div class="cheat-item"><code>kill &lt;pid&gt;</code> Უგზავნის SIGTERM-ს (15), სთხოვს პროცესს გაჩერებას</div>
-          <div class="cheat-item"><code>kill -9 &lt;pid&gt;</code> Უგზავნის SIGKILL-ს, აიძულებს დაუყოვნებლივ გაჩერებას</div>
-          <div class="cheat-item"><code>systemctl start/stop/restart/status &lt;svc&gt;</code> Systemd სერვისის მართვა</div>
-          <div class="cheat-item"><code>systemctl enable/disable &lt;svc&gt;</code> Ჩართავს ან გამორთავს ჩატვირთვისას ავტომატურ გაშვებას</div>
-          <div class="cheat-item"><code>crontab -e</code> Მიმდინარე მომხმარებლის დაგეგმილი cron ამოცანების რედაქტირება</div>
-          <div class="cheat-item"><b>cron-ის სინტაქსი</b> Წუთი საათი დღე თვე კვირის დღე ბრძანება</div>
-          <div class="cheat-item"><b>uptime</b> Რამდენ ხანს მუშაობს სისტემა, პლუს დატვირთვის საშუალო მაჩვენებელი</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>პაკეტები, დისკები და არქივები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>apt update</code> Ანახლებს ლოკალურ პაკეტების ინდექსს (Debian/Ubuntu)</div>
-          <div class="cheat-item"><code>apt upgrade / install / remove</code> Აახლებს, აყენებს ან შლის პაკეტებს</div>
-          <div class="cheat-item"><b>yum / dnf</b> Პაკეტების მენეჯერები Red Hat, CentOS, Fedora სისტემებზე</div>
-          <div class="cheat-item"><code>df -h</code> Თითოეული ფაილური სისტემის თავისუფალი ადგილი, ადამიანისთვის მოსახერხებელი ფორმატით</div>
-          <div class="cheat-item"><code>du -sh dir</code> Დირექტორიის საერთო ზომა, ადამიანისთვის მოსახერხებელი ფორმატით</div>
-          <div class="cheat-item"><b>mount / umount</b> Ფაილური სისტემის მიმაგრება ან მოხსნა დირექტორიისგან</div>
-          <div class="cheat-item"><code>tar -czvf out.tar.gz dir</code> Ქმნის gzip-შეკუმშულ არქივს</div>
-          <div class="cheat-item"><code>tar -xzvf out.tar.gz</code> Ხსნის gzip-შეკუმშულ არქივს</div>
-          <div class="cheat-item"><b>.deb</b> vs <b>.rpm</b> Debian/Ubuntu-ს და Red Hat/CentOS/Fedora-ს პაკეტების ფორმატები</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ტექსტის ხელსაწყოები, გარსი და ქსელური ბრძანებები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>grep 'pattern' file</code> Ეძებს შესატყვის სტრიქონებს</div>
-          <div class="cheat-item"><code>sed 's/old/new/g' file</code> Ნაკადის რედაქტირება, ტექსტის მოძებნა და შეცვლა</div>
-          <div class="cheat-item"><code>awk '{print $1}' file</code> Ამუშავებს ტექსტს სვეტების/ველების მიხედვით</div>
-          <div class="cheat-item"><code>|</code> pipe - ერთი ბრძანების გამოსავალს უგზავნის მომდევნო ბრძანების შესავალში</div>
-          <div class="cheat-item"><code>&gt;</code> vs <code>&gt;&gt;</code> Ფაილის გადაწერა გამოსავლით vs მასზე დამატება</div>
-          <div class="cheat-item"><code>export VAR=value</code> Აყენებს გარემოს ცვლადს შვილობილი პროცესებისთვის</div>
-          <div class="cheat-item"><code>ip a</code> Ქსელის ინტერფეისები და მათი IP მისამართები</div>
-          <div class="cheat-item"><code>ping host</code> Ამოწმებს ხელმისაწვდომობას და მოგზაურობის დროს</div>
-          <div class="cheat-item"><code>traceroute host</code> Აჩვენებს ჰოსტამდე მიმავალ გზას, ჰოპ-ჰოპით</div>
-          <div class="cheat-item"><b>curl / wget</b> URL-ის ჩამოტვირთვა ბრძანების ხაზიდან</div>
-          <div class="cheat-item"><code>ssh user@host</code> Დაშიფრული დისტანციური შესვლა გარსში</div>
-          <div class="cheat-item"><code>scp file user@host:path</code> Უსაფრთხოდ აკოპირებს ფაილს SSH-ის მეშვეობით</div>
-          <div class="cheat-item"><b>dig domain / nslookup domain</b> Დომენისთვის DNS-ის გამოკითხვა</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>დებაგინგის სამუშაო პროცესი და რედაქტირება</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>uname</code> Ბეჭდავს გაშვებული ოპერაციული სისტემის/ბირთვის სახელს</div>
-          <div class="cheat-item"><code>diff file1 file2</code> Აჩვენებს ორ ფაილს შორის განსხვავებულ სტრიქონებს</div>
-          <div class="cheat-item"><code>curl -I url</code> Იღებს მხოლოდ პასუხის headers-ს, არა ტანს</div>
-          <div class="cheat-item"><code>find / -name "*.conf"</code> Ეძებს მთელ ფაილურ სისტემაში სახელის ნიმუშთან დამთხვეულ ფაილებს</div>
-          <div class="cheat-item"><b>Tab</b> Ავტომატურად ასრულებს ფაილის ან დირექტორიის სახელს ბეჭდვისას</div>
-          <div class="cheat-item"><code>exit</code> Ხურავს მიმდინარე გარსის ან კონტეინერის სესიას</div>
-          <div class="cheat-item"><b>vim: i</b> Გადადის insert (რედაქტირების) რეჟიმში</div>
-          <div class="cheat-item"><b>vim: Esc</b> Გამოდის insert რეჟიმიდან, უბრუნდება ნორმალურ რეჟიმს</div>
-          <div class="cheat-item"><b>vim: :wq</b> Ინახავს ცვლილებებს და გადის</div>
-          <div class="cheat-item"><b>vim: :q!</b> Გადის ცვლილებების შენახვის გარეშე</div>
-          <div class="cheat-item"><code>ls -l</code> პირველი სვეტი - საწყისი <code>d</code> ნიშნავს დირექტორიას, <code>-</code> Ჩვეულებრივ ფაილს</div>
-          <div class="cheat-item"><code>chmod 666 file</code> Წაკითხვა და ჩაწერა მფლობელს, ჯგუფს და დანარჩენებს, გაშვების გარეშე</div>
-        </div>
-      </div>
-
-      <div class="cs-group-label">Python</div>
-
-      <div class="cs-block">
-        <h3>სინტაქსი და ტიპები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>int, float, str, bool</b> Მთელი რიცხვები, ათწილადები, ტექსტი, True/False</div>
-          <div class="cheat-item"><b>list, tuple, dict, set</b> Დალაგებული ცვალებადი, დალაგებული უცვლელი, გასაღები-მნიშვნელობის წყვილები, უნიკალური არადალაგებული მნიშვნელობები</div>
-          <div class="cheat-item"><b>None</b> Python-ის null, ნიშნავს "მნიშვნელობის არარსებობას"</div>
-          <div class="cheat-item"><code>type(x)</code> Აბრუნებს მნიშვნელობის ტიპს</div>
-          <div class="cheat-item"><b>ცვალებადი vs უცვლელი</b> List/dict/set შეიძლება შეიცვალოს ადგილზევე; str/tuple/int - ვერა</div>
-          <div class="cheat-item"><code>==</code> vs <code>is</code> Თანაბარი მნიშვნელობა vs ზუსტად იგივე ობიექტი მეხსიერებაში</div>
-          <div class="cheat-item"><code>f"Hello {name}"</code> F-string, ცვლადს პირდაპირ ტექსტში ჩასვამს</div>
-          <div class="cheat-item"><b>Indentation (გადაწევა)</b> Განსაზღვრავს კოდის ბლოკებს; ფრჩხილების გარეშე, whitespace თავად სინტაქსია</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ოპერატორები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>+</code> სტრიქონებზე - აერთიანებს მათ; <code>+</code> რიცხვებზე - აჯამებს მათ</div>
-          <div class="cheat-item"><code>**</code> Ხარისხში აყვანის ოპერატორი, მაგალითად <code>2 ** 3</code> არის 8</div>
-          <div class="cheat-item"><b>ოპერატორთა უპირატესობა</b> Როგორც მათემატიკაში: <code>*</code> და <code>/</code> სრულდება <code>+</code> და <code>-</code>-მდე, თუ ფრჩხილებით არ არის შეცვლილი</div>
-          <div class="cheat-item"><code>x += 3</code> Გაფართოებული მინიჭება, <code>x = x + 3</code>-ის შემოკლებული ფორმა</div>
-          <div class="cheat-item"><code>and</code> True მხოლოდ მაშინ, როცა ორივე მხარე true-ა</div>
-          <div class="cheat-item"><code>or</code> True, თუ ერთი მხარე მაინც true-ა</div>
-          <div class="cheat-item"><code>not</code> Ცვლის ბულის მნიშვნელობას საპირისპიროთი</div>
-          <div class="cheat-item"><code>in</code> Ამოწმებს წევრობას, მაგალითად <code>"a" in "cat"</code> ან <code>5 in my_list</code></div>
-          <div class="cheat-item"><code>list[-1]</code> Უარყოფითი ინდექსები ითვლიან ბოლოდან უკან</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>მართვის ნაკადი და ფუნქციები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>if / elif / else</code> Პირობითი განშტოება</div>
-          <div class="cheat-item"><code>for x in iterable:</code> Თითოეულ ელემენტზე ციკლი</div>
-          <div class="cheat-item"><code>while condition:</code> Ციკლი, სანამ პირობა true-ა</div>
-          <div class="cheat-item"><b>break / continue / pass</b> Ციკლიდან გამოსვლა, შემდეგ იტერაციაზე გადასვლა, არაფრის გაკეთება</div>
-          <div class="cheat-item"><code>range(5)</code> 0,1,2,3,4 (5 მნიშვნელობა, stop არ შედის)</div>
-          <div class="cheat-item"><code>def name(args):</code> Განსაზღვრავს ფუნქციას</div>
-          <div class="cheat-item"><code>return value</code> Აბრუნებს მნიშვნელობას გამომძახებელთან</div>
-          <div class="cheat-item"><code>*args / **kwargs</code> Იღებს ნებისმიერი რაოდენობის პოზიციურ / საკვანძო არგუმენტს</div>
-          <div class="cheat-item"><b>ლოკალური vs გლობალური scope</b> Ფუნქციაში განსაზღვრული ცვლადი იქვე რჩება, თუ არ არის გამოცხადებული როგორც global</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>მონაცემთა სტრუქტურები და comprehension-ები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>list</b>-ის მეთოდები - append, extend, insert, remove, pop, sort, reverse</div>
-          <div class="cheat-item"><b>dict</b>-ის მეთოდები - get, keys, values, items, update</div>
-          <div class="cheat-item"><code>[x for x in items if cond]</code> List comprehension</div>
-          <div class="cheat-item"><code>list[1:3]</code> Slice, ელემენტები ინდექს 1-სა და 2-ზე (stop არ შედის)</div>
-          <div class="cheat-item"><code>enumerate(list)</code> (index, value) წყვილები ციკლის დროს</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>OOP და შეცდომების დამუშავება</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>class Name:</code> Განსაზღვრავს კლასს</div>
-          <div class="cheat-item"><code>def __init__(self, ...):</code> Კონსტრუქტორი, სრულდება შექმნისას</div>
-          <div class="cheat-item"><b>self</b> Მიემართება იმ კონკრეტულ ინსტანციას, რომელიც მეთოდს იძახებს</div>
-          <div class="cheat-item"><b>მემკვიდრეობა (Inheritance)</b> <code>class Child(Parent):</code> ხელახლა იყენებს და აფართოებს მშობელ კლასს</div>
-          <div class="cheat-item"><code>try / except / else / finally</code> Შეცდომების დაჭერა; else სრულდება შეცდომის არარსებობისას, finally - ყოველთვის</div>
-          <div class="cheat-item"><code>with open("f") as fh:</code> Უსაფრთხოდ ხსნის ფაილს და ავტომატურად ხურავს</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>მოდულები, ფაილები და stdlib</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>import module</code> Შემოაქვს მთლიანი მოდული</div>
-          <div class="cheat-item"><code>from module import name</code> Შემოაქვს ერთი კონკრეტული სახელი</div>
-          <div class="cheat-item"><code>pip install pkg</code> Აყენებს მესამე მხარის პაკეტს</div>
-          <div class="cheat-item"><code>python -m venv env</code> Ქმნის იზოლირებულ ვირტუალურ გარემოს</div>
-          <div class="cheat-item"><code>open("f", "r"/"w"/"a")</code> Იხსნება წასაკითხად, ჩასაწერად (გადასაწერად) ან დასამატებლად</div>
-          <div class="cheat-item"><code>json.loads / json.dumps</code> JSON ტექსტის დამუშავება / JSON ტექსტად გადაყვანა</div>
-          <div class="cheat-item"><code>if __name__ == "__main__":</code> Სრულდება მხოლოდ მაშინ, როცა ფაილი პირდაპირ გაეშვება</div>
-        </div>
-      </div>
-
-      <div class="cs-group-label">Networking</div>
-
-      <div class="cs-block">
-        <h3>მოდელები და მისამართები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>OSI მოდელი</b> 7 შრე: Physical, Data Link, Network, Transport, Session, Presentation, Application</div>
-          <div class="cheat-item"><b>TCP/IP მოდელი</b> Გამარტივებული 4 შრე: Link, Internet, Transport, Application</div>
-          <div class="cheat-item"><b>IPv4</b> 32-ბიტიანი მისამართები, სულ დაახლოებით 4.3 მილიარდი</div>
-          <div class="cheat-item"><b>IPv6</b> 128-ბიტიანი მისამართები, გაცილებით დიდი მისამართების სივრცე</div>
-          <div class="cheat-item"><b>Default gateway</b> Როუტერი, სადაც ტრაფიკი მიდის, როცა დანიშნულება ლოკალური არ არის</div>
-          <div class="cheat-item"><b>DHCP</b> Ავტომატურად ანიჭებს IP მისამართებს მოწყობილობებს</div>
-          <div class="cheat-item"><b>ARP</b> Გარდაქმნის IP მისამართს MAC მისამართად ლოკალურ ქსელში</div>
-          <div class="cheat-item"><b>NAT</b> Გარდაქმნის კერძო IP-ებს გაზიარებულ საჯარო IP-ად</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>პროტოკოლები, პორტები და DNS</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>Port 22</b> SSH</div>
-          <div class="cheat-item"><b>Port 25</b> SMTP, ელფოსტის გაგზავნა</div>
-          <div class="cheat-item"><b>Port 53</b> DNS</div>
-          <div class="cheat-item"><b>Port 80</b> HTTP</div>
-          <div class="cheat-item"><b>Port 443</b> HTTPS</div>
-          <div class="cheat-item"><b>A record</b> Აკავშირებს დომენს IPv4 მისამართთან</div>
-          <div class="cheat-item"><b>CNAME record</b> Ერთ დომენის სახელს მეორეზე გადაამისამართებს (alias)</div>
-          <div class="cheat-item"><b>MX record</b> Განსაზღვრავს დომენის mail სერვერს</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>HTTP</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>GET</b> Მონაცემების მიღება, გვერდითი ეფექტების გარეშე</div>
-          <div class="cheat-item"><b>POST</b> Მონაცემების გაგზავნა ან შექმნა</div>
-          <div class="cheat-item"><b>PUT</b> Რესურსის სრულად ჩანაცვლება</div>
-          <div class="cheat-item"><b>DELETE</b> Რესურსის წაშლა</div>
-          <div class="cheat-item"><b>2xx</b> Წარმატება: 200 OK, 201 Created, 204 No Content</div>
-          <div class="cheat-item"><b>3xx</b> Გადამისამართება: 301 Moved Permanently, 304 Not Modified</div>
-          <div class="cheat-item"><b>4xx</b> Კლიენტის შეცდომა: 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found</div>
-          <div class="cheat-item"><b>5xx</b> Სერვერის შეცდომა: 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</div>
-          <div class="cheat-item"><b>REST API</b> Კომუნიკაცია HTTP-ის მეშვეობით სტანდარტული მეთოდებითა და რესურსების URL-ებით</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>უსაფრთხოება და ინფრასტრუქტურა</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>TCP</b> Შეერთებაზე ორიენტირებული, საიმედო, უზრუნველყოფს მიწოდებასა და თანმიმდევრობას</div>
-          <div class="cheat-item"><b>UDP</b> Შეერთების გარეშე, უფრო სწრაფი, მიწოდების გარანტიის გარეშე</div>
-          <div class="cheat-item"><b>TLS/SSL</b> Შიფრავს და ავთენტიფიცირებს გადაცემულ მონაცემებს; სწორედ ეს ხდის HTTPS-ს უსაფრთხოს</div>
-          <div class="cheat-item"><b>Firewall</b> Ფილტრავს ტრაფიკს უსაფრთხოების წესების მიხედვით</div>
-          <div class="cheat-item"><b>VPN</b> Უსაფრთხო, დაშიფრული გვირაბი საჯარო ქსელში</div>
-          <div class="cheat-item"><b>Reverse proxy</b> Დგას backend სერვერების წინ და გადასცემს კლიენტის მოთხოვნებს (მაგ. Nginx)</div>
-          <div class="cheat-item"><b>Load balancer</b> Ანაწილებს შემომავალ ტრაფიკს რამდენიმე სერვერზე</div>
-          <div class="cheat-item"><b>Container vs VM</b> Კონტეინერი იზიარებს host-ის ბირთვს და მსუბუქია; VM შეიცავს სრულ, ცალკე ოპერაციულ სისტემას</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ვირტუალიზაცია, ღრუბელი და კონტეინერების ქსელი</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>Hypervisor</b> Აძლევს ერთ ფიზიკურ სერვერს საშუალებას გაუზიაროს CPU, მეხსიერება, storage და ქსელი რამდენიმე VM-ს, თითოეულის იზოლაციის შენარჩუნებით</div>
-          <div class="cheat-item"><b>eth0</b> Სერვერის ძირითადი სადენიანი ქსელის ინტერფეისის ჩვეული სახელი, მთავარი კარი, საიდანაც ტრაფიკი შემოდის</div>
-          <div class="cheat-item"><b>VPC</b> Virtual Private Cloud, იზოლირებული კერძო ქსელის სივრცე, გამოყოფილი ერთი ანგარიშისთვის ღრუბლოვან პროვაიდერში</div>
-          <div class="cheat-item"><b>Public subnet</b> VPC-ის სეგმენტი, ხელმისაწვდომი ინტერნეტიდან, ჩვეულებრივ web სერვერებისთვის</div>
-          <div class="cheat-item"><b>Private subnet</b> VPC-ის სეგმენტი, პირდაპირ ხელმისაწვდომი არ არის ინტერნეტიდან, ჩვეულებრივ ბაზებისთვის</div>
-          <div class="cheat-item"><b>Security group</b> Ინსტანციის დონის ვირტუალური firewall, წესების მიხედვით აკონტროლებს შემომავალ/გამავალ ტრაფიკს</div>
-          <div class="cheat-item"><b>Route table</b> Წესების ერთობლიობა, რომელიც წყვეტს, სად გაეგზავნება ტრაფიკი VPC-ის შიგნით</div>
-          <div class="cheat-item"><b>NAT gateway</b> Აძლევს კერძო subnet-ს ინტერნეტთან წვდომის საშუალებას (მაგ. განახლებებისთვის), შემომავალი ტრაფიკისთვის გახსნის გარეშე</div>
-          <div class="cheat-item"><b>Docker bridge network</b> Ნაგულისხმევი ქსელი, რომელიც საშუალებას აძლევს ერთი host-ის კონტეინერებს ერთმანეთს მიაღწიონ შიდა IP-ით ან კონტეინერის სახელით</div>
-          <div class="cheat-item"><b>Docker overlay network</b> Აკავშირებს სხვადასხვა host-ზე ან VM-ზე გაშვებულ კონტეინერებს</div>
-          <div class="cheat-item"><code>docker run -p 80:8080</code> Პორტების მიბმა: host-ის 80 პორტი გადაამისამართებს კონტეინერის 8080 პორტზე</div>
-          <div class="cheat-item"><b>CNI</b> Container Network Interface, სტანდარტი, რომელიც ყოველ Kubernetes pod-ს აძლევს საკუთარ ვირტუალურ ინტერფეისსა და IP-ს</div>
-          <div class="cheat-item"><b>Pod IP</b> Ყოველი pod იღებს უნიკალურ, კლასტერის მასშტაბით მოქმედ IP-ს, ასე რომ pod-ები ერთმანეთს პირდაპირ აღწევენ, NAT-ისა თუ პორტების მიბმის გარეშე</div>
-          <div class="cheat-item"><b>Kubernetes Service</b> Სტაბილური IP/DNS სახელი, რომელიც ბალანსებს ტრაფიკს pod-ების ჯგუფზე, მაშინაც კი, როცა pod-ების IP-ები იცვლება</div>
-          <div class="cheat-item"><b>kube-proxy</b> Კომპონენტი, რომელიც ახორციელებს Service-ის მარშრუტიზაციისა და დატვირთვის ბალანსირების წესებს თითოეულ node-ზე</div>
-          <div class="cheat-item"><b>Kubernetes Ingress</b> Მართავს გარეშე HTTP/HTTPS წვდომას, ითხოვს მოთხოვნების მარშრუტიზაციას სწორ service-ზე host-ის ან path-ის მიხედვით</div>
-          <div class="cheat-item"><b>Kubernetes NetworkPolicy</b> Firewall წესები pod-ებს შორის; ნაგულისხმევად ყველა pod-ს შეუძლია ერთმანეთთან კომუნიკაცია, თუ სპეციალურად არ არის შეზღუდული</div>
-        </div>
-      </div>
-
-      <div class="cs-group-label">Git</div>
-
-      <div class="cs-block">
-        <h3>საფუძვლები და ცნებები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>Git</b> Შექმნილია Linus Torvalds-ის მიერ 2005 წელს; ის ასევე Linux-ის შემქმნელია</div>
-          <div class="cheat-item"><b>Distributed VCS</b> Ყველა დეველოპერს აქვს ისტორიის სრული ლოკალური ასლი, ამიტომ საერთო ქსელი საჭირო არ არის</div>
-          <div class="cheat-item"><b>Working directory vs staging area vs repository</b> Შენი რედაქტირებული ფაილები, შემდეგ ის, რაც მონიშნულია მომდევნო commit-ისთვის, შემდეგ ის, რაც რეალურად შენახულია ისტორიაში</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ძირითადი workflow</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>git init</code> Ქმნის ახალ ლოკალურ repository-ს</div>
-          <div class="cheat-item"><code>git clone url</code> Ჩამოტვირთავს დისტანციური repository-ის ასლს</div>
-          <div class="cheat-item"><code>git add file</code> Ამზადებს ცვლილებებს მომდევნო commit-ისთვის</div>
-          <div class="cheat-item"><code>git add .</code> Ამზადებს ყველა შეცვლილ ფაილს მიმდინარე დირექტორიაში და მასზე ქვემოთ</div>
-          <div class="cheat-item"><code>git rm --cached file</code> Იღებს ფაილს staging-იდან დისკიდან წაშლის გარეშე</div>
-          <div class="cheat-item"><code>git commit -m "msg"</code> Აღრიცხავს staged ცვლილებებს შეტყობინებით</div>
-          <div class="cheat-item"><code>git push</code> Ატვირთავს ლოკალურ commit-ებს დისტანციურ repository-ში</div>
-          <div class="cheat-item"><code>git pull</code> Იღებს და აერთიანებს დისტანციურ ცვლილებებს (fetch + merge)</div>
-          <div class="cheat-item"><code>git status</code> Აჩვენებს working directory-ისა და staging area-ს მდგომარეობას</div>
-          <div class="cheat-item"><code>git diff</code> / <code>git diff --staged</code> Unstaged ცვლილებები / staged ცვლილებები</div>
-          <div class="cheat-item"><code>git log</code> / <code>git log --oneline</code> Commit-ების სრული ან შემოკლებული ისტორია</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ბრენჩინგი და merge-ი</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>git branch</code> Ჩამოთვლის ბრენჩებს; <code>git branch name</code> ქმნის ახალს</div>
-          <div class="cheat-item"><code>git checkout name</code> / <code>git switch name</code> Ბრენჩზე გადართვა</div>
-          <div class="cheat-item"><code>git checkout -b name</code> Ერთი ნაბიჯით ქმნის ახალ ბრენჩს და გადადის მასზე</div>
-          <div class="cheat-item"><code>git merge name</code> Აერთიანებს სხვა ბრენჩის ისტორიას მიმდინარესთან</div>
-          <div class="cheat-item"><b>Merge conflict</b> Git ვერ ახერხებს ავტომატურად შეათანხმოს ცვლილებები ერთსა და იმავე სტრიქონებზე; საჭიროა ხელით გადაწყვეტა</div>
-          <div class="cheat-item"><b>Detached HEAD</b> Ბრენჩის ნაცვლად checkout გაკეთდა commit-ზე; ახალი commit-ები ჯერ არცერთ ბრენჩს არ ეკუთვნის</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>გაუქმება და შემოწმება</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><code>git reset</code> Გადაადგილებს ბრენჩის მაჩვენებელს, შეუძლია ისტორიის გადაწერა</div>
-          <div class="cheat-item"><code>git revert</code> Ქმნის ახალ commit-ს, რომელიც აუქმებს წინას, უსაფრთხოა გაზიარებული ისტორიისთვის</div>
-          <div class="cheat-item"><code>git stash</code> / <code>git stash pop</code> Დროებით ინახავს commit-არ ცვლილებებს, შემდეგ აღადგენს მათ</div>
-          <div class="cheat-item"><code>git blame file</code> Ვინ შეცვალა ბოლოს თითოეული სტრიქონი და რომელ commit-ში</div>
-          <div class="cheat-item"><code>git show hash</code> Კონკრეტული commit-ის დეტალები და diff</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>დისტანციური repository-ები და თანამშრომლობა</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>Fork vs clone</b> Fork ქმნის საკუთარ დისტანციურ ასლს; clone აკოპირებს repo-ს ლოკალურად</div>
-          <div class="cheat-item"><b>Pull request (PR)</b> Სთავაზობს ერთი ბრენჩის/fork-ის merge-ს მეორეში, ჩვეულებრივ review-ით</div>
-          <div class="cheat-item"><b>.gitignore</b> Ჩამოთვლის ფაილებს/ნიმუშებს, რომლებიც git-მა არასდროს არ უნდა თვალყური ადევნოს</div>
-          <div class="cheat-item"><code>git tag v1.0</code> Მონიშნავს კონკრეტულ commit-ს, ხშირად release-ისთვის</div>
-        </div>
-      </div>
-
-      <div class="cs-group-label">DevOps</div>
-
-      <div class="cs-block">
-        <h3>ძირითადი ხელსაწყოები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>Git</b> Ვერსიების კონტროლი</div>
-          <div class="cheat-item"><b>Jenkins</b> Ავტომატიზაციის სერვერი CI/CD პაიპლაინებისთვის</div>
-          <div class="cheat-item"><b>Ansible</b> Კონფიგურაციის მართვა და ინფრასტრუქტურის ავტომატიზაცია, YAML playbook-ები</div>
-          <div class="cheat-item"><b>Terraform</b> Infrastructure as code, უზრუნველყოფს ღრუბლოვანი რესურსების provisioning-ს</div>
-          <div class="cheat-item"><b>Docker</b> Აშენებს და უშვებს მსუბუქ კონტეინერებს</div>
-          <div class="cheat-item"><b>Kubernetes</b> Აორკესტრირებს კონტეინერებს მასშტაბით (deployment, scaling, ქსელი)</div>
-          <div class="cheat-item"><b>Power BI არ არის DevOps ხელსაწყო</b> Ეს BI/ვიზუალიზაციის ხელსაწყოა. კლასიკური გამაფრთხილებელი ვარიანტი.</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>CI/CD და deployment</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>CI/CD</b> Continuous Integration / Continuous Deployment (ან Delivery)</div>
-          <div class="cheat-item"><b>ტიპური პაიპლაინის თანმიმდევრობა</b> Build, test, deploy (ზოგჯერ დამატებითი დადასტურების/release ეტაპით)</div>
-          <div class="cheat-item"><b>Blue-green deployment</b> Ორი იდენტური გარემო; ტრაფიკის გადართვა ახალზე, მყისიერი rollback</div>
-          <div class="cheat-item"><b>Canary deployment</b> Ჯერ პატარა ჯგუფზე გაშვება, სრულ release-მდე</div>
-          <div class="cheat-item"><b>Rollback</b> Წინა სტაბილურ ვერსიაზე დაბრუნება ცუდი release-ის შემდეგ</div>
-          <div class="cheat-item"><b>Feature flag</b> Რთავს/თიშავს ფუნქციას კოდის ხელახალი deploy-ის გარეშე</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ცნებები და პრაქტიკები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><b>IaC</b> Infrastructure as Code, ინფრასტრუქტურის მართვა ვერსირებული კონფიგურაციის ფაილებით</div>
-          <div class="cheat-item"><b>Container vs VM</b> Იზიარებს host-ის ბირთვს, მსუბუქია vs შეიცავს სრულ ოპერაციულ სისტემას</div>
-          <div class="cheat-item"><b>Monolith vs microservices</b> Ერთი დიდი, ერთიანად deploy-ადი აპლიკაცია vs ბევრი მცირე, დამოუკიდებელი სერვისი</div>
-          <div class="cheat-item"><b>Observability</b> Შიდა მდგომარეობის გაგება logs, metrics და traces-ის მეშვეობით</div>
-          <div class="cheat-item"><b>SRE</b> Site Reliability Engineering, პროგრამული ინჟინერიის მიდგომების გამოყენება ოპერაციებში</div>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <h3>ღრუბლოვანი პლატფორმები</h3>
-        <div class="cheat-grid">
-          <div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-AWS" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 1 1 .6-7.96A5 5 0 0 1 17 9a3.5 3.5 0 0 1 .5 6.98"/><path d="M7 17h10.3"/></svg></span><b>AWS</b></span> Ყველაზე დიდი და პოპულარული საჯარო ღრუბლოვანი პლატფორმა; EC2 ვირტუალური მანქანებისთვის, S3 საცავისთვის, IAM წვდომების მართვისთვის.</div>
-          <div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-Azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="10" height="10" rx="1.5"/></svg></span><b>Azure</b></span> Microsoft-ის ღრუბლოვანი პლატფორმა, გავრცელებულია საწარმოო და Windows-ზე დაფუძნებულ გარემოებში; მჭიდროდ ინტეგრირდება Active Directory-სთან.</div>
-          <div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-GCP" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z"/><circle cx="12" cy="12" r="2.3"/></svg></span><b>GCP</b></span> Google Cloud Platform, ცნობილია Kubernetes-ით (მისი შემქმნელია, GKE), BigQuery-ით და ძლიერი მონაცემთა და მანქანური სწავლების ხელსაწყოებით.</div>
-          <div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-DigitalOcean" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 6 8.5 6 11.5a6 6 0 0 1-12 0C6 11.5 8 8 12 3z"/></svg></span><b>DigitalOcean</b></span> Მარტივი და დეველოპერებისთვის მოსახერხებელი ღრუბლოვანი პლატფორმა, მცირე აპებისა და სწავლისთვის; Droplets მისი ვირტუალური მანქანებია.</div>
-        </div>
-      </div>
-
-    </section>
 
     <section id="cheatsheets" class="page">
       <div class="cs2" id="cs2"></div>
@@ -6192,106 +5817,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       essay_sample_note: 'Read this for structure ideas, then write your own.',
       essay_history: 'History', essay_history_empty: 'No essays submitted yet. Scores show up here after you submit one.',
       essay_view: 'View', essay_hide: 'Hide',
-      chmod_try_it: 'Try it: chmod calculator', chmod_or_type: 'Or type a number:',
-      lang_toggle_label: 'ქარ', lang_toggle_title: 'Switch to Georgian'
-    },
-    ka: {
-      nav_learn: 'სწავლა', nav_cheatsheets: 'საცნობარო', nav_bookmarks: 'სანიშნები', nav_practice: 'ვარჯიში',
-      nav_practice_questions: 'კითხვები', nav_practice_essay: 'ესე', nav_practice_tools: 'ხელსაწყოები', nav_exam: 'გამოცდა',
-      home_title: 'Stackwise',
-      home_intro: 'აქ არის ყველაფერი გამოცდისთვის: წაიკითხეთ სწავლის გვერდი თავებით, გადახედეთ საცნობარო გვერდს სწრაფი გახსენებისთვის, ივარჯიშეთ ცალკეულ კითხვებზე ვარჯიშის გვერდზე, ჩააბარეთ დროზე გათვლილი საცდელი გამოცდა და შეინახეთ ბმულები სანიშნებში.',
-      home_stack_title: 'რას მოიცავს გამოცდა',
-      home_stack_linux_desc: 'ფაილური სისტემის სტრუქტურა, უფლებები, პროცესები და ბრძანებები, რომლებსაც რეალურად გამოიყენებთ.',
-      home_stack_python_desc: 'საბაზისო სინტაქსი, მონაცემთა სტრუქტურები, კონტროლის ნაკადი და OOP-ის საფუძვლები.',
-      home_stack_networking_desc: 'IP მისამართები, DNS, HTTP, პორტები და ის, თუ როგორ არის ეს ყველაფერი დაკავშირებული.',
-      home_stack_git_desc: 'განშტოება, შერწყმა, კომიტები და remote-ებთან მუშაობა.',
-      home_stack_devops_desc: 'CI/CD, კონტეინერები, დეპლოის სტრატეგიები და observability.',
-      home_tile_learn_title: 'სწავლა', home_tile_learn_desc: 'წაიკითხეთ ყველა თემა თავ-თავად, ნამდვილი განმარტებებით და არა უბრალოდ ბრძანებების კედლით',
-      home_tile_cheatsheets_title: 'საცნობარო', home_tile_cheatsheets_desc: 'სწავლის ყველა ტერმინი, ერთ ხაზად შეკუმშული, ძებნადი და თემების მიხედვით ჩამოსატვირთი',
-      home_tile_bookmarks_title: 'სანიშნები', home_tile_bookmarks_desc: 'თქვენი შენახული ბმულები, რომელთა რედაქტირება, გადალაგება და ნანახად მონიშვნაც შეიძლება',
-      home_tile_practice_title: 'კითხვები', home_tile_practice_desc: 'ივარჯიშეთ ცალკეულ კითხვებზე თემების მიხედვით, შეცდომის შემთხვევაში მაშინვე სცადეთ თავიდან',
-      home_tile_exam_title: 'გამოცდა', home_tile_exam_desc: '30 შერეული კითხვა, დროზე გათვლილი, წინა მცდელობების ისტორიითა და შეცდომების მიმოხილვით',
-      cheatsheets_title: 'საცნობარო',
-      cheatsheets_intro: 'სწავლის ყველა ტერმინი, ერთ ხაზად შეკუმშული. აირჩიეთ თემა, მოძებნეთ ნებისმიერი სიტყვა, ან ჩამოტვირთეთ ის ოფლაინ გამოსაყენებლად.',
-      cheatsheets_search_placeholder: 'მოძებნეთ ამ თემაში',
-      cheatsheets_download: 'თემის ჩამოტვირთვა',
-      cheatsheets_download_saved: 'შენახულია', cheatsheets_download_declined: 'არ შენახულა', cheatsheets_download_unavailable: 'აქ მიუწვდომელია',
-      cheatsheets_no_results: 'ამ თემაში დამთხვევა ვერ მოიძებნა.',
-      learn_title: 'სწავლა',
-      learn_pick_topic: 'წასაკითხად აირჩიეთ თემა ზემოთ.',
-      learn_notes_placeholder: 'ჩაინიშნეთ რამე {topic}-ის შესახებ კითხვის დროს. ავტომატურად ინახება, დანარჩენი თემებისგან განცალკევებით.',
-      learn_notes_title: 'ჩანაწერები',
-      learn_notes_saved: 'შენახულია', learn_prev: '← წინა', learn_next: 'შემდეგი →', learn_soon: 'მალე',
-      bookmarks_th_title: 'სათაური', bookmarks_th_resource: 'რესურსი', bookmarks_th_watched: 'ნანახი',
-      bookmarks_add_row: '+ რიგის დამატება', bookmarks_saved: 'შენახულია',
-      bookmarks_title_placeholder: 'სათაური', bookmarks_resource_placeholder: 'ჩასვით ბმული ან სახელი',
-      bookmarks_open_link: 'გახსნა ↗',
-      bookmarks_drag_title: 'გადასათრევად ჩაავლეთ', bookmarks_watched_title: 'მონიშნეთ როგორც ნანახი', bookmarks_remove: 'წაშლა',
-      bookmarks_watched_locked_title: 'ნანახობის მოსახსნელად ჩართეთ რედაქტირების რეჟიმი',
-      bookmarks_move_topic_title: 'სხვა თემაზე გადატანა',
-      bookmarks_yt_looking: 'ვიდეოს ძებნა...',
-      bookmarks_yt_done: 'შევსებულია YouTube-დან',
-      bookmarks_yt_partial: 'ავტორი ნაპოვნია. ხანგრძლივობა არ ჩანდა, ჩაწერეთ ხელით',
-      bookmarks_yt_nothing: 'ვიდეოს წაკითხვა ვერ მოხერხდა. შეავსეთ ხელით',
-      bookmarks_yt_no_connector: 'ავტომატური შევსებისთვის დაამატეთ Parallel Search: claude.ai Settings, Connectors',
-      bookmarks_yt_reauth: 'ხელახლა დააკავშირეთ Parallel Search: claude.ai Settings, Connectors',
-      bookmarks_yt_not_allowed: 'ავტომატური შევსება ამ გვერდისთვის გამორთულია',
-      bookmarks_yt_limit: 'ძებნის ლიმიტი ამოიწურა. სცადეთ რამდენიმე წუთში',
-      bookmarks_yt_unreachable: 'YouTube-თან დაკავშირება ვერ მოხერხდა. სცადეთ მოგვიანებით',
-      bookmarks_yt_unavailable: 'ავტომატური შევსება ამ ხედში მიუწვდომელია',
-      bookmarks_yt_retry: 'შევსება',
-      bookmarks_yt_retry_title: 'ავტორისა და ხანგრძლივობის ხელახლა ძებნა',
-      bookmarks_th_creator: 'ავტორი', bookmarks_th_length: 'ხანგრძლივობა',
-      bookmarks_creator_placeholder: 'ავტორი / არხი', bookmarks_length_placeholder: 'მაგ. 1სთ 20წთ',
-      bookmarks_watch_time_topic: 'ნანახი დრო {topic}-ში: {time}',
-      bookmarks_watch_time_all: 'ყველა თემა: {time}',
-      practice_title: 'კითხვები',
-      practice_intro: 'აირჩიეთ პასუხი. შეცდომის შემთხვევაში მაშინვე თავიდან სცადეთ, ლოდინის გარეშე. 10 კითხვა თითო თემაზე - აირჩიეთ ფილტრი ქვემოთ, შემდეგ გამოიყენეთ „კითხვების თავიდან შექმნა“ ახალი ნაკრებისთვის.',
-      practice_recreate: 'კითხვების თავიდან შექმნა',
-      practice_recreating: 'იქმნება…', practice_writing: 'იწერება…', practice_not_enough: 'საკმარისი არ დაბრუნებულა',
-      practice_new_ready: '{n} ახალი კითხვა მზადაა', practice_questions_count: '{n} კითხვა',
-      practice_gen_unavailable: 'კითხვების გენერაცია ამჟამად მიუწვდომელია',
-      practice_recreate_disabled_title: 'ჯერ აირჩიეთ თემის ფილტრი ზემოთ',
-      gen_err_rate_limited: 'ძალიან ბევრი მოთხოვნა - სცადეთ ცოტა ხანში.',
-      gen_err_session_expired: 'სესია ამოიწურა - გადატვირთეთ გვერდი და სცადეთ თავიდან.',
-      gen_err_refused: 'ეს მოთხოვნა უარყოფილია.',
-      gen_err_empty: 'ცარიელი პასუხი მოვიდა - სცადეთ თავიდან.',
-      gen_err_invalid_json: 'დაბრუნდა გაუგებარი მონაცემი - სცადეთ თავიდან.',
-      gen_err_cancelled: 'შეჩერდა.',
-      gen_err_prompt_too_large: 'ძალიან ბევრი კონტექსტი - სცადეთ თავიდან.',
-      gen_err_default: 'რაღაც შეცდომა მოხდა - სცადეთ თავიდან.',
-      practice_status_unanswered: 'შეუპასუხებელი', practice_status_correct: 'სწორია', practice_status_tryagain: 'სცადეთ თავიდან',
-      practice_verdict_correct: '✓ სწორია', practice_verdict_incorrect: '✗ არასწორია, სცადეთ თავიდან', practice_why: 'რატომ:',
-      explain_why_btn: 'ახსენი რატომ', explain_why_loading: 'ფიქრობს...', explain_why_unavailable: 'AI ახსნები ამჟამად აქ მიუწვდომელია.',
-      practice_typed_placeholder: 'ჩაწერეთ პასუხი...', practice_typed_placeholder_multi: 'ჩაწერეთ პასუხები, მძიმით გამოყოფილი...', practice_typed_check: 'შემოწმება',
-      exam_title: 'გამოცდა',
-      exam_intro: '30 კითხვა, 5 შემთხვევით აღებული ყოველი თემიდან, ერთმანეთში არეული, თემის მითითების გარეშე - უპასუხეთ ყველას და გააგზავნეთ თქვენი ქულის სანახავად.',
-      exam_start: 'გამოცდის დაწყება', exam_submit: 'გამოცდის გაგზავნა', exam_new: 'ახალი გამოცდა',
-      exam_click_start: 'დააწკაპუნეთ „გამოცდის დაწყება“-ზე 30 არეული კითხვისთვის - 5 თითო თემიდან, იმის მითითების გარეშე, რომელი რომელია.',
-      exam_score: 'ქულა: {c} / {t} ({p}%)', exam_history: 'ისტორია',
-      exam_history_empty: 'გამოცდის მცდელობები ჯერ არ არის. ქულები აქ გამოჩნდება გაგზავნის შემდეგ.',
-      exam_sneak_peek: 'წინასწარი ხედვა', exam_hide: 'დამალვა', exam_missed: '{n} გამოტოვებული', exam_perfect: 'სრულყოფილი ქულა',
-      exam_all_correct: 'ყველა კითხვაზე სწორი პასუხი.', exam_you_picked: 'თქვენ აირჩიეთ', exam_not_answered: 'უპასუხოდ დარჩა', exam_correct_label: 'სწორი',
-      exam_answered_status: '{a} / {t} უპასუხებია', exam_incorrect: '✗ არასწორია',
-      tools_title: 'ხელსაწყოები',
-      tools_intro: 'გადაათრიეთ თითოეული ჩიპი სწორ წრეში: ნამდვილი DevOps ხელსაწყოები მარცხნივ, დანარჩენი ყველაფერი მარჯვნივ. დააგდეთ შუაში თავიდან საცდელად.',
-      tools_devops: 'DevOps ხელსაწყოები', tools_random: 'შემთხვევითი ხელსაწყოები', tools_shuffle: 'არევა', tools_reset: 'თამაშის გადატვირთვა',
-      essay_title: 'ესე',
-      essay_placeholder: 'დაწერეთ თქვენი ესე აქ...',
-      essay_new_topic: 'ახალი ესეს თემა', essay_submit: 'ესეს გაგზავნა', essay_grading: 'ფასდება…',
-      essay_word_count: '{n} / 200-250 სიტყვა',
-      essay_gen_unavailable: 'ესეს შეფასება ამჟამად მიუწვდომელია',
-      essay_score_of_20: '{n} / 20',
-      essay_band_good: 'ძლიერი', essay_band_mid: 'ვითარდება', essay_band_low: 'საჭიროებს გაუმჯობესებას',
-      essay_criterion_content: 'შინაარსი და დავალების შესრულება', essay_criterion_organization: 'სტრუქტურა და თანმიმდევრულობა',
-      essay_criterion_vocabulary: 'ლექსიკა', essay_criterion_grammar: 'გრამატიკა და სიზუსტე',
-      essay_overall_label: 'ზოგადი შეფასება',
-      essay_sample_title: 'ნიმუშის პასუხი', essay_sample_loading: 'ინახება ნიმუშის პასუხი…',
-      essay_sample_unavailable: 'ნიმუშის პასუხს ესაჭიროება AI წვდომა, ამჟამად მიუწვდომელია.',
-      essay_sample_note: 'წაიკითხეთ სტრუქტურის იდეებისთვის, შემდეგ დაწერეთ თქვენი საკუთარი.',
-      essay_history: 'ისტორია', essay_history_empty: 'ჯერ არცერთი ესე არ გაგზავნილა. ქულები აქ გამოჩნდება გაგზავნის შემდეგ.',
-      essay_view: 'ნახვა', essay_hide: 'დამალვა',
-      chmod_try_it: 'სცადეთ: chmod კალკულატორი', chmod_or_type: 'ან აკრიფეთ რიცხვი:'
+      chmod_try_it: 'Try it: chmod calculator', chmod_or_type: 'Or type a number:'
     }
   };
   // ---------- Site-wide "Edit mode": lets the viewer click into almost any piece of ----------
@@ -6537,8 +6063,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
     }
   }
 
-  // Georgian is switched off until the site is finished (the translations are kept
-  // in UI_STRINGS.ka for later). Always English, and forget any saved 'ka' choice.
+  // English only. Forget any old saved language choice.
   var LANG = 'en';
   try { localStorage.removeItem('fn-lang'); } catch(e){}
   var langHandlers = [];
@@ -6561,20 +6086,8 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
     document.querySelectorAll('[data-i18n-title]').forEach(function(el){ el.title = t(el.getAttribute('data-i18n-title')); });
-    document.documentElement.setAttribute('lang', LANG === 'ka' ? 'ka' : 'en');
-    var langBtn = document.getElementById('langToggle');
-    if(langBtn){
-      langBtn.textContent = LANG === 'ka' ? 'EN' : t('lang_toggle_label');
-      langBtn.title = LANG === 'ka' ? 'Switch to English' : t('lang_toggle_title');
-      langBtn.setAttribute('aria-pressed', LANG === 'ka' ? 'true' : 'false');
-    }
+    document.documentElement.setAttribute('lang', 'en');
     refreshEditableEls();
-  }
-  function setLang(l){
-    LANG = l;
-    try { localStorage.setItem('fn-lang', l); } catch(e){}
-    applyUIStrings();
-    langHandlers.forEach(function(fn){ try{ fn(); }catch(e){} });
   }
   applyUIStrings();
   setEditMode(EDIT_MODE);
@@ -6592,12 +6105,6 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         langHandlers.forEach(function(fn){ try{ fn(); }catch(e){} });
       })
       .catch(function(){ /* no edits.json here (e.g. opened as a plain file) */ });
-  }
-  var langToggleBtn = document.getElementById('langToggle');
-  if(langToggleBtn){
-    langToggleBtn.addEventListener('click', function(){
-      setLang(LANG === 'ka' ? 'en' : 'ka');
-    });
   }
   var editModeToggleBtn = document.getElementById('editModeToggle');
   if(editModeToggleBtn){
@@ -6858,7 +6365,6 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
   }
   var CHEATSHEETS_TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps'];
   var CHEATSHEETS_EN_GROUPS = parseCheatSource('cheatsheetsSourceEn');
-  var CHEATSHEETS_KA_GROUPS = parseCheatSource('cheatsheetsSourceKa');
 
   var csTopicsEl = document.getElementById('csTopics');
   var csContentEl = document.getElementById('csContent');
@@ -6874,7 +6380,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       if(storedCsState && CHEATSHEETS_TOPICS.indexOf(storedCsState.topic) > -1) csState.topic = storedCsState.topic;
     } catch(e){}
     function saveCsState(){ try { localStorage.setItem('fn-cheatsheets-state', JSON.stringify(csState)); } catch(e){} }
-    function currentCsGroups(){ return LANG === 'ka' ? CHEATSHEETS_KA_GROUPS : CHEATSHEETS_EN_GROUPS; }
+    function currentCsGroups(){ return CHEATSHEETS_EN_GROUPS; }
     function csTopicIndex(){ return CHEATSHEETS_TOPICS.indexOf(csState.topic); }
 
     function renderCsTopics(){
@@ -7178,7 +6684,6 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       '<line x1="555" y1="70" x2="581" y2="70" style="stroke:var(--ink-soft);stroke-width:1.5" marker-end="url(#ah-tl)"/>';
   }
   var LEARN_DIAG_TOOL_LIFECYCLE = learnDiagToolLifecycle(['provisions infra', 'configures it', 'packages the app', 'orchestrates at scale']);
-  var LEARN_DIAG_TOOL_LIFECYCLE_KA = learnDiagToolLifecycle(['ინფრასტრუქტურის უზრუნველყოფა', 'აკონფიგურირებს მას', 'აწყობს აპს', 'მართავს მასშტაბით']);
 
   function learnDiagCicdGate(labels){
     return '<defs><marker id="ah-cg" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" style="fill:var(--ink-soft)"/></marker>' +
@@ -7200,7 +6705,6 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       '<text x="455" y="175" text-anchor="middle" font-size="9" style="fill:var(--warn)">' + labels[8] + '</text>';
   }
   var LEARN_DIAG_CICD_GATE_EN = learnDiagCicdGate(['Code','Git','Build','Test','Deploy','Monitor','Test fails','Stopped','Deploy & Monitor never run']);
-  var LEARN_DIAG_CICD_GATE_KA = learnDiagCicdGate(['კოდი','Git','Build','ტესტი','დეპლოი','მონიტორინგი','ტესტი ჩავარდა','გაჩერდა','Deploy და Monitor აღარ გაეშვება']);
   var LEARN_EN = {
     Linux: {
       chapters: [
@@ -7500,304 +7004,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       ]
     }
   };
-var LEARN_KA = {
-  Linux: {
-    chapters: [
-      {
-        title: 'ორიენტაცია ფაილურ სისტემაში',
-        html: '<p>Linux ყველაფერს აწყობს ერთ ხეში, რომელიც იწყება ერთადერთი root-ით, <code>/</code>. ცალკეული დისკები არ არსებობს; გარე დისკები, USB-მოწყობილობები და თუნდაც RAM ყველა ერთსა და იმავე ხეზეა მიმაგრებული.</p>' +
-          '<h4>ზედა დონის დირექტორიები</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>/etc</code> Სისტემის მასშტაბით კონფიგურაცია</div>' +
-          '<div class="cheat-item"><code>/home</code> Თითო ქვედირექტორია თითოეული მომხმარებლისთვის</div>' +
-          '<div class="cheat-item"><code>/var</code> Მონაცემები, რომლებიც იცვლება გაშვების დროს: ლოგები, ქეშები</div>' +
-          '<div class="cheat-item"><code>/usr</code> Დაინსტალირებული პროგრამები და გაზიარებული რესურსები</div>' +
-          '<div class="cheat-item"><code>/tmp</code> Დროებითი სივრცე, იშლება გადატვირთვისას</div>' +
-          '<div class="cheat-item"><code>/dev</code> Აპარატურა, წარმოდგენილი ფაილების სახით</div>' +
-          '<div class="cheat-item"><code>/proc</code> Ვირტუალური ფაილური სისტემა, ბირთვისა და პროცესების ცოცხალი ინფორმაცია</div>' +
-          '</div>' +
-          '<p><b>სვაპი</b> არის დისკზე დაცული სივრცე, რომელსაც ბირთვი იყენებს როგორც დამატებით მეხსიერებას, როცა RAM ივსება.</p>' +
-          learnDiagramHtml(LEARN_DIAG_FS_TREE, '0 0 700 230', 'Linux ფაილური სისტემის ხე: root იყოფა etc, home, var, usr, tmp დირექტორიებად; home შეიცავს demee მომხმარებლის საქაღალდეს',
-            'ერთი ხე, ერთი root. <code>/home/demee</code> (მონიშნული) მხოლოდ ორი ნაბიჯითაა დაშორებული <code>/</code>-სგან - ზუსტად ასევე გადაწყდება ნებისმიერი სხვა path-იც სისტემაში.') +
-          '<h4>გადაადგილება</h4>' +
-          '<pre><code>$ pwd\n/home/demee\n$ ls\nprojects  notes.txt  scripts\n$ cd projects\n$ pwd\n/home/demee/projects</code></pre>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>pwd</code> Ბეჭდავს მიმდინარე დირექტორიას</div>' +
-          '<div class="cheat-item"><code>cd dir</code> Დირექტორიის შეცვლა, .. ერთი დონით მაღლა ადის, არგუმენტის გარეშე მიდის საწყის დირექტორიაში</div>' +
-          '<div class="cheat-item"><code>ls</code> Ჩამოთვლის დირექტორიის შიგთავსს</div>' +
-          '<div class="cheat-item"><code>cat file</code> Ბეჭდავს ფაილის შიგთავსს</div>' +
-          '</div>' +
-          '<h4>შექმნა, კოპირება, გასუფთავება</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>mkdir</code> Ახალი საქაღალდე</div>' +
-          '<div class="cheat-item"><code>touch</code> Ახალი ცარიელი ფაილი, ან ანახლებს დროის შტამპს, თუ ის უკვე არსებობს</div>' +
-          '<div class="cheat-item"><code>cp</code> Ფაილის კოპირება</div>' +
-          '<div class="cheat-item"><code>mv</code> Გადატანა, ან სახელის შეცვლა ადგილზე</div>' +
-          '<div class="cheat-item"><code>rm</code> Ფაილის წაშლა, ან დაამატე -r საქაღალდის წასაშლელად. ურნა არ არსებობს, გაუქმება შეუძლებელია</div>' +
-          '</div>' +
-          '<div class="learn-callout"><code>ln -s target linkname</code> ქმნის სიმბოლურ ბმულს - მაჩვენებელს სხვა გზაზე და არა ასლს. ორიგინალის წაშლისას ბმული გაუმართავი ხდება.</div>' +
-          '<h4>ძებნა</h4>' +
-          '<p><code>find /path -name "pattern"</code> ეძებს დირექტორიის ხეში ფაილის სახელის მიხედვით.</p>'
-      },
-      {
-        title: 'უფლებები და მომხმარებლები',
-        html: '<p>ყოველ ფაილს აქვს მფლობელი, ჯგუფი და სამი ნაკრები უფლება (owner/group/others), თითოეული წაკითხვის, ჩაწერისა და გაშვების (<code>rwx</code>) რაიმე კომბინაციით.</p>' +
-          '<h4><code>ls -l</code>-ის წაკითხვა</h4>' +
-          '<p><code>-rwxr-xr--</code>: პირველი სიმბოლო ფაილის ტიპია (<code>-</code> ფაილი, <code>d</code> დირექტორია), შემდეგ სამი <code>rwx</code> სამეული თანმიმდევრობით: owner, group, others.</p>' +
-          '<h4>უფლებების დაყენება <code>chmod</code>-ით</h4>' +
-          '<p>რიცხვითი რეჟიმი: წაკითხვა = 4, ჩაწერა = 2, გაშვება = 1, ჯამდება თითოეული როლისთვის.</p>' +
-          '<pre><code>$ chmod 755 script.sh   # owner rwx, group r-x, others r-x\n$ chmod 644 notes.txt   # owner rw-, group r--, others r--\n$ chmod +x script.sh    # მხოლოდ გაშვების უფლებას ამატებს</code></pre>' +
-          '<div class="chmod-calc" id="chmodCalc">' +
-          '<div class="chmod-calc-title" data-i18n="chmod_try_it">Try it: chmod calculator</div>' +
-          '<div class="chmod-calc-grid">' +
-          '<div class="chmod-calc-col"><div class="chmod-calc-role">მფლობელი</div>' +
-          '<label><input type="checkbox" data-role="owner" data-perm="r" checked> წაკითხვა (4)</label>' +
-          '<label><input type="checkbox" data-role="owner" data-perm="w" checked> ჩაწერა (2)</label>' +
-          '<label><input type="checkbox" data-role="owner" data-perm="x"> გაშვება (1)</label></div>' +
-          '<div class="chmod-calc-col"><div class="chmod-calc-role">ჯგუფი</div>' +
-          '<label><input type="checkbox" data-role="group" data-perm="r" checked> წაკითხვა (4)</label>' +
-          '<label><input type="checkbox" data-role="group" data-perm="w"> ჩაწერა (2)</label>' +
-          '<label><input type="checkbox" data-role="group" data-perm="x"> გაშვება (1)</label></div>' +
-          '<div class="chmod-calc-col"><div class="chmod-calc-role">სხვები</div>' +
-          '<label><input type="checkbox" data-role="others" data-perm="r" checked> წაკითხვა (4)</label>' +
-          '<label><input type="checkbox" data-role="others" data-perm="w"> ჩაწერა (2)</label>' +
-          '<label><input type="checkbox" data-role="others" data-perm="x"> გაშვება (1)</label></div>' +
-          '</div>' +
-          '<div class="chmod-calc-result"><span class="chmod-calc-octal" id="chmodOctal">644</span><span class="chmod-calc-symbolic" id="chmodSymbolic">-rw-r--r--</span></div>' +
-          '<div class="chmod-calc-cmd">$ chmod <span id="chmodOctalInline">644</span> file</div>' +
-          '<div class="chmod-calc-reverse"><label for="chmodReverseInput" data-i18n="chmod_or_type">Or type a number:</label><input type="text" id="chmodReverseInput" maxlength="3" inputmode="numeric" placeholder="755" value="644"></div>' +
-          '</div>' +
-          '<h4>მფლობელობა და ანგარიშები</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>chown user:group file</code> Ცვლის მფლობელსა და ჯგუფს</div>' +
-          '<div class="cheat-item"><code>useradd</code> / <code>usermod</code> / <code>userdel</code> Ანგარიშების შექმნა, შეცვლა, წაშლა</div>' +
-          '<div class="cheat-item"><code>passwd</code> Აყენებს ან ცვლის პაროლს</div>' +
-          '<div class="cheat-item"><code>/etc/passwd</code> Ანგარიშის ჩანაწერები (username, UID, home, shell); პაროლის ჰეში სხვაგან ინახება</div>' +
-          '</div>' +
-          '<h4><code>su</code> და <code>sudo</code></h4>' +
-          '<p><code>su</code> მთლიანად გადადის სხვა მომხმარებლის shell-ში და საჭიროებს იმ მომხმარებლის პაროლს. <code>sudo</code> უშვებს ერთ ბრძანებას აწეული პრივილეგიებით და საჭიროებს შენს საკუთარ პაროლს. <code>sudo</code> არის ის, რომელსაც ყოველდღიურად იყენებ.</p>'
-      },
-      {
-        title: 'პროცესები და სერვისები',
-        html: '<p>პროცესი არის გაშვებული პროგრამის ინსტანცია, რომელსაც თან ახლავს პროცესის იდენტიფიკატორი (PID).</p>' +
-          '<h4>პროცესების ნახვა</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>ps aux</code> Ყველა პროცესის ერთჯერადი სურათი</div>' +
-          '<div class="cheat-item"><code>top</code> / <code>htop</code> Ცოცხალი, განახლებადი ხედი, დალაგებული რესურსების გამოყენების მიხედვით</div>' +
-          '</div>' +
-          '<h4>პროცესის გაჩერება</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>kill pid</code> Აგზავნის SIGTERM-ს - თავაზიან მოთხოვნას დასრულებაზე</div>' +
-          '<div class="cheat-item"><code>kill -9 pid</code> Აგზავნის SIGKILL-ს, დაუყოვნებლივ ასრულებს, მისი დაჭერა ან იგნორირება შეუძლებელია</div>' +
-          '</div>' +
-          learnDiagramHtml(LEARN_DIAG_PROC_TREE, '0 0 700 220', 'Process tree systemd-იდან გაშვებულ script-მდე, SIGTERM და SIGKILL ორივე მისი PID-ისკენ მიმართული',
-            'ყოველ პროცესს ჰყავს parent - <code>systemd</code> წარმოშობს shell-ს, shell კი - script-ს. სიგნალისთვის ეს ხე არაფერს ნიშნავს, ის უბრალოდ პირდაპირ PID-ს მიზნად ისახავს.') +
-          '<h4>სერვისები (systemd)</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>systemctl start/stop/restart/status svc</code> Აკონტროლებს მას ახლავე</div>' +
-          '<div class="cheat-item"><code>systemctl enable/disable svc</code> Აკონტროლებს, გაეშვება თუ არა ჩატვირთვისას</div>' +
-          '</div>' +
-          '<h4>Cron</h4>' +
-          '<p><code>crontab -e</code> ცვლის დაგეგმილ ამოცანებს: წუთი, საათი, თვის დღე, თვე, კვირის დღე, შემდეგ ბრძანება.</p>' +
-          '<pre><code>0 3 * * * /home/demee/backup.sh   # ყოველდღე დილის 3:00 საათზე</code></pre>' +
-          '<p><code>uptime</code> აჩვენებს, რამდენ ხანს მუშაობს სისტემა, ასევე მის load average-ს.</p>'
-      },
-      {
-        title: 'პაკეტები, დისკები და არქივები',
-        html: '<h4>პაკეტის მენეჯერები</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>apt</code> Debian/Ubuntu, <code>.deb</code> პაკეტები</div>' +
-          '<div class="cheat-item"><code>yum</code> / <code>dnf</code> Red Hat/CentOS/Fedora, <code>.rpm</code> პაკეტები</div>' +
-          '</div>' +
-          '<pre><code>$ apt update         # ანახლებს ხელმისაწვდომი პაკეტების სიას, არაფერს აყენებს\n$ apt upgrade        # აყენებს იმის უფრო ახალ ვერსიებს, რაც უკვე დაყენებულია\n$ apt install nginx\n$ apt remove nginx</code></pre>' +
-          '<h4>დისკის სივრცე</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>df -h</code> Თავისუფალი/გამოყენებული სივრცე თითოეული მიმაგრებული ფაილური სისტემისთვის</div>' +
-          '<div class="cheat-item"><code>du -sh dir</code> Ერთი დირექტორიის სრული ზომა</div>' +
-          '<div class="cheat-item"><code>mount</code> / <code>umount</code> Ფაილური სისტემის მიმაგრება/მოხსნა დირექტორიაზე</div>' +
-          '</div>' +
-          '<h4>არქივები</h4>' +
-          '<p><code>tar -czvf backup.tar.gz dir/</code> ქმნის და აკუმშავს; <code>tar -xzvf backup.tar.gz</code> ხსნის (extract-ავს).</p>'
-      },
-      {
-        title: 'ტექსტის ხელსაწყოები, გადამისამართება და ქსელის საფუძვლები',
-        html: '<h4>ტექსტის ხელსაწყოები</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>grep \'pattern\' file</code> Ეძებს დამთხვეულ ხაზებს</div>' +
-          '<div class="cheat-item"><code>sed \'s/old/new/g\' file</code> Ძებნა და ჩანაცვლება</div>' +
-          '<div class="cheat-item"><code>awk \'{print $1}\' file</code> Ამუშავებს ტექსტს სვეტ-სვეტ</div>' +
-          '</div>' +
-          '<p><code>|</code> ერთი ბრძანების გამოსავალს შემდეგში გადასცემს (pipe):</p>' +
-          '<pre><code>$ ps aux | grep nginx | awk \'{print $2}\'   # ნებისმიერი nginx პროცესის PID</code></pre>' +
-          '<h4>გადამისამართება</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>&gt;</code> Წერს გამოსავალს ფაილში, თავიდან გადაწერით</div>' +
-          '<div class="cheat-item"><code>&gt;&gt;</code> Ამატებს ბოლოში, გადაწერის ნაცვლად</div>' +
-          '</div>' +
-          '<p><code>export VAR=value</code> აყენებს გარემოს ცვლადს, რომლის წაკითხვაც ნებისმიერ შვილობილ პროცესს შეუძლია.</p>' +
-          '<h4>ქსელის საფუძვლები</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>ip a</code> Ქსელის ინტერფეისები და IP მისამართები</div>' +
-          '<div class="cheat-item"><code>ping host</code> Ამოწმებს ხელმისაწვდომობასა და round-trip დროს</div>' +
-          '<div class="cheat-item"><code>traceroute host</code> Ჰოსტამდე გზა ნახტომ-ნახტომ (hop-by-hop)</div>' +
-          '<div class="cheat-item"><code>curl</code> / <code>wget</code> URL-ის მიღება ბრძანების სტრიქონიდან</div>' +
-          '<div class="cheat-item"><code>ssh user@host</code> Დისტანციური shell</div>' +
-          '<div class="cheat-item"><code>scp file user@host:path</code> Ფაილის კოპირება SSH-ის საშუალებით</div>' +
-          '<div class="cheat-item"><code>dig domain</code> / <code>nslookup domain</code> Პირდაპირ DNS-ის გამოკითხვა</div>' +
-          '</div>'
-      },
-      {
-        title: 'დებაგინგის სამუშაო პროცესი და ფაილების რედაქტირება',
-        html: '<h4>ორიენტირება</h4>' +
-          '<p><code>uname -a</code> ბეჭდავს ბირთვის ვერსიას, არქიტექტურას, hostname-ს.</p>' +
-          '<h4>ფაილების შედარება</h4>' +
-          '<p><code>diff file1 file2</code> ბეჭდავს ხაზებს, რომლებიც განსხვავდება ორ ფაილს შორის.</p>' +
-          '<p><code>curl -I url</code> იღებს მხოლოდ HTTP header-ებს - სწრაფი გზა შესამოწმებლად, მუშაობს თუ არა სერვერი.</p>' +
-          '<h4>Vim-ის საფუძვლები</h4>' +
-          '<div class="cheat-grid">' +
-          '<div class="cheat-item"><code>i</code> Შესვლა insert რეჟიმში (წერის დაწყება)</div>' +
-          '<div class="cheat-item"><code>Esc</code> Დაბრუნება ნორმალურ რეჟიმში</div>' +
-          '<div class="cheat-item"><code>:wq</code> Შენახვა და გასვლა</div>' +
-          '<div class="cheat-item"><code>:q!</code> Გასვლა შენახვის გარეშე</div>' +
-          '</div>' +
-          '<div class="learn-callout">თუ Vim არ პასუხობს, ეს ჩვეულებრივ ნიშნავს, რომ არასწორ რეჟიმში ხარ. ჯერ დააჭირე <code>Esc</code>-ს.</div>' +
-          '<p><code>chmod 666</code> Წაკითხვა/ჩაწერა ყველასთვის, გაშვების გარეშე. <code>exit</code> Ხურავს shell-ს.</p>'
-      }
-    ]
-  },
-  Python: {
-    chapters: [
-      {
-        title: 'სინტაქსი, ტიპები და ცვლადები',
-        html: '<p>Python დინამიურად ტიპიზირებულია: ანიჭებ მნიშვნელობას და Python ტიპს მისგანვე გამოაქვს დასკვნის სახით.</p>' +
-          '<h4>ძირითადი ტიპები</h4>' +
-          '<div class="cheat-grid"><div class="cheat-item"><code>int</code> Მთელი რიცხვები</div><div class="cheat-item"><code>float</code> Ათწილადი რიცხვები</div><div class="cheat-item"><code>str</code> Ტექსტი</div><div class="cheat-item"><code>bool</code> True/False</div><div class="cheat-item"><code>None</code> Საერთოდ არანაირი მნიშვნელობა</div></div>' +
-          '<p><code>type(x)</code> აბრუნებს მნიშვნელობის ტიპს გაშვების დროს.</p>' +
-          '<h4>ცვალებადი და უცვლელი (mutable vs immutable)</h4>' +
-          '<p><code>list</code>, <code>dict</code>, <code>set</code> ცვალებადია (mutable) - იცვლება ადგილზევე. <code>str</code>, <code>tuple</code>, <code>int</code> უცვლელია (immutable), ნებისმიერი "ცვლილება" ახალ მნიშვნელობას ქმნის.</p>' +
-          '<h4><code>==</code> და <code>is</code></h4>' +
-          '<p><code>==</code> ადარებს მნიშვნელობებს; <code>is</code> ადარებს იდენტურობას (იგივე ობიექტი მეხსიერებაში).</p>' +
-          '<pre><code>a = [1, 2, 3]\nb = [1, 2, 3]\na == b   # True\na is b   # False</code></pre>' +
-          '<div class="learn-callout">გამოიყენე <code>==</code> მნიშვნელობების შესადარებლად. <code>is</code> გამოიყენე მხოლოდ <code>None</code>-სთვის: <code>if x is None:</code></div>' +
-          '<h4>f-სტრინგები (f-strings)</h4>' +
-          '<pre><code>name = "Demee"\nprint(f"Hello {name}")   # Hello Demee</code></pre>' +
-          '<h4>ინდენტაცია</h4>' +
-          '<p>ფიგურული ფრჩხილები არ გამოიყენება, ბლოკებს განსაზღვრავს ინდენტაცია. არათანმიმდევრული ინდენტაცია იწვევს <code>IndentationError</code>-ს.</p>'
-      },
-      {
-        title: 'ოპერატორები და გამოსახულებები',
-        html: '<h4>არითმეტიკა</h4><div class="cheat-grid"><div class="cheat-item"><code>+ - * /</code> <code>/</code> ყოველთვის აბრუნებს float-ს</div><div class="cheat-item"><code>//</code> Მთელი ნაწილის გაყოფა (floor division): <code>7 // 2</code> უდრის 3-ს</div><div class="cheat-item"><code>%</code> Გაყოფის ნაშთი (modulo): <code>7 % 2</code> უდრის 1-ს</div><div class="cheat-item"><code>**</code> Ხარისხში აყვანა: <code>2 ** 3</code> უდრის 8-ს</div></div><p><code>+</code> აერთიანებს სტრიქონებს (concatenation); <code>"ab" * 3</code> იმეორებს მას: <code>"ababab"</code>.</p><p>პრიორიტეტი: ჯერ <code>**</code>, შემდეგ <code>* / // %</code>, შემდეგ <code>+ -</code>, მარცხნიდან მარჯვნივ. ფრჩხილები აღემატება ყველა წესს.</p><pre><code>2 + 3 * 4     # 14, არა 20\n(2 + 3) * 4   # 20</code></pre><p><code>x += 3</code> არის შემოკლებული ჩანაწერი <code>x = x + 3</code>-სთვის (იგივე პრინციპით <code>-= *= /=</code>).</p><h4>ლოგიკური ოპერატორები (Boolean)</h4><div class="cheat-grid"><div class="cheat-item"><code>and</code> Ჭეშმარიტია მხოლოდ მაშინ, თუ ორივე მხარე ჭეშმარიტია</div><div class="cheat-item"><code>or</code> Ჭეშმარიტია, თუ ერთ-ერთი მხარე ჭეშმარიტია</div><div class="cheat-item"><code>not</code> Აბრუნებს ბულეანის მნიშვნელობას</div></div><p><code>and</code>/<code>or</code> "short-circuit"-ობს: როგორც კი მარცხენა მხარე განსაზღვრავს შედეგს, მარჯვენა მხარე საერთოდ არ გამოითვლება.</p><h4>შედარებები და წევრობა (membership)</h4><p><code>== != &lt; &gt; &lt;= &gt;=</code> შეიძლება ჯაჭვად ჩაწერო: <code>1 &lt; x &lt; 10</code>. <code>in</code> ამოწმებს წევრობას: <code>"a" in "cat"</code> არის True.</p><h4>უარყოფითი ინდექსაცია</h4><p><code>list[-1]</code> არის ბოლო ელემენტი, <code>list[-2]</code> Ბოლოსწინა.</p>'
-      },
-      {
-        title: 'მართვის ნაკადი და ფუნქციები',
-        html: '<h4>პირობითი გამონათქვამები</h4><pre><code>age = 20\nif age &lt; 13:\n    print("child")\nelif age &lt; 20:\n    print("teen")\nelse:\n    print("adult")</code></pre><p>Python უშვებს პირველ დამთხვეულ ბლოკს ზემოდან ქვემოთ და გამოტოვებს დანარჩენს. <code>else</code> სავალდებულო არ არის.</p><h4>ციკლები</h4><div class="cheat-grid"><div class="cheat-item"><code>for x in iterable:</code> Ერთხელ სრულდება ყოველ ელემენტზე</div><div class="cheat-item"><code>while condition:</code> Სრულდება მანამ, სანამ პირობა ჭეშმარიტია</div></div><pre><code>for i in range(5):\n    print(i)   # 0 1 2 3 4, ჩერდება 5-მდე</code></pre><div class="cheat-grid"><div class="cheat-item"><code>break</code> Დაუყოვნებლივ წყვეტს ციკლს</div><div class="cheat-item"><code>continue</code> Გადადის შემდეგ იტერაციაზე</div><div class="cheat-item"><code>pass</code> Არაფერს აკეთებს, ადგილის დამჭერი ოპერატორია</div></div><h4>ფუნქციები</h4><pre><code>def greet(name):\n    return f"Hello {name}"\n\nmsg = greet("Demee")</code></pre><p>ფუნქცია, რომელსაც <code>return</code> არ აქვს, ნაგულისხმევად აბრუნებს <code>None</code>-ს. <code>def greet(name="there"):</code> პარამეტრს ანიჭებს ნაგულისხმევ მნიშვნელობას და ხდის მას არასავალდებულოდ.</p><h4>*args და **kwargs</h4><p><code>*args</code> აგროვებს დამატებით პოზიციურ არგუმენტებს tuple-ში; <code>**kwargs</code> აგროვებს დამატებით keyword არგუმენტებს dict-ში.</p><pre><code>def total(*args):\n    return sum(args)\n\ntotal(1, 2, 3)   # 6</code></pre><h4>არეალი (Scope)</h4><div class="learn-callout">ფუნქციის შიგნით შექმნილი ცვლადი ლოკალურია - ის ქრება, როგორც კი ფუნქცია სრულდება. გარე ცვლადის შესაცვლელად ფუნქციის შიგნიდან ჯერ უნდა გამოაცხადო <code>global varname</code>.</div>'
-      },
-      {
-        title: 'მონაცემთა სტრუქტურები და comprehension-ები',
-        html: '<p>ოთხი ჩაშენებული კოლექცია ფარავს შემთხვევების უმეტესობას: <code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>.</p><h4>list</h4><p>დალაგებული, ცვალებადი (mutable).</p><div class="cheat-grid"><div class="cheat-item"><code>.append(x)</code> Ამატებს ერთ ელემენტს ბოლოში</div><div class="cheat-item"><code>.extend(iterable)</code> Ამატებს ყველა ელემენტს სხვა iterable-დან</div><div class="cheat-item"><code>.insert(i, x)</code> Ჩასვამს x-ს i ინდექსზე</div><div class="cheat-item"><code>.remove(x)</code> Შლის პირველ ელემენტს, რომელიც x-ის ტოლია</div><div class="cheat-item"><code>.pop(i)</code> Შლის და აბრუნებს ელემენტს i ინდექსზე</div><div class="cheat-item"><code>.sort()</code> / <code>.reverse()</code> Ალაგებს ან აბრუნებს ადგილზევე</div></div><h4>tuple</h4><p>დალაგებულია, როგორც list, მაგრამ უცვლელია (immutable), ამიტომ list-ისგან განსხვავებით შეიძლება გამოყენებულ იქნას როგორც dict-ის გასაღები ან set-ის ელემენტი.</p><h4>dict</h4><p>გასაღები-მნიშვნელობის წყვილები, სწრაფი ძებნა გასაღებით.</p><div class="cheat-grid"><div class="cheat-item"><code>.get(key)</code> Აბრუნებს მნიშვნელობას, ან None-ს, თუ არ არსებობს (შეცდომის გარეშე)</div><div class="cheat-item"><code>.keys()</code> / <code>.values()</code> / <code>.items()</code> Გასაღებები, მნიშვნელობები, ან (გასაღები, მნიშვნელობა) წყვილები</div><div class="cheat-item"><code>.update(other)</code> Აერთიანებს სხვა dict-ს, კონფლიქტის შემთხვევაში გადაწერით</div></div><h4>set</h4><p>დაუწესრიგებელი, ყველა ელემენტი უნიკალურია. <code>set(my_list)</code> შლის დუბლიკატებს.</p><h4>Comprehension-ები</h4><pre><code>squares = [x * x for x in range(5)]          # [0, 1, 4, 9, 16]\neven = [x for x in range(10) if x % 2 == 0]</code></pre>' +
-          learnDiagramHtml(LEARN_DIAG_COMPREHENSION, '0 0 760 160', 'List comprehension filters range(5)-ს 0, 2, 4-მდე, შემდეგ თითოეულს აკვადრატებს',
-            'Comprehension წაიკითხე მარჯვნიდან მარცხნივ, ორ ნაბიჯად: <code>if</code> ფილტრავს რა გადარჩება, შემდეგ საწყისი გამოსახულება გარდაქმნის დარჩენილს.') +
-          '<p>იგივე პრინციპი მუშაობს dict-ებისთვის <code>{k: v for ...}</code> და set-ებისთვის <code>{x for ...}</code>.</p><h4>Slicing (ჭრილი)</h4><p><code>list[start:stop]</code> არ მოიცავს stop ინდექსს: <code>list[1:3]</code> იღებს ინდექს 1-ს და 2-ს, არასდროს 3-ს.</p><h4>enumerate</h4><pre><code>for i, item in enumerate(["a", "b", "c"]):\n    print(i, item)   # 0 a / 1 b / 2 c</code></pre>'
-      },
-      {
-        title: 'OOP და შეცდომების დამუშავება',
-        html: '<h4>კლასის განსაზღვრა</h4><pre><code>class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def bark(self):\n        return f"{self.name} says woof"\n\nd = Dog("Rex")\nd.bark()   # "Rex says woof"</code></pre><p><code>__init__</code> ავტომატურად სრულდება ახალი instance-ის შექმნისას. <code>self</code> მიემართება ზუსტად ამ კონკრეტულ instance-ს.</p><h4>მემკვიდრეობა (Inheritance)</h4><pre><code>class Puppy(Dog):\n    def bark(self):\n        return f"{self.name} says yip"</code></pre><p><code>Puppy(Dog)</code> მემკვიდრეობით იღებს ყველაფერს, რაც Dog-ს აქვს; აქ ის გადაფარავს (override) <code>bark</code>-ს.</p>' +
-          learnDiagramHtml(LEARN_DIAG_INHERIT, '0 0 640 270', 'Puppy(Dog) იღებს Dog-ის __init__-ს მემკვიდრეობით და გადაფარავს bark მეთოდს',
-            'Subclass ავტომატურად იღებს ყველაფერს, რაც parent-ს აქვს. <code>bark()</code>-ის გადაფარვა ცვლის მხოლოდ ამ ერთ მეთოდს - <code>__init__</code> კვლავ Dog-იდან მოდის.') +
-          '<h4>შეცდომების დამუშავება</h4><pre><code>try:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    print("can\'t divide by zero")\nelse:\n    print("no error happened")\nfinally:\n    print("always runs")</code></pre><p><code>except</code> იჭერს დამთხვეულ შეცდომას. <code>else</code> სრულდება მხოლოდ მაშინ, თუ შეცდომა არ მომხდარა. <code>finally</code> ყოველთვის სრულდება.</p><h4>ფაილებთან მუშაობა</h4><p><code>with open("f") as fh:</code> ხსნის ფაილს და ავტომატურად ხურავს მას ბლოკის დასრულებისას, შეცდომის შემთხვევაშიც კი.</p>'
-      },
-      {
-        title: 'მოდულები, ფაილები და სტანდარტული ბიბლიოთეკა',
-        html: '<h4>Import-ი</h4><div class="cheat-grid"><div class="cheat-item"><code>import module</code> Გამოსაყენებლად, როგორც <code>module.thing</code></div><div class="cheat-item"><code>from module import name</code> Პირდაპირ შემოაქვს ერთი სახელი</div><div class="cheat-item"><code>import module as m</code> Შემოაქვს ფსევდონიმის (alias) ქვეშ</div></div><h4>პაკეტების ინსტალაცია</h4><p><code>pip install package</code> აყენებს მესამე მხარის პაკეტს. <code>python -m venv env</code> ქმნის იზოლირებულ ვირტუალურ გარემოს (virtual environment) საკუთარი დაინსტალირებული პაკეტებით.</p><h4>ფაილების კითხვა და ჩაწერა</h4><pre><code>with open("notes.txt", "r") as fh:\n    text = fh.read()\n\nwith open("log.txt", "a") as fh:\n    fh.write("new line\\n")</code></pre><div class="cheat-grid"><div class="cheat-item"><code>"r"</code> Წაკითხვა (ფაილი უნდა არსებობდეს)</div><div class="cheat-item"><code>"w"</code> Ჩაწერა, თავიდან გადაწერს არსებულ შიგთავსს</div><div class="cheat-item"><code>"a"</code> Დამატება, ამატებს ბოლოში</div></div><h4>JSON</h4><p><code>json.loads(text)</code> გარდაქმნის JSON სტრიქონს Python ობიექტად; <code>json.dumps(obj)</code> საპირისპიროს აკეთებს.</p><h4>if __name__ == "__main__":</h4><p>როცა ფაილი პირდაპირ გაეშვება, <code>__name__</code> უდრის <code>"__main__"</code>-ს; import-ისას კი - მოდულის სახელს. ამ შემოწმებაში გახვეული კოდი მხოლოდ მაშინ სრულდება, როცა ფაილი პირდაპირ გაეშვება და არა import-ისას.</p><h4>Python DevOps-ში</h4><p>Python ხშირად გამოიყენება ავტომატიზაციისთვის: სკრიპტების დასაწერად, რომლებიც ამუშავებენ ფაილებს, უკავშირდებიან API-ებს და მუშაობენ სერვერებთან და სხვა სისტემებთან - ეს ზუსტად ის სამუშაოა, რომელიც მუდმივად გვხვდება DevOps ამოცანებში.</p>'
-      }
-    ]
-  },
-  Networking: {
-    chapters: [
-      {
-        title: 'მოდელები და მისამართები',
-        html: '<h4>OSI მოდელი</h4><p>7 ფენა, თითოეული აშენებულია წინაზე:</p><div class="cheat-grid"><div class="cheat-item"><b>7. აპლიკაციის ფენა</b> HTTP, DNS, ელფოსტა</div><div class="cheat-item"><b>6. წარმოდგენის ფენა</b> Ფორმატირება, დაშიფვრა, შეკუმშვა</div><div class="cheat-item"><b>5. სესიის ფენა</b> Კავშირის გახსნა/მართვა/დახურვა</div><div class="cheat-item"><b>4. ტრანსპორტის ფენა</b> TCP ან UDP</div><div class="cheat-item"><b>3. ქსელის ფენა</b> IP მისამართები და მარშრუტიზაცია</div><div class="cheat-item"><b>2. მონაცემთა კავშირის ფენა</b> MAC მისამართები, ლოკალური ბმულის ფრეიმები</div><div class="cheat-item"><b>1. ფიზიკური ფენა</b> Კაბელები, რადიო, ელექტრული სიგნალები</div></div><p>TCP/IP მოდელი არის უფრო მარტივი, 4-ფენიანი ვერსია: ბმული (Link), ინტერნეტი, ტრანსპორტი, აპლიკაცია.</p>' +
-        learnDiagramHtml(LEARN_DIAG_TCPIP, '0 0 700 140', 'ერთი ფრეიმი სადენზე: Ethernet header, შემდეგ IP header, შემდეგ TCP header, შემდეგ აპლიკაციის მონაცემები',
-          'თითოეული ფენა წინას არ ანაცვლებს, ის ახვევს მას. სანამ შენი HTTP მოთხოვნა სადენზე მოხვდება, უკვე სამ header-ს ატარებს თან, თითო თითოეული გავლილი ფენისთვის.') +
-        '<h4>IP მისამართები</h4><p><b>IPv4</b> 32 ბიტი, წერტილებით გამოყოფილი ათობითი ჩანაწერი (<code>192.168.1.10</code>), დაახლოებით 4.3 მილიარდი მისამართი. <b>IPv6</b> 128 ბიტი, თექვსმეტობითი ჯგუფები ორწერტილებით გამოყოფილი, გაცილებით დიდი მისამართების სივრცე.</p><h4>ტრაფიკის მიწოდება დანიშნულების ადგილას</h4><div class="cheat-grid"><div class="cheat-item"><b>ნაგულისხმევი შლუზი (Default gateway)</b> Როუტერი, რომელზეც მოწყობილობა აგზავნის ტრაფიკს, როცა დანიშნულება ლოკალური არ არის</div><div class="cheat-item"><b>DHCP</b> Ავტომატურად გასცემს IP მისამართებს</div><div class="cheat-item"><b>ARP</b> Გარდაქმნის IP-ს MAC მისამართად, მხოლოდ ლოკალურ ქსელში</div><div class="cheat-item"><b>NAT</b> Საშუალებას აძლევს ბევრ მოწყობილობას გაიზიარონ ერთი საჯარო IP</div></div><h4>პირადი და საჯარო IP მისამართები</h4><p><b>პირადი IP</b> გამოიყენება პირად ქსელში (მაგალითად <code>192.168.x.x</code>) და ჩვეულებრივ პირდაპირ ვერ მიიღწევა საჯარო ინტერნეტიდან. <b>საჯარო IP</b> განსაზღვრავს მოწყობილობას ან ქსელს საჯარო ინტერნეტში, NAT სწორედ ის არის, რაც პირად ქსელს საშუალებას აძლევს ერთი საჯარო IP გაიზიაროს. <b>როუტერი</b> აკავშირებს სხვადასხვა ქსელს და გადასცემს ტრაფიკს მათ შორის, ნაგულისხმევი შლუზი არის ერთი კონკრეტული როუტერი: ის, რომელზეც მოწყობილობა აგზავნის გამავალ ტრაფიკს.</p><div class="learn-callout"><code>ping host</code> ამოწმებს, შესაძლებელია თუ არა ჰოსტთან დაკავშირება ქსელში, პატარა პაკეტების გაგზავნითა და პასუხის მოლოდინით - ეს არის პირველი, რაც უნდა სცადო, როცა რაღაც მიუწვდომელი გგონია.</div>'
-      },
-      {
-        title: 'პროტოკოლები, პორტები და DNS',
-        html: '<h4>დასამახსოვრებელი პორტები</h4><div class="cheat-grid"><div class="cheat-item"><b>22</b> SSH, დაცული დისტანციური shell</div><div class="cheat-item"><b>25</b> SMTP, ელფოსტის გაგზავნა სერვერებს შორის</div><div class="cheat-item"><b>53</b> DNS, დომენის სახელების მოძიება</div><div class="cheat-item"><b>80</b> HTTP, დაუშიფრავი ვებ-ტრაფიკი</div><div class="cheat-item"><b>443</b> HTTPS, დაშიფრული ვებ-ტრაფიკი</div></div><h4>DNS</h4><p>გარდაქმნის დომენის სახელს IP მისამართად, რომელიც კომპიუტერებს დასაკავშირებლად სჭირდებათ.</p>' +
-        learnDiagramHtml(LEARN_DIAG_DNS, '0 0 760 190', 'DNS lookup: client ეკითხება resolver-ს, resolver - root-ს, შემდეგ TLD-ს, შემდეგ authoritative სერვერს, პასუხი კი უკან ბრუნდება',
-          'ძებნა, რომელსაც შენ არასდროს ხედავ: resolver თავად ხტება სერვერებს შორის შენს ნაცვლად და შენს browser-ს მხოლოდ საბოლოო IP მისამართს გადასცემს.') +
-        '<div class="cheat-grid"><div class="cheat-item"><b>A ჩანაწერი</b> Მიმართავს დომენს IPv4 მისამართზე</div><div class="cheat-item"><b>CNAME ჩანაწერი</b> Ერთ დომენს ფსევდონიმად (alias) ხდის მეორე დომენისთვის</div><div class="cheat-item"><b>MX ჩანაწერი</b> Საფოსტო სერვერი, რომელიც დომენისთვის ელფოსტას ამუშავებს</div></div>'
-      },
-      {
-        title: 'HTTP და REST',
-        html: '<h4>მეთოდები</h4><div class="cheat-grid"><div class="cheat-item"><b>GET</b> Იღებს მონაცემებს, არაფერი არ უნდა შეიცვალოს</div><div class="cheat-item"><b>POST</b> Აგზავნის ან ქმნის მონაცემებს</div><div class="cheat-item"><b>PUT</b> Მთლიანად ანაცვლებს რესურსს</div><div class="cheat-item"><b>DELETE</b> Შლის რესურსს</div></div><h4>სტატუს კოდები</h4><div class="cheat-grid"><div class="cheat-item"><b>2xx - წარმატება</b> 200 OK, 201 Created, 204 No Content</div><div class="cheat-item"><b>3xx - გადამისამართება</b> 301 Moved Permanently, 304 Not Modified</div><div class="cheat-item"><b>4xx - კლიენტის შეცდომა</b> 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found</div><div class="cheat-item"><b>5xx - სერვერის შეცდომა</b> 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</div></div><div class="learn-callout">401 ნიშნავს, რომ ავთენტიფიცირებული არ ხარ (ჯერ უნდა შეხვიდე სისტემაში). 403 ნიშნავს, რომ ავთენტიფიცირებული ხარ, მაგრამ ნებართვა არ გაქვს.</div><h4>REST</h4><p>URL-ები წარმოადგენენ რესურსებს (<code>/users/42</code>); HTTP მეთოდი განსაზღვრავს, რა უნდა გაუკეთო მას: GET წასაკითხად, POST შესაქმნელად, PUT ჩასანაცვლებლად, DELETE წასაშლელად.</p>'
-      },
-      {
-        title: 'უსაფრთხოება და ინფრასტრუქტურა',
-        html: '<h4>TCP და UDP</h4><p><b>TCP</b> კავშირზე ორიენტირებული და საიმედოა, უზრუნველყოფს მიწოდებასა და თანმიმდევრობას, დაკარგულს ხელახლა აგზავნის. <b>UDP</b> უკავშირო და უფრო სწრაფია, არ იძლევა მიწოდების/თანმიმდევრობის გარანტიას, გამოიყენება იქ, სადაც სიჩქარე უფრო მნიშვნელოვანია (ვიდეო-სტრიმინგი).</p><h4>დაშიფვრა გადაცემისას</h4><p><b>TLS/SSL</b> შიფრავს და ავთენტიფიცირებს მონაცემებს გადაცემისას, HTTP-ს HTTPS-ად აქცევს.</p><h4>ტრაფიკის მართვა</h4><div class="cheat-grid"><div class="cheat-item"><b>Firewall (ბრანდმაუერი)</b> Ფილტრავს ტრაფიკს უსაფრთხოების წესების მიხედვით</div><div class="cheat-item"><b>VPN</b> Დაშიფრული გვირაბი საჯარო ქსელში</div><div class="cheat-item"><b>Reverse proxy</b> Დგას backend სერვერების წინ, გადასცემს მოთხოვნებს (მაგ. Nginx)</div><div class="cheat-item"><b>Load balancer</b> Ანაწილებს ტრაფიკს რამდენიმე სერვერზე</div></div><h4>კონტეინერი და VM</h4><p><b>კონტეინერი</b> იზიარებს host-ის ბირთვს, მსუბუქია და სწრაფად ეშვება. <b>VM</b> შეიცავს საკუთარ სრულ ოპერაციულ სისტემას, უფრო მძიმეა, მაგრამ სრულად იზოლირებული. <b>Hypervisor</b> სწორედ ის არის, რაც საშუალებას აძლევს ერთ ფიზიკურ სერვერს გაუზიაროს CPU, მეხსიერება, storage და ქსელი რამდენიმე VM-ს, თითოეულის იზოლაციის შენარჩუნებით.</p>' +
-        learnDiagramHtml(LEARN_DIAG_CONTAINER_VM, '0 0 700 260', 'VM-ები ატარებენ სრულ Guest OS-ს hypervisor-ზე; კონტეინერები იზიარებენ ერთ host OS-ს Docker Engine-ის მეშვეობით',
-          'ერთი და იგივე hardware, ორი განსხვავებული stack. თითოეული VM თან ითრევს მთელ Guest OS-ს - კონტეინერები ამას გვერდს უვლიან და იზიარებენ host-ის ბირთვს, სწორედ ამიტომ ეტევა მეტი და უფრო სწრაფად ეშვება.') +
-        '<h4>ღრუბლოვანი ქსელები: VPC-ები და subnet-ები</h4><p>ღრუბლოვან პროვაიდერში <b>VPC</b> (Virtual Private Cloud) არის იზოლირებული კერძო ქსელის სივრცე, გამოყოფილი ერთი ანგარიშისთვის და ჩვეულებრივ დაყოფილი subnet-ებად.</p><div class="cheat-grid"><div class="cheat-item"><b>Public subnet</b> VPC-ის სეგმენტი, ხელმისაწვდომი ინტერნეტიდან, ჩვეულებრივ web სერვერებისთვის</div><div class="cheat-item"><b>Private subnet</b> VPC-ის სეგმენტი, პირდაპირ ხელმისაწვდომი არ არის ინტერნეტიდან, ჩვეულებრივ ბაზებისთვის</div><div class="cheat-item"><b>Security group</b> Ინსტანციის დონის ვირტუალური firewall, წესების მიხედვით აკონტროლებს შემომავალ/გამავალ ტრაფიკს</div><div class="cheat-item"><b>Route table</b> Წესების ერთობლიობა, რომელიც წყვეტს, სად გაეგზავნება ტრაფიკი VPC-ის შიგნით</div><div class="cheat-item"><b>NAT gateway</b> Აძლევს კერძო subnet-ს ინტერნეტთან წვდომის საშუალებას (მაგ. განახლებებისთვის), შემომავალი ტრაფიკისთვის გახსნის გარეშე</div><div class="cheat-item"><code>eth0</code> Სერვერის ძირითადი სადენიანი ქსელის ინტერფეისის ჩვეული სახელი, მთავარი კარი, საიდანაც ტრაფიკი შემოდის</div></div><h4>კონტეინერებისა და Kubernetes-ის ქსელი</h4><p>კონტეინერებსა და Kubernetes pod-ებს, ჩვეულებრივ IP ქსელზე დამატებით, ერთმანეთთან დასაკავშირებლად საკუთარი მექანიზმი სჭირდებათ.</p><div class="cheat-grid"><div class="cheat-item"><b>Docker bridge network</b> Ნაგულისხმევი ქსელი, რომელიც საშუალებას აძლევს ერთი host-ის კონტეინერებს ერთმანეთს მიაღწიონ შიდა IP-ით ან კონტეინერის სახელით</div><div class="cheat-item"><b>Docker overlay network</b> Აკავშირებს სხვადასხვა host-ზე ან VM-ზე გაშვებულ კონტეინერებს</div><div class="cheat-item"><code>docker run -p 80:8080</code> Პორტების მიბმა: host-ის 80 პორტი გადაამისამართებს კონტეინერის 8080 პორტზე</div><div class="cheat-item"><b>CNI</b> Container Network Interface, სტანდარტი, რომელიც ყოველ Kubernetes pod-ს აძლევს საკუთარ ვირტუალურ ინტერფეისსა და IP-ს</div><div class="cheat-item"><b>Pod IP</b> Ყოველი pod იღებს უნიკალურ, კლასტერის მასშტაბით მოქმედ IP-ს, ასე რომ pod-ები ერთმანეთს პირდაპირ აღწევენ, NAT-ისა თუ პორტების მიბმის გარეშე</div><div class="cheat-item"><b>Kubernetes Service</b> Სტაბილური IP/DNS სახელი, რომელიც ბალანსებს ტრაფიკს pod-ების ჯგუფზე, მაშინაც კი, როცა pod-ების IP-ები იცვლება</div><div class="cheat-item"><b>kube-proxy</b> Კომპონენტი, რომელიც ახორციელებს Service-ის მარშრუტიზაციისა და დატვირთვის ბალანსირების წესებს თითოეულ node-ზე</div><div class="cheat-item"><b>Kubernetes Ingress</b> Მართავს გარეშე HTTP/HTTPS წვდომას, ითხოვს მოთხოვნების მარშრუტიზაციას სწორ service-ზე host-ის ან path-ის მიხედვით</div><div class="cheat-item"><b>Kubernetes NetworkPolicy</b> Firewall წესები pod-ებს შორის; ნაგულისხმევად ყველა pod-ს შეუძლია ერთმანეთთან კომუნიკაცია, თუ სპეციალურად არ არის შეზღუდული</div></div>'
-      }
-    ]
-  },
-  Git: {
-    chapters: [
-      {
-        title: 'საფუძვლები და ცნებები',
-        html: '<p>Git არის განაწილებული ვერსიების კონტროლის სისტემა (distributed version control system): ის აკვირდება პროექტის ყოველ ცვლილებას დროთა განმავლობაში და საშუალებას გაძლევს, დაბრუნდე ნებისმიერ ადრეულ წერტილზე. შექმნილია ლინუს ტორვალდსის მიერ 2005 წელს, Linux-ის ბირთვის საკუთარი საწყისი კოდის სამართავად.</p><p><b>განაწილებული (Distributed)</b> ნიშნავს, რომ ყოველი clone იღებს პროექტის მთელ ისტორიას და არა მხოლოდ უახლეს ფაილებს, ამიტომ commit-ები, branch-ები და ისტორია ყველა ოფლაინ რეჟიმშიც მუშაობს.</p><h4>Git და GitHub</h4><p>Git თავად არის ვერსიების კონტროლის ხელსაწყო, რომელიც მთლიანად შენს კომპიუტერზე მუშაობს. <b>GitHub</b> არის ცალკე hosting პლატფორმა, სადაც Git repository-ები შეიძლება ონლაინ იყოს შენახული და გაზიარებული სხვებთან.</p><h4>სამი უბანი, რომელსაც ყოველი ცვლილება გადის</h4><div class="cheat-grid"><div class="cheat-item"><b>სამუშაო დირექტორია (Working directory)</b> Ფაქტობრივი ფაილები დისკზე</div><div class="cheat-item"><b>Staging area</b> Ცვლილებები, მონიშნული როგორც "მზა" შემდეგი commit-ისთვის</div><div class="cheat-item"><b>Repository</b> Მუდმივი, ჩადებული (committed) ისტორია</div></div><div class="learn-callout">ფაილის რედაქტირება ცვლის სამუშაო დირექტორიას. <code>git add</code> გადააქვს staging-ში. <code>git commit</code> ინახავს მას ისტორიაში. არაფერია მუდმივი, სანამ ეს commit არ მოხდება.</div>'
-      },
-      {
-        title: 'ძირითადი სამუშაო პროცესი',
-        html: '<h4>Repository-ის დაწყება</h4><div class="cheat-grid"><div class="cheat-item"><code>git init</code> Აქცევს მიმდინარე საქაღალდეს ახალ ლოკალურ repository-ად</div><div class="cheat-item"><code>git clone url</code> Ჩამოტვირთავს დისტანციური repository-ის სრულ ასლს</div></div><h4>Staging და commit-ის გაკეთება</h4><pre><code>$ git add file.txt      # ერთი ფაილის სტეიჯვა\n$ git add .              # ყველა შეცვლილი ფაილის სტეიჯვა\n$ git commit -m "msg"    # staged ცვლილებების შენახვა</code></pre><p><code>git rm --cached file</code> იღებს ფაილს staging-იდან, დისკზე მისი შეხების გარეშე.</p><h4>დისტანციურ repository-სთან სინქრონიზაცია</h4><div class="cheat-grid"><div class="cheat-item"><code>git push</code> Ატვირთავს ლოკალურ commit-ებს დისტანციურ repository-ში</div><div class="cheat-item"><code>git pull</code> Ჩამოტვირთავს და აერთიანებს დისტანციურ ცვლილებებს (fetch + merge)</div></div>' +
-        learnDiagramHtml(LEARN_DIAG_GIT_FLOW, '0 0 780 200', 'ცვლილება მოძრაობს working directory-დან staging-ში, staging-დან local repository-ში, შემდეგ push/pull სინქრონიზებს remote-სთან',
-          'მთელი თავი ერთ ხაზში: <code>add</code> და <code>commit</code> ცვლილებას შენს საკუთარ მანქანაზე ატარებენ, <code>push</code> და <code>pull</code> კი ერთადერთი ბრძანებებია, რომლებიც ქსელს ეხებიან.') +
-        '<h4>სტატუსის შემოწმება</h4><div class="cheat-grid"><div class="cheat-item"><code>git status</code> Რა არის staged, შეცვლილი, ან თვალყურის მიღმა (untracked)</div><div class="cheat-item"><code>git diff</code> Unstaged ცვლილებები (<code>--staged</code> staged-ებისთვის)</div><div class="cheat-item"><code>git log</code> Commit-ების ისტორია (<code>--oneline</code> ამოკლებს მას)</div></div>'
-      },
-      {
-        title: 'Branch-ები და merge-ი',
-        html: '<p>Branch არის დამოუკიდებელი განვითარების ხაზი.</p><h4>Branch-ების შექმნა და გადართვა</h4><pre><code>$ git branch              # branch-ების ჩამონათვალი\n$ git branch feature-x    # შექმნა, გადართვის გარეშე\n$ git checkout feature-x  # მასზე გადართვა\n$ git checkout -b feature-x   # შექმნა და გადართვა ერთ ნაბიჯად</code></pre><p><code>git switch feature-x</code> აკეთებს ზუსტად იმას, რასაც <code>git checkout feature-x</code> Ეს არის უფრო ახალი ბრძანება, რომელიც Git-მა დაამატა სპეციალურად branch-ების შესაცვლელად.</p><h4>Merge-ი</h4><p><code>git merge feature-x</code>, გაშვებული შენს მთავარ branch-ზე, აერთიანებს feature-x-ის ისტორიას. თუ ორივე branch-მა ერთი და იმავე ხაზები შეცვალა, მიიღებ <b>merge-ის კონფლიქტს</b> და ხელით მოგიწევს მისი მოგვარება.</p>' +
-        learnDiagramHtml(LEARN_DIAG_GIT_BRANCH, '0 0 700 210', 'main ხაზი commit-ებით, feature-x იშლება მისგან, დაამატებს ორ commit-ს, შემდეგ უკან ერწყმის merge commit-ად',
-          'Branch უბრალოდ commit-ებია, რომლებიც ერთი წერტილიდან იშლებიან და საბოლოოდ ისევ უერთდებიან. Merge commit (მონიშნული) არის სწორედ ის ადგილი, სადაც ორივე ისტორია ისევ ერთი ხდება.') +
-        '<h4>გათიშული HEAD (Detached HEAD)</h4><div class="learn-callout">branch-ის სახელის ნაცვლად commit hash-ზე checkout-ის გაკეთება გაყენებს <b>გათიშულ HEAD-ში (detached HEAD)</b>: იქ გაკეთებული ახალი commit-ები შეიძლება დაიკარგოს, როგორც კი checkout-ით სხვა რამეზე გადახვალ, თუ წინასწარ იმ წერტილიდან branch-ს არ შექმნი.</div>'
-      },
-      {
-        title: 'გაუქმება და შესწავლა',
-        html: '<h4>ცვლილებების გაუქმება</h4><div class="cheat-grid"><div class="cheat-item"><code>git reset</code> Გადაწევს branch-ის მაჩვენებელს უკან, შეუძლია ისტორიის გადაწერა; სახიფათოა, თუ უკვე push-ულია</div><div class="cheat-item"><code>git revert</code> Ქმნის ახალ commit-ს, რომელიც აუქმებს წინას, ისტორია ხელუხლებელი რჩება; უსაფრთხოა გაზიარებულ branch-ებზე</div></div><h4>სამუშაოს დროებით გადადება</h4><p><code>git stash</code> მალავს commit-გაუკეთებელ ცვლილებებს commit-ის გარეშე; <code>git stash pop</code> აბრუნებს მათ უკან.</p><h4>ისტორიის შესწავლა</h4><div class="cheat-grid"><div class="cheat-item"><code>git blame file</code> Ვინ შეცვალა ბოლოს თითოეული ხაზი და რომელ commit-ში</div><div class="cheat-item"><code>git show hash</code> Ერთი კონკრეტული commit-ის სრული diff</div></div>'
-      },
-      {
-        title: 'დისტანციური repository-ები და თანამშრომლობა',
-        html: '<h4>Fork და clone</h4><p><b>Clone</b> ასლს ქმნის repository-ის შენს მანქანაზე. <b>Fork</b> ქმნის საკუთარ ასლს hosting სერვისზე (GitHub) შენივე ანგარიშის ქვეშ - ჩვეულებრივი პირველი ნაბიჯი წვლილის შესატანად, როცა ჩაწერის უფლება არ გაქვს.</p><h4>Pull request-ები</h4><p><b>Pull request</b> სთავაზობს ერთი branch-ის ან fork-ის merge-ს მეორეში, ჩვეულებრივ review ეტაპით - ეს არის Git-ზე დამატებული სამუშაო პროცესის კონვენცია და არა თავად Git-ის ფუნქცია.</p><h4>.gitignore</h4><p>ჩამოთვლის ფაილის სახელებს/შაბლონებს, რომლებსაც Git არასდროს არ უნდა თვალყურს ადევნებდეს (build-ის გამოსავალი, დამოკიდებულებები, ლოკალური საიდუმლოებები).</p><h4>Tag-ები</h4><p><code>git tag v1.0</code> ნიშნავს კონკრეტულ commit-ს მუდმივი ეტიკეტით, ჩვეულებრივ გამოშვებისთვის (release). branch-ისგან განსხვავებით, tag არასდროს გადაადგილდება.</p>'
-      }
-    ]
-  },
-  DevOps: {
-    chapters: [
-      {
-        title: 'ძირითადი ხელსაწყოები',
-        html: '<div class="cheat-grid"><div class="cheat-item"><b>Git</b> Ვერსიების კონტროლი, აკვირდება კოდის ბაზის ცვლილებებს</div><div class="cheat-item"><b>Jenkins</b> Ავტომატიზაციის სერვერი, უშვებს CI/CD pipeline-ებს</div><div class="cheat-item"><b>Ansible</b> Კონფიგურაციის მართვა, YAML playbook-ები აღწერს სერვერის სასურველ მდგომარეობას</div><div class="cheat-item"><b>Terraform</b> Ინფრასტრუქტურა როგორც კოდი (infrastructure as code), უზრუნველყოფს ღრუბლოვან რესურსებს</div><div class="cheat-item"><b>Docker</b> Აწყობს და უშვებს მსუბუქ კონტეინერებს</div><div class="cheat-item"><b>Kubernetes</b> Მართავს კონტეინერებს დიდ მასშტაბში, ბევრ მანქანაზე</div></div><p>Ansible უფრო არსებული სერვერების კონფიგურაციისკენაა მიმართული; Terraform კი - თავად ინფრასტრუქტურის შექმნისკენ. Docker ერთ აპლიკაციას ალაგებს; Kubernetes მართავს ბევრ კონტეინერს ბევრ მანქანაზე.</p>' +
-          learnDiagramHtml(LEARN_DIAG_TOOL_LIFECYCLE_KA, '0 0 760 140', 'Terraform უზრუნველყოფს ინფრასტრუქტურას, Ansible აკონფიგურირებს მას, Docker აწყობს აპს, Kubernetes მართავს კონტეინერებს მასშტაბით',
-            'ოთხი ხელსაწყო, ოთხი განსხვავებული როლი ერთსა და იმავე ციკლში - გამოცდაზე ხშირად სწორედ ამ ორის ჩანაცვლებაზეა მახე, მაგალითად Terraform-ის კონფიგურაციის ხელსაწყოდ წარმოჩენა.') +
-          '<h4>ღრუბლოვანი პლატფორმები</h4><p>დიდი საჯარო ღრუბლები ყველა ერთსა და იმავე ძირითად საშენ ბლოკებს გვთავაზობს (compute, storage, ქსელი), მაგრამ განსხვავდება ეკოსისტემითა და ძლიერი მხარეებით.</p><div class="cheat-grid"><div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-AWS" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 1 1 .6-7.96A5 5 0 0 1 17 9a3.5 3.5 0 0 1 .5 6.98"/><path d="M7 17h10.3"/></svg></span><b>AWS</b></span> Ყველაზე დიდი და პოპულარული საჯარო ღრუბლოვანი პლატფორმა; EC2 ვირტუალური მანქანებისთვის, S3 საცავისთვის, IAM წვდომების მართვისთვის.</div><div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-Azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="10" height="10" rx="1.5"/></svg></span><b>Azure</b></span> Microsoft-ის ღრუბლოვანი პლატფორმა, გავრცელებულია საწარმოო და Windows-ზე დაფუძნებულ გარემოებში; მჭიდროდ ინტეგრირდება Active Directory-სთან.</div><div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-GCP" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z"/><circle cx="12" cy="12" r="2.3"/></svg></span><b>GCP</b></span> Google Cloud Platform, ცნობილია Kubernetes-ით (მისი შემქმნელია, GKE), BigQuery-ით და ძლიერი მონაცემთა და მანქანური სწავლების ხელსაწყოებით.</div><div class="cheat-item"><span class="cheat-item-icon-head"><span class="cat-icon cat-icon-sm cat-icon-DigitalOcean" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 6 8.5 6 11.5a6 6 0 0 1-12 0C6 11.5 8 8 12 3z"/></svg></span><b>DigitalOcean</b></span> Მარტივი და დეველოპერებისთვის მოსახერხებელი ღრუბლოვანი პლატფორმა, მცირე აპებისა და სწავლისთვის; Droplets მისი ვირტუალური მანქანებია.</div></div><div class="learn-callout">გამოცდაზე მოერიდე მახეებს: <b>Power BI</b> არის BI/ვიზუალიზაციის ხელსაწყო და არა DevOps ხელსაწყო.</div>'
-      },
-      {
-        title: 'CI/CD და დეპლოიმენტი',
-        html: '<p><b>CI/CD</b>: Continuous Integration და Continuous Deployment (ან Delivery, თუ ბოლო ეტაპს ხელით დადასტურება სჭირდება). Pipeline ავტომატურად აწყობს, ტესტავს და დეპლოის აკეთებს კოდისთვის ყოველი ცვლილებისას, თითოეული ეტაპი მხოლოდ მაშინ სრულდება, თუ წინა ეტაპი წარმატებული იყო.</p>' + learnDiagramHtml(LEARN_DIAG_CICD_GATE_KA, '0 0 800 200', 'Pipeline: კოდი, Git, Build, ტესტი, დეპლოი, მონიტორინგი თანმიმდევრობით, Test-იდან გაჩერების ტოტით, თუ ჩავარდება',
-          '"თითოეული ეტაპი მხოლოდ მაშინ სრულდება, თუ წინა ეტაპი წარმატებული იყო" - სწორედ ეს არის მთავარი აზრი: თუ Test ჩავარდება, Deploy და Monitor საერთოდ არ გაეშვება.') + '<h4>დეპლოიმენტის სტრატეგიები</h4><div class="cheat-grid"><div class="cheat-item"><b>Blue-green</b> Ორი იდენტური გარემო; ტრაფიკი ერთბაშად გადაერთვება ახალზე, მყისიერი rollback</div><div class="cheat-item"><b>Canary</b> Ჯერ მომხმარებლების პატარა ნაწილს ეშვება, გაფართოება ხდება, თუ ყველაფერი მშვიდობიანად მიდის</div><div class="cheat-item"><b>Rollback</b> Წინა სტაბილურ ვერსიაზე დაბრუნება</div><div class="cheat-item"><b>Feature flag</b> Გადამრთველი, რომელიც ფუნქციას რთავს/თიშავს ახალი დეპლოიმენტის გარეშე</div></div>'
-      },
-      {
-        title: 'ცნებები და პრაქტიკები',
-        html: '<h4>ინფრასტრუქტურა როგორც კოდი (IaC)</h4><p><b>IaC</b> მართავს სერვერებსა და ინფრასტრუქტურას ვერსირებული კონფიგურაციის ფაილებით, ხელით დაკლიკვის ნაცვლად, ასე რომ შესაძლებელია მისი review გაკეთება, Git-ში თვალყურის დევნება და თანმიმდევრულად ხელახლა გამოყენება.</p><h4>მონოლითი და მიკროსერვისები</h4><p><b>მონოლითი</b> არის ერთი დიდი აპლიკაცია, რომელიც ერთ ერთეულად დეპლოის ხდება. <b>Microservices</b> ფუნქციონალს ყოფს ბევრ პატარა, დამოუკიდებლად დეპლოირებად სერვისად - უფრო მოქნილია, მაგრამ მეტი მოძრავი ნაწილითაა.</p><h4>Observability და SRE</h4><div class="cheat-grid"><div class="cheat-item"><b>Observability</b> Იმის გაგება, რა ხდება გაშვებული სისტემის შიგნით ლოგების, მეტრიკებისა და trace-ების მეშვეობით</div><div class="cheat-item"><b>SRE</b> Site Reliability Engineering, პროგრამული ინჟინერიის პრაქტიკების გამოყენება ოპერაციებზე</div><div class="cheat-item"><b>ლოგები</b> Აპლიკაციებისა და სისტემების მიერ წარმოებული ჩანაწერები, სასარგებლოა პრობლემების მოძიებისას</div></div>'
-      },
-      {
-        title: 'როგორ ერწყმის ეს ყველაფერი ერთმანეთს',
-        html: '<p>ეს თემები ეყრდნობა ერთმანეთს და არა ცალ-ცალკე არსებობს:</p><pre><code>Linux\n  ↓\nქსელი\n  ↓\nGit\n  ↓\nPython / სკრიპტინგი\n  ↓\nCI/CD\n  ↓\nDocker\n  ↓\nღრუბელი\n  ↓\nმონიტორინგი</code></pre><p>Linux არის მანქანა, რომელზეც ყველაფერი მუშაობს. ქსელი აკავშირებს ამ მანქანებს. Git აკვირდება კოდის ცვლილებებს. Python და სკრიპტინგი ავტომატიზირებს განმეორებად სამუშაოს. CI/CD აწყობს, ტესტავს და დეპლოის აკეთებს ამ კოდისთვის. Docker ალაგებს მას თანმიმდევრულად. ღრუბელი გვაძლევს რესურსებს მის გასაშვებად. მონიტორინგი გვიჩვენებს, ფაქტობრივად მუშაობს თუ არა ყველაფერი.</p><div class="learn-callout">მიზანი არ არის ყოველი ბრძანების დამახსოვრება. გამოცდისთვის ფოკუსირდი: რა არის ტექნოლოგია, რისთვის გამოიყენება, მისი ყველაზე მნიშვნელოვანი ცნებები, რამდენიმე ძირითადი ბრძანება ან მაგალითი, და როგორ მუშაობენ ტექნოლოგიები ერთად.</div>'
-      }
-    ]
-  }
-};
-
-  function currentLearn(){ return LANG === 'ka' ? LEARN_KA : LEARN_EN; }
+  function currentLearn(){ return LEARN_EN; }
 
   (function(){
     var topicsEl = document.getElementById('learnTopics');
@@ -12679,68 +11886,6 @@ function pyRunSource(source, globalsEnv, printFn){
     {"cat": "Grammar", "q": "\"Rarely ___ such a strong candidate.\"", "a": "<b>have we seen</b> A negative adverbial (\"rarely\") at the start of a sentence triggers subject-verb inversion.", "opts": ["we have seen", "did we saw", "we saw"]}
   ];
 
-  var STATIC_Q_KA_ONLY = [
-  // Linux
-  {"cat": "Linux", "type": "text", "q": "რომელი ბრძანება აჩვენებს დირექტორიაში არსებულ ფაილებს?", "a": "<b>ls</b> Აჩვენებს მიმდინარე ან მითითებულ დირექტორიაში არსებული ყველა ობიექტის სახელს (ხოლო ალმებთან ერთად - დეტალებსაც).", "answerGroups": [["ls"]], "minCorrect": 1},
-  {"cat": "Linux", "q": "რომელი ბრძანება აკოპირებს ფაილს ახალ ადგილას?", "a": "<b>cp</b> Აკოპირებს ფაილს (ან -r ალმით დირექტორიას) ახალ ადგილას.", "opts": ["mv", "ln", "dd"]},
-  {"cat": "Linux", "q": "რომელი ბრძანება ცვლის ფაილის წვდომის უფლებებს?", "a": "<b>chmod</b> Აყენებს წაკითხვის/ჩაწერის/გაშვების უფლებებს მფლობელისთვის, ჯგუფისთვის და დანარჩენებისთვის.", "opts": ["chown", "chgrp", "umask"]},
-  {"cat": "Linux", "q": "რომელი ბრძანება ცვლის ფაილის მფლობელს?", "a": "<b>chown</b> Გადანიშნავს, თუ რომელი მომხმარებელი (და სურვილისამებრ ჯგუფი) ფლობს ფაილს.", "opts": ["chmod", "chgrp", "useradd"]},
-  {"cat": "Linux", "type": "text", "q": "რომელი ბრძანება ეძებს ტექსტურ შაბლონს ფაილების შიგნით?", "a": "<b>grep</b> Სკანირებს ფაილების შიგთავსს და ბეჭდავს იმ ხაზებს, რომლებიც შაბლონს ემთხვევა.", "answerGroups": [["grep"]], "minCorrect": 1},
-  {"cat": "Linux", "q": "რომელი ბრძანება აჩვენებს გაშვებული პროცესების ცოცხალ, თვითგანახლებად ხედს?", "a": "<b>top</b> Ps-ისგან განსხვავებით (რომელიც ერთჯერად სურათს იძლევა), top მუდმივად განახლდება, რაც საშუალებას გაძლევთ თვალი ადევნოთ დატვირთვის ცვლილებას.", "opts": ["ps", "uptime", "free"]},
-  {"cat": "Linux", "q": "რომელი ბრძანება უგზავნის SIGKILL სიგნალს პროცესის დაუყოვნებლივ, ძალით შესაჩერებლად?", "a": "<b>kill -9</b> -9 ალამი უგზავნის SIGKILL სიგნალს, რომლის დაჭერაც ან იგნორირებაც პროცესს არ შეუძლია.", "opts": ["kill", "kill -15", "killall"]},
-  {"cat": "Linux", "q": "რომელი ბრძანება აჩვენებს თითოეულ ფაილურ სისტემაზე თავისუფალ ადგილს?", "a": "<b>df</b> Იტყობინება, რამდენი ადგილია თავისუფალი და გამოყენებული თითოეულ მიმაგრებულ ფაილურ სისტემაზე.", "opts": ["du", "free", "mount"]},
-  {"cat": "Linux", "q": "vim-ში რომელი ბრძანება ინახავს ცვლილებებს და გამოდის?", "a": "<b>:wq</b> Ჩაწერა (შენახვა), შემდეგ გამოსვლა.", "opts": [":q!", ":w", ":q"]},
-  {"cat": "Linux", "type": "text", "q": "რომელი დირექტორია ჩვეულებრივ შეიცავს სისტემურ, საერთო კონფიგურაციის ფაილებს?", "a": "<b>/etc</b> Უმეტესობა დემონები და სისტემური ხელსაწყოები თავიანთ კონფიგურაციას /etc-ში მდებარე ფაილებიდან კითხულობენ.", "answerGroups": [["/etc", "etc"]], "minCorrect": 1},
-
-  // Python
-  {"cat": "Python", "type": "text", "q": "რას აბრუნებს 2 ** 3?", "a": "<b>8</b> ** არის ხარისხში აყვანის ოპერატორი, ამიტომ 2-ის მე-3 ხარისხი არის 8.", "answerGroups": [["8"]], "minCorrect": 1},
-  {"cat": "Python", "q": "რა შედეგს იძლევა 10 + 3 * 2 Python-ში?", "a": "<b>16</b> Გამრავლება მოქმედებს შეკრებაზე ადრე, ამიტომ ჯერ გამოითვლება 3*2=6, შემდეგ ემატება 10-ს.", "opts": ["26", "13", "20"]},
-  {"cat": "Python", "type": "text", "q": "რას აბრუნებს len([1, 2, 3])?", "a": "<b>3</b> Len() ითვლის სიაში ელემენტების რაოდენობას.", "answerGroups": [["3"]], "minCorrect": 1},
-  {"cat": "Python", "type": "text", "q": "რომელი საკვანძო სიტყვა განსაზღვრავს ფუნქციას Python-ში?", "a": "<b>def</b> Def იწყებს ფუნქციის განსაზღვრას.", "answerGroups": [["def"]], "minCorrect": 1},
-  {"cat": "Python", "q": "რომელი ჩაშენებული ფუნქცია აბრუნებს ობიექტის ტიპს?", "a": "<b>type()</b> Type() აბრუნებს იმ მნიშვნელობის კლასს/ტიპს, რომელსაც გადასცემთ.", "opts": ["isinstance()", "id()", "dir()"]},
-  {"cat": "Python", "q": "რომელი მონაცემთა სტრუქტურა იწერება ხვეული ფრჩხილებით და მძიმით გამოყოფილი key:value წყვილებით?", "a": "<b>dict</b> Ლექსიკონი (dict) აკავშირებს გასაღებებს მნიშვნელობებთან და იწერება როგორც {key: value, ...}.", "opts": ["set", "list", "tuple"]},
-  {"cat": "Python", "q": "რომელი მონაცემთა სტრუქტურაა დალაგებული, შესაცვლელი და იწერება კვადრატულ ფრჩხილებში?", "a": "<b>list</b> Სია (list) ინახავს დალაგებულ, შესაცვლელ ელემენტთა მიმდევრობას [] ფრჩხილებში.", "opts": ["tuple", "set", "dict"]},
-  {"cat": "Python", "q": "რომელი მონაცემთა სტრუქტურაა უცვლელი და იწერება მრგვალ ფრჩხილებში?", "a": "<b>tuple</b> Შექმნის შემდეგ, tuple-ის შიგთავსის შეცვლა შეუძლებელია.", "opts": ["list", "dict", "set"]},
-  {"cat": "Python", "q": "რას აკეთებს x += 3?", "a": "<b>უმატებს 3-ს x-ს და მიღებულ შედეგს ისევ x-ში წერს</b> Ეს არის x = x + 3-ის შემოკლებული ჩანაწერი.", "opts": ["x-ს 3-თან ადარებს", "x-ს 3-ის ტოლად აყენებს", "აკლებს 3-ს x-ს"]},
-  {"cat": "Python", "q": "რომელი საკვანძო სიტყვა იჭერს try ბლოკში წამოჭრილ გამონაკლისს?", "a": "<b>except</b> Except ბლოკში კოდი სრულდება, თუ try ბლოკი შესაბამის შეცდომას წამოსწევს.", "opts": ["catch", "finally", "raise"]},
-
-  // Networking
-  {"cat": "Networking", "type": "text", "q": "რა არის HTTPS-ის ნაგულისხმევი პორტი?", "a": "<b>443</b> HTTPS (დაშიფრული HTTP) ნაგულისხმევად უსმენს 443-ე პორტს.", "answerGroups": [["443"]], "minCorrect": 1},
-  {"cat": "Networking", "type": "text", "q": "რა არის SSH-ის ნაგულისხმევი პორტი?", "a": "<b>22</b> SSH სერვერები ნაგულისხმევად უსმენენ 22-ე პორტს.", "answerGroups": [["22"]], "minCorrect": 1},
-  {"cat": "Networking", "type": "text", "q": "რა არის ჩვეულებრივი HTTP-ის ნაგულისხმევი პორტი?", "a": "<b>80</b> Დაუშიფრავი HTTP ნაგულისხმევად უსმენს 80-ე პორტს.", "answerGroups": [["80"]], "minCorrect": 1},
-  {"cat": "Networking", "q": "რომელი სერვისი თარგმნის დომენის სახელებს IP მისამართებად?", "a": "<b>DNS</b> DNS პოულობს IP მისამართს, რომელზეც დომენის სახელი მიუთითებს.", "opts": ["DHCP", "ARP", "NAT"]},
-  {"cat": "Networking", "q": "რომელი პროტოკოლი ავტომატურად ანიჭებს IP მისამართებს ქსელში ჩართულ მოწყობილობებს?", "a": "<b>DHCP</b> DHCP ავტომატურად გასცემს IP მისამართებს (და სხვა ქსელურ პარამეტრებს) მოწყობილობებზე.", "opts": ["DNS", "NAT", "ARP"]},
-  {"cat": "Networking", "q": "რომელი ტექნოლოგია აძლევს კერძო ქსელში მყოფ რამდენიმე მოწყობილობას საშუალებას, გაიზიარონ ერთი საჯარო IP მისამართი?", "a": "<b>NAT</b> Network Address Translation გადააკეთებს კერძო მისამართებს საერთო საჯარო მისამართად როუტერზე.", "opts": ["DHCP", "DNS", "VPN"]},
-  {"cat": "Networking", "q": "რომელი HTTP სტატუს კოდი ნიშნავს \"Not Found\"-ს?", "a": "<b>404</b> Სერვერმა ვერ იპოვა მოთხოვნილ URL-ს შესაბამისი რესურსი.", "opts": ["500", "403", "401"]},
-  {"cat": "Networking", "q": "რომელი HTTP სტატუს კოდი ნიშნავს \"Internal Server Error\"-ს?", "a": "<b>500</b> Ზოგადი კოდი, რომელიც ნიშნავს, რომ სერვერის მხარეს რაღაც არასწორად წავიდა.", "opts": ["404", "502", "400"]},
-  {"cat": "Networking", "q": "რა არის loopback IP მისამართი, რომელიც \"ამ მანქანას\" აღნიშნავს?", "a": "<b>127.0.0.1</b> Აქეთ გაგზავნილი ტრაფიკი უბრუნდება იმავე ლოკალურ მანქანას, ნაცვლად მისგან გასვლისა.", "opts": ["0.0.0.0", "192.168.0.1", "10.0.0.1"]},
-  {"cat": "Networking", "q": "OSI-ს რომელ დონეზე ხდება IP მისამართების და მარშრუტიზაციის დამუშავება?", "a": "<b>Network layer (Layer 3)</b> Მე-3 დონე პასუხისმგებელია ლოგიკურ მისამართებზე და ქსელებს შორის მარშრუტიზაციაზე.", "opts": ["Transport layer (Layer 4)", "Data Link layer (Layer 2)", "Application layer (Layer 7)"]},
-
-  // Git
-  {"cat": "Git", "type": "text", "q": "რომელი ბრძანება ქმნის ახალ, ცარიელ Git რეპოზიტორიას?", "a": "<b>git init</b> Ქმნის ახალ .git საქაღალდეს და მიმდინარე დირექტორიას რეპოზიტორიად აქცევს.", "answerGroups": [["git init", "init"]], "minCorrect": 1},
-  {"cat": "Git", "q": "რომელი ბრძანება აკოპირებს არსებულ დისტანციურ რეპოზიტორიას თქვენს მანქანაზე?", "a": "<b>git clone</b> Ჩამოტვირთავს დისტანციური რეპოზიტორიის სრულ ასლს, ისტორიის ჩათვლით.", "opts": ["git init", "git pull", "git fetch"]},
-  {"cat": "Git", "q": "რომელი ბრძანება ჩამოტვირთავს დისტანციურ ცვლილებებს და აერთიანებს მათ თქვენს მიმდინარე ბრენჩში?", "a": "<b>git pull</b> Git pull რეალურად არის git fetch, რომელსაც merge მოსდევს.", "opts": ["git fetch", "git push", "git merge"]},
-  {"cat": "Git", "q": "რომელი ბრძანება ჩამოტვირთავს დისტანციურ ცვლილებებს მათი თქვენს ბრენჩთან შერწყმის გარეშე?", "a": "<b>git fetch</b> Ანახლებს დისტანციურის ლოკალურ ხედვას, თქვენს სამუშაო ბრენჩს კი არ ეხება.", "opts": ["git pull", "git clone", "git checkout"]},
-  {"cat": "Git", "type": "text", "q": "რომელი ბრძანება ამზადებს (stage) ცვლილებებს შემდეგ commit-ში ჩასასმელად?", "a": "<b>git add</b> Გადააქვს ცვლილებები სამუშაო დირექტორიიდან staging არეალში.", "answerGroups": [["git add", "add"]], "minCorrect": 1},
-  {"cat": "Git", "q": "რომელი ბრძანება ერთი ნაბიჯით ქმნის ახალ ბრენჩს და გადადის მასზე?", "a": "<b>git checkout -b</b> -b ალამი ავალებს checkout-ს, შექმნას ბრენჩი, სანამ მასზე გადავა.", "opts": ["git branch", "git switch", "git merge -b"]},
-  {"cat": "Git", "q": "რომელი ბრძანება აერთიანებს ერთი ბრენჩის ცვლილებებს თქვენს მიმდინარე ბრენჩთან?", "a": "<b>git merge</b> Სხვა ბრენჩის commit-ებს შეაქვს იმ ბრენჩში, რომელზეც ამჟამად იმყოფებით.", "opts": ["git rebase", "git pull", "git cherry-pick"]},
-  {"cat": "Git", "type": "text", "q": "რომელი ბრძანება აჩვენებს commit-ების ისტორიას?", "a": "<b>git log</b> Ჩამოთვლის მიმდინარე ბრენჩის ისტორიაში commit-ებს, უახლესიდან დაწყებული.", "answerGroups": [["git log", "log"]], "minCorrect": 1},
-  {"cat": "Git", "q": "რომელი ბრძანება აჩვენებს, თუ რომელი ფაილებია ამჟამად შეცვლილი, staged ან თვალყურის არმდევნელი?", "a": "<b>git status</b> Აჯამებს სამუშაო დირექტორიისა და staging არეალის მიმდინარე მდგომარეობას.", "opts": ["git log", "git diff", "git show"]},
-  {"cat": "Git", "q": "რომელი ბრძანება აუქმებს ბოლო commit-ს, მაგრამ ცვლილებებს staged მდგომარეობაში ტოვებს?", "a": "<b>git reset --soft HEAD~1</b> Გადაანაცვლებს HEAD-ს ერთი commit-ით უკან, ცვლილებებს staged მდგომარეობაში ტოვებს.", "opts": ["git reset --hard HEAD~1", "git revert HEAD", "git checkout HEAD~1"]},
-
-  // DevOps
-  {"cat": "DevOps", "q": "რას ნიშნავს CI/CD?", "a": "<b>Continuous Integration / Continuous Delivery</b> Კოდის მუდმივი შერწყმა და ტესტირება, შემდეგ კი მისი საიმედო და ხშირი გამოშვება.", "opts": ["Continuous Iteration / Code Deployment", "Central Integration / Continuous Distribution", "Code Inspection / Continuous Development"]},
-  {"cat": "DevOps", "type": "text", "q": "რომელი ხელსაწყო წარმოადგენს პლატფორმას აპლიკაციების კონტეინერებში დაფასოებისა და გაშვებისთვის?", "a": "<b>Docker</b> Docker აფასოებს აპლიკაციას მის დამოკიდებულებებთან ერთად პორტატულ კონტეინერულ იმიჯში.", "answerGroups": [["docker"]], "minCorrect": 1},
-  {"cat": "DevOps", "type": "text", "q": "რომელი ხელსაწყო აორკესტრირებს და აზრდის კონტეინერებს მანქანების კლასტერში?", "a": "<b>Kubernetes</b> Kubernetes გეგმავს, ამასშტაბირებს და აღადგენს კონტეინერიზებულ დატვირთვებს კლასტერში.", "answerGroups": [["kubernetes", "k8s"]], "minCorrect": 1},
-  {"cat": "DevOps", "q": "რომელი ხელსაწყო გამოიყენება ჩვეულებრივ, როგორც infrastructure as code, ღრუბლოვანი რესურსების უზრუნველსაყოფად?", "a": "<b>Terraform</b> Terraform აღწერს ღრუბლოვან ინფრასტრუქტურას კონფიგურაციის ფაილებში და ქმნის/ანახლებს მას მათთან შესაბამისობით.", "opts": ["Ansible", "Kubernetes", "Docker"]},
-  {"cat": "DevOps", "q": "რომელი ხელსაწყო ავტომატიზირებს სერვერის კონფიგურაციას YAML playbook-ების გამოყენებით?", "a": "<b>Ansible</b> Ansible უშვებს playbook-ებს SSH-ის მეშვეობით და უეიჯენტოდ აკონფიგურირებს სერვერებს.", "opts": ["Terraform", "Docker", "Jenkins"]},
-  {"cat": "DevOps", "q": "რომელი დეპლოის სტრატეგია ინახავს ორ იდენტურ გარემოს და ერთდროულად გადართავს ტრაფიკს მათ შორის?", "a": "<b>Blue-green deployment</b> Ახალი ვერსია გაშვებულია უსაქმო გარემოზე, შემდეგ ტრაფიკი გადაერთვება მასზე.", "opts": ["Canary deployment", "Rolling deployment", "A/B testing"]},
-  {"cat": "DevOps", "q": "რომელი დეპლოის სტრატეგია ჯერ ტრაფიკის მცირე ნაწილს გადაანაცვლებს ახალ ვერსიაზე, თანდათანობით?", "a": "<b>Canary deployment</b> Მომხმარებლების მცირე პროცენტი ხედავს ახალ ვერსიას მანამ, სანამ ის უფრო ფართოდ გავრცელდება.", "opts": ["Blue-green deployment", "Rolling deployment", "Shadow deployment"]},
-  {"cat": "DevOps", "type": "text", "q": "რომელი ღია კოდის ხელსაწყო ფართოდ გამოიყენება CI/CD პაიფლაინების ავტომატიზაციისთვის?", "a": "<b>Jenkins</b> Jenkins უშვებს კონფიგურირებად build/test/deploy პაიფლაინებს, ხშირად კოდის push-ით გამოწვეულს.", "answerGroups": [["jenkins"]], "minCorrect": 1},
-  {"cat": "DevOps", "q": "რას ნიშნავს \"observability\" DevOps-ის კონტექსტში?", "a": "<b>სისტემის შიდა მდგომარეობის გაგება მისი გარეგანი გამონატანებიდან</b> Იმის დასკვნა, თუ რა ხდება სისტემის შიგნით, ლოგების, მეტრიკებისა და trace-ების საშუალებით.", "opts": ["ინფრასტრუქტურის ავტომატური ზრდა და შემცირება", "მონაცემების დაშიფვრა გადაცემისას და შენახვისას", "მომხმარებლის უფლებებისა და წვდომის მართვა"]},
-  {"cat": "DevOps", "type": "text", "q": "დაასახელეთ მინიმუმ ორი ღრუბლოვანი პლატფორმა, რომლებიც აპლიკაციების ჰოსტინგისთვის ან გაშვებისთვის გამოიყენება.", "a": "<b>AWS, Azure და Google Cloud (GCP)</b> Სამი უმსხვილესი საჯარო ღრუბლოვანი პროვაიდერი; ასევე ხშირია DigitalOcean, Oracle Cloud, IBM Cloud, Linode და Heroku.", "answerGroups": [["aws", "amazon web services"], ["azure", "microsoft azure"], ["gcp", "google cloud", "google cloud platform", "gcloud"], ["digitalocean", "digital ocean"], ["oracle cloud", "oci"], ["ibm cloud"], ["linode"], ["heroku"], ["alibaba cloud"]], "minCorrect": 2}
-];
-
   var qbank = document.getElementById('qbank');
 
   // ---------- Option generation (deterministic, no answer-key storage needed) ----------
@@ -12842,9 +11987,7 @@ function pyRunSource(source, globalsEnv, printFn){
   var catOverrides = loadCatOverrides();
 
   function currentStaticQ(){
-    if(LANG !== 'ka') return STATIC_Q;
-    var grammar = STATIC_Q.filter(function(it){ return it.cat === 'Grammar'; });
-    return STATIC_Q_KA_ONLY.concat(grammar);
+    return STATIC_Q;
   }
   function buildQ(){
     var base = currentStaticQ().slice();
@@ -14196,95 +13339,65 @@ function pyRunSource(source, globalsEnv, printFn){
   var TOOLS_KEY = 'fn-tools-game';
   var TOOLS_ITEMS = [
     {name:'Git', zone:'devops',
-      descEn:'Distributed version control - tracks and merges changes to a codebase over time.',
-      descKa:'განაწილებული ვერსიების კონტროლი - აკვირდება და აერთიანებს კოდის ბაზის ცვლილებებს დროთა განმავლობაში.'},
+      descEn:'Distributed version control - tracks and merges changes to a codebase over time.'},
     {name:'Docker', zone:'devops',
-      descEn:'Packages an app and its dependencies into a lightweight, portable container.',
-      descKa:'ალაგებს აპლიკაციასა და მის დამოკიდებულებებს მსუბუქ, გადატანად კონტეინერში.'},
+      descEn:'Packages an app and its dependencies into a lightweight, portable container.'},
     {name:'Kubernetes', zone:'devops',
-      descEn:'Orchestrates and automatically scales containers across a cluster of machines.',
-      descKa:'ორკესტრირებას უწევს და ავტომატურად ასქეილებს კონტეინერებს მანქანების კლასტერზე.'},
+      descEn:'Orchestrates and automatically scales containers across a cluster of machines.'},
     {name:'Jenkins', zone:'devops',
-      descEn:'Open-source automation server - runs CI/CD pipelines that build, test and deploy code.',
-      descKa:'ღია კოდის ავტომატიზაციის სერვერი - უშვებს CI/CD pipeline-ებს კოდის ასაშენებლად, ტესტირებისა და დეპლოისთვის.'},
+      descEn:'Open-source automation server - runs CI/CD pipelines that build, test and deploy code.'},
     {name:'Ansible', zone:'devops',
-      descEn:'Agentless configuration management - describes a server\'s desired state in YAML playbooks.',
-      descKa:'Agentless კონფიგურაციის მართვა - სერვერის სასურველ მდგომარეობას YAML playbook-ებში აღწერს.'},
+      descEn:'Agentless configuration management - describes a server\'s desired state in YAML playbooks.'},
     {name:'Terraform', zone:'devops',
-      descEn:'Infrastructure as code - declaratively creates and manages cloud resources.',
-      descKa:'Infrastructure as code - დეკლარატიულად ქმნის და მართავს ღრუბლოვან რესურსებს.'},
+      descEn:'Infrastructure as code - declaratively creates and manages cloud resources.'},
     {name:'GitHub Actions', zone:'devops',
-      descEn:'CI/CD built into GitHub - runs workflows automatically on code pushes and pull requests.',
-      descKa:'GitHub-ში ჩაშენებული CI/CD - ავტომატურად უშვებს workflow-ებს კოდის push-სა და pull request-ზე.'},
+      descEn:'CI/CD built into GitHub - runs workflows automatically on code pushes and pull requests.'},
     {name:'GitLab CI', zone:'devops',
-      descEn:'CI/CD built into GitLab, defined in a .gitlab-ci.yml pipeline file.',
-      descKa:'GitLab-ში ჩაშენებული CI/CD, აღწერილი .gitlab-ci.yml ფაილში.'},
+      descEn:'CI/CD built into GitLab, defined in a .gitlab-ci.yml pipeline file.'},
     {name:'CircleCI', zone:'devops',
-      descEn:'Cloud-based CI/CD platform for building, testing and deploying code.',
-      descKa:'ღრუბლოვანი CI/CD პლატფორმა კოდის აშენების, ტესტირებისა და დეპლოისთვის.'},
+      descEn:'Cloud-based CI/CD platform for building, testing and deploying code.'},
     {name:'Prometheus', zone:'devops',
-      descEn:'Collects and stores time-series metrics - the standard tool for monitoring and alerting.',
-      descKa:'აგროვებს და ინახავს დროით მეტრიკებს - მონიტორინგისა და გაფრთხილებების სტანდარტული ხელსაწყო.'},
+      descEn:'Collects and stores time-series metrics - the standard tool for monitoring and alerting.'},
     {name:'Grafana', zone:'devops',
-      descEn:'Builds dashboards and visualizes metrics, often paired with Prometheus.',
-      descKa:'აშენებს დეშბორდებს და ვიზუალიზაციას უკეთებს მეტრიკებს, ხშირად Prometheus-თან წყვილში.'},
+      descEn:'Builds dashboards and visualizes metrics, often paired with Prometheus.'},
     {name:'Chef', zone:'devops',
-      descEn:'Configuration management tool that uses Ruby-based "recipes" to define server state.',
-      descKa:'კონფიგურაციის მართვის ხელსაწყო, რომელიც Ruby-ზე დაფუძნებულ "რეცეპტებს" იყენებს სერვერის მდგომარეობის აღსაწერად.'},
+      descEn:'Configuration management tool that uses Ruby-based "recipes" to define server state.'},
     {name:'Puppet', zone:'devops',
-      descEn:'Configuration management tool that enforces a declared system state.',
-      descKa:'კონფიგურაციის მართვის ხელსაწყო, რომელიც სისტემის დეკლარირებულ მდგომარეობას ამყარებს.'},
+      descEn:'Configuration management tool that enforces a declared system state.'},
     {name:'Vagrant', zone:'devops',
-      descEn:'Spins up reproducible development VMs from a simple config file.',
-      descKa:'ქმნის განმეორებად development VM-ებს მარტივი კონფიგურაციის ფაილიდან.'},
+      descEn:'Spins up reproducible development VMs from a simple config file.'},
     {name:'Helm', zone:'devops',
-      descEn:'The package manager for Kubernetes - bundles resources into reusable "charts".',
-      descKa:'Kubernetes-ის პაკეტის მენეჯერი - რესურსებს კრავს ხელახლა გამოსაყენებელ "chart"-ებად.'},
+      descEn:'The package manager for Kubernetes - bundles resources into reusable "charts".'},
     {name:'ArgoCD', zone:'devops',
-      descEn:'GitOps continuous delivery tool that keeps a Kubernetes cluster synced to a Git repo.',
-      descKa:'GitOps მიდგომის continuous delivery ხელსაწყო, რომელიც Kubernetes კლასტერს Git რეპოზიტორისთან სინქრონში ინახავს.'},
+      descEn:'GitOps continuous delivery tool that keeps a Kubernetes cluster synced to a Git repo.'},
     {name:'Nginx', zone:'devops',
-      descEn:'Web server and reverse proxy - also handles load balancing.',
-      descKa:'ვებ სერვერი და reverse proxy - ასევე ამუშავებს დატვირთვის ბალანსირებას.'},
+      descEn:'Web server and reverse proxy - also handles load balancing.'},
     {name:'HashiCorp Vault', zone:'devops',
-      descEn:'Securely stores and manages secrets, API keys and certificates.',
-      descKa:'უსაფრთხოდ ინახავს და მართავს secrets-ებს, API გასაღებებსა და სერტიფიკატებს.'},
+      descEn:'Securely stores and manages secrets, API keys and certificates.'},
     {name:'Power BI', zone:'random',
-      descEn:'Business intelligence tool for building reports and dashboards from data.',
-      descKa:'ბიზნეს ანალიტიკის ხელსაწყო რეპორტებისა და დეშბორდების ასაშენებლად მონაცემებიდან.'},
+      descEn:'Business intelligence tool for building reports and dashboards from data.'},
     {name:'Photoshop', zone:'random',
-      descEn:'Image editing software for design and photo work.',
-      descKa:'გამოსახულების რედაქტირების პროგრამა დიზაინისა და ფოტოებზე სამუშაოდ.'},
+      descEn:'Image editing software for design and photo work.'},
     {name:'Excel', zone:'random',
-      descEn:'Spreadsheet software for calculations, data and simple analysis.',
-      descKa:'ელცხრილების პროგრამა გამოთვლებისა და მარტივი მონაცემთა ანალიზისთვის.'},
+      descEn:'Spreadsheet software for calculations, data and simple analysis.'},
     {name:'Figma', zone:'random',
-      descEn:'Collaborative UI/UX design tool for interfaces and prototypes.',
-      descKa:'ერთობლივი UI/UX დიზაინის ხელსაწყო ინტერფეისებისა და პროტოტიპებისთვის.'},
+      descEn:'Collaborative UI/UX design tool for interfaces and prototypes.'},
     {name:'Notion', zone:'random',
-      descEn:'All-in-one workspace for notes, docs and project tracking.',
-      descKa:'ერთიანი სამუშაო სივრცე ჩანაწერების, დოკუმენტებისა და პროექტების სამართავად.'},
+      descEn:'All-in-one workspace for notes, docs and project tracking.'},
     {name:'Zoom', zone:'random',
-      descEn:'Video conferencing software for meetings and calls.',
-      descKa:'ვიდეო კონფერენციის პროგრამა შეხვედრებისა და ზარებისთვის.'},
+      descEn:'Video conferencing software for meetings and calls.'},
     {name:'Canva', zone:'random',
-      descEn:'Simple graphic design tool for social posts, presentations and marketing.',
-      descKa:'მარტივი გრაფიკული დიზაინის ხელსაწყო სოციალური პოსტების, პრეზენტაციებისა და მარკეტინგისთვის.'},
+      descEn:'Simple graphic design tool for social posts, presentations and marketing.'},
     {name:'Salesforce', zone:'random',
-      descEn:'CRM platform for managing sales and customer support.',
-      descKa:'CRM პლატფორმა გაყიდვებისა და მომხმარებელთა მხარდაჭერის სამართავად.'},
+      descEn:'CRM platform for managing sales and customer support.'},
     {name:'Spotify', zone:'random',
-      descEn:'Music and podcast streaming service.',
-      descKa:'მუსიკისა და პოდკასტების სტრიმინგის სერვისი.'},
+      descEn:'Music and podcast streaming service.'},
     {name:'TikTok', zone:'random',
-      descEn:'Short-form video social media app.',
-      descKa:'მოკლე ვიდეოების სოციალური მედია აპლიკაცია.'},
+      descEn:'Short-form video social media app.'},
     {name:'QuickBooks', zone:'random',
-      descEn:'Accounting software for small-business bookkeeping and invoicing.',
-      descKa:'საბუღალტრო პროგრამა მცირე ბიზნესის აღრიცხვისა და ინვოისებისთვის.'},
+      descEn:'Accounting software for small-business bookkeeping and invoicing.'},
     {name:'AutoCAD', zone:'random',
-      descEn:'CAD (computer-aided design) software for drafting and engineering drawings.',
-      descKa:'CAD (computer-aided design) პროგრამა ნახაზებისა და საინჟინრო დრაფტინგისთვის.'}
+      descEn:'CAD (computer-aided design) software for drafting and engineering drawings.'}
   ];
 
   var toolsGame = document.getElementById('toolsGame');
@@ -14336,7 +13449,7 @@ function pyRunSource(source, globalsEnv, printFn){
       chip.className = 'tools-chip';
       chip.textContent = item.name;
       chip.setAttribute('data-name', item.name);
-      chip.title = (LANG === 'ka' ? item.descKa : item.descEn) || item.name;
+      chip.title = item.descEn || item.name;
       var locked = !!(s && s.correct);
       chip.draggable = !locked;
       if(s && s.placed){ chip.classList.add(s.correct ? 'correct' : 'wrong'); }
@@ -14506,9 +13619,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var grammarRule = cat === 'Grammar'
       ? ' Never use a parenthetical word-choice hint like "(word1/word2)" anywhere in "q" - write a plain fill-in-the-blank sentence or direct question instead, with nothing in the question text that hints at the answer.'
       : '';
-    var langRule = (LANG === 'ka' && cat !== 'Grammar')
-      ? ' Write "q" and "a" in Georgian (ქართული ენა), but keep any command names, code, and technical terms in their original Latin-script form.'
-      : '';
+    var langRule = '';
     var varietyRule = '';
     if(cat === 'Grammar'){
       var points = shuffleArr(GRAMMAR_POINTS).slice(0, count);
@@ -14628,9 +13739,7 @@ function pyRunSource(source, globalsEnv, printFn){
     return (d.textContent || '').trim();
   }
   function buildExplainWhyPrompt(item, chosenText){
-    var langLine = LANG === 'ka'
-      ? ' Reply in Georgian (ქართული ენა), but keep command names, code, and technical terms in their original Latin-script form.'
-      : '';
+    var langLine = '';
     var lines = [
       'You are a study tutor helping someone prepare for a DevOps / business-English placement exam.' + langLine,
       'They just answered this practice question. In 2-4 short, plain-language sentences, explain WHY the correct answer is correct - add real reasoning or context, do not just restate the answer text back to them.',

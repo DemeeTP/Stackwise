@@ -109,15 +109,19 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.click('#srcTopicList .src-topic[data-topic="Git"]'); await page.waitForTimeout(200);
 
   // ---- watched + review ----
+  // Since v153 videos only count as watched from real watching; the manual toggle is left for GitHub repos.
   await page.click('#srcTabs [data-kind="youtube"]'); await page.waitForTimeout(200);
+  check('YouTube cards have no Mark watched button', await page.locator('#srcGrid .src-card').count() > 0 && await page.locator('#srcGrid [data-watch-row]').count() === 0 && await page.locator('#srcGrid [data-watch-status]').count() === 0);
+  await page.click('#srcTabs [data-kind="github"]'); await page.waitForTimeout(200);
   const xp0 = await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total);
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(200);
   const xp1 = await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total);
-  check('marking a video watched gives 15 XP', xp1 - xp0 === 15);
-  check('watched card stands out (veil + class)', await page.locator('#srcGrid .src-card >> nth=0 >> .src-done-veil').count() === 1 && /is-watched/.test(await page.locator('#srcGrid .src-card >> nth=0').getAttribute('class')));
+  check('marking a repo explored gives 15 XP', xp1 - xp0 === 15);
+  check('explored card stands out', /is-watched/.test(await page.locator('#srcGrid .src-card >> nth=0').getAttribute('class')));
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(100);
   await page.click('#srcGrid .src-card >> nth=0 >> [data-watch-row]'); await page.waitForTimeout(100);
   check('re-marking does not award XP twice', await page.evaluate(() => JSON.parse(localStorage.getItem('fn-xp-v1')).total) === xp1);
+  await page.click('#srcTabs [data-kind="youtube"]'); await page.waitForTimeout(200);
   await page.click('#srcGrid .src-card >> nth=0 >> [data-open-reviews]'); await page.waitForTimeout(300);
   check('Reviews opens the reviews dialog (needs the server here)', await page.locator('#revModal').isVisible() && /study\.demee\.cc/.test(await page.locator('#revModal').innerText()));
   await page.keyboard.press('Escape');

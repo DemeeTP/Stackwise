@@ -558,6 +558,53 @@ _sys.path.insert(0, LEARN)
 import build as _learn
 s = _learn.splice(s)
 
+# Drop the old Georgian translation (UI strings, cheat sheets, Docs chapters, questions,
+# tool blurbs, AI prompt lines). The site is English only. LANG stays 'en' so saved keys
+# that include it (explain-why cache) don't change.
+def cut_between(start, end, keep_end=True):
+    global s
+    assert s.count(start) == 1, ('NOT UNIQUE', start[:80])
+    a = s.index(start)
+    b = s.index(end, a)
+    s = s[:a] + s[b if keep_end else b + len(end):]
+
+cut_between(',\n    ka: {\n', '\n  };\n  // ---------- Site-wide "Edit mode"')
+rep(",\n      lang_toggle_label: 'ქარ', lang_toggle_title: 'Switch to Georgian'", '')
+rep("""  // Georgian is switched off until the site is finished (the translations are kept
+  // in UI_STRINGS.ka for later). Always English, and forget any saved 'ka' choice.
+""", "  // English only. Forget any old saved language choice.\n")
+cut_between("    var langBtn = document.getElementById('langToggle');", '    refreshEditableEls();')
+rep("document.documentElement.setAttribute('lang', LANG === 'ka' ? 'ka' : 'en');", "document.documentElement.setAttribute('lang', 'en');")
+cut_between('  function setLang(l){', '  applyUIStrings();\n  setEditMode(EDIT_MODE);')
+cut_between("  var langToggleBtn = document.getElementById('langToggle');", "  var editModeToggleBtn")
+cut_between('    <section id="cheatsheetsSourceKa"', '    </section>\n', keep_end=False)
+rep("  var CHEATSHEETS_KA_GROUPS = parseCheatSource('cheatsheetsSourceKa');\n", '')
+rep("return LANG === 'ka' ? CHEATSHEETS_KA_GROUPS : CHEATSHEETS_EN_GROUPS;", 'return CHEATSHEETS_EN_GROUPS;')
+cut_between('  var LEARN_DIAG_TOOL_LIFECYCLE_KA = ', '\n', keep_end=False)
+cut_between('  var LEARN_DIAG_CICD_GATE_KA = ', '\n', keep_end=False)
+cut_between('var LEARN_KA = {', '  function currentLearn(){')
+rep("function currentLearn(){ return LANG === 'ka' ? LEARN_KA : LEARN_EN; }", 'function currentLearn(){ return LEARN_EN; }')
+cut_between('  var STATIC_Q_KA_ONLY = [', '  var qbank = ')
+rep("""    if(LANG !== 'ka') return STATIC_Q;
+    var grammar = STATIC_Q.filter(function(it){ return it.cat === 'Grammar'; });
+    return STATIC_Q_KA_ONLY.concat(grammar);
+""", '    return STATIC_Q;\n')
+_n = len(re.findall(r",\s*descKa:'(?:[^'\\]|\\.)*'", s))
+assert _n > 20, ('descKa', _n)
+s = re.sub(r",\s*descKa:'(?:[^'\\]|\\.)*'", '', s)
+rep("chip.title = (LANG === 'ka' ? item.descKa : item.descEn) || item.name;", 'chip.title = item.descEn || item.name;')
+rep("""    var langRule = (LANG === 'ka' && cat !== 'Grammar')
+      ? ' Write "q" and "a" in Georgian (ქართული ენა), but keep any command names, code, and technical terms in their original Latin-script form.'
+      : '';
+""", "    var langRule = '';\n")
+rep("""    var langLine = LANG === 'ka'
+      ? ' Reply in Georgian (ქართული ენა), but keep command names, code, and technical terms in their original Latin-script form.'
+      : '';
+""", "    var langLine = '';\n")
+_geo = re.search(r'[Ⴀ-ჿᲐ-Ჿⴀ-⴯]', s)
+assert not _geo, ('Georgian text left', s[max(0, _geo.start() - 80):_geo.start() + 40])
+assert "'ka'" not in s and '_KA' not in s, 'Georgian code path left'
+
 open(OUT, 'w', encoding='utf-8').write(s)
 print('built', OUT, len(s), 'bytes; tests', len(tests), 'drills', len(data['drills']), 'essays', len(data['essays']))
 # In the repo (dev/ next to public/), also publish it as public/index.html.

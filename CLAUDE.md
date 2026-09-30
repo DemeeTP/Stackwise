@@ -53,6 +53,7 @@ How the build fits together (read before touching JS):
 - **Extending a function:** wrap it with `var f = dpX; dpX = function(){ ...; return f.apply(this, arguments); }`. This is how `dpOnPage`, `dpAwardXp` and others get hooked.
 - **Base code in inner IIFEs is out of reach.** For example, the Python interpreter isn't visible to v2 code. Expose what you need through `megaHooks` with a `rep()` in `build_v2.py`; see `megaHooks.py`, used by the Python challenges.
 - **`rep(old, new)` fails loudly.** It asserts the old text exists exactly once, so a failed rep means the base or an earlier patch changed.
+- **English only.** The base page was bilingual; the build strips every Georgian string, cheat sheet, Docs chapter and code path (v157) and asserts none is left. Don't add Georgian text back.
 - **Challenges** live in `10_challenges.js` (engine, shell, UI, nano editor) and `10c_<topic>.js` (8 topics × 12 missions).
   - Each mission defines `make(r)` (seeded random world), and either `answer` (find missions, `submit X`) or `check(ctx)` (fix missions, complete by themselves).
   - A "New set" re-seeds the topic.
@@ -65,6 +66,7 @@ Main modules:
 | `01_core` | helpers, `dpToast` (only "+N XP" toasts are allowed through), storage |
 | `02_progress` | XP, levels, badges |
 | `04_home` | home page |
+| `05_sources` | Courses page (YouTube / Udemy / GitHub cards) |
 | `07_docs` | Docs |
 | `11_watch` | in-site YouTube player |
 | `12_router` | real URLs via the History API |
@@ -72,14 +74,16 @@ Main modules:
 | `16_account` | sign in/out |
 | `17_sync` | syncs every `fn-*` localStorage key to the account, with a merge rule per key |
 | `18_social` | reviews, profiles, friends |
-| `21_gate` | guest gating, nav-once guard |
+| `21_gate` | guest gating, read-only guest previews, nav-once guard |
 | `22_notify` | news only |
+| `23_signin` | sign-up / log-in dropdown |
 | `24_search` | site search |
 | `27_admin` | dashboard, news composer |
 | `29_calm` | click-spam guard |
 | `30_watchtrack` | server-verified watching |
 | `32_notes` | notes page |
 | `33_adpreview` | owner-only ad preview |
+| `34_tour` | guest tour |
 | `99_init` | page titles, init |
 
 ## Run locally
@@ -107,10 +111,11 @@ The local server must be running for most suites.
 - `npm test` runs every suite. `npm test -- v144 admin` runs only suites whose file name matches.
 - `npm run test:api` runs the API checks. `npm run test:oauth` runs the fake Google/GitHub round trip.
 - Known flaky suites (re-run once before digging in):
-  - `smoke_v121_accounts` needs a fresh DB: `npm run dev -- --reset`.
+  - `smoke_v121_accounts` needs a fresh DB: `npm run dev -- --reset`, then run it on its own. In the full run it can fail on review counts that earlier suites added.
   - `smoke_mega_menu`.
   - The arrow-keys check in `smoke_v2_practice`.
 - Headless Chrome is treated as a bot, so it doesn't create `page_hits`.
+- In a Claude Code cloud container the preinstalled Chromium can be older than the Playwright npm installs. If tests say the browser executable doesn't exist, run `npm install --no-save playwright@<version matching /opt/pw-browsers>` (1.56 for chromium-1194), then restore `package-lock.json`.
 
 ## Rules from the owner (always)
 
@@ -127,12 +132,21 @@ The local server must be running for most suites.
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v146**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v156**). Put it in the commit message.
 
 ## Current state (end of Sept 2026)
 
 - **v145:** Challenges for all 8 topics, New set, new landing page.
 - **v146:** the Stackwise rebrand. Owl logo in the header and footer, favicons, link-preview image `og-v3.png`, titles and legal pages.
+- **v148 to v152:** guest experience.
+  - The header has only Sign up; Log in lives in the dropdown.
+  - Guests get read-only previews of top-bar pages (Docs, Cheat sheets, Courses, Exam, Essay, Tools). Any click inside opens sign up.
+  - A guest tour, started from the home hero or the Courses button, closes only with its X.
+  - One free video for guests (TechWorld with Nana, Linux).
+- **v153:** no "Mark watched" or "Watch to unlock" for videos. A video counts as watched only from real watching and then shows "Course completed". GitHub repos keep "Mark explored".
+- **v154:** the server checks every public stat (XP daily cap, level from XP, verified videos, streak vs account age), closes a rapid-fire watch exploit and caps progress at 4 MB per account.
+- **v155, v156:** sign-in feels like one load. A cover starts before first paint, and the account's progress is merged before the page starts. Logout no longer marks keys as deleted, and a sign-in can't delete account data.
+- **v157 (not shipped yet):** Georgian translation removed from the build (about 105 KB off every page load); three stale tests updated for v150 to v153.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

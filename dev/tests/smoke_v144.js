@@ -60,9 +60,9 @@ let fails = 0; const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL '
   // notes page
   await p.goto(B + '/notes'); await p.waitForTimeout(1500);
   check('My notes page opens', await p.locator('#notes').isVisible() && (await p.locator('#notesGrid').innerText()).includes('No notes yet'));
-  // watch lock: Watched is a status, not a button
+  // videos count as watched only from real watching (v153): no Mark watched button, no Watch to unlock
   await p.goto(B + '/sources/all/youtube'); await p.waitForTimeout(2000);
-  check('videos show "Watch to unlock" instead of a Mark watched button', await p.locator('#srcGrid [data-watch-status]').count() > 0 && await p.locator('#srcGrid button[data-watch-row]').count() === 0);
+  check('videos have no Mark watched or Watch to unlock', await p.locator('#srcGrid .src-card').count() > 0 && await p.locator('#srcGrid [data-watch-status]').count() === 0 && await p.locator('#srcGrid [data-watch-row]').count() === 0);
   // admin: user origin + ad preview
   const a = await mk({ width: 1873, height: 950 });
   await a.goto(B + '/auth/dev?user=v144boss&email=admin@example.test&next=/admin'); await a.waitForTimeout(3500); await a.keyboard.press('Escape');
