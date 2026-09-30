@@ -137,31 +137,12 @@
     }, true);   // capture: some pages stop the click from bubbling; the fade itself still waits for the next frame
   })();
 
-  // 7) Resources menu: opens softly, fades out when it closes, and its Docs / Cheat sheets / Courses tabs fade between panels.
+  // 7) Resources menu: opens softly (CSS) and its Docs / Cheat sheets / Courses tabs fade between panels.
+  //    Closing is instant, whatever you click: a fading menu would hang over the next screen.
   (function(){
     if(!resourcesMegaEl || !resourcesNavItem) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    var rawSync = syncResourcesMega, closing = null;
-    dpMegaCloseNow = function(){
-      if(closing){ try { closing.cancel(); } catch(e){} closing = null; }
-      if(!resourcesNavItem.classList.contains('open') && !resourcesMegaEl.hidden) rawSync();
-    };
-    syncResourcesMega = function(){
-      var open = resourcesNavItem.classList.contains('open');
-      if(open){ if(closing){ try { closing.cancel(); } catch(e){} closing = null; } return rawSync.apply(this, arguments); }
-      if(resourcesMegaEl.hidden || closing || !resourcesMegaEl.animate || (reduce && reduce.matches)) return closing ? undefined : rawSync.apply(this, arguments);
-      if(resourcesNavLink) resourcesNavLink.setAttribute('aria-expanded', 'false');
-      closing = resourcesMegaEl.animate([{opacity: 1, translate: '0 0'}, {opacity: 0, translate: '0 -8px'}], {duration: 320, easing: 'ease-in', fill: 'forwards'});
-      var anim = closing;
-      var finish = function(){
-        if(closing !== anim) return;
-        closing = null;
-        if(!resourcesNavItem.classList.contains('open')) rawSync();
-        try { anim.cancel(); } catch(e){}
-      };
-      anim.finished.then(finish, function(){});
-      setTimeout(finish, 400);
-    };
+    dpMegaCloseNow = function(){ if(!resourcesNavItem.classList.contains('open') && !resourcesMegaEl.hidden) syncResourcesMega(); };
     var rawTab = setMegaTab;
     setMegaTab = function(name){
       var r = rawTab.apply(this, arguments);

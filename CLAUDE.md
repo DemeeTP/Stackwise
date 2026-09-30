@@ -149,7 +149,7 @@ The local server must be running for most suites.
 - **v158 to v163:** motion. Pages switch with a soft fade (out 0.38s, in 0.75s with a small rise). Don't use the browser's View Transitions for this: they freeze the page and block clicks (search bar) until they finish. Cards no longer pop in one by one on page switch. The guest tour walks through the courses.
 - **v164:** the exam can't jump between questions (Skip only, skipped ones come back at the end).
 - **v165:** test suites fixed and made rerunnable; reduced-motion CSS zeroes animation delays.
-- **v166 (not shipped yet):** the motion rule, final: a click goes straight to the new screen. The old view disappears at once (never shown behind or fading out) and the new one fades in with a small rise (0.55s). Applies to page switches, inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views) and exam questions. A menu you pick from closes at once. Don't bring back fade-outs or "ghost" copies of the old page: the owner rejected both.
+- **v166 (not shipped yet):** the motion rule, final: a click goes straight to the new screen. The old view disappears at once (never shown behind or fading out) and the new one fades in with a small rise (0.55s). Applies to page switches, inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views) and exam questions. Menus close instantly whatever you click (the Resources menu only animates when opening). Don't bring back fade-outs or "ghost" copies of the old page: the owner rejected both.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
