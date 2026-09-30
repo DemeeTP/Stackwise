@@ -117,25 +117,35 @@
     var typed = cur && cur.querySelector('.qcard-typed-input');
     if(typed && animate) setTimeout(function(){ try { typed.focus({preventScroll: true}); } catch(e){} }, 60);
   }
+  // Moving on: the question fades out first, then the next one fades in (same motion as changing page).
+  // While it fades, nothing on it can be clicked or keyed; a second move just changes where it lands.
+  var dpExamFade = null;
   function dpExamGoTo(i){
-    if(i < 0 || i >= examQuestions.length || i === dpExamIdx) return;
+    if(i < 0 || i >= examQuestions.length) return;
+    if(dpExamFade){ dpExamFade.to = i; return; }
+    if(i === dpExamIdx) return;
     dpExamNavTok++;
     if(!dpExamAnswered(examQuestions[dpExamIdx])) dpExamSkipped[dpExamIdx] = 1;
-    var bank = document.getElementById('examBank');
-    var old = bank.querySelector('.qcard.cur'), top = old ? old.offsetTop : 0;
-    var fade = typeof dpMotionOk === 'function' && dpMotionOk();
+    var old = document.querySelector('#examBank .qcard.cur');
+    if(!old || !dpMotionOk()){ dpExamShow(i, false); return; }
+    old.style.pointerEvents = 'none';
+    dpExamFade = {to: i, card: old, anim: dpAnimHoldOut(old)};
+    setTimeout(function(){
+      var f = dpExamFade; dpExamFade = null;
+      f.card.style.pointerEvents = '';
+      if(dpExamMode() !== 'run'){ try { f.anim.cancel(); } catch(e){} return; }
+      dpExamShow(f.to, true);
+      try { f.anim.cancel(); } catch(e){}
+    }, DP_PAGE_OUT);
+  }
+  function dpExamShow(i, fade){
     dpExamIdx = i;
-    dpExamPaint(!fade);
-    var now = bank.querySelector('.qcard.cur');
-    if(fade && old && now && old !== now){
-      // the old question fades out where it was, the new one rises in (same motion as changing page)
-      bank.querySelectorAll('.qcard.qghost').forEach(function(c){ c.classList.remove('qghost'); c.style.top = ''; });
-      old.classList.add('qghost'); old.style.top = top + 'px';
-      dpAnimOut(old, function(){ old.classList.remove('qghost'); old.style.top = ''; });
-      dpAnimIn(now);
-      var typed = now.querySelector('.qcard-typed-input');
-      if(typed) setTimeout(function(){ try { typed.focus({preventScroll: true}); } catch(e){} }, 60);
-    }
+    dpExamPaint(false);
+    var now = document.querySelector('#examBank .qcard.cur');
+    if(!now) return;
+    if(fade) dpAnimIn(now, 10);
+    var typed = now.querySelector('.qcard-typed-input');
+    if(typed) setTimeout(function(){ try { typed.focus({preventScroll: true}); } catch(e){} }, 60);
     var bar = document.getElementById('examRunBar');
     if(bar){
       var top = bar.getBoundingClientRect().top;
@@ -329,7 +339,7 @@
       }
     });
     document.addEventListener('keydown', function(e){
-      if(dpCurrentPage !== 'exam' || dpExamMode() !== 'run') return;
+      if(dpCurrentPage !== 'exam' || dpExamMode() !== 'run' || dpExamFade) return;
       if(dpModalEl && !dpModalEl.hidden) return;
       var tag = (e.target && e.target.tagName) || '';
       if(tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;

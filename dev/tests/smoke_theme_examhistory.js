@@ -50,13 +50,15 @@ const { chromium } = require('playwright');
   // re-locate fresh each time since renderExam() rebuilds the whole card list on every click
   let cardCount = await page.locator('#examBank .qcard').count();
   for (let i = 0; i < cardCount; i++) {
-    await page.click('#examNav [data-exam-jump="' + i + '"]');
+    // one way only: answer the question on screen, and it moves on to the next one by itself
     const card = page.locator('#examBank .qcard.cur');
     if (await card.locator('.qcard-typed-input').count() > 0) {
       await card.locator('.qcard-typed-input').fill('placeholderanswer');
+      await card.locator('.qcard-typed-input').press('Enter');
     } else {
       await card.locator('.opt-btn').first().click();
     }
+    await page.waitForTimeout(450);
   }
   await page.waitForTimeout(200);
   await page.click('#examSubmitBtn');
@@ -88,13 +90,14 @@ const { chromium } = require('playwright');
   await page.waitForTimeout(200);
   cardCount = await page.locator('#examBank .qcard').count();
   for (let i = 0; i < cardCount; i++) {
-    await page.click('#examNav [data-exam-jump="' + i + '"]');
     const card2 = page.locator('#examBank .qcard.cur');
     if (await card2.locator('.qcard-typed-input').count() > 0) {
       await card2.locator('.qcard-typed-input').fill('anotherplaceholder');
+      await card2.locator('.qcard-typed-input').press('Enter');
     } else {
       await card2.locator('.opt-btn').nth(1).click();
     }
+    await page.waitForTimeout(450);
   }
   await page.click('#examSubmitBtn');
   await page.waitForTimeout(300);

@@ -14,7 +14,7 @@ const files = fs.readdirSync(DIR).filter(f => /^(smoke_|solve_).*\.js$/.test(f) 
 const results = [];
 for (const f of files) {
   const t0 = Date.now();
-  const r = spawnSync(process.execPath, [path.join(DIR, f)], { encoding: 'utf8', timeout: 600000, cwd: DIR });
+  const r = spawnSync(process.execPath, ['--require', path.join(DIR, '_calm_motion.cjs'), path.join(DIR, f)], { encoding: 'utf8', timeout: 600000, cwd: DIR });
   const out = (r.stdout || '') + (r.stderr || '');
   const failed = r.status !== 0 || /^(FAIL|FAILURES)/m.test(out);
   results.push({ f, failed, secs: Math.round((Date.now() - t0) / 1000) });

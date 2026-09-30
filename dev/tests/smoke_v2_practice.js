@@ -51,17 +51,22 @@ const { serve, checker, fresh } = require('./v2_helpers');
   const firstSet = await page.$$eval('#examBank .qcard .qcard-top > span:nth-child(2)', els => els.map(e => e.textContent));
   check('no duplicate questions in one exam', new Set(firstSet).size === 30);
   check('one question on screen at a time', await page.locator('#examBank .qcard:visible').count() === 1);
-  check('navigator with 30 numbers', await page.locator('#examNav button').count() === 30);
+  check('progress row with 30 numbers that cannot be clicked', await page.locator('#examNav .exam-dot').count() === 30 && await page.locator('#examNav button, #examNav [data-exam-jump]').count() === 0);
+  check('no Previous button, the other one says Skip', await page.locator('#examPrev').isHidden() && /Skip/.test(await page.locator('#examNext').innerText()));
   check('landing hidden while the exam runs', await page.locator('#examLanding').isHidden() && await page.locator('#examRunBar').isVisible());
   const q1 = await page.locator('#examBank .qcard.cur .qcard-top > span:nth-child(2)').innerText();
   if (await page.locator('#examBank .qcard.cur .opt-btn').count()) { await page.keyboard.press('1'); }
   else { await page.fill('#examBank .qcard.cur .qcard-typed-input', 'x'); await page.keyboard.press('Enter'); }
   await page.waitForTimeout(600);
-  check('answering moves to the next question', (await page.locator('#examBank .qcard.cur .qcard-top > span:nth-child(2)').innerText()) !== q1 && await page.locator('#examNav button.done').count() === 1);
-  await page.click('#examNav [data-exam-jump="0"]'); await page.waitForTimeout(200);
-  check('navigator jumps back', (await page.locator('#examBank .qcard.cur .qcard-top > span:nth-child(2)').innerText()) === q1);
+  check('answering moves to the next question', (await page.locator('#examBank .qcard.cur .qcard-top > span:nth-child(2)').innerText()) !== q1 && await page.locator('#examNav .exam-dot.done').count() === 1);
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(150);
+  check('no going back: the left arrow does nothing', /Question 2 of 30/.test(await page.locator('#examPos').innerText()));
+  // (a typed question puts the cursor in its answer box, where arrow keys move the cursor: step out first)
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
   await page.keyboard.press('ArrowRight'); await page.waitForTimeout(150);
-  check('arrow keys move between questions', /Question 2 of 30/.test(await page.locator('#examPos').innerText()));
+  check('the right arrow skips to the next question', /Question 3 of 30/.test(await page.locator('#examPos').innerText()));
+  check('the skipped question is marked', await page.locator('#examNav .exam-dot').nth(1).evaluate(el => el.classList.contains('skipped')));
   check('timer runs', /^\d+:\d\d$/.test(await page.locator('#examTimerText').innerText()));
   await page.click('#examSubmitBtn'); await page.waitForTimeout(250);
   check('submitting with gaps asks first', await page.locator('#appModal').isVisible() && /29 unanswered/.test(await page.locator('#appModal').innerText()));

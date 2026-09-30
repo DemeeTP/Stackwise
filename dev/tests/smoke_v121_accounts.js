@@ -3,6 +3,10 @@
 // private profiles, banner + picture, log out clears the browser.
 // Needs: bash api/reset_db.sh && bash api/start_wr.sh
 const { chromium } = require('playwright');
+// A new name every run: other suites (and earlier runs) may already have made 'alice'.
+const AL = 'al' + Date.now().toString(36), AL_EMAIL = new RegExp(AL + '@example\.test');
+// this run's own review (earlier runs leave theirs on the same video)
+const MINE = '.rev-item:has([data-user="' + AL + '"])';
 const B = require('./_paths').BASE;
 const SH = require('path').join(require('./_paths').SHOTS, 'dp-shots') + require('path').sep; require('fs').mkdirSync(SH, { recursive: true });
 const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((c ? 'PASS' : 'FAIL') + ' - ' + n); };
@@ -82,15 +86,15 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   check('...and no account was created', ghost === 404);
   await a.keyboard.press('Escape');
   // sign up (test-only route): a new account picks its username
-  await a.goto(B + '/auth/dev?user=alice&next=/'); await a.waitForTimeout(3500);
-  check('first sign-in asks for a username, prefilled with the one used before', await a.isVisible('.welcome-modal') && await a.inputValue('#wlUser') === 'AliceLocal' && /alice@example\.test/.test(await a.locator('.welcome-modal .email-ro').innerText()));
+  await a.goto(B + '/auth/dev?user=' + AL + '&next=/'); await a.waitForTimeout(3500);
+  check('first sign-in asks for a username, prefilled with the one used before', await a.isVisible('.welcome-modal') && await a.inputValue('#wlUser') === 'AliceLocal' && AL_EMAIL.test(await a.locator('.welcome-modal .email-ro').innerText()));
   await a.screenshot({ path: SH + 'welcome.png' });
-  await a.fill('#wlUser', 'alice'); await a.click('#wlSave'); await a.waitForTimeout(900);
+  await a.fill('#wlUser', AL); await a.click('#wlSave'); await a.waitForTimeout(900);
   check('signed in: avatar menu back, Sign in hidden, menu says Log out', !(await a.isVisible('#signInBtn')) && await a.isVisible('#profileBtn') && await a.locator('#profileMenu [data-action="logout"]').count() === 1 && await a.isVisible('#notifBtn'));
-  check('the welcome step saved the username (no separate name)', (await a.evaluate(() => fetch('/api/me').then(r => r.json()))).user.username === 'alice' && await a.locator('#wlName').count() === 0);
+  check('the welcome step saved the username (no separate name)', (await a.evaluate(() => fetch('/api/me').then(r => r.json()))).user.username === AL && await a.locator('#wlName').count() === 0);
   const prog = await a.evaluate(() => fetch('/api/progress').then(r => r.json()));
   check('local progress was sent to the account', prog.items['fn-docs-read'] && /Linux:0/.test(prog.items['fn-docs-read'].v) && prog.items['fn-learn-notes-Linux'] && prog.items['fn-learn-notes-Linux'].v === 'my private linux note');
-  const me = await a.evaluate(() => fetch('/api/users/alice').then(r => r.json()));
+  const me = await a.evaluate((n) => fetch('/api/users/' + n).then(r => r.json()), AL);
   check('old local review became a public review', me.reviews && me.reviews.length === 1 && me.reviews[0].stars === 5 && /Old local review/.test(me.reviews[0].body));
   check('notes are never part of the public profile', !JSON.stringify(me).includes('private linux note'));
 
@@ -117,7 +121,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   const meNow = await a.evaluate(() => fetch('/api/me').then(r => r.json()));
   check('banner and picture saved to the account', meNow.user.banner === 'aurora' && meNow.user.avatar === 'preset:owl');
   check('settings has no page editing, export or import', await a.locator('#editModeToggle, #exportProgressBtn, #importProgressBtn').count() === 0);
-  check('settings shows the email read-only, apart from the username', /alice@example\.test/.test(await a.locator('#pfEmail').innerText()) && await a.inputValue('#pfUsername') === 'alice');
+  check('settings shows the email read-only, apart from the username', AL_EMAIL.test(await a.locator('#pfEmail').innerText()) && await a.inputValue('#pfUsername') === AL);
   await a.screenshot({ path: SH + 'settings_in.png' });
 
   // bob: likes, replies, friend request
@@ -125,14 +129,14 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await b.goto(B + '/auth/dev?user=bob&next=/'); await b.waitForTimeout(2500);
   await b.goto(B + '/watch/7aRjGIhwyQM'); await b.waitForTimeout(1200);
   await b.click('.btn-reviews'); await b.waitForTimeout(900);
-  await b.click('.rev-item .rev-vote.up'); await b.waitForTimeout(700);
-  check('like counts up', (await b.locator('.rev-item .rev-vote.up span').first().innerText()) === '1');
-  await b.click('.rev-item [data-reply-open]'); await b.waitForTimeout(300);
+  await b.click(MINE + ' .rev-vote.up'); await b.waitForTimeout(700);
+  check('like counts up', (await b.locator(MINE + ' .rev-vote.up span').first().innerText()) === '1');
+  await b.click(MINE + ' [data-reply-open]'); await b.waitForTimeout(300);
   await b.fill('#revReplyText', 'Same here, thanks!');
   await b.click('[data-reply-send]'); await b.waitForTimeout(900);
-  check('reply shows under the review', /Same here/.test(await b.locator('.rev-replies').innerText()));
-  await b.click('.rev-item .user-link'); await b.waitForTimeout(1500);
-  check('clicking the author opens their profile at /u/alice', new URL(b.url()).pathname === '/u/alice' && /alice/i.test(await b.locator('#userPage h1').innerText()));
+  check('reply shows under the review', /Same here/.test(await b.locator(MINE + ' .rev-replies').innerText()));
+  await b.click(MINE + ' .user-link'); await b.waitForTimeout(1500);
+  check('clicking the author opens their profile at /u/alice', new URL(b.url()).pathname === '/u/' + AL && new RegExp(AL, 'i').test(await b.locator('#userPage h1').innerText()));
   check('no friend buttons on profiles', await b.locator('[data-friend-act]').count() === 0);
   await b.screenshot({ path: SH + 'user_page.png' });
 
@@ -154,9 +158,9 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
 
   // guests can read a public profile's reviews, but not post
   const guest = await newUser();
-  await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
+  await guest.goto(B + '/u/' + AL); await guest.waitForTimeout(1800);
   await guest.click('#userPage .my-review'); await guest.waitForTimeout(900);
-  check('guest reads reviews, gets "Sign in to write a review."', await guest.locator('.rev-item').count() === 1 && (await guest.locator('.rev-signin').innerText()).trim().startsWith('Sign in to write a review.') && await guest.locator('#revBody').count() === 0);
+  check('guest reads reviews, gets "Sign in to write a review."', await guest.locator(MINE).count() === 1 && (await guest.locator('.rev-signin').innerText()).trim().startsWith('Sign in to write a review.') && await guest.locator('#revBody').count() === 0);
   await guest.keyboard.press('Escape');
 
   // private profile: guests can't see, friends can
@@ -164,7 +168,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await a.click('[data-vis="private"]'); await a.waitForTimeout(900);
   check('Private is picked (no pop-up: only XP pop-ups show)', await a.locator('[data-vis="private"].on').count() === 1 && await a.locator('.toast .toast-icon.priv').count() === 0);
   await a.screenshot({ path: SH + 'vis_private.png' });
-  await guest.goto(B + '/u/alice'); await guest.waitForTimeout(1800);
+  await guest.goto(B + '/u/' + AL); await guest.waitForTimeout(1800);
   check('guest sees a private profile, no reviews', await guest.locator('.user-private').count() === 1 && !(/systemd/.test(await guest.locator('#userPage').innerText())));
   await a.goto(B + '/profile'); await a.waitForTimeout(1500);
   check('you still see your own private profile', /systemd/.test(await a.locator('#myReviewsBody').innerText()));

@@ -32,7 +32,7 @@
   @keyframes pop{0%{transform:scale(.9); opacity:0;} 60%{transform:scale(1.03); opacity:1;} 100%{transform:scale(1);}}
   @keyframes shake{0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(3px);}}
   @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+    *, *::before, *::after{animation-duration:.001ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; transition-delay:0s !important; scroll-behavior:auto !important;}
   }
 
   /* ---------- Buttons ---------- */
@@ -921,10 +921,6 @@
   .exam-bank.focus-mode .qcard.cur{display:block; padding:28px; min-height:260px;}
   .exam-bank.focus-mode .qcard.cur .qcard-top{font-size:1.18rem; font-weight:600;}
   .exam-bank.focus-mode .qcard.enter{animation:slideIn .32s var(--ease) both;}
-  /* the question you just left fades out where it was while the next one rises in */
-  .exam-bank{position:relative;}
-  .exam-bank.focus-mode .qcard.qghost{display:block; position:absolute; left:0; right:0; padding:28px; min-height:260px; pointer-events:none; z-index:0;}
-  .exam-bank.focus-mode .qcard.qghost .qcard-top{font-size:1.18rem; font-weight:600;}
   .exam-bank.focus-mode .qcard-options{grid-template-columns:1fr 1fr; gap:10px;}
   .exam-bank.focus-mode .opt-btn{padding:14px 16px 14px 46px; min-height:54px;}
   .exam-bank.focus-mode .opt-btn::before{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:7px; display:flex; align-items:center; justify-content:center;
@@ -2838,7 +2834,9 @@
   /* ---------- Page transition (29_calm): the old page fades out as a see-through ghost, the new one rises in ---------- */
   html.dp-vt section.page.active{animation:none;}
   html.dp-vt main{position:relative;}
-  html.dp-vt section.page.dp-leaving{display:block !important; position:absolute; left:0; right:0; max-height:100vh; overflow:hidden; pointer-events:none; z-index:-1;}
+  html.dp-vt section.page.dp-leaving{display:block !important; position:absolute; left:0; right:0; margin-top:0; margin-bottom:0; overflow:hidden; pointer-events:none; z-index:2;}
+  html.dp-vt section.page.dp-entering{visibility:hidden;}
+  html.dp-vt.dp-switching .site-footer{visibility:hidden;}
 
   /* Resources menu opens a little slower and softer */
   .mega-menu:not([hidden]){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}

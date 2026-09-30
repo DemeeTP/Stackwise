@@ -79,7 +79,7 @@ Main modules:
 | `23_signin` | sign-up / log-in dropdown |
 | `24_search` | site search |
 | `27_admin` | dashboard, news composer |
-| `29_calm` | click-spam guard; page transitions (old page fades out as a see-through ghost, new one rises in; header stays live); in-page fades; Challenges view transitions; Resources menu animation. Shared helpers `dpAnimIn` / `dpAnimOut` / `dpEnsureDone` |
+| `29_calm` | click-spam guard; all motion: page switches, inner-button swaps (click held, region fades out, click replayed, new content fades in; map in `DP_SWAPS`), Resources menu animation. Helpers `dpMotionOk` / `dpAnimHoldOut` / `dpAnimIn` / `dpEnsureDone` |
 | `30_watchtrack` | server-verified watching |
 | `32_notes` | notes page |
 | `33_adpreview` | owner-only ad preview |
@@ -110,10 +110,9 @@ The local server must be running for most suites.
 
 - `npm test` runs every suite. `npm test -- v144 admin` runs only suites whose file name matches.
 - `npm run test:api` runs the API checks. `npm run test:oauth` runs the fake Google/GitHub round trip.
-- Known flaky suites (re-run once before digging in):
-  - `smoke_v121_accounts` needs a fresh DB: `npm run dev -- --reset`, then run it on its own. In the full run it can fail on review counts that earlier suites added.
-  - `smoke_mega_menu`.
-  - The arrow-keys check in `smoke_v2_practice`.
+- `run_all.mjs` loads `tests/_calm_motion.cjs` into every suite: test browsers ask for reduced motion, so the site's fades are skipped and a click's result is there at once. Suites check behaviour, not animation. A suite that wants the motion can pass `{reducedMotion: 'no-preference'}`.
+- Suites are rerunnable on a used local DB (v165): `smoke_v121_accounts` signs up a new name each run and only looks at its own review; `smoke_v140` clears old test news first.
+- On Windows, if `npx playwright install chromium` can't download, point the suites at installed Chrome: `NODE_OPTIONS=--require <file>` where the file wraps `chromium.launch` to add `executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe'` (keep that file out of the repo).
 - Headless Chrome is treated as a bot, so it doesn't create `page_hits`.
 - In a Claude Code cloud container the preinstalled Chromium can be older than the Playwright npm installs. If tests say the browser executable doesn't exist, run `npm install --no-save playwright@<version matching /opt/pw-browsers>` (1.56 for chromium-1194), then restore `package-lock.json`.
 
@@ -132,7 +131,7 @@ The local server must be running for most suites.
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v163**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v164**). Put it in the commit message.
 
 ## Current state (end of Sept 2026)
 
@@ -148,7 +147,8 @@ The local server must be running for most suites.
 - **v155, v156:** sign-in feels like one load. A cover starts before first paint, and the account's progress is merged before the page starts. Logout no longer marks keys as deleted, and a sign-in can't delete account data.
 - **v157:** Georgian translation removed from the build (about 105 KB off every page load); three stale tests updated for v150 to v153.
 - **v158 to v163:** motion. Pages switch with a soft fade (out 0.38s, in 0.75s with a small rise). Don't use the browser's View Transitions for this: they freeze the page and block clicks (search bar) until they finish. Cards no longer pop in one by one on page switch. The guest tour walks through the courses.
-- **v164 (not shipped yet):** Challenges views get the page transition; the exam can't jump between questions (Skip only, skipped ones come back at the end) and questions change with the same transition.
+- **v164:** the exam can't jump between questions (Skip only, skipped ones come back at the end).
+- **v165 (not shipped yet):** one motion rule everywhere, strictly one after the other: what's leaving fades out (0.32s), then what's arriving fades in with a small rise (0.65s). Never overlap old and new. Pages: the old page stays as an unclickable copy in place while the new one is laid out but invisible. Inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views): the click is held while that part fades out, then replayed. Exam questions the same. Reduced-motion users get instant switches (and CSS animation delays are zeroed for them). All suites pass.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

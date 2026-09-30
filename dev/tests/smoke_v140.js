@@ -12,6 +12,8 @@ const J = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/json
 
   // --- news: admin posts, a user sees it in the bell ---
   const admin = await mk(); await signIn(admin, 'boss', 'admin@example.test');
+  // news left over from an earlier run would fill alice's bell: clear it first (local test DB only)
+  await admin.evaluate(async () => { const r = await fetch('/api/admin/news').then(x => x.json()).catch(() => ({items: []})); for (const n of (r.items || [])) await fetch('/api/admin/news/' + n.id, {method: 'DELETE', headers: {'Content-Type': 'application/json'}, body: '{}'}); });
   const u = await mk(); await signIn(u, 'alice');
   const vid = await u.evaluate(() => fetch('/bookmarks.json').then(r => r.json()).then(d => d.items.map(i => (i.url.match(/v=([\w-]{11})/) || [])[1]).filter(Boolean)[0]));
   await u.evaluate((o) => fetch('/api/reviews', o), J({ item: 'yt:' + vid, stars: 5, body: 'Nice one.' }));
@@ -69,6 +71,10 @@ const J = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/json
   check('switching level: no entrance replay (' + anims + ')', anims === 0);
   // (videos are locked until really watched since v144, so this uses a GitHub project's "Mark explored")
   await u.goto(B + '/sources/all/github'); await u.waitForTimeout(2000);
+  // start from a known state (earlier runs leave the level filter on and projects marked): all levels, first project unmarked
+  if (await u.locator('[data-src-level="all"]').count()) { await u.click('[data-src-level="all"]'); await u.waitForTimeout(400); }
+  const firstRow = u.locator('#srcGrid button[data-watch-row]').first();
+  if ((await firstRow.getAttribute('aria-pressed')) === 'true') { await firstRow.click(); await u.waitForTimeout(500); }
   const wBtn = u.locator('#srcGrid button[data-watch-row][aria-pressed="false"]').first();
   const before = await wBtn.innerText();
   const attr = await wBtn.evaluate(el => [...el.attributes].filter(a => a.name.startsWith('data-')).map(a => '[' + a.name + '="' + a.value + '"]').join(''));
