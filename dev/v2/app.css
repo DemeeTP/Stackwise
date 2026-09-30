@@ -2830,3 +2830,13 @@
   /* ---------- Finished videos ---------- */
   .watch-done-pill{display:inline-flex; align-items:center; gap:8px; padding:0 16px; height:42px; border-radius:12px; font-weight:700; font-size:0.92rem; color:var(--correct); background:var(--correct-soft); border:1px solid color-mix(in srgb, var(--correct) 35%, transparent);}
   .watch-done-pill svg{width:16px; height:16px;}
+
+  /* ---------- Page transition (View Transitions): header still, page cross-fades with a small rise ---------- */
+  html.dp-vt section.page.active{animation:none;}
+  html.dp-vt .topbar{view-transition-name:dp-topbar;}
+  ::view-transition-group(dp-topbar), ::view-transition-old(dp-topbar), ::view-transition-new(dp-topbar){animation:none;}
+  ::view-transition-old(root){animation:dpVtOut .16s ease-in both;}
+  ::view-transition-new(root){animation:dpVtIn .34s cubic-bezier(.2,.7,.2,1) .06s both;}
+  @keyframes dpVtOut{to{opacity:0;}}
+  @keyframes dpVtIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  section.page.active{animation-duration:.3s;}

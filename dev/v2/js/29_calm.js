@@ -34,17 +34,11 @@
   var DP_ENTRANCE = {fadeUp: 1, fadeIn: 1, slideIn: 1, pop: 1, tlIn: 1, growW: 1, growH: 1, spIn: 1, dropIn2: 1, fsPop: 1, fsDraw: 1, admGrow: 1, bnPop: 1};
   var dpCalm = false, dpCalmTimer = null, dpSnapUntil = 0;
   function dpCalmReset(){ dpCalm = false; clearTimeout(dpCalmTimer); dpCalmTimer = setTimeout(function(){ dpCalm = true; }, 1500); }
-  // 4) Switching pages feels instant, like other sites: the new page's staggered fade-ins are squeezed to
-  //    at most ~0.2s with a short stagger (the very first load of the site keeps its full entrance).
+  // 4) Switching pages: the whole page moves as one (see the page transition below). Cards don't pop in
+  //    one by one; their own entrance animations are skipped (the very first load keeps them).
   function dpSnapNode(n){
     if(!n || n.nodeType !== 1 || !n.getAnimations) return;
-    try {
-      n.getAnimations({subtree: true}).forEach(function(a){
-        if(!a.animationName || !DP_ENTRANCE[a.animationName] || !a.effect) return;
-        var t = a.effect.getTiming();
-        a.effect.updateTiming({delay: Math.min(t.delay || 0, 60), duration: Math.min(typeof t.duration === 'number' ? t.duration : 200, 200)});
-      });
-    } catch(e){}
+    try { n.getAnimations({subtree: true}).forEach(function(a){ if(a.animationName && DP_ENTRANCE[a.animationName]) a.finish(); }); } catch(e){}
   }
   function dpSnapPage(){
     dpSnapUntil = Date.now() + 1500;
@@ -74,6 +68,23 @@
     };
   })();
   dpCalmReset();
+
+  // 5) Page transition: the old page fades out and the new one fades in with a small rise (~0.35s),
+  //    header stays put. Uses the browser's View Transitions; without them, section.page gets a plain fade.
+  (function(){
+    if(!document.startViewTransition) return;
+    document.documentElement.classList.add('dp-vt');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var raw = showPage, inVt = false;
+    showPage = function(id){
+      var cur = document.querySelector('main > section.page.active');
+      if(inVt || !cur || cur.id === id || (reduce && reduce.matches) || document.hidden) return raw.apply(this, arguments);
+      var self = this, args = arguments;
+      inVt = true;
+      try { document.startViewTransition(function(){ try { raw.apply(self, args); } finally { inVt = false; } }); }
+      catch(e){ inVt = false; raw.apply(self, args); }
+    };
+  })();
 
   // Docs: after opening a topic, bring it to the top of the topic list so its chapters are in view.
   document.addEventListener('click', function(e){

@@ -3831,6 +3831,16 @@
   .watch-done-pill{display:inline-flex; align-items:center; gap:8px; padding:0 16px; height:42px; border-radius:12px; font-weight:700; font-size:0.92rem; color:var(--correct); background:var(--correct-soft); border:1px solid color-mix(in srgb, var(--correct) 35%, transparent);}
   .watch-done-pill svg{width:16px; height:16px;}
 
+  /* ---------- Page transition (View Transitions): header still, page cross-fades with a small rise ---------- */
+  html.dp-vt section.page.active{animation:none;}
+  html.dp-vt .topbar{view-transition-name:dp-topbar;}
+  ::view-transition-group(dp-topbar), ::view-transition-old(dp-topbar), ::view-transition-new(dp-topbar){animation:none;}
+  ::view-transition-old(root){animation:dpVtOut .16s ease-in both;}
+  ::view-transition-new(root){animation:dpVtIn .34s cubic-bezier(.2,.7,.2,1) .06s both;}
+  @keyframes dpVtOut{to{opacity:0;}}
+  @keyframes dpVtIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  section.page.active{animation-duration:.3s;}
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -22915,17 +22925,11 @@ function pyRunSource(source, globalsEnv, printFn){
   var DP_ENTRANCE = {fadeUp: 1, fadeIn: 1, slideIn: 1, pop: 1, tlIn: 1, growW: 1, growH: 1, spIn: 1, dropIn2: 1, fsPop: 1, fsDraw: 1, admGrow: 1, bnPop: 1};
   var dpCalm = false, dpCalmTimer = null, dpSnapUntil = 0;
   function dpCalmReset(){ dpCalm = false; clearTimeout(dpCalmTimer); dpCalmTimer = setTimeout(function(){ dpCalm = true; }, 1500); }
-  // 4) Switching pages feels instant, like other sites: the new page's staggered fade-ins are squeezed to
-  //    at most ~0.2s with a short stagger (the very first load of the site keeps its full entrance).
+  // 4) Switching pages: the whole page moves as one (see the page transition below). Cards don't pop in
+  //    one by one; their own entrance animations are skipped (the very first load keeps them).
   function dpSnapNode(n){
     if(!n || n.nodeType !== 1 || !n.getAnimations) return;
-    try {
-      n.getAnimations({subtree: true}).forEach(function(a){
-        if(!a.animationName || !DP_ENTRANCE[a.animationName] || !a.effect) return;
-        var t = a.effect.getTiming();
-        a.effect.updateTiming({delay: Math.min(t.delay || 0, 60), duration: Math.min(typeof t.duration === 'number' ? t.duration : 200, 200)});
-      });
-    } catch(e){}
+    try { n.getAnimations({subtree: true}).forEach(function(a){ if(a.animationName && DP_ENTRANCE[a.animationName]) a.finish(); }); } catch(e){}
   }
   function dpSnapPage(){
     dpSnapUntil = Date.now() + 1500;
@@ -22955,6 +22959,23 @@ function pyRunSource(source, globalsEnv, printFn){
     };
   })();
   dpCalmReset();
+
+  // 5) Page transition: the old page fades out and the new one fades in with a small rise (~0.35s),
+  //    header stays put. Uses the browser's View Transitions; without them, section.page gets a plain fade.
+  (function(){
+    if(!document.startViewTransition) return;
+    document.documentElement.classList.add('dp-vt');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var raw = showPage, inVt = false;
+    showPage = function(id){
+      var cur = document.querySelector('main > section.page.active');
+      if(inVt || !cur || cur.id === id || (reduce && reduce.matches) || document.hidden) return raw.apply(this, arguments);
+      var self = this, args = arguments;
+      inVt = true;
+      try { document.startViewTransition(function(){ try { raw.apply(self, args); } finally { inVt = false; } }); }
+      catch(e){ inVt = false; raw.apply(self, args); }
+    };
+  })();
 
   // Docs: after opening a topic, bring it to the top of the topic list so its chapters are in view.
   document.addEventListener('click', function(e){
