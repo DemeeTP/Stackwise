@@ -2835,8 +2835,8 @@
   html.dp-vt section.page.active{animation:none;}
   html.dp-vt .topbar{view-transition-name:dp-topbar;}
   ::view-transition-group(dp-topbar), ::view-transition-old(dp-topbar), ::view-transition-new(dp-topbar){animation:none;}
-  ::view-transition-old(root){animation:dpVtOut .16s ease-in both;}
-  ::view-transition-new(root){animation:dpVtIn .34s cubic-bezier(.2,.7,.2,1) .06s both;}
+  ::view-transition-old(root){animation:dpVtOut .28s ease both;}
+  ::view-transition-new(root){animation:dpVtIn .55s cubic-bezier(.22,.61,.36,1) .16s both;}
   @keyframes dpVtOut{to{opacity:0;}}
-  @keyframes dpVtIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
-  section.page.active{animation-duration:.3s;}
+  @keyframes dpVtIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
+  section.page.active{animation-duration:.5s;}
