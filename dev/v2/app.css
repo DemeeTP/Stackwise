@@ -2834,9 +2834,6 @@
   /* ---------- Page transition (29_calm): the old page fades out as a see-through ghost, the new one rises in ---------- */
   html.dp-vt section.page.active{animation:none;}
   html.dp-vt main{position:relative;}
-  html.dp-vt section.page.dp-leaving{display:block !important; position:absolute; left:0; right:0; margin-top:0; margin-bottom:0; overflow:hidden; pointer-events:none; z-index:2;}
-  html.dp-vt section.page.dp-entering{visibility:hidden;}
-  html.dp-vt.dp-switching .site-footer{visibility:hidden;}
 
   /* Resources menu opens a little slower and softer */
   .mega-menu:not([hidden]){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}

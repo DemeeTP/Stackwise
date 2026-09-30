@@ -1,6 +1,8 @@
 // Full OAuth round trip against a fake Google/GitHub (local only).
 import http from 'node:http';
 import crypto from 'node:crypto';
+// A new fake Google/GitHub person every run, so "signs up and gets the welcome" holds on a used local DB too.
+const RUN = Date.now().toString(36), GH_ID = Date.now() % 1e9;
 const BASE = 'http://127.0.0.1:8788';
 const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((c ? 'PASS' : 'FAIL') + ' - ' + n); };
 let expectChallenge = '';
@@ -13,10 +15,10 @@ const srv = http.createServer(async (req, res) => {
     const ok = f.get('code') === 'gcode' && f.get('client_secret') === 'test-google-secret' && f.get('grant_type') === 'authorization_code' && b64u(crypto.createHash('sha256').update(f.get('code_verifier') || '').digest()) === expectChallenge && /\/auth\/google\/callback$/.test(f.get('redirect_uri'));
     return ok ? send(200, { access_token: 'gat' }) : send(400, { error: 'bad' });
   }
-  if (req.url === '/google/userinfo') return req.headers.authorization === 'Bearer gat' ? send(200, { sub: 'g-123', email: 'Alice.OAuth@Example.test', email_verified: true, name: 'Alice Oauth', picture: 'https://example.test/a.png' }) : send(401, {});
+  if (req.url === '/google/userinfo') return req.headers.authorization === 'Bearer gat' ? send(200, { sub: 'g-' + RUN, email: 'Alice.OAuth.' + RUN + '@Example.test', email_verified: true, name: 'Alice Oauth', picture: 'https://example.test/a.png' }) : send(401, {});
   if (req.url === '/github/token') { const j = JSON.parse(body || '{}'); return j.code === 'ghcode' && j.client_secret === 'test-github-secret' ? send(200, { access_token: 'ghat' }) : send(400, {}); }
-  if (req.url === '/github/user') return req.headers.authorization === 'Bearer ghat' && req.headers['user-agent'] ? send(200, { id: 999, login: 'aliceGH', name: 'Alice GH', avatar_url: 'https://avatars.example/x' }) : send(401, {});
-  if (req.url === '/github/user/emails') return send(200, [{ email: 'other@example.test', primary: false, verified: true }, { email: 'alice.oauth@example.test', primary: true, verified: true }]);
+  if (req.url === '/github/user') return req.headers.authorization === 'Bearer ghat' && req.headers['user-agent'] ? send(200, { id: GH_ID, login: 'aliceGH', name: 'Alice GH', avatar_url: 'https://avatars.example/x' }) : send(401, {});
+  if (req.url === '/github/user/emails') return send(200, [{ email: 'other@example.test', primary: false, verified: true }, { email: 'alice.oauth.' + RUN + '@example.test', primary: true, verified: true }]);
   send(404, {});
 });
 await new Promise(r => srv.listen(8799, '127.0.0.1', r));
@@ -38,7 +40,7 @@ check('Google authorize URL has PKCE S256, state, email scope', loc.searchParams
 r = await c('/auth/google/callback?code=gcode&state=' + loc.searchParams.get('state'));
 check('Google callback signs in and returns to next', r.status === 303 && r.headers.get('location') === '/settings?welcome=1' && !!r.jar.sid && !r.jar.oauth_state);
 let me = await (await c('/api/me')).json();
-check('account created from Google profile', me.user && me.user.name === 'Alice Oauth' && me.user.avatar === 'https://example.test/a.png' && me.user.email === 'alice.oauth@example.test');
+check('account created from Google profile', me.user && me.user.name === 'Alice Oauth' && me.user.avatar === 'https://example.test/a.png' && me.user.email === 'alice.oauth.' + RUN + '@example.test');
 const uname = me.user && me.user.username;
 r = await c('/auth/google/callback?code=gcode&state=' + loc.searchParams.get('state'));
 check('state cannot be replayed after use', r.status === 303 && /signin=state/.test(r.headers.get('location')));

@@ -79,7 +79,7 @@ Main modules:
 | `23_signin` | sign-up / log-in dropdown |
 | `24_search` | site search |
 | `27_admin` | dashboard, news composer |
-| `29_calm` | click-spam guard; all motion: page switches, inner-button swaps (click held, region fades out, click replayed, new content fades in; map in `DP_SWAPS`), Resources menu animation. Helpers `dpMotionOk` / `dpAnimHoldOut` / `dpAnimIn` / `dpEnsureDone` |
+| `29_calm` | click-spam guard; all motion: page switches and inner-button swaps (old view gone at once, new content fades in; regions mapped in `DP_SWAPS`), Resources menu animation. Helpers `dpMotionOk` / `dpAnimIn` / `dpEnsureDone` |
 | `30_watchtrack` | server-verified watching |
 | `32_notes` | notes page |
 | `33_adpreview` | owner-only ad preview |
@@ -111,7 +111,7 @@ The local server must be running for most suites.
 - `npm test` runs every suite. `npm test -- v144 admin` runs only suites whose file name matches.
 - `npm run test:api` runs the API checks. `npm run test:oauth` runs the fake Google/GitHub round trip.
 - `run_all.mjs` loads `tests/_calm_motion.cjs` into every suite: test browsers ask for reduced motion, so the site's fades are skipped and a click's result is there at once. Suites check behaviour, not animation. A suite that wants the motion can pass `{reducedMotion: 'no-preference'}`.
-- Suites are rerunnable on a used local DB (v165): `smoke_v121_accounts` signs up a new name each run and only looks at its own review; `smoke_v140` clears old test news first.
+- Suites are rerunnable on a used local DB (v165): `smoke_v121_accounts` signs up a new name each run and only looks at its own review; `smoke_v140` clears old test news first; `test:oauth` uses a new fake Google/GitHub person each run.
 - On Windows, if `npx playwright install chromium` can't download, point the suites at installed Chrome: `NODE_OPTIONS=--require <file>` where the file wraps `chromium.launch` to add `executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe'` (keep that file out of the repo).
 - Headless Chrome is treated as a bot, so it doesn't create `page_hits`.
 - In a Claude Code cloud container the preinstalled Chromium can be older than the Playwright npm installs. If tests say the browser executable doesn't exist, run `npm install --no-save playwright@<version matching /opt/pw-browsers>` (1.56 for chromium-1194), then restore `package-lock.json`.
@@ -148,7 +148,8 @@ The local server must be running for most suites.
 - **v157:** Georgian translation removed from the build (about 105 KB off every page load); three stale tests updated for v150 to v153.
 - **v158 to v163:** motion. Pages switch with a soft fade (out 0.38s, in 0.75s with a small rise). Don't use the browser's View Transitions for this: they freeze the page and block clicks (search bar) until they finish. Cards no longer pop in one by one on page switch. The guest tour walks through the courses.
 - **v164:** the exam can't jump between questions (Skip only, skipped ones come back at the end).
-- **v165 (not shipped yet):** one motion rule everywhere, strictly one after the other: what's leaving fades out (0.32s), then what's arriving fades in with a small rise (0.65s). Never overlap old and new. Pages: the old page stays as an unclickable copy in place while the new one is laid out but invisible. Inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views): the click is held while that part fades out, then replayed. Exam questions the same. Reduced-motion users get instant switches (and CSS animation delays are zeroed for them). All suites pass.
+- **v165:** test suites fixed and made rerunnable; reduced-motion CSS zeroes animation delays.
+- **v166 (not shipped yet):** the motion rule, final: a click goes straight to the new screen. The old view disappears at once (never shown behind or fading out) and the new one fades in with a small rise (0.55s). Applies to page switches, inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views) and exam questions. A menu you pick from closes at once. Don't bring back fade-outs or "ghost" copies of the old page: the owner rejected both.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
