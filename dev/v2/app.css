@@ -2831,19 +2831,10 @@
   .watch-done-pill{display:inline-flex; align-items:center; gap:8px; padding:0 16px; height:42px; border-radius:12px; font-weight:700; font-size:0.92rem; color:var(--correct); background:var(--correct-soft); border:1px solid color-mix(in srgb, var(--correct) 35%, transparent);}
   .watch-done-pill svg{width:16px; height:16px;}
 
-  /* ---------- Page transition (View Transitions): header still, page cross-fades with a small rise ---------- */
+  /* ---------- Page transition (29_calm): the old page fades out as a see-through ghost, the new one rises in ---------- */
   html.dp-vt section.page.active{animation:none;}
-  html.dp-vt .topbar{view-transition-name:dp-topbar;}
-  ::view-transition-group(dp-topbar), ::view-transition-old(dp-topbar), ::view-transition-new(dp-topbar){animation:none;}
-  ::view-transition-old(root){animation:dpVtOut .38s ease both;}
-  ::view-transition-new(root){animation:dpVtIn .75s cubic-bezier(.22,.61,.36,1) .22s both;}
-  @keyframes dpVtOut{to{opacity:0;}}
-  @keyframes dpVtIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
-  section.page.active{animation-duration:.7s;}
+  html.dp-vt main{position:relative;}
+  html.dp-vt section.page.dp-leaving{display:block !important; position:absolute; left:0; right:0; max-height:100vh; overflow:hidden; pointer-events:none; z-index:-1;}
 
-  /* ---------- In-page swaps (tabs, chapters, topics): soft cross-fade, no rise ---------- */
-  html.dp-vt-soft::view-transition-old(root){animation:dpVtOut .3s ease both;}
-  html.dp-vt-soft::view-transition-new(root){animation:dpVtFade .5s ease .12s both;}
-  @keyframes dpVtFade{from{opacity:0;} to{opacity:1;}}
   /* Resources menu opens a little slower and softer */
-  .mega-menu:not([hidden]){animation-duration:.42s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}
+  .mega-menu:not([hidden]){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}

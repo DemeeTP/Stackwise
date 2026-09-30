@@ -69,63 +69,78 @@
   })();
   dpCalmReset();
 
-  // 5) Page transition: the old page fades out and the new one fades in with a small rise (~0.35s),
-  //    header stays put. Uses the browser's View Transitions; without them, section.page gets a plain fade.
-  var dpVtReplay = false;       // true while a transition replays the click that started it
+  // 5) Page transition: the old page fades out while the new one fades in with a small rise.
+  //    Only the page area animates; the header, search bar and everything else stay live and clickable,
+  //    and clicking another tab mid-transition just switches again. (The old page stays on screen as a
+  //    see-through, unclickable "ghost" while it fades.)
+  var dpVtReplay = false;       // kept for 21_gate (no click is held or replayed any more)
   var dpMegaCloseNow = null;    // set below: hides the Resources menu at once (no fade)
+  var DP_PAGE_OUT = 380, DP_PAGE_IN = 750, DP_PAGE_IN_DELAY = 160;
+  // A fade must never leave something invisible: if the browser pauses it (tab in the background), it's
+  // finished shortly after it should have ended.
+  function dpEnsureDone(anim, ms){ if(anim) setTimeout(function(){ try { if(anim.playState !== 'finished' && anim.playState !== 'idle') anim.finish(); } catch(e){} }, ms + 300); }
   (function(){
-    if(!document.startViewTransition) return;
+    if(!document.body.animate) return;
     document.documentElement.classList.add('dp-vt');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    var calmMotion = function(){ return (reduce && reduce.matches) || document.hidden; };
-    var raw = showPage, inVt = false;
-    // Runs update() inside a view transition. It always runs exactly once: in the transition's callback, or
-    // straight away if the browser skips or aborts it. The class on <html> picks the animation style.
-    var runVt = function(update, cls){
-      var root = document.documentElement, done = false;
-      var once = function(){ if(done) return; done = true; update(); };
-      if(cls) root.classList.add(cls);
-      var clear = function(){ if(cls) root.classList.remove(cls); };
-      try {
-        var vt = document.startViewTransition(once);
-        var quiet = function(){};
-        if(vt.ready) vt.ready.catch(quiet);
-        if(vt.updateCallbackDone) vt.updateCallbackDone.catch(quiet);
-        vt.finished.then(clear, function(){ clear(); once(); });
-        setTimeout(once, 400);
-        setTimeout(clear, 2500);
-      } catch(e){ clear(); once(); }
+    var calmMotion = function(){ return reduce && reduce.matches; };
+    var raw = showPage, ghost = null, ghostAnim = null, inAnim = null;
+    var clearGhost = function(){
+      if(ghostAnim){ try { ghostAnim.cancel(); } catch(e){} ghostAnim = null; }
+      if(ghost){ ghost.classList.remove('dp-leaving'); ghost.style.top = ''; ghost = null; }
     };
     showPage = function(id){
       var cur = document.querySelector('main > section.page.active');
-      if(inVt || !cur || cur.id === id || calmMotion()) return raw.apply(this, arguments);
-      var self = this, args = arguments;
-      inVt = true;
-      // A menu that's fading out would be frozen into the transition: hide it now, and again when the page swaps.
-      if(dpMegaCloseNow) dpMegaCloseNow();
-      runVt(function(){ try { if(dpMegaCloseNow) dpMegaCloseNow(); raw.apply(self, args); } finally { inVt = false; } }, null);
+      if(!cur || cur.id === id || calmMotion()) return raw.apply(this, arguments);
+      clearGhost();
+      var top = cur.offsetTop;
+      var r = raw.apply(this, arguments);
+      var now = document.querySelector('main > section.page.active');
+      if(!now || now === cur) return r;
+      ghost = cur;
+      cur.classList.add('dp-leaving');
+      cur.style.top = top + 'px';
+      var g = ghostAnim = cur.animate([{opacity: 1}, {opacity: 0}], {duration: DP_PAGE_OUT, easing: 'ease', fill: 'forwards'});
+      g.onfinish = function(){ if(ghostAnim === g) clearGhost(); };
+      setTimeout(function(){ if(ghostAnim === g) clearGhost(); }, DP_PAGE_OUT + 200);
+      if(inAnim){ try { inAnim.cancel(); } catch(e){} }
+      inAnim = now.animate([{opacity: 0, translate: '0 16px'}, {opacity: 1, translate: '0 0'}],
+        {duration: DP_PAGE_IN, delay: DP_PAGE_IN_DELAY, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards'});
+      dpEnsureDone(inAnim, DP_PAGE_IN + DP_PAGE_IN_DELAY);
+      return r;
     };
 
     // 6) Buttons that swap what's inside a page (topic and filter tabs, Docs chapters, cheat sheet topics,
-    //    notes, challenge views) get the same soft cross-fade, without the rise. The click is held, and
-    //    replayed inside the transition so the old view can fade out first.
+    //    notes, challenge views): the click works right away, and whatever it re-draws fades in softly.
     var DP_SWAP_SEL = '.learn-chapter-item, .learn-topic-btn, .learn-nav-btn, #srcTopicList .src-topic, .src-topic-all, #srcTabs .src-tab, ' +
       '[data-src-level], [data-src-quick], [data-cs-topic2], [data-cs-filter], [data-nt-tab], [data-nt-open], [data-ch-topic], [data-ch-open], ' +
       '[data-ch-back], [data-ch-home], [data-drill-topic], [data-drill-level], [data-help-cat], [data-sp-topic]';
+    var swapUntil = 0, swapped = [], swapTimer = null;
     document.addEventListener('click', function(e){
-      if(dpVtReplay || inVt || e.defaultPrevented || !e.isTrusted || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || calmMotion()) return;
+      if(!e.isTrusted || e.button > 0 || calmMotion()) return;
       var el = e.target.closest && e.target.closest(DP_SWAP_SEL);
       if(!el || !el.closest('main > section.page.active') || document.body.classList.contains('guest-preview')) return;
-      var a = el.closest('a[href]'); if(a && a.getAttribute('href') !== '#') return;
-      e.preventDefault(); e.stopImmediatePropagation();
-      var target = e.target;
-      inVt = true;
-      runVt(function(){
-        dpVtReplay = true;
-        try { target.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY})); }
-        finally { dpVtReplay = false; inVt = false; }
-      }, 'dp-vt-soft');
+      swapUntil = Date.now() + 400;
     }, true);
+    var fadeSwapped = function(){
+      swapTimer = null;
+      var list = swapped; swapped = [];
+      list = list.filter(function(n, i){ return n.isConnected && list.indexOf(n) === i && !list.some(function(o){ return o !== n && o.contains(n); }); });
+      list.forEach(function(n){
+        if(n.matches('main, main > section.page')) return;
+        try { dpEnsureDone(n.animate([{opacity: 0, translate: '0 6px'}, {opacity: 1, translate: '0 0'}], {duration: 480, easing: 'cubic-bezier(.22,.61,.36,1)'}), 480); } catch(e){}
+      });
+    };
+    var mainEl = document.querySelector('main');
+    if(mainEl && window.MutationObserver) new MutationObserver(function(muts){
+      if(Date.now() > swapUntil) return;
+      muts.forEach(function(m){
+        var t = m.target;
+        if(m.type !== 'childList' || !m.addedNodes.length || t.nodeType !== 1 || !t.closest('main > section.page.active')) return;
+        swapped.push(t);
+      });
+      if(swapped.length && !swapTimer) swapTimer = setTimeout(fadeSwapped, 0);
+    }).observe(mainEl, {childList: true, subtree: true});
   })();
 
   // 7) Resources menu: opens softly, fades out when it closes, and its Docs / Cheat sheets / Courses tabs fade between panels.
@@ -142,7 +157,7 @@
       if(open){ if(closing){ try { closing.cancel(); } catch(e){} closing = null; } return rawSync.apply(this, arguments); }
       if(resourcesMegaEl.hidden || closing || !resourcesMegaEl.animate || (reduce && reduce.matches)) return closing ? undefined : rawSync.apply(this, arguments);
       if(resourcesNavLink) resourcesNavLink.setAttribute('aria-expanded', 'false');
-      closing = resourcesMegaEl.animate([{opacity: 1, translate: '0 0'}, {opacity: 0, translate: '0 -8px'}], {duration: 260, easing: 'ease-in', fill: 'forwards'});
+      closing = resourcesMegaEl.animate([{opacity: 1, translate: '0 0'}, {opacity: 0, translate: '0 -8px'}], {duration: 320, easing: 'ease-in', fill: 'forwards'});
       var anim = closing;
       var finish = function(){
         if(closing !== anim) return;
@@ -151,14 +166,14 @@
         try { anim.cancel(); } catch(e){}
       };
       anim.finished.then(finish, function(){});
-      setTimeout(finish, 320);
+      setTimeout(finish, 400);
     };
     var rawTab = setMegaTab;
     setMegaTab = function(name){
       var r = rawTab.apply(this, arguments);
       if(!resourcesMegaEl.hidden && !(reduce && reduce.matches)){
         var p = resourcesMegaEl.querySelector('.mega-panel:not([hidden])');
-        if(p && p.animate) p.animate([{opacity: 0, translate: '0 8px'}, {opacity: 1, translate: '0 0'}], {duration: 380, easing: 'cubic-bezier(.22,.61,.36,1)'});
+        if(p && p.animate) dpEnsureDone(p.animate([{opacity: 0, translate: '0 8px'}, {opacity: 1, translate: '0 0'}], {duration: 480, easing: 'cubic-bezier(.22,.61,.36,1)'}), 480);
       }
       return r;
     };
