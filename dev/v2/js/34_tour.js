@@ -1,18 +1,22 @@
 
   // ---------- Guest tour: a short walk through the site that ends on the free intro video ----------
+  // Starts from "Check out all the courses", so it walks through how the courses work.
+  // sel can list fallbacks with "|": the first one that's visible is used (the top bar changes with width).
   var DP_TOUR_STEPS = [
-    {sel: '#resourcesNavLink', title: 'Everything lives up here', text: 'Resources opens the Docs, cheat sheets, courses, the exam and Challenges.'},
-    {sel: '#homeSlides', title: 'Eight topics', text: 'Linux to Kubernetes. Each one has docs, a cheat sheet, videos and tests.'},
-    {sel: '.home-block .path', title: 'The loop', text: 'Read the docs, watch the video, take its test, then pass the exam. Every step earns XP.'},
-    {sel: '#siteSearch', title: 'Search anything', text: 'Type a command, a tool or a topic and jump straight to it.'},
-    {sel: '#signInBtn', title: 'Save your progress', text: 'Sign up free with Google or GitHub to unlock every chapter, course and test.'},
-    {sel: null, title: 'Start with the intro video', text: 'One video is open to everyone. Watch it here, no account needed.', last: true}
+    {sel: '#heroContinueBtn', title: 'How the courses work', text: 'Every course plays right here and remembers where you stopped. Here is a quick look before you start.'},
+    {sel: '.topbar .nav-link[data-target="resources"]|#resourcesNavLink', title: 'All the courses live here', text: 'Every course is one click away in the top bar, any time. They are sorted by topic, from Linux to Kubernetes.'},
+    {sel: '#homeSlides', title: 'Or start from a topic', text: 'Each of the 8 topics has its own videos, plus docs and a cheat sheet to go with them.'},
+    {sel: '.home-block .path', title: 'Watch, then test yourself', text: 'After a video, take its 5-question test. Miss one and it jumps you to the moment it was explained. Everything earns XP.'},
+    {sel: '#signInBtn', title: 'Unlock every course', text: 'Sign up free with Google or GitHub. Your XP and progress are saved to your account.'},
+    {sel: null, title: 'Try one now', text: 'One course is open to everyone. Watch it here, no account needed.', last: true}
   ];
   var dpTourIdx = -1, dpTourEl = null, dpTourSpot = null, dpTourBusy = false;
   function dpTourTarget(){
     var s = DP_TOUR_STEPS[dpTourIdx];
-    var el = s && s.sel ? document.querySelector(s.sel) : null;
-    return el && el.getClientRects().length ? el : null;
+    if(!s || !s.sel) return null;
+    var list = s.sel.split('|');
+    for(var i = 0; i < list.length; i++){ var el = document.querySelector(list[i]); if(el && el.getClientRects().length) return el; }
+    return null;
   }
   function dpTourPlace(){
     if(dpTourIdx < 0 || !dpTourEl) return;
@@ -47,6 +51,8 @@
       if(r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollTo({top: Math.max(0, window.scrollY + r.top - 140), behavior: 'instant' in window ? 'instant' : 'auto'});
     }
     dpTourPlace();
+    // the page can still be settling (entrance animations), so measure again a moment later
+    setTimeout(dpTourPlace, 180); setTimeout(dpTourPlace, 450);
     var f = dpTourEl.querySelector('[data-tour="next"], [data-tour="watch"]');
     if(f) try { f.focus({preventScroll: true}); } catch(e){}
   }

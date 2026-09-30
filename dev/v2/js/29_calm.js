@@ -32,21 +32,46 @@
   }, true);
 
   var DP_ENTRANCE = {fadeUp: 1, fadeIn: 1, slideIn: 1, pop: 1, tlIn: 1, growW: 1, growH: 1, spIn: 1, dropIn2: 1, fsPop: 1, fsDraw: 1, admGrow: 1, bnPop: 1};
-  var dpCalm = false, dpCalmTimer = null;
+  var dpCalm = false, dpCalmTimer = null, dpSnapUntil = 0;
   function dpCalmReset(){ dpCalm = false; clearTimeout(dpCalmTimer); dpCalmTimer = setTimeout(function(){ dpCalm = true; }, 1500); }
+  // 4) Switching pages feels instant, like other sites: the new page's staggered fade-ins are squeezed to
+  //    at most ~0.2s with a short stagger (the very first load of the site keeps its full entrance).
+  function dpSnapNode(n){
+    if(!n || n.nodeType !== 1 || !n.getAnimations) return;
+    try {
+      n.getAnimations({subtree: true}).forEach(function(a){
+        if(!a.animationName || !DP_ENTRANCE[a.animationName] || !a.effect) return;
+        var t = a.effect.getTiming();
+        a.effect.updateTiming({delay: Math.min(t.delay || 0, 60), duration: Math.min(typeof t.duration === 'number' ? t.duration : 200, 200)});
+      });
+    } catch(e){}
+  }
+  function dpSnapPage(){
+    dpSnapUntil = Date.now() + 1500;
+    var pg = document.querySelector('main > section.page.active');
+    dpSnapNode(pg);
+    setTimeout(function(){ dpSnapNode(document.querySelector('main > section.page.active')); }, 0);
+  }
   function dpCalmNode(n){
     if(n.nodeType !== 1 || !n.closest('section.page.active') || !n.getAnimations) return;
     try { n.getAnimations({subtree: true}).forEach(function(a){ if(a.animationName && DP_ENTRANCE[a.animationName]) a.finish(); }); } catch(e){}
   }
   if(window.MutationObserver){
     new MutationObserver(function(muts){
-      if(!dpCalm) return;
-      for(var i = 0; i < muts.length; i++){ var add = muts[i].addedNodes; for(var j = 0; j < add.length; j++) dpCalmNode(add[j]); }
+      var snap = !dpCalm && Date.now() < dpSnapUntil;
+      if(!dpCalm && !snap) return;
+      for(var i = 0; i < muts.length; i++){ var add = muts[i].addedNodes; for(var j = 0; j < add.length; j++){ if(snap) dpSnapNode(add[j]); else dpCalmNode(add[j]); } }
     }).observe(document.querySelector('main') || document.body, {childList: true, subtree: true});
   }
   (function(){
     var onPage = dpOnPage;
-    dpOnPage = function(id){ if(id !== dpCurrentPage) dpCalmReset(); return onPage.apply(this, arguments); };
+    dpOnPage = function(id){
+      var switched = id !== dpCurrentPage, first = !dpCurrentPage;
+      if(switched) dpCalmReset();
+      var r = onPage.apply(this, arguments);
+      if(switched && !first) dpSnapPage();
+      return r;
+    };
   })();
   dpCalmReset();
 
