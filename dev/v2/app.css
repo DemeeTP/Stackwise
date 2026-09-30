@@ -2840,3 +2840,10 @@
   @keyframes dpVtOut{to{opacity:0;}}
   @keyframes dpVtIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
   section.page.active{animation-duration:.7s;}
+
+  /* ---------- In-page swaps (tabs, chapters, topics): soft cross-fade, no rise ---------- */
+  html.dp-vt-soft::view-transition-old(root){animation:dpVtOut .3s ease both;}
+  html.dp-vt-soft::view-transition-new(root){animation:dpVtFade .5s ease .12s both;}
+  @keyframes dpVtFade{from{opacity:0;} to{opacity:1;}}
+  /* Resources menu opens a little slower and softer */
+  .mega-menu:not([hidden]){animation-duration:.42s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}

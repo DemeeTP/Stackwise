@@ -157,7 +157,7 @@
     return k + '|' + (el.className.baseVal !== undefined ? '' : String(el.className).replace(/\b(active|on|is-current|current)\b/g, '').trim()) + '|' + el.textContent.trim().slice(0, 40);
   }
   document.addEventListener('click', function(e){
-    if(e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0 || dpVtReplay) return;   // (a transition's replayed click was already let through)
     var el = e.target.closest(DP_NAV_ONCE);
     if(!el){ dpLastNavKey = null; return; }
     // Only a quick repeat (a double-click or spam) is swallowed; after a second, or after the
