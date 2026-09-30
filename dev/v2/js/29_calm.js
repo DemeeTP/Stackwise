@@ -78,6 +78,20 @@
   var DP_PAGE_OUT = 380, DP_PAGE_IN = 750, DP_PAGE_IN_DELAY = 160;
   // A fade must never leave something invisible: if the browser pauses it (tab in the background), it's
   // finished shortly after it should have ended.
+  function dpMotionOk(){ return !!document.body.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  // The same motion everywhere: things leaving fade out, things arriving fade in with a small rise.
+  function dpAnimIn(el){
+    var a = el.animate([{opacity: 0, translate: '0 16px'}, {opacity: 1, translate: '0 0'}],
+      {duration: DP_PAGE_IN, delay: DP_PAGE_IN_DELAY, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards'});
+    dpEnsureDone(a, DP_PAGE_IN + DP_PAGE_IN_DELAY);
+    return a;
+  }
+  function dpAnimOut(el, done){
+    var a = el.animate([{opacity: 1}, {opacity: 0}], {duration: DP_PAGE_OUT, easing: 'ease', fill: 'forwards'}), fin = false;
+    var f = function(){ if(fin) return; fin = true; try { a.cancel(); } catch(e){} if(done) done(); };
+    a.onfinish = f; setTimeout(f, DP_PAGE_OUT + 200);
+    return a;
+  }
   function dpEnsureDone(anim, ms){ if(anim) setTimeout(function(){ try { if(anim.playState !== 'finished' && anim.playState !== 'idle') anim.finish(); } catch(e){} }, ms + 300); }
   (function(){
     if(!document.body.animate) return;
@@ -113,8 +127,32 @@
     // 6) Buttons that swap what's inside a page (topic and filter tabs, Docs chapters, cheat sheet topics,
     //    notes, challenge views): the click works right away, and whatever it re-draws fades in softly.
     var DP_SWAP_SEL = '.learn-chapter-item, .learn-topic-btn, .learn-nav-btn, #srcTopicList .src-topic, .src-topic-all, #srcTabs .src-tab, ' +
-      '[data-src-level], [data-src-quick], [data-cs-topic2], [data-cs-filter], [data-nt-tab], [data-nt-open], [data-ch-topic], [data-ch-open], ' +
-      '[data-ch-back], [data-ch-home], [data-drill-topic], [data-drill-level], [data-help-cat], [data-sp-topic]';
+      '[data-src-level], [data-src-quick], [data-cs-topic2], [data-cs-filter], [data-nt-tab], [data-nt-open], ' +
+      '[data-drill-topic], [data-drill-level], [data-help-cat], [data-sp-topic]';
+
+    // Challenges: moving between its views (topics, a topic's missions, a mission, back) is like changing
+    // page, so it gets the full page transition. A copy of the old view fades out on top of the new one.
+    var DP_CH_VIEW = '[data-ch-topic], [data-ch-open], [data-ch-back], [data-ch-home]';
+    var chGhost = null;
+    document.addEventListener('click', function(e){
+      if(!e.isTrusted || e.button > 0 || calmMotion()) return;
+      var el = e.target.closest && e.target.closest(DP_CH_VIEW);
+      var sec = el && el.closest('main > section.page.active');
+      if(!sec || document.body.classList.contains('guest-preview')) return;
+      var top = sec.offsetTop, copy = sec.cloneNode(true);
+      copy.classList.remove('active'); copy.removeAttribute('id');
+      Array.prototype.forEach.call(copy.querySelectorAll('[id]'), function(n){ n.removeAttribute('id'); });
+      setTimeout(function(){
+        if(!sec.isConnected || !sec.classList.contains('active')) return;
+        if(chGhost && chGhost.parentNode) chGhost.parentNode.removeChild(chGhost);
+        chGhost = copy;
+        copy.classList.add('dp-leaving'); copy.style.top = top + 'px'; copy.setAttribute('aria-hidden', 'true');
+        sec.parentNode.insertBefore(copy, sec.nextSibling);
+        dpAnimOut(copy, function(){ if(copy.parentNode) copy.parentNode.removeChild(copy); if(chGhost === copy) chGhost = null; });
+        if(inAnim){ try { inAnim.cancel(); } catch(err){} }
+        inAnim = dpAnimIn(sec);
+      }, 0);
+    }, true);
     var swapUntil = 0, swapped = [], swapTimer = null;
     document.addEventListener('click', function(e){
       if(!e.isTrusted || e.button > 0 || calmMotion()) return;

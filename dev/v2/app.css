@@ -903,10 +903,10 @@
   .exam-timer svg{width:16px; height:16px;}
   #examSubmitBtn.ready{box-shadow:0 0 0 4px color-mix(in srgb, var(--g1) 25%, transparent); animation:pop .4s var(--ease);}
   .exam-nav{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px;}
-  .exam-nav button{width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); font-family:var(--mono); font-size:0.76rem; font-weight:600; cursor:pointer;}
-  .exam-nav button:hover{border-color:var(--ink-soft); color:var(--ink);}
-  .exam-nav button.done{background:color-mix(in srgb, var(--g1) 14%, var(--paper)); color:var(--ink); border-color:color-mix(in srgb, var(--g1) 45%, var(--line));}
-  .exam-nav button.cur{background:var(--ink); color:var(--paper); border-color:var(--ink); transform:translateY(-2px);}
+  .exam-nav .exam-dot{display:inline-grid; place-items:center; width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); font-family:var(--mono); font-size:0.76rem; font-weight:600; cursor:default; user-select:none; transition:background .3s, color .3s, border-color .3s, transform .3s;}
+  .exam-nav .exam-dot.done{background:color-mix(in srgb, var(--g1) 14%, var(--paper)); color:var(--ink); border-color:color-mix(in srgb, var(--g1) 45%, var(--line));}
+  .exam-nav .exam-dot.skipped{border-style:dashed; border-color:color-mix(in srgb, var(--gold) 60%, var(--line)); color:var(--gold);}
+  .exam-nav .exam-dot.cur{background:var(--ink); color:var(--paper); border-color:var(--ink); transform:translateY(-2px);}
   .exam-bank .qcard{border-radius:14px; border:1px solid var(--line); border-left-width:1px; background:var(--paper); padding:18px 20px; margin-bottom:12px; box-shadow:var(--shadow-1);}
   .exam-bank .qcard.correct{border-color:color-mix(in srgb, var(--correct) 55%, var(--line)); background:color-mix(in srgb, var(--correct) 6%, var(--paper)); border-left:4px solid var(--correct);}
   .exam-bank .qcard.incorrect{border-color:color-mix(in srgb, var(--incorrect) 55%, var(--line)); background:color-mix(in srgb, var(--incorrect) 6%, var(--paper)); border-left:4px solid var(--incorrect);}
@@ -921,6 +921,10 @@
   .exam-bank.focus-mode .qcard.cur{display:block; padding:28px; min-height:260px;}
   .exam-bank.focus-mode .qcard.cur .qcard-top{font-size:1.18rem; font-weight:600;}
   .exam-bank.focus-mode .qcard.enter{animation:slideIn .32s var(--ease) both;}
+  /* the question you just left fades out where it was while the next one rises in */
+  .exam-bank{position:relative;}
+  .exam-bank.focus-mode .qcard.qghost{display:block; position:absolute; left:0; right:0; padding:28px; min-height:260px; pointer-events:none; z-index:0;}
+  .exam-bank.focus-mode .qcard.qghost .qcard-top{font-size:1.18rem; font-weight:600;}
   .exam-bank.focus-mode .qcard-options{grid-template-columns:1fr 1fr; gap:10px;}
   .exam-bank.focus-mode .opt-btn{padding:14px 16px 14px 46px; min-height:54px;}
   .exam-bank.focus-mode .opt-btn::before{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:7px; display:flex; align-items:center; justify-content:center;

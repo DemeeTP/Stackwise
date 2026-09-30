@@ -4,6 +4,14 @@
   // which one is on screen, adds the navigator, timer, confirm dialogs and the result view.
   var dpExamIdx = 0, dpExamStartTs = 0, dpExamEndSecs = 0, dpExamAuto = false, dpExamConfirmed = false;
   var dpExamFilterSel = 'all', dpExamTimer = null, dpExamResultFor = null, dpExamNavTok = 0;
+  // No jumping between questions: you move on by answering (it moves on by itself) or by skipping.
+  // Skipped ones come back once you reach the end; answered ones can't be revisited.
+  var dpExamSkipped = {};
+  function dpExamNextOpen(from){
+    var n = examQuestions.length;
+    for(var k = 1; k < n; k++){ var j = (from + k) % n; if(!dpExamAnswered(examQuestions[j])) return j; }
+    return -1;
+  }
 
   function dpExamMode(){ return !examQuestions.length ? 'idle' : (examSubmitted ? 'result' : 'run'); }
   function dpExamAnswered(eq){
@@ -51,9 +59,7 @@
         var from = dpExamIdx, tok = dpExamNavTok;
         setTimeout(function(){
           if(dpExamMode() !== 'run' || dpExamIdx !== from || tok !== dpExamNavTok) return;
-          var n = examQuestions.length, nxt = -1;
-          for(var k = 1; k <= n; k++){ var j = (from + k) % n; if(!dpExamAnswered(examQuestions[j])){ nxt = j; break; } }
-          if(nxt < 0 && from < n - 1) nxt = from + 1;
+          var nxt = dpExamNextOpen(from);
           if(nxt > -1) dpExamGoTo(nxt);
           else dpExamPaint(false);
         }, 320);
@@ -86,17 +92,24 @@
     if(fill) fill.style.width = Math.round(answered / n * 100) + '%';
     var nav = document.getElementById('examNav');
     if(nav){
-      if(nav.children.length !== n) nav.innerHTML = examQuestions.map(function(eq, k){ return '<button type="button" data-exam-jump="' + k + '" aria-label="Question ' + (k + 1) + '">' + (k + 1) + '</button>'; }).join('');
+      if(nav.children.length !== n) nav.innerHTML = examQuestions.map(function(eq, k){ return '<span class="exam-dot" aria-hidden="true">' + (k + 1) + '</span>'; }).join('');
       Array.prototype.forEach.call(nav.children, function(b, k){
-        b.classList.toggle('done', dpExamAnswered(examQuestions[k]));
+        var done = dpExamAnswered(examQuestions[k]);
+        b.classList.toggle('done', done);
+        b.classList.toggle('skipped', !done && !!dpExamSkipped[k] && k !== dpExamIdx);
         b.classList.toggle('cur', k === dpExamIdx);
       });
     }
     var prev = document.getElementById('examPrev'), next = document.getElementById('examNext');
-    if(prev) prev.disabled = dpExamIdx === 0;
+    if(prev) prev.hidden = true;
     if(next){
-      var last = dpExamIdx === n - 1;
-      next.disabled = last;
+      var hereDone = examQuestions[dpExamIdx] && dpExamAnswered(examQuestions[dpExamIdx]);
+      var label = hereDone ? 'Next' : 'Skip';
+      if(next.getAttribute('data-label') !== label){
+        next.setAttribute('data-label', label);
+        next.innerHTML = label + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>';
+      }
+      next.disabled = dpExamNextOpen(dpExamIdx) < 0;
     }
     var sub = document.getElementById('examSubmitBtn');
     if(sub) sub.classList.toggle('ready', answered === n);
@@ -105,10 +118,24 @@
     if(typed && animate) setTimeout(function(){ try { typed.focus({preventScroll: true}); } catch(e){} }, 60);
   }
   function dpExamGoTo(i){
-    if(i < 0 || i >= examQuestions.length) return;
+    if(i < 0 || i >= examQuestions.length || i === dpExamIdx) return;
     dpExamNavTok++;
+    if(!dpExamAnswered(examQuestions[dpExamIdx])) dpExamSkipped[dpExamIdx] = 1;
+    var bank = document.getElementById('examBank');
+    var old = bank.querySelector('.qcard.cur'), top = old ? old.offsetTop : 0;
+    var fade = typeof dpMotionOk === 'function' && dpMotionOk();
     dpExamIdx = i;
-    dpExamPaint(true);
+    dpExamPaint(!fade);
+    var now = bank.querySelector('.qcard.cur');
+    if(fade && old && now && old !== now){
+      // the old question fades out where it was, the new one rises in (same motion as changing page)
+      bank.querySelectorAll('.qcard.qghost').forEach(function(c){ c.classList.remove('qghost'); c.style.top = ''; });
+      old.classList.add('qghost'); old.style.top = top + 'px';
+      dpAnimOut(old, function(){ old.classList.remove('qghost'); old.style.top = ''; });
+      dpAnimIn(now);
+      var typed = now.querySelector('.qcard-typed-input');
+      if(typed) setTimeout(function(){ try { typed.focus({preventScroll: true}); } catch(e){} }, 60);
+    }
     var bar = document.getElementById('examRunBar');
     if(bar){
       var top = bar.getBoundingClientRect().top;
@@ -251,7 +278,7 @@
     var sec = document.getElementById('exam');
     if(!sec) return;
     // Starting: reset the run state before renderExam() draws the new set.
-    examStartBtn.addEventListener('click', function(){ dpExamIdx = 0; dpExamStartTs = Date.now(); dpExamEndSecs = 0; dpExamResultFor = null; }, true);
+    examStartBtn.addEventListener('click', function(){ dpExamIdx = 0; dpExamSkipped = {}; dpExamStartTs = Date.now(); dpExamEndSecs = 0; dpExamResultFor = null; }, true);
     sec.addEventListener('click', function(e){
       var t0;
       // Submitting with gaps asks first (in a styled dialog, not a browser confirm).
@@ -259,7 +286,7 @@
         var left = examQuestions.filter(function(eq){ return !dpExamAnswered(eq); }).length;
         if(left > 0){
           e.stopPropagation(); e.preventDefault();
-          dpOpenModal('<h3 id="appModalTitle">Submit with ' + left + ' unanswered?</h3><p class="modal-sub">Unanswered questions count as wrong. You can still go back and answer them.</p>' +
+          dpOpenModal('<h3 id="appModalTitle">Submit with ' + left + ' unanswered?</h3><p class="modal-sub">Unanswered questions count as wrong. Keep going to answer the ones you skipped.</p>' +
             '<div class="modal-actions"><button type="button" class="btn" id="examKeepGoing">Keep going</button><button type="button" class="btn btn-grad" id="examSubmitConfirm">Submit anyway</button></div>');
           document.getElementById('examKeepGoing').addEventListener('click', function(){
             dpCloseModal();
@@ -276,9 +303,7 @@
         return;
       }
       if(e.target.closest('#examBank .opt-btn') && dpExamMode() === 'run'){ dpExamAuto = true; return; }
-      if((t0 = e.target.closest('[data-exam-jump]'))){ dpExamGoTo(parseInt(t0.getAttribute('data-exam-jump'), 10)); return; }
-      if(e.target.closest('#examPrev')){ dpExamGoTo(dpExamIdx - 1); return; }
-      if(e.target.closest('#examNext')){ dpExamGoTo(dpExamIdx + 1); return; }
+      if(e.target.closest('#examNext')){ dpExamGoTo(dpExamNextOpen(dpExamIdx)); return; }
       if(e.target.closest('#examQuitBtn')){
         dpOpenModal('<h3 id="appModalTitle">Quit this exam?</h3><p class="modal-sub">Your answers so far won\'t be saved or scored.</p>' +
           '<div class="modal-actions"><button type="button" class="btn" id="examQuitNo">Keep going</button><button type="button" class="btn btn-danger" id="examQuitYes">Quit exam</button></div>');
@@ -300,7 +325,7 @@
     // Typed answers: Enter moves on.
     sec.addEventListener('keydown', function(e){
       if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('qcard-typed-input') && dpExamMode() === 'run'){
-        e.preventDefault(); dpExamGoTo(Math.min(dpExamIdx + 1, examQuestions.length - 1));
+        e.preventDefault(); dpExamGoTo(dpExamNextOpen(dpExamIdx));
       }
     });
     document.addEventListener('keydown', function(e){
@@ -315,7 +340,6 @@
         var card = document.querySelector('#examBank .qcard.cur');
         var btn = card && card.querySelectorAll('.opt-btn')[map[k]];
         if(btn){ e.preventDefault(); btn.click(); }
-      } else if(e.key === 'ArrowRight'){ e.preventDefault(); dpExamGoTo(dpExamIdx + 1); }
-      else if(e.key === 'ArrowLeft'){ e.preventDefault(); dpExamGoTo(dpExamIdx - 1); }
+      } else if(e.key === 'ArrowRight'){ e.preventDefault(); dpExamGoTo(dpExamNextOpen(dpExamIdx)); }
     });
   })();

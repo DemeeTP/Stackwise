@@ -70,7 +70,7 @@ Main modules:
 | `07_docs` | Docs |
 | `11_watch` | in-site YouTube player |
 | `12_router` | real URLs via the History API |
-| `13_exam_ui` | 20-minute exam |
+| `13_exam_ui` | 20-minute exam: one question at a time, no jumping back; move on by answering or Skip, skipped ones come back at the end |
 | `16_account` | sign in/out |
 | `17_sync` | syncs every `fn-*` localStorage key to the account, with a merge rule per key |
 | `18_social` | reviews, profiles, friends |
@@ -79,7 +79,7 @@ Main modules:
 | `23_signin` | sign-up / log-in dropdown |
 | `24_search` | site search |
 | `27_admin` | dashboard, news composer |
-| `29_calm` | click-spam guard |
+| `29_calm` | click-spam guard; page transitions (old page fades out as a see-through ghost, new one rises in; header stays live); in-page fades; Challenges view transitions; Resources menu animation. Shared helpers `dpAnimIn` / `dpAnimOut` / `dpEnsureDone` |
 | `30_watchtrack` | server-verified watching |
 | `32_notes` | notes page |
 | `33_adpreview` | owner-only ad preview |
@@ -146,7 +146,9 @@ The local server must be running for most suites.
 - **v153:** no "Mark watched" or "Watch to unlock" for videos. A video counts as watched only from real watching and then shows "Course completed". GitHub repos keep "Mark explored".
 - **v154:** the server checks every public stat (XP daily cap, level from XP, verified videos, streak vs account age), closes a rapid-fire watch exploit and caps progress at 4 MB per account.
 - **v155, v156:** sign-in feels like one load. A cover starts before first paint, and the account's progress is merged before the page starts. Logout no longer marks keys as deleted, and a sign-in can't delete account data.
-- **v157 (not shipped yet):** Georgian translation removed from the build (about 105 KB off every page load); three stale tests updated for v150 to v153.
+- **v157:** Georgian translation removed from the build (about 105 KB off every page load); three stale tests updated for v150 to v153.
+- **v158 to v163:** motion. Pages switch with a soft fade (out 0.38s, in 0.75s with a small rise). Don't use the browser's View Transitions for this: they freeze the page and block clicks (search bar) until they finish. Cards no longer pop in one by one on page switch. The guest tour walks through the courses.
+- **v164 (not shipped yet):** Challenges views get the page transition; the exam can't jump between questions (Skip only, skipped ones come back at the end) and questions change with the same transition.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
