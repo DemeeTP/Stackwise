@@ -9,6 +9,7 @@ A free site for learning DevOps: Docs, video courses with tests, an exam, essays
 - **Backend:** Pages Functions.
   - `functions/_middleware.js` loads the signed-in user, sets security headers and calls `touchUser`.
   - `functions/auth/[[path]].js` handles Google (PKCE) and GitHub OAuth, logout, and `/auth/dev` for local login.
+  - `functions/docs/[[path]].js` serves `/docs/<topic>/<n>` with that chapter's title, description, canonical link, Article markup (non-free chapters marked as behind sign-up) and text in the HTML, for search engines and link previews.
   - `functions/api/[[path]].js` covers progress sync, profiles, friends, reviews, notifications/news, feedback, admin endpoints, `/api/hit` analytics and `/api/watch` tracking.
   - Shared helpers: `lib/util.js`, `lib/items.js`, `lib/meta.js`.
 - **Database:** Cloudflare D1, binding `DB`, database `devops-study`. Tables are in `schema.sql`, all `CREATE ... IF NOT EXISTS`.
@@ -47,7 +48,7 @@ cd dev
 python v2/build_v2.py
 ```
 
-This writes `dev/devops-practice-site.html` (git-ignored) and copies it to `public/index.html`. Always rebuild after changing anything in `dev/v2`, `dev/content` or `dev/learn`, and commit the new `public/index.html` together with the source change.
+This writes `dev/devops-practice-site.html` (git-ignored) and copies it to `public/index.html`. It also writes `public/assets/docs.<hash>.json` (all chapter text; the page loads it after start-up and browsers cache it until it changes), `lib/docs_asset.js` (its name and a chapter index, for the `/docs` function), `public/sitemap.xml`, `public/robots.txt` and `public/_headers`. Commit all of them. The local `dev/devops-practice-site.html` has the chapter text inline, because some tests open it straight from disk. Always rebuild after changing anything in `dev/v2`, `dev/content` or `dev/learn`, and commit the new `public/index.html` together with the source change.
 
 How the build fits together (read before touching JS):
 - **One shared scope.** All `v2/js/*.js` files are concatenated in file-name order into one block, appended inside the base page's main IIFE. They share one scope with each other and with the base's top-level code.
@@ -134,7 +135,7 @@ The local server must be running for most suites.
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v167**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v168**). Put it in the commit message.
 
 ## Current state (end of Sept 2026)
 
@@ -160,6 +161,13 @@ The local server must be running for most suites.
   - Support "Reply" opens a ready Gmail draft in a new tab (mailto needed a desktop mail app); "Copy email" for anything else.
   - Dashboard learning stats are checked on the server against verified data (watch tracking, XP ledger, account age). Page views only count real pages (anything else is "/other"), need the site's Origin, and skip admins.
   - Private notes are never refused by the server.
+- **v169 to v174 (not shipped yet):**
+  - v169: errors real users hit go to the dashboard's "Errors people hit" panel (needs the v169 SQL in SETUP-ACCOUNTS.md). The reporter is `v2/early_errors.js`, in <head>.
+  - v170: "Get started" checklist on home (`36_getstarted.js`).
+  - v171: "Review your mistakes" (`37_review.js`, key `fn-mistakes-v1`): missed questions come back after 1, 3, 7, 21 days.
+  - v172: Python chapters 1-5 roughly doubled (`learn/python_more_basics.py`), with "Try it yourself" boxes.
+  - v173: Interview prep page `/interview` (`learn/interview.py`, `38_interview.js`, key `fn-interview-v1`).
+  - v174: chapter text moved out of the page (page about 2.1 MB instead of 2.5 MB; the text is a cached file); `/docs` pages filled in on the server for search engines; sitemap and robots.txt.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

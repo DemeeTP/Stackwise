@@ -2941,3 +2941,7 @@
   .iv-answer-foot .btn svg{width:14px; height:14px;}
   .iv-empty{color:var(--ink-soft); padding:20px;}
   @media (max-width:640px){ .iv-head{flex-direction:column-reverse; align-items:stretch;} .iv-progress{align-self:flex-end;} }
+
+  /* ---------- Docs: while a chapter's text is loading (v174) ---------- */
+  .learn-loading{color:var(--ink-soft); padding:24px 0; animation:dpPulse 1.4s ease-in-out infinite;}
+  @keyframes dpPulse{50%{opacity:.45;}}

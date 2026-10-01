@@ -12,6 +12,9 @@
   var DP_FREE_DOC_TOPIC = 'Linux', DP_FREE_DOC_CH = 0;
   function dpGuestDocsGuard(){
     if(!dpIsGuestWalled() || !megaHooks.docsState || !megaHooks.openDocsAt || dpCurrentPage !== 'learn') return;
+    // Search engine crawlers may read every chapter: the server marks the sign-up-only ones for them
+    // (Google's "content behind a registration wall" markup), which is how they're allowed to index it.
+    if(/bot|crawl|spider|slurp|mediapartners|googleother|bingpreview/i.test(navigator.userAgent || '')) return;
     var st = megaHooks.docsState();
     if(st.topic === DP_FREE_DOC_TOPIC && st.chapter === DP_FREE_DOC_CH) return;
     megaHooks.openDocsAt(DP_FREE_DOC_TOPIC, DP_FREE_DOC_CH);

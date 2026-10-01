@@ -109,11 +109,21 @@ def chapter_ids():
     return out
 
 
+# v174: chapter text no longer sits inside the page. It goes to a separate file (DOCS: id -> html, with
+# {{DIAG:NAME}} markers left in), which the site loads after the page is up and browsers cache between
+# deploys. In the page each chapter keeps its id and title, and its html is read through a getter that fills
+# the diagrams in on first use.
+DOCS = {}
+INDEX = {}      # topic -> [{id, title}], for the server's /docs pages (search engines)
+
+
 def build():
     sys.path.insert(0, HERE)
     diags = _diag_calls()
     chmod = open(os.path.join(HERE, 'chmod_calc.html')).read()
     topics = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps']
+    DOCS.clear(); INDEX.clear()
+    used = set()
     js = ['  var LEARN_EN = {']
     for ti, topic in enumerate(topics):
         mod = importlib.import_module('topic_' + topic.lower())
@@ -127,17 +137,37 @@ def build():
         except ImportError:
             pass
         chs, seen = [], set()
+        INDEX[topic] = []
         for ch in chapters:
             # A permanent id: reading progress is saved under it, so it must never change. It comes from the
             # title; if you ever rename a chapter, give it 'id': '<the old id>' so nobody loses their ticks.
             cid = ch.get('id') or topic.lower() + '/' + re.sub(r'[^a-z0-9]+', '-', ch['title'].lower()).strip('-')
             assert cid not in seen, 'duplicate chapter id ' + cid
             seen.add(cid)
-            chs.append('        {\n          id: ' + json.dumps(cid) + ',\n          title: ' + json.dumps(ch['title'], ensure_ascii=False) +
-                       ',\n          html: ' + to_js(ch['html'], diags, chmod) + '\n        }')
-        js.append(f'    {topic}: {{\n      chapters: [\n' + ',\n'.join(chs) + '\n      ]\n    }' + (',' if ti < len(topics) - 1 else ''))
-    js.append('  };\n')
-    return '\n'.join(js)
+            html = ch['html'].replace('{{CHMOD}}', chmod)
+            for name in re.findall(r'\{\{DIAG:([A-Z_]+)\}\}', html):
+                assert name in diags, 'unknown diagram ' + name
+                used.add(name)
+            DOCS[cid] = html
+            INDEX[topic].append({'id': cid, 'title': ch['title']})
+            chs.append('        {id: ' + json.dumps(cid) + ', title: ' + json.dumps(ch['title'], ensure_ascii=False) +
+                       ', get html(){ return dpLearnHtml(' + json.dumps(cid) + '); }}')
+        js.append('    ' + topic + ': {\n      chapters: [\n' + ',\n'.join(chs) + '\n      ]\n    }' + (',' if ti < len(topics) - 1 else ''))
+    js.append('  };')
+    # Diagrams are drawn by the page's own code, so they stay here as small functions.
+    js.insert(0, '  var LEARN_DIAG_FNS = {\n' + ',\n'.join('    ' + n + ': function(){ return ' + diags[n] + '; }' for n in sorted(used)) + '\n  };')
+    js.insert(1, LEARN_HTML_FN)
+    return '\n'.join(js) + '\n'
+
+
+LEARN_HTML_FN = r'''  var LEARN_HTML_CACHE = {};
+  function dpLearnHtml(id){
+    if(LEARN_HTML_CACHE[id]) return LEARN_HTML_CACHE[id];
+    var raw = window.__LEARN_HTML && window.__LEARN_HTML[id];
+    if(raw == null) return window.__LEARN_HTML_FAILED ? '<p class="learn-loading">This chapter did not load. Check your connection and reload the page.</p>' : '<p class="learn-loading">Loading this chapter...</p>';
+    var out = raw.replace(/\{\{DIAG:([A-Z_]+)\}\}/g, function(m, n){ try { return LEARN_DIAG_FNS[n](); } catch(e){ return ''; } });
+    return (LEARN_HTML_CACHE[id] = out);
+  }'''
 
 
 def splice(s):

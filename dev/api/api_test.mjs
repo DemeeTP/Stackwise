@@ -202,6 +202,19 @@ check('watch: can\'t claim more than the time that passed', r.data.pct < 60 && !
 check('watch: progress comes back', (await alice.req('/api/watch')).data.items['7aRjGIhwyQM'].pct > 0);
 r = await guest.req('/api/hit', { method: 'POST', body: { path: '/docs/linux/3', ref: 'https://reddit.com/', entry: true } });
 check('page views accepted for guests', r.status === 200);
+// search engines: /docs pages carry the chapter's own title, description, canonical link and text
+{
+  const t = await (await fetch(BASE + '/docs/kubernetes/3')).text();
+  check('docs page has the chapter title', /<title>Deployments, rollouts &amp; scaling · Kubernetes Docs · Stackwise<\/title>/.test(t));
+  check('docs page has a canonical link and Article markup marked as sign-up only', /<link rel="canonical" href="[^"]*\/docs\/kubernetes\/3">/.test(t) && /"isAccessibleForFree":false/.test(t) && /"cssSelector":".learn-gated"/.test(t));
+  check('docs page has the chapter text in the HTML', /class="learn-prerender learn-gated"><h1>Deployments/.test(t) && /ReplicaSet/.test(t));
+  const free = await (await fetch(BASE + '/docs/linux/1')).text();
+  check('the free chapter is marked free', /"isAccessibleForFree":true/.test(free) && !/learn-gated/.test(free));
+  const sm = await fetch(BASE + '/sitemap.xml'), rb = await fetch(BASE + '/robots.txt');
+  const smt = await sm.text(), rbt = await rb.text();
+  check('sitemap.xml lists every Docs chapter', sm.status === 200 && /\/docs\/devops\/10<\/loc>/.test(smt) && (smt.match(/<url>/g) || []).length > 70);
+  check('robots.txt points to the sitemap and keeps /api out', rb.status === 200 && /Sitemap: .*\/sitemap\.xml/.test(rbt) && /Disallow: \/api\//.test(rbt));
+}
 r = await fetch(BASE + '/api/hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/docs/linux', entry: true }) });
 check('page views without the site Origin are refused', r.status === 403);
 await guest.req('/api/hit', { method: 'POST', body: { path: '/wp-admin/hack-me', entry: true } });

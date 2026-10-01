@@ -562,6 +562,12 @@ import sys as _sys
 _sys.path.insert(0, LEARN)
 import build as _learn
 s = _learn.splice(s)
+# v174: the chapter text is its own file, named after its content: the page loads it after it's up, and
+# browsers keep it until the Docs actually change (see public/_headers), instead of on every deploy.
+import hashlib as _hashlib
+_docs_json = json.dumps(_learn.DOCS, ensure_ascii=False, separators=(',', ':'))
+DOCS_ASSET = '/assets/docs.' + _hashlib.sha256(_docs_json.encode('utf-8')).hexdigest()[:12] + '.json'
+rep('</head>', '<link rel="preload" href="' + DOCS_ASSET + '" as="fetch" crossorigin="anonymous">\n<script>window.DP_DOCS_URL = "' + DOCS_ASSET + '";</script>\n</head>')
 
 # Drop the old Georgian translation (UI strings, cheat sheets, Docs chapters, questions,
 # tool blurbs, AI prompt lines). The site is English only. LANG stays 'en' so saved keys
@@ -610,10 +616,41 @@ _geo = re.search(r'[Ⴀ-ჿᲐ-Ჿⴀ-⴯]', s)
 assert not _geo, ('Georgian text left', s[max(0, _geo.start() - 80):_geo.start() + 40])
 assert "'ka'" not in s and '_KA' not in s, 'Georgian code path left'
 
-open(OUT, 'w', encoding='utf-8').write(s)
+# The local copy (dev/devops-practice-site.html, opened straight from disk by some tests) has the Docs text
+# inline, since there's no server to fetch /assets/ from. The published page stays lean.
+open(OUT, 'w', encoding='utf-8').write(s.replace('</head>', '<script>window.__LEARN_HTML = ' + _docs_json.replace('</', '<' + chr(92) + '/') + ';</script>' + chr(10) + '</head>', 1))
 print('built', OUT, len(s), 'bytes; tests', len(tests), 'drills', len(data['drills']), 'essays', len(data['essays']))
 # In the repo (dev/ next to public/), also publish it as public/index.html.
 _pub = os.path.join(WORK, '..', 'public')
 if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')):
     open(os.path.join(_pub, 'index.html'), 'w', encoding='utf-8').write(s)
     print('copied to', os.path.normpath(os.path.join(_pub, 'index.html')))
+    # v174: the Docs text file (old versions removed), the index the server's /docs pages use, and the
+    # files search engines read.
+    _assets = os.path.join(_pub, 'assets')
+    os.makedirs(_assets, exist_ok=True)
+    for _f in os.listdir(_assets):
+        if _f.startswith('docs.') and _f.endswith('.json') and '/assets/' + _f != DOCS_ASSET:
+            os.remove(os.path.join(_assets, _f))
+    open(os.path.join(_pub, DOCS_ASSET.lstrip('/')), 'w', encoding='utf-8').write(_docs_json)
+    NL = chr(10)
+    open(os.path.join(WORK, '..', 'lib', 'docs_asset.js'), 'w', encoding='utf-8', newline=NL).write(
+        '// Written by dev/v2/build_v2.py. Do not edit: rebuild instead.' + NL +
+        'export const DOCS_ASSET = ' + json.dumps(DOCS_ASSET) + ';' + NL +
+        'export const DOCS_INDEX = ' + json.dumps(_learn.INDEX, ensure_ascii=False) + ';' + NL)
+    SITE = 'https://study.demee.cc'
+    import datetime as _dt
+    _today = _dt.date.today().isoformat()
+    _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/cheat-sheets']
+    _urls += ['/cheat-sheets/' + t.lower() for t in _learn.INDEX]
+    for _t, _chs in _learn.INDEX.items():
+        _urls += ['/docs/' + _t.lower() + '/' + str(_i + 1) for _i in range(len(_chs))]
+    open(os.path.join(_pub, 'sitemap.xml'), 'w', encoding='utf-8', newline=NL).write(
+        '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL +
+        ''.join('  <url><loc>' + SITE + u + '</loc><lastmod>' + _today + '</lastmod></url>' + NL for u in _urls) + '</urlset>' + NL)
+    open(os.path.join(_pub, 'robots.txt'), 'w', encoding='utf-8', newline=NL).write(NL.join([
+        'User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /auth/', 'Disallow: /admin', '', 'Sitemap: ' + SITE + '/sitemap.xml', '']))
+    open(os.path.join(_pub, '_headers'), 'w', encoding='utf-8', newline=NL).write(NL.join([
+        '# Files under /assets/ are named after their content, so they can be cached for good.',
+        '/assets/*', '  Cache-Control: public, max-age=31536000, immutable', '']))
+    print('docs', DOCS_ASSET, len(_docs_json) // 1024, 'KB;', len(_urls), 'urls in sitemap.xml')
