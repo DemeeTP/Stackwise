@@ -67,7 +67,14 @@
       o.total = Math.max(a.total || 0, b.total || 0, dayTotal);
       return o;
     },
-    'fn-docs-read': function(a, b){ var o = dpMergeDeep(a, b); Object.keys(o).forEach(function(k){ o[k] = Math.min(a[k] || Infinity, b[k] || Infinity); }); return o; },
+    'fn-docs-read': function(a, b){
+      // Read marks are kept by chapter id. Old ones by position ("Linux:7") are turned into ids first, so
+      // two copies in different formats merge into one clean set instead of fighting.
+      var ids = window.DP_CH_IDS || {};
+      var norm = function(x){ var o = {}; Object.keys(x || {}).forEach(function(k){ var id = ids[k] || k; o[id] = Math.min(o[id] || Infinity, x[k]); }); return o; };
+      a = norm(a); b = norm(b);
+      var o = dpMergeDeep(a, b); Object.keys(o).forEach(function(k){ o[k] = Math.min(a[k] || Infinity, b[k] || Infinity); }); return o;
+    },
     'fn-watch-v1': function(a, b){
       var o = {};
       Object.keys(b).forEach(function(k){ o[k] = b[k]; });

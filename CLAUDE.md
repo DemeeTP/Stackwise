@@ -32,7 +32,8 @@ dev/             NOT deployed: everything used to build and test
   v2/*.html, app.css   page markup pieces and styles
   content/             video chapters (videos.json), video-test questions (q_*.json), essays, drills, channels, Udemy data
   learn/               Docs chapters (topic_*.py, new_*.py, more_*.py, cloud_parts.py) + cheat sheets (cheats.py).
-                       New chapters go at the END of a topic (more_*.py): read ticks are stored by chapter position.
+                       Every chapter has a permanent id (topic/slug-of-title, made in learn/build.py); read ticks are saved
+                       under it. If you ever rename a chapter, add 'id': '<old id>' to it so nobody loses their ticks.
   tests/               Playwright smoke tests + run_all.mjs
   api/                 local server (local.mjs), API + OAuth tests, wrangler.local.example.toml
   brand/               Stackwise logo pack
@@ -126,13 +127,14 @@ The local server must be running for most suites.
   - add them to `schema.sql` with `IF NOT EXISTS`;
   - add a section to `SETUP-ACCOUNTS.md`;
   - give him the SQL to paste into the D1 console. That SQL must have **no comments**, because the console rejects them.
-- **Private notes must never be lost, no matter what.** That covers `fn-learn-notes*` and `fn-video-notes-v1`, plus anything the user typed. Never rename or drop a `fn-*` key without a migration and a sync merge rule.
+- **Private notes must never be lost, no matter what.** That covers `fn-learn-notes*` and `fn-video-notes-v1`, plus anything the user typed. Never rename or drop a `fn-*` key without a migration and a sync merge rule. The server never refuses notes (they skip the 4 MB account cap and may be up to 2 MB each).
+- **All user progress lives in the database.** Every `fn-*` key syncs to D1 (except the display-only ones in `DP_SYNC_SKIP` in `early_sync.js`); profile fields live in `users`. Anything new that a user earns or types must be an `fn-*` key with a merge rule, so it survives devices and updates.
 - **UI:**
   - The only pop-up allowed is the "+N XP" toast. Everything else is inline or in the notifications panel (admin news only).
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v166**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v167**). Put it in the commit message.
 
 ## Current state (end of Sept 2026)
 
@@ -151,7 +153,13 @@ The local server must be running for most suites.
 - **v164:** the exam can't jump between questions (Skip only, skipped ones come back at the end).
 - **v165:** test suites fixed and made rerunnable; reduced-motion CSS zeroes animation delays.
 - **v166:** the motion rule, final: a click goes straight to the new screen. The old view disappears at once (never shown behind or fading out) and the new one fades in with a small rise (0.55s). Applies to page switches, inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views) and exam questions. Menus close instantly whatever you click (the Resources menu only animates when opening). Don't bring back fade-outs or "ghost" copies of the old page: the owner rejected both.
-- **v167 (not shipped yet):** Docs for learning from zero: Linux 11 "Start here: set up your practice machine" (linked from a callout at the top of Linux 1), Kubernetes 6 "Your first cluster, hands-on" and 7 "Helm, Jobs, CronJobs & DaemonSets", DevOps 8 "YAML in 15 minutes", 9 "A complete CI/CD pipeline" and 10 "Capstone: ship an app end to end". 64 chapters now.
+- **v167:** Docs for learning from zero: Linux 11 "Start here: set up your practice machine" (linked from a callout at the top of Linux 1), Kubernetes 6 "Your first cluster, hands-on" and 7 "Helm, Jobs, CronJobs & DaemonSets", DevOps 8 "YAML in 15 minutes", 9 "A complete CI/CD pipeline" and 10 "Capstone: ship an app end to end". 64 chapters now.
+- **v168 (not shipped yet):**
+  - Docs read ticks are saved by permanent chapter id (old "Topic:position" marks are converted on load, and the merge in `early_sync.js` converts them too, using `window.DP_CH_IDS` from the page head).
+  - Guests get one free Docs chapter (Linux 1). Other topics in the Resources menu ask them to sign up; other chapter URLs land on the free one with sign up open.
+  - Support "Reply" opens a ready Gmail draft in a new tab (mailto needed a desktop mail app); "Copy email" for anything else.
+  - Dashboard learning stats are checked on the server against verified data (watch tracking, XP ledger, account age). Page views only count real pages (anything else is "/other"), need the site's Origin, and skip admins.
+  - Private notes are never refused by the server.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

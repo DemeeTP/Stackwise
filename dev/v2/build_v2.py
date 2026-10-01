@@ -105,6 +105,7 @@ megaHooks.py = {run: function(src, env, fn){ return pyRunSource(src, env, fn); }
 rep('</head>', """<style>html.dp-sync-cover main, html.dp-sync-cover .site-footer{visibility:hidden;}
 html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; left:0; right:0; top:50%; text-align:center; font:600 15px/1.4 system-ui, sans-serif; color:#9CA3AF; pointer-events:none;}</style>
 <script>try { if(sessionStorage.getItem('dp-signing-in') === '1') document.documentElement.classList.add('dp-sync-cover'); } catch(e){}</script>
+<script>window.DP_CH_IDS = """ + json.dumps(__import__('build').chapter_ids()) + """;</script>
 <script>
 """ + read('early_sync.js') + """</script>
 </head>""")

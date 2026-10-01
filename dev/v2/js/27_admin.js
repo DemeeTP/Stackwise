@@ -298,6 +298,15 @@
     var capped = dpAdm.data.counts.users > all.length ? '<p class="adm-note">Showing the newest ' + dpAdmNum(all.length) + ' accounts.</p>' : '';
     el.innerHTML = '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>User</th><th>Email</th><th>Signed up from</th><th>Device</th><th>Came from</th><th>Joined</th><th>Last active</th><th>Progress</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + more + capped;
   }
+  // Replies open a ready-made draft in Gmail in a new tab (a mailto: link needs a desktop mail app,
+  // which most people don't have set up). "Copy email" covers any other mail service.
+  function dpAdmMailUrl(to, subject, body){
+    return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subject || '') + '&body=' + encodeURIComponent(body || '');
+  }
+  // The draft: room to write, a sign-off, and their message quoted underneath.
+  function dpAdmReplyBody(message){
+    return 'Hi,\n\n\n\nDemee, Stackwise\n\n----\nYou wrote:\n' + String(message || '').split('\n').map(function(l){ return '> ' + l; }).join('\n');
+  }
   function dpAdmPaintInbox(){
     var fb = dpAdm.data.feedback, open = fb.filter(function(f){ return !f.handled; }).length;
     var tabs = dpAdmEl('admFbTabs');
@@ -319,7 +328,8 @@
         '<p class="adm-msg-body">' + dpEsc(f.message) + '</p>' +
         '<div class="adm-msg-foot">' + (f.page ? '<small class="adm-muted" title="Page they were on">' + dpEsc(f.page) + '</small>' : '<span></span>') +
           '<div class="adm-msg-acts">' +
-            '<a class="btn btn-xs" href="mailto:' + escapeAttr(f.email) + '?subject=' + encodeURIComponent(sub) + '">Reply</a>' +
+            '<a class="btn btn-xs" target="_blank" rel="noopener" href="' + escapeAttr(dpAdmMailUrl(f.email, sub, dpAdmReplyBody(f.message))) + '">Reply</a>' +
+            '<button type="button" class="btn btn-xs" data-adm-copy="' + escapeAttr(f.email) + '">Copy email</button>' +
             '<button type="button" class="btn btn-xs' + (f.handled ? '' : ' btn-grad') + '" data-adm-handle="' + f.id + '">' + (f.handled ? 'Reopen' : 'Mark done') + '</button>' +
             '<button type="button" class="btn btn-xs adm-del' + (confirming ? ' confirm' : '') + '" data-adm-delfb="' + f.id + '">' + (confirming ? 'Delete for good?' : 'Delete') + '</button>' +
           '</div></div>' +
@@ -376,7 +386,7 @@
           row('Reviews written', dpAdmNum(u.reviews || 0)) +
         '</section>' +
       '</div>' +
-      '<div class="modal-actions">' + (u.email ? '<a class="btn" href="mailto:' + escapeAttr(u.email) + '">Email</a>' : '') + '<button type="button" class="btn btn-grad" data-user="' + escapeAttr(u.username) + '">Open profile</button></div>' +
+      '<div class="modal-actions">' + (u.email ? '<a class="btn" target="_blank" rel="noopener" href="' + escapeAttr(dpAdmMailUrl(u.email, 'Stackwise', 'Hi ' + (u.name || u.username) + ',\n\n')) + '">Email</a>' : '') + '<button type="button" class="btn btn-grad" data-user="' + escapeAttr(u.username) + '">Open profile</button></div>' +
     '</div>', {wide: true});
   }
 
@@ -490,6 +500,12 @@
     if((b = e.target.closest('[data-adm-openrev]'))){
       var key = b.getAttribute('data-adm-openrev'), row = dpRowByItem(key);
       dpOpenReviews(key, row ? row.title : key, row ? row.creator : '');
+      return;
+    }
+    if((b = e.target.closest('[data-adm-copy]'))){
+      var addr = b.getAttribute('data-adm-copy'), label = b.textContent;
+      var done = function(ok){ b.textContent = ok ? 'Copied' : addr; setTimeout(function(){ if(b.isConnected) b.textContent = label; }, 1600); };
+      try { navigator.clipboard.writeText(addr).then(function(){ done(true); }, function(){ done(false); }); } catch(err){ done(false); }
       return;
     }
     if((b = e.target.closest('[data-adm-handle]'))){

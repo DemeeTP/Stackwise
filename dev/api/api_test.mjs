@@ -202,6 +202,25 @@ check('watch: can\'t claim more than the time that passed', r.data.pct < 60 && !
 check('watch: progress comes back', (await alice.req('/api/watch')).data.items['7aRjGIhwyQM'].pct > 0);
 r = await guest.req('/api/hit', { method: 'POST', body: { path: '/docs/linux/3', ref: 'https://reddit.com/', entry: true } });
 check('page views accepted for guests', r.status === 200);
+r = await fetch(BASE + '/api/hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/docs/linux', entry: true }) });
+check('page views without the site Origin are refused', r.status === 403);
+await guest.req('/api/hit', { method: 'POST', body: { path: '/wp-admin/hack-me', entry: true } });
+await guest.req('/api/hit', { method: 'POST', body: { path: '/docs/notatopic', entry: true } });
+{
+  const ov = (await carol.req('/api/admin/overview')).data;
+  const paths = new Set((ov.traffic || []).map((h) => h.path));
+  check('made-up paths are counted as /other, never by name', !paths.has('/wp-admin') && !paths.has('/wp-admin/hack-me') && !paths.has('/docs/notatopic') && paths.has('/other'));
+  const al = ov.users.find((u) => u.username === aName);
+  check('dashboard shows verified stats (no unwatched videos, streak within account age)', al && al.summary.videosWatched <= ((al.watch && al.watch.done) || 0) && al.summary.streak <= 1);
+}
+// private notes are never refused, even past the account's size limit
+{
+  const big = 'n'.repeat(1024 * 1024);
+  for (let i = 0; i < 5; i++) await alice.req('/api/progress', { method: 'POST', body: { items: { ['fn-fill-' + i]: { v: 'x'.repeat(290000), t: Date.now() } } } });
+  r = await alice.req('/api/progress', { method: 'POST', body: { items: { 'fn-learn-notes-Linux': { v: big, t: Date.now() + 1000 } } } });
+  const back = (await alice.req('/api/progress')).data.items['fn-learn-notes-Linux'];
+  check('a 1 MB private note is saved', r.status === 200 && back && back.v.length === big.length);
+}
 
 // logout + account deletion
 r = await carol.req('/auth/logout', { method: 'POST', body: {} });

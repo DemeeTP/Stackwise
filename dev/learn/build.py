@@ -93,6 +93,22 @@ def to_js(html, diags, chmod):
     return ' +\n            '.join(out) if out else '""'
 
 
+def chapter_ids():
+    """{"Linux:0": "linux/finding-your-way-around", ...}: how old position-based read marks map to chapter ids."""
+    sys.path.insert(0, HERE)
+    out = {}
+    for topic in ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps']:
+        chapters = list(importlib.import_module('topic_' + topic.lower()).CHAPTERS)
+        for extra, attr in (('new_', 'NEW_CHAPTERS'), ('more_', 'MORE_CHAPTERS')):
+            try:
+                chapters += getattr(importlib.import_module(extra + topic.lower()), attr)
+            except ImportError:
+                pass
+        for i, ch in enumerate(chapters):
+            out[topic + ':' + str(i)] = ch.get('id') or topic.lower() + '/' + re.sub(r'[^a-z0-9]+', '-', ch['title'].lower()).strip('-')
+    return out
+
+
 def build():
     sys.path.insert(0, HERE)
     diags = _diag_calls()
@@ -110,9 +126,14 @@ def build():
             chapters += importlib.import_module('more_' + topic.lower()).MORE_CHAPTERS
         except ImportError:
             pass
-        chs = []
+        chs, seen = [], set()
         for ch in chapters:
-            chs.append('        {\n          title: ' + json.dumps(ch['title'], ensure_ascii=False) +
+            # A permanent id: reading progress is saved under it, so it must never change. It comes from the
+            # title; if you ever rename a chapter, give it 'id': '<the old id>' so nobody loses their ticks.
+            cid = ch.get('id') or topic.lower() + '/' + re.sub(r'[^a-z0-9]+', '-', ch['title'].lower()).strip('-')
+            assert cid not in seen, 'duplicate chapter id ' + cid
+            seen.add(cid)
+            chs.append('        {\n          id: ' + json.dumps(cid) + ',\n          title: ' + json.dumps(ch['title'], ensure_ascii=False) +
                        ',\n          html: ' + to_js(ch['html'], diags, chmod) + '\n        }')
         js.append(f'    {topic}: {{\n      chapters: [\n' + ',\n'.join(chs) + '\n      ]\n    }' + (',' if ti < len(topics) - 1 else ''))
     js.append('  };\n')

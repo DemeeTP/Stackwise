@@ -8,6 +8,17 @@
   var DP_TOPBAR = '.topbar, #resourcesMega';
   // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
   var DP_FREE_VID = 'CLh2ACdXNbc';
+  // Docs: guests can read one chapter, the first Linux one. Every other chapter needs an account.
+  var DP_FREE_DOC_TOPIC = 'Linux', DP_FREE_DOC_CH = 0;
+  function dpGuestDocsGuard(){
+    if(!dpIsGuestWalled() || !megaHooks.docsState || !megaHooks.openDocsAt || dpCurrentPage !== 'learn') return;
+    var st = megaHooks.docsState();
+    if(st.topic === DP_FREE_DOC_TOPIC && st.chapter === DP_FREE_DOC_CH) return;
+    megaHooks.openDocsAt(DP_FREE_DOC_TOPIC, DP_FREE_DOC_CH);
+    dpSignInFor = 'learn';
+    dpSignInNext = DP_ROUTING ? dpCurrentPath() : '';
+    setTimeout(function(){ dpOpenSignIn('', true); }, 30);
+  }
   function dpGuestFreeBlock(){
     var sec = document.getElementById('resources');
     if(!sec || sec.querySelector('.guest-free')) return;
@@ -36,6 +47,7 @@
     document.body.classList.toggle('guest-preview', preview);
     document.body.classList.toggle('guest-courses', preview && id === 'resources');
     if(preview && id === 'resources') dpGuestFreeBlock();
+    if(preview && id === 'learn') setTimeout(dpGuestDocsGuard, 0);   // after the router has opened a chapter
     if(preview || freeWatch) return false;
     if(dpIsGuestWalled()){
       // Stay where you were (or Home) and open the sign-in dropdown.
@@ -81,7 +93,9 @@
     if(!el || el.closest('#signinDrop')) return;
     var dest = dpDestPage(el);
     if(!dest || !DP_GATED[dest]) return;
-    if(DP_PREVIEW[dest] && el.closest(DP_TOPBAR) && !el.closest('#searchResults')) return;
+    var docTopic = el.getAttribute('data-mega-open') === 'docs' ? el.getAttribute('data-topic') : null;
+    if(docTopic && docTopic !== DP_FREE_DOC_TOPIC){ /* another topic's chapter: sign up first */ }
+    else if(DP_PREVIEW[dest] && el.closest(DP_TOPBAR) && !el.closest('#searchResults')) return;
     if(dest === 'watch' && el.getAttribute('data-play') === DP_FREE_VID) return;
     e.preventDefault(); e.stopImmediatePropagation();
     dpSignInFor = dest;

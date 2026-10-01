@@ -97,7 +97,7 @@ const path = require('path');
   const b1 = await page.locator('.docs-topic-list .learn-topic-btn').nth(0).boundingBox();
   const b2 = await page.locator('.docs-topic-list .learn-topic-btn').nth(1).boundingBox();
   check('topics are stacked (vertical)', Math.abs(b1.x - b2.x) < 2 && b2.y > b1.y);
-  check('open topic shows its chapters nested under it', await page.locator('.docs-chapters .learn-chapter-item').count() === 5);
+  check('open topic shows its chapters nested under it', await page.locator('.docs-chapters .learn-chapter-item').count() === await page.evaluate(() => Object.keys(window.DP_CH_IDS).filter(k => k.startsWith('Kubernetes:')).length));
   check('breadcrumb reads Docs / Kubernetes', (await page.locator('.docs-breadcrumb').innerText()).replace(/\s+/g, ' ').trim() === 'Docs / Kubernetes');
   check('chapter title is the H1', (await page.locator('.docs-title').textContent()).trim() === 'How Kubernetes works');
 
@@ -215,7 +215,9 @@ const path = require('path');
   }));
   check('v3 -> v4 version bump', m4.ver === '4');
   check('Cloud chapter edit moved to Cloud ch2', m4.ov['learn:Cloud:1:body'] === 'CLOUD3' && m4.ov['learn:DevOps:4:body'] === 'TF' && m4.ov['learn:DevOps:1:body'] === 'CICD' && !m4.ov['learn:DevOps:5:body']);
-  check('read ticks follow the chapters', m4.rd['Cloud:1'] === 1 && m4.rd['DevOps:6'] === 2 && m4.rd['Git:0'] === 3 && !m4.rd['DevOps:7']);
+  // since v168 read ticks are saved by chapter id, so the moved ones end up under the right chapters' ids
+  const ids = await page.evaluate(() => window.DP_CH_IDS);
+  check('read ticks follow the chapters', m4.rd[ids['Cloud:1']] === 1 && m4.rd[ids['DevOps:6']] === 2 && m4.rd[ids['Git:0']] === 3 && Object.keys(m4.rd).length === 3);
   check('open chapter follows (DevOps ch6 -> ch5)', m4.ls.topic === 'DevOps' && m4.ls.chapter === 4 && m4.ls.last.Cloud === 1 && m4.ls.last.Git === 1);
 
   // ---- phone width: menu fits, no sideways scroll ----

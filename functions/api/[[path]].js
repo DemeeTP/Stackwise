@@ -11,6 +11,10 @@ const PROGRESS_SKIP = new Set(["fn-page", "fn-edit-mode", "fn-edit-undo-stack", 
 const MAX_VALUE = 300 * 1024;
 const MAX_KEYS = 300;
 const MAX_TOTAL = 4 * 1024 * 1024;
+// Private notes are never refused (owner's rule: notes must never be lost): they skip the account total
+// and may be bigger than other values.
+const NOTE_KEY_RE = /^fn-(learn-notes|video-notes)/;
+const MAX_NOTE_VALUE = 2 * 1024 * 1024;
 const SUMMARY_FIELDS = ["xp", "level", "streak", "bestStreak", "docsRead", "videosWatched", "coursesFinished", "testsPassed", "examsTaken", "bestExam", "badges"];
 // Server-only row in the progress table (not "fn-", so the page can never write or read it).
 const XP_LEDGER_KEY = "srv-xp";
@@ -36,8 +40,10 @@ export async function onRequest(context) {
 
   // ---------- anonymous page-view counter (guests too) ----------
   if (path === "hit" && method === "POST") {
+    // Browsers always send Origin on a POST, so a hit without it didn't come from the site.
     const origin = request.headers.get("Origin");
-    if (origin && origin !== url.origin) return error(403, "Cross-site request refused");
+    if (origin !== url.origin) return error(403, "Cross-site request refused");
+    if (me && isAdmin(env, me)) return json({ ok: true });       // the owner's own visits don't count
     let hb = {};
     try { hb = JSON.parse((await request.text()).slice(0, 2000)) || {}; } catch (e) {}
     context.waitUntil(countHit(env, request, hb, !!me));
@@ -77,7 +83,7 @@ export async function onRequest(context) {
     if (!origin && !(request.headers.get("Content-Type") || "").includes("application/json")) return error(403, "Refused");
     if (!me) return error(401, "Sign in first");
     const text = await request.text();
-    if (text.length > 1024 * 1024 * 2) return error(413, "Too large");
+    if (text.length > 1024 * 1024 * 6) return error(413, "Too large");
     if (text) { try { body = JSON.parse(text); } catch (e) { return error(400, "Bad JSON"); } }
     if (!body || typeof body !== "object") body = {};
   }
@@ -122,12 +128,20 @@ export async function onRequest(context) {
           const w = await db.prepare("SELECT user_id, COUNT(*) AS started, SUM(CASE WHEN completed_at IS NOT NULL THEN 1 ELSE 0 END) AS done, SUM(watched_secs) AS secs FROM watch_progress GROUP BY user_id").all();
           for (const r of w.results) watch[r.user_id] = { started: r.started, done: r.done || 0, secs: r.secs || 0 };
         } catch (e) { watch = null; }
+        const ledgers = {};
+        try {
+          const l = await db.prepare("SELECT user_id, value FROM progress WHERE key = ?").bind(XP_LEDGER_KEY).all();
+          for (const r of l.results) ledgers[r.user_id] = safeJson(r.value).xp;
+        } catch (e) {}
+        let udemy = 0;
+        try { for (const k of await libraryKeys(context)) if (k.startsWith("udemy:")) udemy++; } catch (e) {}
         return json({
           at: t,
           counts: { ...c, reviews: rs.n || 0, writtenReviews: rs.written || 0, avgStars: rs.avg ? Math.round(rs.avg * 10) / 10 : 0 },
           users: users.results.map((u) => ({
             id: u.id, username: u.username, name: u.name || "", email: u.email || "", avatar: u.avatar || "", isPublic: !!u.is_public,
-            summary: safeJson(u.summary), created: u.created_at, lastActive: u.last_active,
+            summary: verifiedSummary(safeJson(u.summary), u.created_at, watch ? (watch[u.id] ? watch[u.id].done : 0) : null, ledgers[u.id], udemy),
+            created: u.created_at, lastActive: u.last_active,
             providers: String(u.providers || "").split(",").filter(Boolean), reviews: u.reviews || 0,
             meta: meta && meta[u.id] ? (({ user_id, ...rest }) => rest)(meta[u.id]) : null,
             watch: watch && watch[u.id] ? watch[u.id] : null,
@@ -203,12 +217,13 @@ export async function onRequest(context) {
         let count = have.size;
         for (const [key, item] of Object.entries(incoming)) {
           if (!PROGRESS_KEY_RE.test(key) || PROGRESS_SKIP.has(key)) continue;
-          if (!item || typeof item.v !== "string" || item.v.length > MAX_VALUE) continue;
+          const isNote = NOTE_KEY_RE.test(key);
+          if (!item || typeof item.v !== "string" || item.v.length > (isNote ? MAX_NOTE_VALUE : MAX_VALUE)) continue;
           const t = Math.min(Number(item.t) || now(), now() + 60000);
           if (have.has(key) && have.get(key) >= t) continue;
           // One account can't fill the database: all of its saved progress together stays under MAX_TOTAL.
           const grow = item.v.length - (sizes.get(key) || 0);
-          if (grow > 0 && total + grow > MAX_TOTAL) continue;
+          if (grow > 0 && !isNote && total + grow > MAX_TOTAL) continue;
           if (!have.has(key)) { if (count >= MAX_KEYS) continue; count++; }
           total += grow; sizes.set(key, item.v.length);
           stmts.push(db.prepare("INSERT INTO progress (user_id, key, value, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
@@ -630,6 +645,27 @@ async function checkSummary(context, db, me, s) {
   cap("bestExam", 100);
   cap("badges", 60);
   return { summary: out, ledger };
+}
+
+// What the dashboard shows for a user: their stats, limited to what the server can stand behind. Accounts
+// that haven't synced since v154 may still carry numbers their browser made up; this keeps those out.
+function verifiedSummary(s, createdAt, watchedDone, ledgerXp, udemy) {
+  const out = { ...s };
+  const num = (v) => Math.max(0, Math.floor(Number(v) || 0));
+  if (typeof ledgerXp === "number") out.xp = Math.min(num(out.xp), num(ledgerXp));
+  let level = 1;
+  while (50 * (level + 1) * level <= num(out.xp)) level++;
+  out.level = level;
+  if (watchedDone !== null && watchedDone !== undefined) out.videosWatched = Math.min(num(out.videosWatched), watchedDone);
+  out.coursesFinished = Math.min(num(out.coursesFinished), num(out.videosWatched) + udemy);
+  const ageDays = Math.floor((now() - (createdAt || now())) / DAY) + 1;
+  out.streak = Math.min(num(out.streak), ageDays);
+  out.bestStreak = Math.max(out.streak, Math.min(num(out.bestStreak), ageDays));
+  out.docsRead = Math.min(num(out.docsRead), 80);
+  out.testsPassed = Math.min(num(out.testsPassed), 80);
+  out.bestExam = Math.min(num(out.bestExam), 100);
+  out.badges = Math.min(num(out.badges), 60);
+  return out;
 }
 
 function brief(u) { return { username: u.username, name: u.name || u.username, avatar: u.avatar || "", summary: safeJson(u.summary) }; }

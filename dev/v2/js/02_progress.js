@@ -148,13 +148,34 @@
   }
 
   // ---------- Docs chapters read ----------
+  // Saved by each chapter's permanent id (like "linux/shell-scripting"), so adding, moving or removing
+  // chapters never shifts anyone's ticks. Marks saved the old way ("Linux:7", by position) are converted
+  // on every load: another device or the account's copy may still send old ones.
   var READ_KEY = 'fn-docs-read';
   var dpRead = dpLoad(READ_KEY, {});
+  function dpChapterId(topic, idx){
+    var td = currentLearn()[topic], ch = td && td.chapters[idx];
+    return ch ? (ch.id || topic + ':' + idx) : null;
+  }
+  (function(){
+    if(!dpRead || typeof dpRead !== 'object' || Array.isArray(dpRead)){ dpRead = {}; return; }
+    var changed = false;
+    Object.keys(dpRead).forEach(function(k){
+      var m = /^([A-Za-z]+):(\d+)$/.exec(k);
+      if(!m) return;
+      var id = dpChapterId(m[1], parseInt(m[2], 10));
+      if(!id || id === k) return;
+      dpRead[id] = Math.min(dpRead[id] || Infinity, dpRead[k]);
+      delete dpRead[k];
+      changed = true;
+    });
+    if(changed) dpSave(READ_KEY, dpRead);
+  })();
   function dpReadChapters(){ return Object.keys(dpRead); }
-  function dpIsRead(topic, idx){ return !!(dpRead && dpRead[topic + ':' + idx]); }
+  function dpIsRead(topic, idx){ var id = dpChapterId(topic, idx); return !!(dpRead && id && dpRead[id]); }
   function dpMarkRead(topic, idx, title){
-    var k = topic + ':' + idx;
-    if(dpRead[k]) return false;
+    var k = dpChapterId(topic, idx);
+    if(!k || dpRead[k]) return false;
     dpRead[k] = Date.now();
     dpSave(READ_KEY, dpRead);
     dpAwardXp(10, 'Read "' + title + '"', 'read:' + k);

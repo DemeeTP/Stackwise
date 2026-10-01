@@ -36,16 +36,23 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   check('"Start learning free" drops it down and highlights Google', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .oauth-google.pulse').count() === 1);
   await a.keyboard.press('Escape');
   // the learning pages are behind the sign-in: a Docs link shows a read-only preview (v150), any click opens sign up
-  await a.goto(B + '/docs/linux/2'); await a.waitForTimeout(1500);
+  await a.goto(B + '/docs/linux/1'); await a.waitForTimeout(1500);
   check('a Docs link shows the guest preview of the Docs', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')));
   await a.locator('#learn p').first().click({ force: true }); await a.waitForTimeout(500);
   check('a click in the preview opens the sign-in dropdown', await a.isVisible('#signinDrop') && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
-  check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F2/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
+  check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F1/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
   await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
   check('guests can open the Resources menu', await a.isVisible('#resourcesMega'));
+  // guests get one free chapter (Linux 1): any other topic asks them to sign up first
   await a.click('#megaGrid-docs .mega-tile[data-topic="Git"]'); await a.waitForTimeout(500);
-  check('...and a topic in it opens the read-only Docs preview', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')) && new URL(a.url()).pathname === '/docs/git/1');
+  check('...another topic in it asks to sign up, no chapter shown', await a.isVisible('#signinDrop') && await a.locator('section.page.active').getAttribute('id') !== 'learn');
+  await a.keyboard.press('Escape'); await a.waitForTimeout(200);
+  await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
+  await a.click('#megaGrid-docs .mega-tile[data-topic="Linux"]'); await a.waitForTimeout(500);
+  check('...and Linux opens the free first chapter as a read-only preview', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')) && new URL(a.url()).pathname === '/docs/linux/1');
+  await a.goto(B + '/docs/git/3'); await a.waitForTimeout(1500);
+  check('typing another chapter address lands on the free chapter with sign up open', new URL(a.url()).pathname === '/docs/linux/1' && await a.isVisible('#signinDrop'));
   await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#heroContinueBtn'); await a.waitForTimeout(400);
   check('the home hero button starts the guest tour (v152)', await a.locator('.tour-card').isVisible() && !(await a.isVisible('#signinDrop')));
@@ -93,7 +100,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   check('signed in: avatar menu back, Sign in hidden, menu says Log out', !(await a.isVisible('#signInBtn')) && await a.isVisible('#profileBtn') && await a.locator('#profileMenu [data-action="logout"]').count() === 1 && await a.isVisible('#notifBtn'));
   check('the welcome step saved the username (no separate name)', (await a.evaluate(() => fetch('/api/me').then(r => r.json()))).user.username === AL && await a.locator('#wlName').count() === 0);
   const prog = await a.evaluate(() => fetch('/api/progress').then(r => r.json()));
-  check('local progress was sent to the account', prog.items['fn-docs-read'] && /Linux:0/.test(prog.items['fn-docs-read'].v) && prog.items['fn-learn-notes-Linux'] && prog.items['fn-learn-notes-Linux'].v === 'my private linux note');
+  check('local progress was sent to the account (read ticks by chapter id)', prog.items['fn-docs-read'] && /linux\/finding-your-way-around/.test(prog.items['fn-docs-read'].v) && prog.items['fn-learn-notes-Linux'] && prog.items['fn-learn-notes-Linux'].v === 'my private linux note');
   const me = await a.evaluate((n) => fetch('/api/users/' + n).then(r => r.json()), AL);
   check('old local review became a public review', me.reviews && me.reviews.length === 1 && me.reviews[0].stars === 5 && /Old local review/.test(me.reviews[0].body));
   check('notes are never part of the public profile', !JSON.stringify(me).includes('private linux note'));
@@ -178,7 +185,7 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await b.waitForTimeout(6000);
   const b2 = await newUser();
   await b2.goto(B + '/auth/dev?user=bob&next=/'); await b2.waitForTimeout(4000);
-  check('second device gets the synced progress', /Docker:1/.test(await b2.evaluate(() => localStorage.getItem('fn-docs-read') || '')));
+  check('second device gets the synced progress (an old-style tick arrives as its chapter id)', /docker\/working-with-docker/.test(await b2.evaluate(() => localStorage.getItem('fn-docs-read') || '')));
 
   // log out clears this browser
   await a.goto(B + '/settings'); await a.waitForTimeout(1200);
