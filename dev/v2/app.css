@@ -2876,3 +2876,26 @@
   .gs-done{flex:none; font-size:0.78rem; font-weight:700; color:var(--correct);}
   .gs-foot{display:flex; justify-content:flex-end; margin-top:10px; font-size:0.85rem;}
   @media (max-width:720px){ .gs-list{grid-template-columns:1fr;} .home-gs{padding:18px 16px 14px;} }
+
+  /* ---------- Review your mistakes (v171) ---------- */
+  .exam-review{margin-top:18px;}
+  .exam-review[hidden], .home-review[hidden]{display:none !important;}
+  .rv-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .rv-head h3{margin:0 0 4px;}
+  .rv-head p{margin:0; color:var(--ink-soft); font-size:0.9rem; line-height:1.5; max-width:620px;}
+  .rv-stats{display:flex; gap:22px; margin-top:14px; font-size:0.86rem; color:var(--ink-soft);}
+  .rv-stats b{color:var(--ink); font-size:1.1rem; margin-right:4px;}
+  .rv-empty{display:flex; align-items:center; gap:8px; margin:12px 0 0; color:var(--ink-soft); font-size:0.9rem;}
+  .rv-empty svg{width:16px; height:16px; color:var(--correct);}
+  .rv-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .rv-opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .rv-typed{display:flex; gap:8px;}
+  .rv-typed input{flex:1; min-width:0;}
+  .rv-foot{display:flex; justify-content:flex-end; margin-top:12px;}
+  @media (max-width:640px){ .rv-opts{grid-template-columns:1fr;} }
+  .home-review{display:flex; align-items:center; gap:14px; margin:-28px 0 48px; padding:14px 18px; border-radius:16px; border:1px solid color-mix(in srgb, var(--g2) 35%, var(--line)); background:color-mix(in srgb, var(--g2) 7%, var(--paper));}
+  .hr-ic{flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; color:var(--g2); background:color-mix(in srgb, var(--g2) 14%, transparent);}
+  .hr-ic svg{width:18px; height:18px;}
+  .hr-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .hr-text small{color:var(--ink-soft); font-size:0.82rem;}
+  @media (max-width:560px){ .home-review{flex-wrap:wrap;} .home-review .btn{width:100%;} }

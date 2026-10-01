@@ -158,6 +158,15 @@
     return lt > st ? L : S;
   }
 
+    // Mistakes to review (fn-mistakes-v1): per question, the most recently updated entry wins.
+    DP_MERGERS['fn-mistakes-v1'] = function(a, b){
+      var o = {};
+      Object.keys(b).concat(Object.keys(a)).forEach(function(k){
+        var x = a[k], y = b[k];
+        o[k] = !x ? y : !y ? x : ((x.u || 0) >= (y.u || 0) ? x : y);
+      });
+      return o;
+    };
     // Video notes (fn-video-notes-v1): per video, the newer note wins. Private notes are never dropped.
     DP_MERGERS['fn-video-notes-v1'] = function(a, b){
       var o = {};
