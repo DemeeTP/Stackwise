@@ -1,6 +1,6 @@
 
   // ---------- Top bar: highlight where you are; the menu opens on the matching tab ----------
-  var DP_PAGE_TAB = {learn: 'docs', cheatsheets: 'practice', exam: 'practice', essay: 'practice', tools: 'practice', resources: 'sources', watch: 'sources'};
+  var DP_PAGE_TAB = {learn: 'docs', cheatsheets: 'practice', exam: 'practice', essay: 'practice', tools: 'practice', interview: 'practice', resources: 'sources', watch: 'sources'};
   function dpMegaTabFor(){ return DP_PAGE_TAB[dpCurrentPage] || 'docs'; }
   function dpPaintNavActive(id){
     var pb = document.getElementById('profileBtn');
@@ -22,7 +22,7 @@
     var page = dpCurrentPage, sel = [];
     if(page === 'learn' && megaHooks.docsState){ var d = megaHooks.docsState(); if(d && d.topic) sel.push('[data-mega-open="docs"][data-topic="' + d.topic + '"]'); }
     if(page === 'cheatsheets') sel.push('[data-mega-page="cheatsheets"]');
-    if(page === 'exam' || page === 'essay' || page === 'tools') sel.push('[data-mega-page="' + page + '"]');
+    if(page === 'exam' || page === 'essay' || page === 'tools' || page === 'interview') sel.push('[data-mega-page="' + page + '"]');
     if(page === 'resources' || page === 'watch') sel.push('[data-mega-kind="' + (page === 'watch' ? 'youtube' : dpSrcKind) + '"]');
     sel.forEach(function(q){ var el = mega.querySelector(q); if(el) el.classList.add('is-current'); });
     var tab = mega.querySelector('.mega-side-item[data-mega-tab="' + dpMegaTabFor() + '"]');
@@ -47,7 +47,9 @@
       {page: 'essay', color: '#8B5CF6', title: 'Essay', icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
         count: essays ? essays + ' written' : '20 prompts', desc: 'Write 200-250 words, get instant feedback, compare with a model answer.'},
       {page: 'tools', color: '#22C55E', title: 'Challenges', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
-        count: chDone ? chDone + ' solved' : DP_CH_TOPICS.length + ' topics', desc: 'Hands-on missions for every topic: fix crashing containers, broken pipelines, leaked secrets and more.'}
+        count: chDone ? chDone + ' solved' : DP_CH_TOPICS.length + ' topics', desc: 'Hands-on missions for every topic: fix crashing containers, broken pipelines, leaked secrets and more.'},
+      {page: 'interview', color: '#3B82F6', title: 'Interview prep', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/>',
+        count: (DP.interview || []).length + ' questions', desc: 'Real interview questions for every topic, with answers that land and links to go deeper.'}
     ];
     box.className = 'mega-kinds four';
     box.innerHTML = list.map(function(c, k){

@@ -59,6 +59,8 @@ import sys as _sys0
 _sys0.path.insert(0, LEARN)
 import cheats as _cheats
 data['cheats'] = {tp: [[title, [[a, b] for a, b in items]] for title, items in blocks] for tp, blocks in _cheats.C.items()}
+import interview as _interview
+data['interview'] = _interview.build()
 data_js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 # ---------------- CSS ----------------
@@ -122,7 +124,7 @@ rep('''      <div class="nav-item" id="resourcesNavItem">''',
       <div class="nav-item" id="resourcesNavItem">''')
 exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
 rep(exam_link, '')
-rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch"')
+rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview"')
 CHEV = '<svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
 ICON = lambda name: {
     'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',

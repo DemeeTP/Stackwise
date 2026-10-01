@@ -158,7 +158,13 @@
     return lt > st ? L : S;
   }
 
-    // Mistakes to review (fn-mistakes-v1): per question, the most recently updated entry wins.
+    // Interview prep marks (fn-interview-v1) and mistakes to review (fn-mistakes-v1): per question, the most
+    // recently updated entry wins.
+    DP_MERGERS['fn-interview-v1'] = function(a, b){
+      var o = {};
+      Object.keys(b).concat(Object.keys(a)).forEach(function(k){ var x = a[k], y = b[k]; o[k] = !x ? y : !y ? x : ((x.u || 0) >= (y.u || 0) ? x : y); });
+      return o;
+    };
     DP_MERGERS['fn-mistakes-v1'] = function(a, b){
       var o = {};
       Object.keys(b).concat(Object.keys(a)).forEach(function(k){
