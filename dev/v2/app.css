@@ -2899,3 +2899,15 @@
   .hr-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
   .hr-text small{color:var(--ink-soft); font-size:0.82rem;}
   @media (max-width:560px){ .home-review{flex-wrap:wrap;} .home-review .btn{width:100%;} }
+
+  /* ---------- Docs: "Try it yourself" exercises (v172) ---------- */
+  .learn-try{margin:26px 0 8px; padding:16px 18px 6px; border-radius:14px; border:1px solid color-mix(in srgb, var(--g3) 35%, var(--line)); background:color-mix(in srgb, var(--g3) 6%, var(--paper));}
+  .learn-try h4{margin:0 0 8px !important;}
+  .learn-try ol{margin:0; padding-left:20px;}
+  .learn-try li{margin:0 0 12px;}
+  .learn-try li p{margin:0 0 6px;}
+  .learn-try details{border-radius:8px;}
+  .learn-try summary{cursor:pointer; display:inline-block; font-size:0.86rem; font-weight:700; color:var(--g3); padding:2px 0; user-select:none;}
+  .learn-try summary:hover{text-decoration:underline;}
+  .learn-try details[open] summary{margin-bottom:6px;}
+  .learn-try details pre{margin:4px 0 6px;}

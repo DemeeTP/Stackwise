@@ -320,3 +320,11 @@ for r in ec2.describe_instances()["Reservations"]:
 )
 },
 ]
+
+# v172: gentler worked examples, common mistakes and "Try it yourself" for chapters 1-5 (see python_more_basics.py).
+import python_more_basics as _more
+for _ch in CHAPTERS:
+    _x = _more.EXTRA.get(_ch['title'])
+    if _x:
+        _i = _ch['html'].find('<div class="learn-sources">')
+        _ch['html'] = _ch['html'][:_i] + _x + _ch['html'][_i:] if _i > -1 else _ch['html'] + _x
