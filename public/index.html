@@ -3838,12 +3838,62 @@
   /* Resources menu opens a little slower and softer */
   .mega-menu:not([hidden]){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}
 
+  /* ---------- Dashboard: errors people hit (v169) ---------- */
+  .adm-err-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 12px; font-size:0.82rem;}
+  .adm-errs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; max-height:520px; overflow:auto;}
+  .adm-err{padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--paper-raised); border-left:3px solid var(--incorrect, #EF4444);}
+  .adm-err-top{display:flex; align-items:flex-start; gap:10px;}
+  .adm-err-msg{flex:1; min-width:0; font-size:0.84rem; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); background:none; padding:0;}
+  .adm-err-n{flex:none; font-weight:800; font-size:0.8rem; padding:2px 8px; border-radius:99px; color:#EF4444; background:color-mix(in srgb, #EF4444 14%, transparent);}
+  .adm-err-meta{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:6px; font-size:0.76rem; color:var(--ink-soft); overflow-wrap:anywhere;}
+  .adm-err-meta time{margin-left:auto; white-space:nowrap;}
+  .adm-err-stack{margin-top:8px; font-size:0.76rem;}
+  .adm-err-stack summary{cursor:pointer; color:var(--ink-soft);}
+  .adm-err-stack pre{margin:6px 0 0; padding:8px 10px; border-radius:8px; background:var(--paper); border:1px solid var(--line); overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .adm-err-acts{display:flex; justify-content:flex-end; margin-top:8px;}
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
 <style>html.dp-sync-cover main, html.dp-sync-cover .site-footer{visibility:hidden;}
 html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; left:0; right:0; top:50%; text-align:center; font:600 15px/1.4 system-ui, sans-serif; color:#9CA3AF; pointer-events:none;}</style>
 <script>try { if(sessionStorage.getItem('dp-signing-in') === '1') document.documentElement.classList.add('dp-sync-cover'); } catch(e){}</script>
+<script>
+// ---------- Errors real users hit: sent to the dashboard (Errors panel). Runs first, in <head>. ----------
+(function(){
+  // Only errors from this site's own code. Browser extensions, YouTube's player, other sites' scripts and
+  // ordinary network blips are ignored. At most 5 reports per page load, each kind once.
+  var dpErrSent = {}, dpErrCount = 0;
+  function dpErrReport(message, source, stack){
+    message = String(message || '').slice(0, 300);
+    if(!message || dpErrCount >= 5) return;
+    if(/^Script error\.?$/i.test(message) || /ResizeObserver loop/i.test(message)) return;
+    if(/Failed to fetch|NetworkError|Load failed|network error|AbortError|The user aborted/i.test(message)) return;
+    var sig = message + '|' + source;
+    if(dpErrSent[sig]) return;
+    dpErrSent[sig] = 1; dpErrCount++;
+    var body = {message: message, source: String(source || '').slice(0, 200), stack: String(stack || '').split('\n').slice(0, 8).join('\n').slice(0, 1500), page: location.pathname};
+    try { fetch('/api/errors', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); } catch(e){}
+  }
+  function dpErrOurs(file){
+    if(!file) return true;                                   // inline code in the page itself
+    try { return new URL(file, location.href).origin === location.origin; } catch(e){ return false; }
+  }
+  window.addEventListener('error', function(e){
+    if(!e || e.target !== window && e.target && e.target.tagName) return;   // a failed <img>/<script> load, not a code error
+    if(!dpErrOurs(e.filename)) return;
+    var where = (e.filename ? new URL(e.filename, location.href).pathname : 'page') + ':' + (e.lineno || 0) + ':' + (e.colno || 0);
+    dpErrReport(e.message, where, e.error && e.error.stack);
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e && e.reason;
+    var msg = r && r.message ? (r.name ? r.name + ': ' : '') + r.message : String(r);
+    var stack = r && r.stack ? String(r.stack) : '';
+    if(stack && /chrome-extension:|moz-extension:|safari-extension:/.test(stack)) return;
+    dpErrReport('Unhandled promise: ' + msg, 'promise', stack);
+  });
+})();
+</script>
 <script>window.DP_CH_IDS = {"Linux:0": "linux/finding-your-way-around", "Linux:1": "linux/permissions-and-users", "Linux:2": "linux/processes-and-services", "Linux:3": "linux/packages-disks-and-archives", "Linux:4": "linux/text-tools-pipes-redirection", "Linux:5": "linux/remote-servers-ssh", "Linux:6": "linux/debugging-workflow-editing-files", "Linux:7": "linux/shell-scripting", "Linux:8": "linux/scheduling-jobs-reading-logs", "Linux:9": "linux/environment-shell-setup", "Linux:10": "linux/start-here-set-up-your-practice-machine", "Python:0": "python/syntax-types-variables", "Python:1": "python/operators-expressions", "Python:2": "python/control-flow-functions", "Python:3": "python/data-structures-comprehensions", "Python:4": "python/oop-error-handling", "Python:5": "python/modules-files-python-for-devops", "Python:6": "python/virtual-environments-packages", "Python:7": "python/json-yaml-calling-apis", "Python:8": "python/automating-the-system", "Networking:0": "networking/models-addressing", "Networking:1": "networking/protocols-ports-dns", "Networking:2": "networking/http-rest", "Networking:3": "networking/security-infrastructure", "Networking:4": "networking/docker-kubernetes-networking", "Networking:5": "networking/troubleshooting-the-network", "Networking:6": "networking/tls-https-certificates", "Networking:7": "networking/load-balancers-proxies-cdns", "Git:0": "git/basics-concepts", "Git:1": "git/core-workflow", "Git:2": "git/branching-merging", "Git:3": "git/undoing-inspecting", "Git:4": "git/remotes-collaboration", "Git:5": "git/automating-with-github-actions-gitlab-ci", "Git:6": "git/rebase-stash-cherry-pick", "Git:7": "git/ignoring-files-tags-releases", "Docker:0": "docker/containers-images", "Docker:1": "docker/working-with-docker", "Docker:2": "docker/writing-better-dockerfiles", "Docker:3": "docker/volumes-networks-compose-in-practice", "Docker:4": "docker/debugging-containers", "Kubernetes:0": "kubernetes/how-kubernetes-works", "Kubernetes:1": "kubernetes/objects-manifests-kubectl", "Kubernetes:2": "kubernetes/deployments-rollouts-scaling", "Kubernetes:3": "kubernetes/services-ingress-networking", "Kubernetes:4": "kubernetes/config-secrets-storage-debugging", "Kubernetes:5": "kubernetes/your-first-cluster-hands-on", "Kubernetes:6": "kubernetes/helm-jobs-cronjobs-daemonsets", "Cloud:0": "cloud/what-cloud-computing-is", "Cloud:1": "cloud/cloud-computing-aws", "Cloud:2": "cloud/compute-virtual-machines-containers-serverless", "Cloud:3": "cloud/cloud-networking-security", "Cloud:4": "cloud/storage-databases-in-the-cloud", "Cloud:5": "cloud/costs-the-free-tier-the-aws-cli", "DevOps:0": "devops/core-tools", "DevOps:1": "devops/ci-cd-deployment", "DevOps:2": "devops/concepts-practices", "DevOps:3": "devops/how-it-all-fits-together", "DevOps:4": "devops/infrastructure-as-code-with-terraform", "DevOps:5": "devops/configuration-management-with-ansible", "DevOps:6": "devops/monitoring-logging-alerting", "DevOps:7": "devops/yaml-in-15-minutes", "DevOps:8": "devops/a-complete-ci-cd-pipeline", "DevOps:9": "devops/capstone-ship-an-app-end-to-end"};</script>
 <script>
   // ---------- Early sync (runs in <head>, before the app reads anything) ----------
@@ -22432,6 +22482,7 @@ function pyRunSource(source, globalsEnv, printFn){
             '<div class="panel"><div class="adm-panel-head"><h3>Last seen</h3></div><div id="admSeen"></div></div>' +
           '</div>' +
         '</div>' +
+        '<div class="panel" id="admErrorsPanel"><div class="adm-panel-head"><h3>Errors people hit <small class="adm-count" id="admErrCount"></small></h3><small class="stat-sub">From real visitors, grouped by kind</small></div><div id="admErrors"></div></div>' +
         '<div class="panel" id="admTrafficPanel"><div class="adm-panel-head"><h3>Visitors</h3><small class="stat-sub">Anonymous page views, everyone included</small></div><div id="admTraffic"></div></div>' +
         '<div class="panel"><div class="adm-panel-head"><h3>Learning across the site</h3><small class="stat-sub" id="admLearnSub"></small></div><div id="admLearn"></div></div>' +
         '<div class="panel adm-users-panel" id="admUsersPanel"><div class="adm-panel-head"><h3>Users <small class="adm-count" id="admUsersCount"></small></h3>' +
@@ -22451,7 +22502,7 @@ function pyRunSource(source, globalsEnv, printFn){
         '</div>';
       dpAdmEl('admUserQ').value = dpAdm.q;
     }
-    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintTraffic(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
+    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintErrors(); dpAdmPaintTraffic(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
     dpAdmPaintUpdated();
   }
   function dpAdmPaintUpdated(){
@@ -22721,6 +22772,26 @@ function pyRunSource(source, globalsEnv, printFn){
   }
 
   // ---------- traffic: anonymous page views ----------
+  function dpAdmPaintErrors(){
+    var el = dpAdmEl('admErrors'), d = dpAdm.data; if(!el) return;
+    var cnt = dpAdmEl('admErrCount');
+    if(!d.tracking || !d.tracking.errors){ if(cnt) cnt.textContent = ''; el.innerHTML = '<p class="adm-empty">Error reports need the v169 SQL (see SETUP-ACCOUNTS.md). Run it once in the D1 console and this fills up.</p>'; return; }
+    var list = d.errors || [];
+    if(cnt) cnt.textContent = list.length ? list.length : '';
+    if(!list.length){ el.innerHTML = '<div class="adm-empty adm-empty-big">' + DP_ICONS.check + '<span>No errors reported. Nice.</span></div>'; return; }
+    el.innerHTML = '<div class="adm-err-bar"><span class="adm-muted">Newest first. Fix the bug, push, then mark it fixed; if it happens again it comes back.</span>' +
+        '<button type="button" class="btn btn-xs' + (dpAdm.confirm === 'errAll' ? ' adm-del confirm' : '') + '" data-adm-err-clear>' + (dpAdm.confirm === 'errAll' ? 'Clear all for good?' : 'Clear all') + '</button></div>' +
+      '<ul class="adm-errs">' + list.map(function(x){
+        var who = [x.browser, x.os, x.device].filter(Boolean).join(' · ') + (x.signed ? ' · signed in' : ' · guest');
+        return '<li class="adm-err" data-err-id="' + x.id + '">' +
+          '<div class="adm-err-top"><code class="adm-err-msg">' + dpEsc(x.message) + '</code><span class="adm-err-n" title="Times it happened">×' + dpAdmNum(x.count) + '</span></div>' +
+          '<div class="adm-err-meta"><span>' + dpEsc(x.source || '') + '</span><span>on <code>' + dpEsc(x.page || '/') + '</code></span><span>' + dpEsc(who) + '</span>' +
+            '<time title="First seen ' + escapeAttr(dpAdmDate(x.first_seen, true)) + '">last ' + dpRelTime(x.last_seen) + '</time></div>' +
+          (x.stack ? '<details class="adm-err-stack"><summary>Details</summary><pre>' + dpEsc(x.stack) + '</pre></details>' : '') +
+          '<div class="adm-err-acts"><button type="button" class="btn btn-xs" data-adm-err-del="' + x.id + '">Fixed</button></div>' +
+        '</li>';
+      }).join('') + '</ul>';
+  }
   function dpAdmPaintTraffic(){
     var el = dpAdmEl('admTraffic'); if(!el) return;
     var d = dpAdm.data;
@@ -22830,6 +22901,27 @@ function pyRunSource(source, globalsEnv, printFn){
     if((b = e.target.closest('[data-adm-openrev]'))){
       var key = b.getAttribute('data-adm-openrev'), row = dpRowByItem(key);
       dpOpenReviews(key, row ? row.title : key, row ? row.creator : '');
+      return;
+    }
+    if((b = e.target.closest('[data-adm-err-del]'))){
+      if(b.disabled) return;
+      var eid = parseInt(b.getAttribute('data-adm-err-del'), 10);
+      b.disabled = true;
+      dpApi('DELETE', '/api/admin/errors/' + eid).then(function(r){
+        if(!r.ok){ b.disabled = false; return; }
+        dpAdm.data.errors = (dpAdm.data.errors || []).filter(function(x){ return x.id !== eid; });
+        dpAdmPaintErrors();
+      });
+      return;
+    }
+    if((b = e.target.closest('[data-adm-err-clear]'))){
+      if(b.disabled) return;
+      if(dpAdm.confirm !== 'errAll'){ dpAdm.confirm = 'errAll'; dpAdmPaintErrors(); return; }
+      dpAdm.confirm = null; b.disabled = true;
+      dpApi('DELETE', '/api/admin/errors').then(function(r){
+        if(r.ok) dpAdm.data.errors = [];
+        dpAdmPaintErrors();
+      });
       return;
     }
     if((b = e.target.closest('[data-adm-copy]'))){

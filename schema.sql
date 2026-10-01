@@ -133,3 +133,21 @@ CREATE TABLE IF NOT EXISTS watch_progress (
   started_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, completed_at INTEGER,
   PRIMARY KEY (user_id, video_id)
 );
+
+-- v169: errors real users hit in the page, grouped (same message + same place = one row with a count)
+CREATE TABLE IF NOT EXISTS client_errors (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sig TEXT NOT NULL UNIQUE,
+  message TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT '',
+  stack TEXT NOT NULL DEFAULT '',
+  page TEXT NOT NULL DEFAULT '',
+  browser TEXT NOT NULL DEFAULT '',
+  os TEXT NOT NULL DEFAULT '',
+  device TEXT NOT NULL DEFAULT '',
+  signed INTEGER NOT NULL DEFAULT 0,
+  count INTEGER NOT NULL DEFAULT 1,
+  first_seen INTEGER NOT NULL,
+  last_seen INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_client_errors_last ON client_errors(last_seen);

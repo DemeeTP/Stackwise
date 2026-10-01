@@ -2,7 +2,7 @@
 // Every write needs a signed-in user and a same-site request.
 import { json, error, now, publicUser, clampText, isAdmin } from "../../lib/util.js";
 import { libraryKeys } from "../../lib/items.js";
-import { countHit } from "../../lib/meta.js";
+import { countHit, clientInfo } from "../../lib/meta.js";
 
 const USERNAME_RE = /^[A-Za-z0-9._-]{2,30}$/;
 const BANNERS = ["pipeline", "terminal", "circuit", "constellation", "cloudstack", "gitgraph", "k8swheel", "matrix", "sunset", "aurora", "topo", "blueprint"];
@@ -47,6 +47,32 @@ export async function onRequest(context) {
     let hb = {};
     try { hb = JSON.parse((await request.text()).slice(0, 2000)) || {}; } catch (e) {}
     context.waitUntil(countHit(env, request, hb, !!me));
+    return json({ ok: true });
+  }
+
+  // ---------- errors real users hit in the page (guests too) ----------
+  // Grouped by message + place, so a bug hit 500 times is one row with a count. Bounded so it can't be flooded.
+  if (path === "errors" && method === "POST") {
+    if (request.headers.get("Origin") !== url.origin) return error(403, "Cross-site request refused");
+    let e = {};
+    try { e = JSON.parse((await request.text()).slice(0, 8000)) || {}; } catch (x) { return error(400, "Bad JSON"); }
+    const message = clampText(e.message, 300);
+    if (!message) return error(400, "No message");
+    const source = clampText(e.source, 200), stack = clampText(e.stack, 1500), page = clampText(e.page, 200);
+    const sig = (message + "|" + source).slice(0, 500);
+    const c = clientInfo(request), t = now();
+    if (c.bot) return json({ ok: true });
+    try {
+      const known = await env.DB.prepare("SELECT id FROM client_errors WHERE sig = ?").bind(sig).first();
+      if (!known) {
+        const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM client_errors").first();
+        if (n && n.n >= 500) return json({ ok: true });            // full: new kinds wait until old ones are cleared
+      }
+      await env.DB.prepare(
+        "INSERT INTO client_errors (sig, message, source, stack, page, browser, os, device, signed, count, first_seen, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) " +
+        "ON CONFLICT(sig) DO UPDATE SET count = count + 1, last_seen = excluded.last_seen, stack = excluded.stack, page = excluded.page, browser = excluded.browser, os = excluded.os, device = excluded.device, signed = excluded.signed"
+      ).bind(sig, message, source, stack, page, c.browser || "", c.os || "", c.device || "", me ? 1 : 0, t, t).run();
+    } catch (x) { /* table not created yet */ }
     return json({ ok: true });
   }
 
@@ -124,6 +150,11 @@ export async function onRequest(context) {
           const h = await db.prepare("SELECT day, path, country, ref, device, signed, n FROM page_hits WHERE day >= ? ORDER BY day").bind(new Date(t - 90 * day).toISOString().slice(0, 10)).all();
           traffic = h.results;
         } catch (e) { traffic = null; }
+        let errors = null;
+        try {
+          const er = await db.prepare("SELECT id, message, source, stack, page, browser, os, device, signed, count, first_seen, last_seen FROM client_errors ORDER BY last_seen DESC LIMIT 200").all();
+          errors = er.results;
+        } catch (e) { errors = null; }
         try {
           const w = await db.prepare("SELECT user_id, COUNT(*) AS started, SUM(CASE WHEN completed_at IS NOT NULL THEN 1 ELSE 0 END) AS done, SUM(watched_secs) AS secs FROM watch_progress GROUP BY user_id").all();
           for (const r of w.results) watch[r.user_id] = { started: r.started, done: r.done || 0, secs: r.secs || 0 };
@@ -146,7 +177,8 @@ export async function onRequest(context) {
             meta: meta && meta[u.id] ? (({ user_id, ...rest }) => rest)(meta[u.id]) : null,
             watch: watch && watch[u.id] ? watch[u.id] : null,
           })),
-          tracking: { meta: meta !== null, traffic: traffic !== null, watch: watch !== null },
+          tracking: { meta: meta !== null, traffic: traffic !== null, watch: watch !== null, errors: errors !== null },
+          errors: errors || [],
           traffic: traffic || [],
           joins: joins.results.map((r) => r.created_at),
           providers: Object.fromEntries(provs.results.map((r) => [r.provider, r.n])),
@@ -181,6 +213,15 @@ export async function onRequest(context) {
       if (seg[1] === "news" && seg.length === 3 && nid > 0 && method === "DELETE") {
         try {
           await db.batch([db.prepare("DELETE FROM news_reads WHERE news_id = ?").bind(nid), db.prepare("DELETE FROM news WHERE id = ?").bind(nid)]);
+        } catch (e) {}
+        return json({ ok: true });
+      }
+      // clear one error group (it's fixed) or all of them
+      if (seg[1] === "errors" && method === "DELETE") {
+        const eid = parseInt(seg[2], 10);
+        try {
+          if (seg.length === 3 && eid > 0) await db.prepare("DELETE FROM client_errors WHERE id = ?").bind(eid).run();
+          else if (seg.length === 2) await db.prepare("DELETE FROM client_errors").run();
         } catch (e) {}
         return json({ ok: true });
       }

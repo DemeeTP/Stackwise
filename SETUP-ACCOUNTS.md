@@ -106,3 +106,16 @@ CREATE TABLE IF NOT EXISTS watch_progress (user_id INTEGER NOT NULL, video_id TE
 - **user_meta**: where each person signed up from (country/city from Cloudflare, never the IP), device, browser, OS, the site that sent them and their first page, plus where they were last seen. People who joined before v144 get "last seen" data on their next visit.
 - **page_hits**: anonymous daily page-view counts (page, country, source, device). No ids.
 - **watch_progress**: what each person actually played of each YouTube video, in 10-second pieces. A video counts as watched at 90%, and the Watched button stays locked until then. Until this table exists, the site falls back to the old behaviour.
+
+## Errors people hit (v169)
+
+The dashboard's **Errors people hit** panel lists bugs real visitors run into in their browser (grouped by kind, with how often, which page and which browser). It needs one table. In Cloudflare → D1 → `devops-study` → **Console**, paste this and run it once:
+
+```sql
+CREATE TABLE IF NOT EXISTS client_errors (id INTEGER PRIMARY KEY AUTOINCREMENT, sig TEXT NOT NULL UNIQUE, message TEXT NOT NULL, source TEXT NOT NULL DEFAULT '', stack TEXT NOT NULL DEFAULT '', page TEXT NOT NULL DEFAULT '', browser TEXT NOT NULL DEFAULT '', os TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', signed INTEGER NOT NULL DEFAULT 0, count INTEGER NOT NULL DEFAULT 1, first_seen INTEGER NOT NULL, last_seen INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_client_errors_last ON client_errors(last_seen);
+```
+
+- Only errors from the site's own code are sent. Browser extensions, YouTube's player and network blips are ignored, and each page load sends at most 5.
+- No IP addresses or user ids are stored, just the browser, OS, device type and whether the person was signed in.
+- Click **Fixed** once you've shipped a fix. If it happens again, it comes back.

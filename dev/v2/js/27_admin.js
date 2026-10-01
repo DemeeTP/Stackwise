@@ -102,6 +102,7 @@
             '<div class="panel"><div class="adm-panel-head"><h3>Last seen</h3></div><div id="admSeen"></div></div>' +
           '</div>' +
         '</div>' +
+        '<div class="panel" id="admErrorsPanel"><div class="adm-panel-head"><h3>Errors people hit <small class="adm-count" id="admErrCount"></small></h3><small class="stat-sub">From real visitors, grouped by kind</small></div><div id="admErrors"></div></div>' +
         '<div class="panel" id="admTrafficPanel"><div class="adm-panel-head"><h3>Visitors</h3><small class="stat-sub">Anonymous page views, everyone included</small></div><div id="admTraffic"></div></div>' +
         '<div class="panel"><div class="adm-panel-head"><h3>Learning across the site</h3><small class="stat-sub" id="admLearnSub"></small></div><div id="admLearn"></div></div>' +
         '<div class="panel adm-users-panel" id="admUsersPanel"><div class="adm-panel-head"><h3>Users <small class="adm-count" id="admUsersCount"></small></h3>' +
@@ -121,7 +122,7 @@
         '</div>';
       dpAdmEl('admUserQ').value = dpAdm.q;
     }
-    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintTraffic(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
+    dpAdmPaintKpis(); dpAdmPaintChart(); dpAdmPaintErrors(); dpAdmPaintTraffic(); dpAdmPaintProviders(); dpAdmPaintSeen(); dpAdmPaintLearn(); dpAdmPaintUsers(); dpAdmPaintInbox(); dpAdmPaintReviews(); dpAdmPaintNews();
     dpAdmPaintUpdated();
   }
   function dpAdmPaintUpdated(){
@@ -391,6 +392,26 @@
   }
 
   // ---------- traffic: anonymous page views ----------
+  function dpAdmPaintErrors(){
+    var el = dpAdmEl('admErrors'), d = dpAdm.data; if(!el) return;
+    var cnt = dpAdmEl('admErrCount');
+    if(!d.tracking || !d.tracking.errors){ if(cnt) cnt.textContent = ''; el.innerHTML = '<p class="adm-empty">Error reports need the v169 SQL (see SETUP-ACCOUNTS.md). Run it once in the D1 console and this fills up.</p>'; return; }
+    var list = d.errors || [];
+    if(cnt) cnt.textContent = list.length ? list.length : '';
+    if(!list.length){ el.innerHTML = '<div class="adm-empty adm-empty-big">' + DP_ICONS.check + '<span>No errors reported. Nice.</span></div>'; return; }
+    el.innerHTML = '<div class="adm-err-bar"><span class="adm-muted">Newest first. Fix the bug, push, then mark it fixed; if it happens again it comes back.</span>' +
+        '<button type="button" class="btn btn-xs' + (dpAdm.confirm === 'errAll' ? ' adm-del confirm' : '') + '" data-adm-err-clear>' + (dpAdm.confirm === 'errAll' ? 'Clear all for good?' : 'Clear all') + '</button></div>' +
+      '<ul class="adm-errs">' + list.map(function(x){
+        var who = [x.browser, x.os, x.device].filter(Boolean).join(' · ') + (x.signed ? ' · signed in' : ' · guest');
+        return '<li class="adm-err" data-err-id="' + x.id + '">' +
+          '<div class="adm-err-top"><code class="adm-err-msg">' + dpEsc(x.message) + '</code><span class="adm-err-n" title="Times it happened">×' + dpAdmNum(x.count) + '</span></div>' +
+          '<div class="adm-err-meta"><span>' + dpEsc(x.source || '') + '</span><span>on <code>' + dpEsc(x.page || '/') + '</code></span><span>' + dpEsc(who) + '</span>' +
+            '<time title="First seen ' + escapeAttr(dpAdmDate(x.first_seen, true)) + '">last ' + dpRelTime(x.last_seen) + '</time></div>' +
+          (x.stack ? '<details class="adm-err-stack"><summary>Details</summary><pre>' + dpEsc(x.stack) + '</pre></details>' : '') +
+          '<div class="adm-err-acts"><button type="button" class="btn btn-xs" data-adm-err-del="' + x.id + '">Fixed</button></div>' +
+        '</li>';
+      }).join('') + '</ul>';
+  }
   function dpAdmPaintTraffic(){
     var el = dpAdmEl('admTraffic'); if(!el) return;
     var d = dpAdm.data;
@@ -500,6 +521,27 @@
     if((b = e.target.closest('[data-adm-openrev]'))){
       var key = b.getAttribute('data-adm-openrev'), row = dpRowByItem(key);
       dpOpenReviews(key, row ? row.title : key, row ? row.creator : '');
+      return;
+    }
+    if((b = e.target.closest('[data-adm-err-del]'))){
+      if(b.disabled) return;
+      var eid = parseInt(b.getAttribute('data-adm-err-del'), 10);
+      b.disabled = true;
+      dpApi('DELETE', '/api/admin/errors/' + eid).then(function(r){
+        if(!r.ok){ b.disabled = false; return; }
+        dpAdm.data.errors = (dpAdm.data.errors || []).filter(function(x){ return x.id !== eid; });
+        dpAdmPaintErrors();
+      });
+      return;
+    }
+    if((b = e.target.closest('[data-adm-err-clear]'))){
+      if(b.disabled) return;
+      if(dpAdm.confirm !== 'errAll'){ dpAdm.confirm = 'errAll'; dpAdmPaintErrors(); return; }
+      dpAdm.confirm = null; b.disabled = true;
+      dpApi('DELETE', '/api/admin/errors').then(function(r){
+        if(r.ok) dpAdm.data.errors = [];
+        dpAdmPaintErrors();
+      });
       return;
     }
     if((b = e.target.closest('[data-adm-copy]'))){

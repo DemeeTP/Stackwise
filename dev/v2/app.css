@@ -2837,3 +2837,17 @@
 
   /* Resources menu opens a little slower and softer */
   .mega-menu:not([hidden]){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}
+
+  /* ---------- Dashboard: errors people hit (v169) ---------- */
+  .adm-err-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 12px; font-size:0.82rem;}
+  .adm-errs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; max-height:520px; overflow:auto;}
+  .adm-err{padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--paper-raised); border-left:3px solid var(--incorrect, #EF4444);}
+  .adm-err-top{display:flex; align-items:flex-start; gap:10px;}
+  .adm-err-msg{flex:1; min-width:0; font-size:0.84rem; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); background:none; padding:0;}
+  .adm-err-n{flex:none; font-weight:800; font-size:0.8rem; padding:2px 8px; border-radius:99px; color:#EF4444; background:color-mix(in srgb, #EF4444 14%, transparent);}
+  .adm-err-meta{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:6px; font-size:0.76rem; color:var(--ink-soft); overflow-wrap:anywhere;}
+  .adm-err-meta time{margin-left:auto; white-space:nowrap;}
+  .adm-err-stack{margin-top:8px; font-size:0.76rem;}
+  .adm-err-stack summary{cursor:pointer; color:var(--ink-soft);}
+  .adm-err-stack pre{margin:6px 0 0; padding:8px 10px; border-radius:8px; background:var(--paper); border:1px solid var(--line); overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .adm-err-acts{display:flex; justify-content:flex-end; margin-top:8px;}
