@@ -250,6 +250,21 @@
       '<span class="bdg-tip" role="tooltip"><span class="bdg-tier">' + DP_BADGE_TIERS[tier] + ' · ' + dpEsc(b.cat) + '</span><b>' + dpEsc(b.name) + '</b><span>' + dpEsc(b.desc) + '</span>' +
       (b.ok ? '<em>' + DP_ICONS.check + 'Earned</em>' : '<em>' + (b.goal > 1 ? b.cur + ' / ' + b.goal : 'Not yet') + '</em>' + (b.goal > 1 ? '<i class="bdg-bar"><i style="width:' + pct + '%"></i></i>' : '')) + '</span></button>';
   }
+  // Badge tooltips are centred on the badge; on a phone the first and last badges in a row would push them off
+  // the screen, so shift them back inside (8px from the edge). The CSS uses --dx and keeps the arrow on the badge.
+  function dpBadgeTipFit(e){
+    var b = e.target && e.target.closest && e.target.closest('.bdg');
+    var tip = b && b.querySelector('.bdg-tip');
+    if(!tip) return;
+    // worked out from the badge and the tip's width, not the tip's own box: that may still be sliding
+    var br = b.getBoundingClientRect(), w = tip.offsetWidth, vw = document.documentElement.clientWidth;
+    var left = br.left + br.width / 2 - w / 2, dx = 0;
+    if(left < 8) dx = 8 - left;
+    else if(left + w > vw - 8) dx = vw - 8 - (left + w);
+    tip.style.setProperty('--dx', Math.round(dx) + 'px');
+  }
+  document.addEventListener('pointerover', dpBadgeTipFit);
+  document.addEventListener('focusin', dpBadgeTipFit);
   function dpRenderProfile(){
     var nameEl = document.getElementById('profileName');
     if(!nameEl) return;

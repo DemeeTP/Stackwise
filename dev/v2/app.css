@@ -2940,8 +2940,38 @@
   .iv-answer-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:0.86rem;}
   .iv-answer-foot .btn svg{width:14px; height:14px;}
   .iv-empty{color:var(--ink-soft); padding:20px;}
-  @media (max-width:640px){ .iv-head{flex-direction:column-reverse; align-items:stretch;} .iv-progress{align-self:flex-end;} }
+  /* on a phone the ring sits small in the top-right corner, beside the label and title, not on a line of its own */
+  @media (max-width:640px){
+    .iv-head{display:block; position:relative;}
+    .iv-progress{position:absolute; top:-4px; right:0; width:70px; height:70px; align-content:center; row-gap:2px;}
+    .iv-progress b{font-size:1.15rem;}
+    .iv-progress span{font-size:0.56rem; margin-top:0;}
+    .iv-ring{-webkit-mask:radial-gradient(circle 29px, transparent 98%, #000); mask:radial-gradient(circle 29px, transparent 98%, #000);}
+  }
 
   /* ---------- Docs: while a chapter's text is loading (v174) ---------- */
   .learn-loading{color:var(--ink-soft); padding:24px 0; animation:dpPulse 1.4s ease-in-out infinite;}
   @keyframes dpPulse{50%{opacity:.45;}}
+
+  /* ---------- Phone width (v175) ---------- */
+  /* One-column grids size to "1fr", which never goes below the widest line inside (a long code line pushed a whole
+     Docs chapter past the screen edge). minmax(0,1fr) keeps them to the screen; wide bits scroll inside themselves. */
+  @media (max-width:720px){ .learn-shell, .learn-shell.learn-wide{grid-template-columns:minmax(0,1fr);} }
+  @media (max-width:860px){ .cs-linux-grid{grid-template-columns:minmax(0,1fr);} }
+  @media (max-width:760px){
+    .src-head-stats{flex:1 1 100%; min-width:0;}
+    .src-toolbar-right{flex-wrap:wrap; min-width:0;}
+  }
+  /* badge tooltips get nudged sideways (--dx, set in 03_profile.js) so they stay on screen; the arrow stays on the badge */
+  .bdg-tip{transform:translate(calc(-50% + var(--dx, 0px)), 4px);}
+  .bdg:hover .bdg-tip, .bdg:focus-visible .bdg-tip{transform:translate(calc(-50% + var(--dx, 0px)), 0);}
+  .bdg-tip::after{left:calc(50% - var(--dx, 0px));}
+  /* the chmod calculator's three groups of buttons are 12px too wide for a 360px phone */
+  @media (max-width:400px){
+    .chmod-calc{padding:12px 10px;}
+    .cc-groups{grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;}
+    .cc-bits{gap:3px;}
+    .cc-bit{width:25px;}
+  }
+  /* keyboard hints mean nothing on a touch screen */
+  @media (hover:none) and (pointer:coarse){ .exam-keys, .sr-foot, .cs-search kbd{display:none;} }

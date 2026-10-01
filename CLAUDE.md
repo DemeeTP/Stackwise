@@ -133,7 +133,7 @@ The local server must be running for most suites.
 - **UI:**
   - The only pop-up allowed is the "+N XP" toast. Everything else is inline or in the notifications panel (admin news only).
   - Every button must survive spam-clicking without reloading or double-firing.
-  - Check light and dark mode, and phone width.
+  - Check light and dark mode, and phone width (`npm test -- phone`). The site clips sideways overflow, so a too-wide page doesn't scroll, it cuts text off. One-column grids need `minmax(0,1fr)`, not `1fr`, or one long code line widens the whole column.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
 - **Version numbers:** each shipped change gets the next number (last shipped: **v168**). Put it in the commit message.
 
@@ -161,13 +161,14 @@ The local server must be running for most suites.
   - Support "Reply" opens a ready Gmail draft in a new tab (mailto needed a desktop mail app); "Copy email" for anything else.
   - Dashboard learning stats are checked on the server against verified data (watch tracking, XP ledger, account age). Page views only count real pages (anything else is "/other"), need the site's Origin, and skip admins.
   - Private notes are never refused by the server.
-- **v169 to v174 (not shipped yet):**
+- **v169 to v175 (not shipped yet):**
   - v169: errors real users hit go to the dashboard's "Errors people hit" panel (needs the v169 SQL in SETUP-ACCOUNTS.md). The reporter is `v2/early_errors.js`, in <head>.
   - v170: "Get started" checklist on home (`36_getstarted.js`).
   - v171: "Review your mistakes" (`37_review.js`, key `fn-mistakes-v1`): missed questions come back after 1, 3, 7, 21 days.
   - v172: Python chapters 1-5 roughly doubled (`learn/python_more_basics.py`), with "Try it yourself" boxes.
   - v173: Interview prep page `/interview` (`learn/interview.py`, `38_interview.js`, key `fn-interview-v1`).
   - v174: chapter text moved out of the page (page about 2.1 MB instead of 2.5 MB; the text is a cached file); `/docs` pages filled in on the server for search engines; sitemap and robots.txt.
+  - v175: phone width. Nothing sticks out of a 360px screen any more (Kubernetes 6, Courses header, Linux cheat sheet, badge tooltips); keyboard hints hidden on touch screens; `tests/smoke_phone.js` checks every page at 360px.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
