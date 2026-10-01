@@ -106,6 +106,10 @@ def build():
             chapters += importlib.import_module('new_' + topic.lower()).NEW_CHAPTERS
         except ImportError:
             pass
+        try:   # v167: chapters for learning from zero (setup, a first cluster, Helm, YAML, CI/CD, capstone)
+            chapters += importlib.import_module('more_' + topic.lower()).MORE_CHAPTERS
+        except ImportError:
+            pass
         chs = []
         for ch in chapters:
             chs.append('        {\n          title: ' + json.dumps(ch['title'], ensure_ascii=False) +

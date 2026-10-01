@@ -38,14 +38,14 @@ const { chromium } = require('playwright');
   const chapterItems = await page.locator('.learn-chapter-item').allTextContents();
   console.log('chapters:', chapterItems);
   const totalChapters = chapterItems.length;
-  check('Linux has 10 narrative chapters (no separate Quick reference chapter)', totalChapters === 10);
+  check('Linux has 11 narrative chapters, the last is the setup guide (no separate Quick reference chapter)', totalChapters === 11);
   check('no chapter is literally titled "Quick reference"', !chapterItems.some(t => t.trim().indexOf('Quick reference') > -1));
 
   const firstChapterTitle = await page.locator('.learn-chapter-item.active').textContent();
   console.log('current chapter heading:', firstChapterTitle);
 
   const progressText = await page.locator('.learn-progress').first().textContent();
-  check('progress label starts at 1 / 10', progressText.trim() === '1 / 10');
+  check('progress label starts at 1 / 11', progressText.trim() === '1 / 11');
 
   const prevDisabled = await page.locator('#learnPrevBtn').isDisabled();
   check('prev button disabled on chapter 1', prevDisabled === true);
@@ -57,7 +57,7 @@ const { chromium } = require('playwright');
   }
   const lastChapterTitle = (await page.locator('.learn-chapter-item.active').textContent()).trim();
   console.log('chapter title after clicking through to the end:', lastChapterTitle);
-  check('ends on the last narrative chapter', lastChapterTitle === '10Environment & shell setup');
+  check('ends on the last narrative chapter', lastChapterTitle === '11Start here: set up your practice machine');
   const nextDisabled = await page.locator('#learnNextBtn').isDisabled();
   check('next button disabled on the last chapter', nextDisabled === true);
 
@@ -68,7 +68,7 @@ const { chromium } = require('playwright');
   await page.waitForTimeout(300);
   const persistedTitle = (await page.locator('.learn-chapter-item.active').textContent()).trim();
   console.log('chapter title after reload (should persist):', persistedTitle);
-  check('chapter selection persists across reload', persistedTitle === '10Environment & shell setup');
+  check('chapter selection persists across reload', persistedTitle === '11Start here: set up your practice machine');
 
   // click a chapter nav item directly
   await page.click('.learn-chapter-item >> nth=1');

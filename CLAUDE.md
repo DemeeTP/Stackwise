@@ -31,7 +31,8 @@ dev/             NOT deployed: everything used to build and test
   v2/js/NN_name.js     the app, split into modules (see below)
   v2/*.html, app.css   page markup pieces and styles
   content/             video chapters (videos.json), video-test questions (q_*.json), essays, drills, channels, Udemy data
-  learn/               Docs chapters (topic_*.py, new_*.py, cloud_parts.py) + cheat sheets (cheats.py)
+  learn/               Docs chapters (topic_*.py, new_*.py, more_*.py, cloud_parts.py) + cheat sheets (cheats.py).
+                       New chapters go at the END of a topic (more_*.py): read ticks are stored by chapter position.
   tests/               Playwright smoke tests + run_all.mjs
   api/                 local server (local.mjs), API + OAuth tests, wrangler.local.example.toml
   brand/               Stackwise logo pack
@@ -131,7 +132,7 @@ The local server must be running for most suites.
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v165**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v166**). Put it in the commit message.
 
 ## Current state (end of Sept 2026)
 
@@ -150,6 +151,7 @@ The local server must be running for most suites.
 - **v164:** the exam can't jump between questions (Skip only, skipped ones come back at the end).
 - **v165:** test suites fixed and made rerunnable; reduced-motion CSS zeroes animation delays.
 - **v166 (not shipped yet):** the motion rule, final: a click goes straight to the new screen. The old view disappears at once (never shown behind or fading out) and the new one fades in with a small rise (0.55s). Applies to page switches, inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views) and exam questions. Menus close instantly whatever you click (the Resources menu only animates when opening). Don't bring back fade-outs or "ghost" copies of the old page: the owner rejected both.
+- **v167 (not shipped yet):** Docs for learning from zero: Linux 11 "Start here: set up your practice machine" (linked from a callout at the top of Linux 1), Kubernetes 6 "Your first cluster, hands-on" and 7 "Helm, Jobs, CronJobs & DaemonSets", DevOps 8 "YAML in 15 minutes", 9 "A complete CI/CD pipeline" and 10 "Capstone: ship an app end to end". 64 chapters now.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
