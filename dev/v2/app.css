@@ -2851,3 +2851,28 @@
   .adm-err-stack summary{cursor:pointer; color:var(--ink-soft);}
   .adm-err-stack pre{margin:6px 0 0; padding:8px 10px; border-radius:8px; background:var(--paper); border:1px solid var(--line); overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;}
   .adm-err-acts{display:flex; justify-content:flex-end; margin-top:8px;}
+
+  /* ---------- Home: Get started checklist (v170) ---------- */
+  .home-gs{margin:0 0 48px; padding:22px 22px 18px; border-radius:20px; border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow-1);}
+  .home-gs[hidden]{display:none !important;}
+  .gs-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px;}
+  .gs-head h2{margin:0 0 4px; padding:0; border:0; font-size:1.3rem;}
+  .gs-head p{margin:0; color:var(--ink-soft); font-size:0.9rem; line-height:1.5; max-width:560px;}
+  .gs-progress{flex:none; display:flex; align-items:baseline; gap:3px; font-family:var(--mono);}
+  .gs-progress b{font-size:1.6rem; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .gs-progress span{color:var(--ink-soft); font-size:0.9rem;}
+  .gs-bar{height:6px; margin:14px 0 6px; border-radius:99px; background:color-mix(in srgb, var(--ink) 10%, transparent); overflow:hidden;}
+  .gs-bar i{display:block; height:100%; background:var(--grad); border-radius:inherit; transition:width .6s var(--ease);}
+  .gs-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 18px;}
+  .gs-step{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line);}
+  .gs-ic{flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:var(--g2); background:color-mix(in srgb, var(--g2) 12%, transparent);}
+  .gs-ic svg{width:17px; height:17px;}
+  .gs-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .gs-text b{font-size:0.92rem;}
+  .gs-text small{color:var(--ink-soft); font-size:0.8rem; line-height:1.4;}
+  .gs-step .btn{flex:none;}
+  .gs-step.done .gs-ic{color:var(--correct); background:var(--correct-soft);}
+  .gs-step.done .gs-text b{color:var(--ink-soft); text-decoration:line-through; text-decoration-color:color-mix(in srgb, var(--ink-soft) 60%, transparent);}
+  .gs-done{flex:none; font-size:0.78rem; font-weight:700; color:var(--correct);}
+  .gs-foot{display:flex; justify-content:flex-end; margin-top:10px; font-size:0.85rem;}
+  @media (max-width:720px){ .gs-list{grid-template-columns:1fr;} .home-gs{padding:18px 16px 14px;} }
