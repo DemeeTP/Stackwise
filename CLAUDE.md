@@ -4,7 +4,7 @@ A free site for learning DevOps: Docs, video courses with tests, an exam, essays
 
 ## Stack
 
-- **Hosting:** Cloudflare Pages, repo `DemeeTP/Devops-site`, branch `master`. Pushing to master deploys. Pages serves `public/` plus `functions/`.
+- **Hosting:** Cloudflare Pages, repo `DemeeTP/Stackwise` (renamed from `Devops-site` in Oct 2026; the old URL redirects), branch `master`. Pushing to master deploys. Pages serves `public/` plus `functions/`.
 - **Frontend:** one big single-page app, `public/index.html`. It is **built**, never edited by hand (see Build).
 - **Backend:** Pages Functions.
   - `functions/_middleware.js` loads the signed-in user, sets security headers and calls `touchUser`.
@@ -147,9 +147,9 @@ The local server must be running for most suites.
   - Every button must survive spam-clicking without reloading or double-firing.
   - Check light and dark mode, and phone width (`npm test -- phone`). The site clips sideways overflow, so a too-wide page doesn't scroll, it cuts text off. One-column grids need `minmax(0,1fr)`, not `1fr`, or one long code line widens the whole column.
 - **Writing style for site copy and replies:** casual, short, direct. No em dashes. No fake enthusiasm.
-- **Version numbers:** each shipped change gets the next number (last shipped: **v168**). Put it in the commit message.
+- **Version numbers:** each shipped change gets the next number (last shipped: **v183**). Put it in the commit message.
 
-## Current state (end of Sept 2026)
+## Current state (mid Oct 2026, everything up to v183 shipped)
 
 - **v145:** Challenges for all 8 topics, New set, new landing page.
 - **v146:** the Stackwise rebrand. Owl logo in the header and footer, favicons, link-preview image `og-v3.png`, titles and legal pages.
@@ -167,13 +167,13 @@ The local server must be running for most suites.
 - **v165:** test suites fixed and made rerunnable; reduced-motion CSS zeroes animation delays.
 - **v166:** the motion rule, final: a click goes straight to the new screen. The old view disappears at once (never shown behind or fading out) and the new one fades in with a small rise (0.55s). Applies to page switches, inner buttons (Courses topics/filters, Docs chapters, cheat sheet topics, notes tabs, Challenges views) and exam questions. Menus close instantly whatever you click (the Resources menu only animates when opening). Don't bring back fade-outs or "ghost" copies of the old page: the owner rejected both.
 - **v167:** Docs for learning from zero: Linux 11 "Start here: set up your practice machine" (linked from a callout at the top of Linux 1), Kubernetes 6 "Your first cluster, hands-on" and 7 "Helm, Jobs, CronJobs & DaemonSets", DevOps 8 "YAML in 15 minutes", 9 "A complete CI/CD pipeline" and 10 "Capstone: ship an app end to end". 64 chapters now.
-- **v168 (not shipped yet):**
+- **v168:**
   - Docs read ticks are saved by permanent chapter id (old "Topic:position" marks are converted on load, and the merge in `early_sync.js` converts them too, using `window.DP_CH_IDS` from the page head).
   - Guests get one free Docs chapter (Linux 1). Other topics in the Resources menu ask them to sign up; other chapter URLs land on the free one with sign up open.
   - Support "Reply" opens a ready Gmail draft in a new tab (mailto needed a desktop mail app); "Copy email" for anything else.
   - Dashboard learning stats are checked on the server against verified data (watch tracking, XP ledger, account age). Page views only count real pages (anything else is "/other"), need the site's Origin, and skip admins.
   - Private notes are never refused by the server.
-- **v169 to v175 (not shipped yet):**
+- **v169 to v175:**
   - v169: errors real users hit go to the dashboard's "Errors people hit" panel (needs the v169 SQL in SETUP-ACCOUNTS.md). The reporter is `v2/early_errors.js`, in <head>.
   - v170: "Get started" checklist on home (`36_getstarted.js`).
   - v171: "Review your mistakes" (`37_review.js`, key `fn-mistakes-v1`): missed questions come back after 1, 3, 7, 21 days.
@@ -181,14 +181,14 @@ The local server must be running for most suites.
   - v173: Interview prep page `/interview` (`learn/interview.py`, `38_interview.js`, key `fn-interview-v1`).
   - v174: chapter text moved out of the page (page about 2.1 MB instead of 2.5 MB; the text is a cached file); `/docs` pages filled in on the server for search engines; sitemap and robots.txt.
   - v175: phone width. Nothing sticks out of a 360px screen any more (Kubernetes 6, Courses header, Linux cheat sheet, badge tooltips); keyboard hints hidden on touch screens; `tests/smoke_phone.js` checks every page at 360px.
-- **v176 (not shipped yet):** 65 new diagrams, so every Docs chapter has at least one (`learn/figs_*.py`). On a phone a diagram keeps a readable size and scrolls sideways inside its box. `smoke_learn_diagrams` checks every chapter.
-- **v177 (not shipped yet):** accessibility. An axe-core scan of every main page (guest and signed in, light and dark, desktop and phone) went from 296 problems to 0. Text in brand colours uses the `--g1-text`, `--g2-text`, `--g3-text`, `--gold-text`, `--flame-text` and `--ok-text` tokens (4.5:1 or better in both themes); use them, not `--g1` etc., for any coloured text. The home loop's stages are real links (no longer inside aria-hidden), hidden home slides are `inert`, and diagram scroll boxes become keyboard-focusable only while they actually scroll (`40_a11y.js`). `tests/smoke_a11y.js` fails on any WCAG A/AA violation.
-- **v178 (not shipped yet):** link previews and search titles for every public page, not just /docs (`lib/page_meta.js`, `tests/smoke_meta.js`). Challenge topic pages added to the sitemap.
-- **v179 (not shipped yet):** GitHub Actions CI (see CI above). Four suites no longer hard-code the cloud container's browser path.
-- **v180 (not shipped yet):** four new chapters, 68 now. Docker 6 "Registries and image security" (`learn/more_docker.py`); DevOps 11 "Security in the pipeline (DevSecOps)", 12 "GitOps with Argo CD" and 13 "Terraform in practice" (`learn/devops_v180.py`, appended by `more_devops.py`), each with diagrams. No library video covers Argo CD yet, so DevOps 12 links none (`smoke_learn` knows).
-- **v181 (not shipped yet):** start-up about twice as fast on phones (2.9 s to 1.7 s first visit, 2.2 s to 1.1 s return visits, 4x slowed CPU). The old base page's edit mode re-wired every editable element after each practice card was drawn; edit mode has no button any more, so that pass now skips itself when there are no stored edits (`build_v2.py`). Splitting the page into separate cached files was measured too and gave nothing (return visits already get a 304), so it wasn't done. CI actions moved to Node 24 versions, with read-only permissions.
-- **v182 (not shipped yet):** installable app and offline use. `public/manifest.webmanifest` and `public/icons/` (owl, plus a full-bleed maskable icon). The service worker is built from `v2/sw.js` into `public/sw.js` with a new version per build: pages always come from the network first (offline: the saved app shell), `/assets/*` cache-first (content-named), never `/api` or `/auth`. Kill switch: `DP_SW_ON = false` in `41_pwa.js`, then deploy. Test browsers skip the worker (`navigator.webdriver`); `tests/smoke_pwa.js` turns it on and checks offline Docs and cheat sheets for a signed-in user. Settings has an App section with an Install button when the browser offers one. The page-view ping no longer throws when offline.
-- **v183 (not shipped yet):** certificates. A 10-question test per topic drawn from a server-only bank of 16 (`dev/learn/cert_bank.py`), options shuffled, 8 to pass, 15 minutes, one try per topic a day (an abandoned test counts). A pass issues a certificate (+50 XP) with a public page `/cert/<id>` and an "Add to LinkedIn" link; a fail lists the chapters to read. Needs the v183 SQL in SETUP-ACCOUNTS.md; until then the page says it isn't switched on. Tests: `api/certs_test.mjs` (in `npm run test:api`) and `tests/smoke_certs.js`. Privacy policy and help center mention it. To change the rules (questions per test, pass mark, minutes, retry hours), edit the constants at the bottom of `cert_bank.py`.
+- **v176:** 65 new diagrams, so every Docs chapter has at least one (`learn/figs_*.py`). On a phone a diagram keeps a readable size and scrolls sideways inside its box. `smoke_learn_diagrams` checks every chapter.
+- **v177:** accessibility. An axe-core scan of every main page (guest and signed in, light and dark, desktop and phone) went from 296 problems to 0. Text in brand colours uses the `--g1-text`, `--g2-text`, `--g3-text`, `--gold-text`, `--flame-text` and `--ok-text` tokens (4.5:1 or better in both themes); use them, not `--g1` etc., for any coloured text. The home loop's stages are real links (no longer inside aria-hidden), hidden home slides are `inert`, and diagram scroll boxes become keyboard-focusable only while they actually scroll (`40_a11y.js`). `tests/smoke_a11y.js` fails on any WCAG A/AA violation.
+- **v178:** link previews and search titles for every public page, not just /docs (`lib/page_meta.js`, `tests/smoke_meta.js`). Challenge topic pages added to the sitemap.
+- **v179:** GitHub Actions CI (see CI above). Four suites no longer hard-code the cloud container's browser path.
+- **v180:** four new chapters, 68 now. Docker 6 "Registries and image security" (`learn/more_docker.py`); DevOps 11 "Security in the pipeline (DevSecOps)", 12 "GitOps with Argo CD" and 13 "Terraform in practice" (`learn/devops_v180.py`, appended by `more_devops.py`), each with diagrams. No library video covers Argo CD yet, so DevOps 12 links none (`smoke_learn` knows).
+- **v181:** start-up about twice as fast on phones (2.9 s to 1.7 s first visit, 2.2 s to 1.1 s return visits, 4x slowed CPU). The old base page's edit mode re-wired every editable element after each practice card was drawn; edit mode has no button any more, so that pass now skips itself when there are no stored edits (`build_v2.py`). Splitting the page into separate cached files was measured too and gave nothing (return visits already get a 304), so it wasn't done. CI actions moved to Node 24 versions, with read-only permissions.
+- **v182:** installable app and offline use. `public/manifest.webmanifest` and `public/icons/` (owl, plus a full-bleed maskable icon). The service worker is built from `v2/sw.js` into `public/sw.js` with a new version per build: pages always come from the network first (offline: the saved app shell), `/assets/*` cache-first (content-named), never `/api` or `/auth`. Kill switch: `DP_SW_ON = false` in `41_pwa.js`, then deploy. Test browsers skip the worker (`navigator.webdriver`); `tests/smoke_pwa.js` turns it on and checks offline Docs and cheat sheets for a signed-in user. Settings has an App section with an Install button when the browser offers one. The page-view ping no longer throws when offline.
+- **v183:** certificates. A 10-question test per topic drawn from a server-only bank of 16 (`dev/learn/cert_bank.py`), options shuffled, 8 to pass, 15 minutes, one try per topic a day (an abandoned test counts). A pass issues a certificate (+50 XP) with a public page `/cert/<id>` and an "Add to LinkedIn" link; a fail lists the chapters to read. Needs the v183 SQL in SETUP-ACCOUNTS.md; until then the page says it isn't switched on. Tests: `api/certs_test.mjs` (in `npm run test:api`) and `tests/smoke_certs.js`. Privacy policy and help center mention it. To change the rules (questions per test, pass mark, minutes, retry hours), edit the constants at the bottom of `cert_bank.py`.
 - **Still pending (owner's dashboard steps):**
   - Run the v169 and v183 SQL in the D1 console (SETUP-ACCOUNTS.md) if not done yet.
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
