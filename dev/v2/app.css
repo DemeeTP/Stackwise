@@ -2975,3 +2975,33 @@
   }
   /* keyboard hints mean nothing on a touch screen */
   @media (hover:none) and (pointer:coarse){ .exam-keys, .sr-foot, .cs-search kbd{display:none;} }
+
+/* v176: Docs diagrams drawn at build time by learn/dg.py. Colours are theme tokens, so light and dark both work.
+   On a phone a diagram keeps a readable size and scrolls sideways inside its own box. */
+.learn-diagram.dg svg{max-width:min(100%, var(--dgw, 680px));}
+.learn-diagram.dg .dg-scroll{overflow-x:auto; overscroll-behavior-x:contain;}
+@media (max-width:640px){ .learn-diagram.dg svg{min-width:min(var(--dgw, 540px), 540px); max-width:none;} }
+@media (max-width:560px){ .learn-diagram.dg .dg-scroll::before{content:"Swipe sideways to see all of it"; display:block; position:sticky; left:0; font-family:var(--sans); font-size:0.72rem; color:var(--ink-soft); margin-bottom:6px;} }
+.dg .b{fill:var(--paper); stroke:var(--line); stroke-width:1.5;}
+.dg .b.hi{fill:var(--accent-soft); stroke:var(--accent);}
+.dg .b.ok{fill:var(--correct-soft); stroke:var(--correct);}
+.dg .b.bad{fill:var(--incorrect-soft); stroke:var(--incorrect);}
+.dg .b.warn{fill:var(--needs-soft); stroke:var(--needs);}
+.dg .b.mut{fill:none; stroke:var(--ink-soft); stroke-dasharray:4 3; opacity:.8;}
+.dg .g{fill:none; stroke:var(--ink-soft); stroke-width:1.2; stroke-dasharray:5 4; opacity:.7;}
+.dg .g.hi{stroke:var(--accent); opacity:1;} .dg .g.ok{stroke:var(--correct); opacity:1;} .dg .g.bad{stroke:var(--incorrect); opacity:1;} .dg .g.warn{stroke:var(--needs); opacity:1;}
+.dg text{fill:var(--ink); white-space:pre;}
+.dg .tm, .dg .tc{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+.dg .tb{font-weight:700;}
+.dg .t2, .dg .tl{fill:var(--ink-soft);}
+.dg .tc{fill:var(--ink);}
+.dg .ta{fill:var(--accent);}
+.dg .tg{fill:var(--ink-soft); font-weight:700; letter-spacing:.03em;}
+.dg .tg.hi{fill:var(--accent);} .dg .tg.ok, .dg text.ok{fill:var(--correct);} .dg .tg.bad, .dg text.bad{fill:var(--incorrect);} .dg .tg.warn, .dg text.warn{fill:var(--needs);}
+.dg .ln{fill:none; stroke:var(--ink-soft); stroke-width:1.6; stroke-linejoin:round;}
+.dg .ln.hi{stroke:var(--accent);} .dg .ln.ok{stroke:var(--correct);} .dg .ln.bad{stroke:var(--incorrect);} .dg .ln.warn{stroke:var(--needs);}
+.dg .ln.dash{stroke-dasharray:5 4;}
+.dg .mk{fill:var(--ink-soft);} .dg .mk.hi{fill:var(--accent);} .dg .mk.ok{fill:var(--correct);} .dg .mk.bad{fill:var(--incorrect);} .dg .mk.warn{fill:var(--needs);}
+.dg .c{fill:var(--paper); stroke:var(--ink-soft); stroke-width:1.6;}
+.dg .c.hi{fill:var(--accent); stroke:var(--accent);} .dg .c.ok{fill:var(--correct); stroke:var(--correct);} .dg .c.bad{fill:var(--incorrect); stroke:var(--incorrect);} .dg .c.warn{fill:var(--needs); stroke:var(--needs);}
+.dg .tw{fill:var(--paper);}

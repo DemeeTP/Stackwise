@@ -35,6 +35,9 @@ dev/             NOT deployed: everything used to build and test
   learn/               Docs chapters (topic_*.py, new_*.py, more_*.py, cloud_parts.py) + cheat sheets (cheats.py).
                        Every chapter has a permanent id (topic/slug-of-title, made in learn/build.py); read ticks are saved
                        under it. If you ever rename a chapter, add 'id': '<old id>' to it so nobody loses their ticks.
+                       Diagrams (v176): learn/dg.py is a small SVG kit (boxes, arrows, groups; colours are theme tokens, so
+                       light and dark both work; every label is checked to fit its box at build time). figs_<topic>.py hold the
+                       diagrams, figures.py places each one under a chapter heading by its text. A renamed heading fails the build.
   tests/               Playwright smoke tests + run_all.mjs
   api/                 local server (local.mjs), API + OAuth tests, wrangler.local.example.toml
   brand/               Stackwise logo pack
@@ -169,6 +172,7 @@ The local server must be running for most suites.
   - v173: Interview prep page `/interview` (`learn/interview.py`, `38_interview.js`, key `fn-interview-v1`).
   - v174: chapter text moved out of the page (page about 2.1 MB instead of 2.5 MB; the text is a cached file); `/docs` pages filled in on the server for search engines; sitemap and robots.txt.
   - v175: phone width. Nothing sticks out of a 360px screen any more (Kubernetes 6, Courses header, Linux cheat sheet, badge tooltips); keyboard hints hidden on touch screens; `tests/smoke_phone.js` checks every page at 360px.
+- **v176 (not shipped yet):** 65 new diagrams, so every Docs chapter has at least one (`learn/figs_*.py`). On a phone a diagram keeps a readable size and scrolls sideways inside its box. `smoke_learn_diagrams` checks every chapter.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
