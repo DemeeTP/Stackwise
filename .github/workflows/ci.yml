@@ -1,0 +1,78 @@
+# v179: build and test every push and pull request. Cloudflare Pages still deploys master on its own; this
+# shows on each commit and PR whether the build is up to date and the test suites pass.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: dev
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: dev/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Build
+        run: python v2/build_v2.py
+
+      - name: Built files are committed
+        # The sitemap carries today's date, so it is left out of this check.
+        working-directory: .
+        run: |
+          if ! git diff --exit-code --stat -- . ':(exclude)public/sitemap.xml'; then
+            echo "::error::The build changed files. Run 'python v2/build_v2.py' in dev/ and commit the result."
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain --untracked-files=all -- public lib)" ]; then
+            git status --porcelain -- public lib
+            echo "::error::The build made new files. Commit them (for example public/assets/docs.<hash>.json)."
+            exit 1
+          fi
+
+      - name: Start the local site
+        run: |
+          nohup npm run dev -- --reset > local-site.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fs -o /dev/null http://127.0.0.1:8788/; then echo "up after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          cat local-site.log
+          exit 1
+
+      - name: Test suites
+        run: npm test
+
+      - name: API and sign-in checks
+        run: |
+          npm run test:api
+          npm run test:oauth
+
+      - name: Local site log
+        if: failure()
+        run: tail -n 200 local-site.log

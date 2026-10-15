@@ -124,6 +124,10 @@ The local server must be running for most suites.
 - Headless Chrome is treated as a bot, so it doesn't create `page_hits`.
 - In a Claude Code cloud container the preinstalled Chromium can be older than the Playwright npm installs. If tests say the browser executable doesn't exist, run `npm install --no-save playwright@<version matching /opt/pw-browsers>` (1.56 for chromium-1194), then restore `package-lock.json`.
 
+## CI (v179)
+
+`.github/workflows/ci.yml` runs on every push and pull request: install, build, check that the built files are committed (the sitemap's date is ignored), start the local site, then `npm test`, `npm run test:api` and `npm run test:oauth`. It doesn't block Cloudflare's deploy of master; it tells you on each commit and PR whether it's safe. Suites launch Chromium through `require('./_paths').LAUNCH`, never a hard-coded browser path.
+
 ## Rules from the owner (always)
 
 - **Never push, deploy or run destructive git** unless he asks. Show him what changed and let him ship. His alias is `git ship "vNNN: message"` (commit + push).
@@ -177,6 +181,7 @@ The local server must be running for most suites.
 - **v176 (not shipped yet):** 65 new diagrams, so every Docs chapter has at least one (`learn/figs_*.py`). On a phone a diagram keeps a readable size and scrolls sideways inside its box. `smoke_learn_diagrams` checks every chapter.
 - **v177 (not shipped yet):** accessibility. An axe-core scan of every main page (guest and signed in, light and dark, desktop and phone) went from 296 problems to 0. Text in brand colours uses the `--g1-text`, `--g2-text`, `--g3-text`, `--gold-text`, `--flame-text` and `--ok-text` tokens (4.5:1 or better in both themes); use them, not `--g1` etc., for any coloured text. The home loop's stages are real links (no longer inside aria-hidden), hidden home slides are `inert`, and diagram scroll boxes become keyboard-focusable only while they actually scroll (`40_a11y.js`). `tests/smoke_a11y.js` fails on any WCAG A/AA violation.
 - **v178 (not shipped yet):** link previews and search titles for every public page, not just /docs (`lib/page_meta.js`, `tests/smoke_meta.js`). Challenge topic pages added to the sitemap.
+- **v179 (not shipped yet):** GitHub Actions CI (see CI above). Four suites no longer hard-code the cloud container's browser path.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
