@@ -23,7 +23,7 @@ A free site for learning DevOps: Docs, video courses with tests, an exam, essays
 ## Layout
 
 ```
-public/          deployed: index.html (built), favicon.svg, favicon-32.png, apple-touch-icon.png, og-v3.png (link preview), bookmarks.json (courses/videos), edits.json
+public/          deployed: index.html (built), sw.js (built), manifest.webmanifest, icons/, favicon.svg, favicon-32.png, apple-touch-icon.png, og-v3.png (link preview), bookmarks.json (courses/videos), edits.json
 functions/ lib/  deployed server code
 schema.sql       D1 tables
 SETUP-ACCOUNTS.md  dashboard steps + SQL for each backend version (owner follows it)
@@ -92,6 +92,7 @@ Main modules:
 | `33_adpreview` | owner-only ad preview |
 | `34_tour` | guest tour |
 | `40_a11y` | keyboard access for sideways-scrolling diagram boxes |
+| `41_pwa` | service worker registration, kill switch, Settings → App install button |
 | `99_init` | page titles, init |
 
 ## Run locally
@@ -184,6 +185,7 @@ The local server must be running for most suites.
 - **v179 (not shipped yet):** GitHub Actions CI (see CI above). Four suites no longer hard-code the cloud container's browser path.
 - **v180 (not shipped yet):** four new chapters, 68 now. Docker 6 "Registries and image security" (`learn/more_docker.py`); DevOps 11 "Security in the pipeline (DevSecOps)", 12 "GitOps with Argo CD" and 13 "Terraform in practice" (`learn/devops_v180.py`, appended by `more_devops.py`), each with diagrams. No library video covers Argo CD yet, so DevOps 12 links none (`smoke_learn` knows).
 - **v181 (not shipped yet):** start-up about twice as fast on phones (2.9 s to 1.7 s first visit, 2.2 s to 1.1 s return visits, 4x slowed CPU). The old base page's edit mode re-wired every editable element after each practice card was drawn; edit mode has no button any more, so that pass now skips itself when there are no stored edits (`build_v2.py`). Splitting the page into separate cached files was measured too and gave nothing (return visits already get a 304), so it wasn't done. CI actions moved to Node 24 versions, with read-only permissions.
+- **v182 (not shipped yet):** installable app and offline use. `public/manifest.webmanifest` and `public/icons/` (owl, plus a full-bleed maskable icon). The service worker is built from `v2/sw.js` into `public/sw.js` with a new version per build: pages always come from the network first (offline: the saved app shell), `/assets/*` cache-first (content-named), never `/api` or `/auth`. Kill switch: `DP_SW_ON = false` in `41_pwa.js`, then deploy. Test browsers skip the worker (`navigator.webdriver`); `tests/smoke_pwa.js` turns it on and checks offline Docs and cheat sheets for a signed-in user. Settings has an App section with an Install button when the browser offers one. The page-view ping no longer throws when offline.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

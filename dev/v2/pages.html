@@ -42,6 +42,7 @@
         <nav class="settings-nav" aria-label="Settings sections">
           <button type="button" class="on" data-jump="setProfile">Profile details</button>
           <button type="button" data-jump="setAccount">Account</button>
+          <button type="button" data-jump="setApp">App</button>
         </nav>
         <div>
           <div class="panel settings-section" id="setProfile">
@@ -86,6 +87,13 @@
             <h2>Account</h2>
             <div id="accountBody"><p class="stat-sub">Checking…</p></div>
           </div>
+
+          <div class="panel settings-section" id="setApp">
+            <h2>App</h2>
+            <p class="stat-sub">Install Stackwise on your phone or computer. It opens in its own window from your home screen, and the Docs and cheat sheets you've opened keep working without internet.</p>
+            <div class="modal-actions" style="justify-content:flex-start"><button type="button" class="btn btn-grad" id="pwaInstallBtn" hidden>Install Stackwise</button></div>
+            <p class="hint" id="pwaHint"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -108,6 +116,7 @@
       <div class="help-list" id="helpList">
         <details data-cat="start"><summary>What is Stackwise?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and Challenges, missions you solve in a pretend Linux terminal.</p></details>
         <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
+        <details data-cat="start"><summary>Can I install it as an app, or use it offline?</summary><p>Yes. Settings → App has an Install button when your browser supports it; on iPhone or iPad, open the site in Safari, tap Share, then Add to Home Screen. Docs and cheat sheets you've opened work without internet. Progress you make offline is saved on the device and syncs the next time you're online.</p></details>
         <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
         <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
         <details data-cat="account"><summary>What's the difference between Sign up and Log in?</summary><p><b>Sign up</b> creates your account the first time: you pick a username and agree to the Terms. <b>Log in</b> is for coming back. If you try to log in with a Google or GitHub account that hasn't signed up yet, you'll be asked to sign up first.</p></details>

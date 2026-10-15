@@ -572,6 +572,9 @@ rep("""  function refreshEditableEls(){
     return false;
   }""")
 
+# v182: installable app. The manifest and icons live in public/; the service worker is built below from v2/sw.js.
+rep('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="apple-mobile-web-app-title" content="Stackwise">')
+
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys
 _sys.path.insert(0, LEARN)
@@ -668,5 +671,16 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
         'User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /auth/', 'Disallow: /admin', '', 'Sitemap: ' + SITE + '/sitemap.xml', '']))
     open(os.path.join(_pub, '_headers'), 'w', encoding='utf-8', newline=NL).write(NL.join([
         '# Files under /assets/ are named after their content, so they can be cached for good.',
-        '/assets/*', '  Cache-Control: public, max-age=31536000, immutable', '']))
+        '/assets/*', '  Cache-Control: public, max-age=31536000, immutable',
+        '# v182: browsers must always check for a new service worker and manifest.',
+        '/sw.js', '  Cache-Control: no-cache',
+        '/manifest.webmanifest', '  Cache-Control: no-cache', '  Content-Type: application/manifest+json', '']))
+    # v182: the service worker. Its version changes with the page, so each deploy installs a fresh one.
+    _sw_version = _hashlib.sha256((s + DOCS_ASSET).encode('utf-8')).hexdigest()[:12]
+    _precache = ['/', '/bookmarks.json', '/edits.json', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', DOCS_ASSET]
+    _sw = open(os.path.join(HERE, 'sw.js'), encoding='utf-8').read()
+    assert '__VERSION__' in _sw and '__PRECACHE__' in _sw
+    open(os.path.join(_pub, 'sw.js'), 'w', encoding='utf-8', newline=NL).write(
+        '// Built from dev/v2/sw.js by build_v2.py. Do not edit: rebuild instead.' + NL +
+        _sw.replace("'__VERSION__'", json.dumps(_sw_version)).replace('__PRECACHE__', json.dumps(_precache)))
     print('docs', DOCS_ASSET, len(_docs_json) // 1024, 'KB;', len(_urls), 'urls in sitemap.xml')

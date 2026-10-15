@@ -7,7 +7,7 @@ const { BASE } = require('./_paths');
 const AXE = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const PAGES = ['/', '/docs/linux/2', '/docs/kubernetes/1', '/cheat-sheets', '/sources', '/exam', '/challenges', '/interview',
-  '/notes', '/profile', '/essay', '/tools', '/privacy'];
+  '/notes', '/profile', '/settings', '/essay', '/tools', '/privacy'];
 const RUNS = [
   { who: 'guest', theme: 'light', w: 1366 },
   { who: 'guest', theme: 'dark', w: 375 },
@@ -27,7 +27,7 @@ const RUNS = [
       await page.waitForTimeout(2000);
     }
     for (const path of PAGES) {
-      if (run.who === 'guest' && (path === '/notes' || path === '/profile')) continue;
+      if (run.who === 'guest' && (path === '/notes' || path === '/profile' || path === '/settings')) continue;
       await page.goto(BASE + path);
       await page.waitForTimeout(1500);
       await page.keyboard.press('Escape').catch(() => {});
