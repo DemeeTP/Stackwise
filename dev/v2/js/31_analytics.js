@@ -24,7 +24,7 @@
       dpHitLast = path;
       var body = {path: path, ref: dpHitEntry ? document.referrer : '', entry: dpHitEntry};
       dpHitEntry = false;
-      try { fetch('/api/hit', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); } catch(e){} }, 400);
+      try { fetch('/api/hit', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(function(){}); } catch(e){} }, 400);   // v182: offline or a network blip is not an error
   }
   (function(){
     var onPage = dpOnPage;

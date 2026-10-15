@@ -1,3 +1,9 @@
 # Files under /assets/ are named after their content, so they can be cached for good.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+# v182: browsers must always check for a new service worker and manifest.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json

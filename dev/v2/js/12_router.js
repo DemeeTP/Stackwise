@@ -8,7 +8,7 @@
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview', certs: '/certificates'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';

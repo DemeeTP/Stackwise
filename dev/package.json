@@ -7,10 +7,11 @@
     "dev": "node api/local.mjs",
     "sync": "node api/local.mjs --sync",
     "test": "node tests/run_all.mjs",
-    "test:api": "node api/api_test.mjs",
+    "test:api": "node api/api_test.mjs && node api/certs_test.mjs",
     "test:oauth": "node api/oauth_test.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.0",
     "playwright": "^1.55.0",
     "wrangler": "^4.42.0"
   }

@@ -151,3 +151,24 @@ CREATE TABLE IF NOT EXISTS client_errors (
   last_seen INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_client_errors_last ON client_errors(last_seen);
+
+-- v183: certificate tests. One attempt per topic per day; a pass issues a certificate with a public page at /cert/<id>.
+CREATE TABLE IF NOT EXISTS cert_attempts (
+  id TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  topic TEXT NOT NULL,
+  questions TEXT NOT NULL,
+  started_at INTEGER NOT NULL,
+  submitted_at INTEGER,
+  score INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_cert_attempts_user ON cert_attempts(user_id, topic, started_at);
+CREATE TABLE IF NOT EXISTS certificates (
+  id TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  topic TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  issued_at INTEGER NOT NULL,
+  UNIQUE (user_id, topic)
+);

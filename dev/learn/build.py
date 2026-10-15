@@ -48,6 +48,9 @@ VIDEOS = {
     'DQdB7wFEygo': 'The Coding Sloth · The Only Docker Tutorial You Need',
     'FhLu0ASUrzA': 'edureka! · AWS DevOps Tutorial For Beginners',
     'OGYEXGy8ca4': 'Be A Better Dev · AWS Explained',
+    # v180
+    '7xngnjfIlK4': 'DevOps Directive · Complete Terraform Course, beginner to pro',
+    'l5k1ai_GBDE': 'TechWorld with Nana · Terraform explained in 15 mins',
 }
 
 
@@ -124,6 +127,8 @@ def build():
     topics = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps']
     DOCS.clear(); INDEX.clear()
     used = set()
+    import figures   # v176: build-time SVG diagrams (figs_*.py), placed under their section headings
+    figs, placed = figures.all_figs(), set()
     js = ['  var LEARN_EN = {']
     for ti, topic in enumerate(topics):
         mod = importlib.import_module('topic_' + topic.lower())
@@ -145,6 +150,7 @@ def build():
             assert cid not in seen, 'duplicate chapter id ' + cid
             seen.add(cid)
             html = ch['html'].replace('{{CHMOD}}', chmod)
+            html = figures.place(cid, html, figs, placed)
             for name in re.findall(r'\{\{DIAG:([A-Z_]+)\}\}', html):
                 assert name in diags, 'unknown diagram ' + name
                 used.add(name)
@@ -154,6 +160,8 @@ def build():
                        ', get html(){ return dpLearnHtml(' + json.dumps(cid) + '); }}')
         js.append('    ' + topic + ': {\n      chapters: [\n' + ',\n'.join(chs) + '\n      ]\n    }' + (',' if ti < len(topics) - 1 else ''))
     js.append('  };')
+    missing = [figs[i][0] + ' / ' + figs[i][1] for i in range(len(figs)) if i not in placed]
+    assert not missing, 'diagrams for unknown chapters: ' + ', '.join(missing)
     # Diagrams are drawn by the page's own code, so they stay here as small functions.
     js.insert(0, '  var LEARN_DIAG_FNS = {\n' + ',\n'.join('    ' + n + ': function(){ return ' + diags[n] + '; }' for n in sorted(used)) + '\n  };')
     js.insert(1, LEARN_HTML_FN)

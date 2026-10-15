@@ -88,7 +88,7 @@ rep("home_title: 'DevOps practice',", "home_title: 'Stackwise',", 2)
 rep('<h2 data-i18n="home_title">DevOps practice</h2>', '<h2 data-i18n="home_title">Stackwise</h2>')
 rep('.brand-logo{width:28px; height:28px; flex:0 0 auto; display:block;}', """.brand-logo{width:30px; height:30px; flex:0 0 auto; display:block;}
   .brand-word{font-family:'Inter', -apple-system, 'Segoe UI', sans-serif; font-size:1.18rem; font-weight:800; letter-spacing:-.035em; color:var(--ink);}
-  .brand-word em{font-style:normal; font-weight:500; color:#6366F1;}
+  .brand-word em{font-style:normal; font-weight:500; color:#4F46E5;}
   :root[data-theme="dark"] .brand-word em{color:#5EEAD4;}
   .brand:hover .brand-word{color:var(--ink);} .brand:hover .brand-logo{transform:rotate(-6deg);} .brand-logo{transition:transform .2s ease;}""")
 # v145: Python fixes: splitlines() drops the trailing empty line; len() works on range()
@@ -124,7 +124,7 @@ rep('''      <div class="nav-item" id="resourcesNavItem">''',
       <div class="nav-item" id="resourcesNavItem">''')
 exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
 rep(exam_link, '')
-rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview"')
+rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview certs"')
 CHEV = '<svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
 ICON = lambda name: {
     'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
@@ -151,7 +151,7 @@ right = '''    <div class="topbar-right">
         <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
       </div>
       <div class="profile-wrap">
-        <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-sm" id="topAvatar"></span><span class="profile-btn-name" id="topName"></span>''' + CHEV + '''
         </button>
         <div class="profile-menu" id="profileMenu" role="menu" hidden>
@@ -194,7 +194,7 @@ cards_new = ('      <div class="mega-cards" id="megaCards-practice">\n' +
          'Missions on a pretend Linux server: dig through logs, fix permissions, clean up. Three levels.'))
 s = s[:a] + cards_new + s[b:]
 rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs: drill questions, skim the one-liners, explain a topic in your own words, and sort the tools.</p>',
-    '<p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and solve missions in a terminal.</p>')
+    '<p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, solve missions in a terminal, and earn certificates.</p>')
 
 # ---------------- pages ----------------
 cut_section('home', read('home.html'))
@@ -557,6 +557,24 @@ rep('<title>DevOps</title>', '<title>Stackwise: learn DevOps, one command at a t
     '<meta name="twitter:description" content="' + _desc + '">\n'
     '<meta name="twitter:image" content="https://study.demee.cc/og-v3.png">')
 
+# v181: edit mode has no button any more (removed above) and edits.json is empty, so with no stored edits the
+# editable-text pass has nothing to do. It ran after every practice card was drawn, walking every editable element
+# each time, and cost about a second of start-up on a phone.
+rep("""  function refreshEditableEls(){
+    document.querySelectorAll('[data-edit-id]').forEach(wireEditable);
+  }""", """  function refreshEditableEls(){
+    if(!EDIT_MODE && !dpEditsExist()) return;
+    document.querySelectorAll('[data-edit-id]').forEach(wireEditable);
+  }
+  function dpEditsExist(){
+    for(var k in contentOverrides) if(hasOwn(contentOverrides, k)) return true;
+    for(var j in siteEdits) if(hasOwn(siteEdits, j)) return true;
+    return false;
+  }""")
+
+# v182: installable app. The manifest and icons live in public/; the service worker is built below from v2/sw.js.
+rep('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="apple-mobile-web-app-title" content="Stackwise">')
+
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys
 _sys.path.insert(0, LEARN)
@@ -634,6 +652,12 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
             os.remove(os.path.join(_assets, _f))
     open(os.path.join(_pub, DOCS_ASSET.lstrip('/')), 'w', encoding='utf-8').write(_docs_json)
     NL = chr(10)
+    # v183: certificate questions go to the server only, never into the page.
+    import cert_bank as _cert_bank
+    open(os.path.join(WORK, '..', 'lib', 'cert_bank.js'), 'w', encoding='utf-8', newline=NL).write(_cert_bank.build(set(_learn.DOCS)))
+    for _t, _qs in _cert_bank.BANK.items():
+        for _q in _qs:
+            assert _q[0] not in s and json.dumps(_q[0])[1:-1] not in s and _q[0] not in _docs_json, 'certificate question leaked into the page: ' + _q[0]
     open(os.path.join(WORK, '..', 'lib', 'docs_asset.js'), 'w', encoding='utf-8', newline=NL).write(
         '// Written by dev/v2/build_v2.py. Do not edit: rebuild instead.' + NL +
         'export const DOCS_ASSET = ' + json.dumps(DOCS_ASSET) + ';' + NL +
@@ -641,8 +665,9 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
     SITE = 'https://study.demee.cc'
     import datetime as _dt
     _today = _dt.date.today().isoformat()
-    _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/cheat-sheets']
+    _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/certificates', '/cheat-sheets']
     _urls += ['/cheat-sheets/' + t.lower() for t in _learn.INDEX]
+    _urls += ['/challenges/' + t.lower() for t in _learn.INDEX]   # v178: each has its own title and preview
     for _t, _chs in _learn.INDEX.items():
         _urls += ['/docs/' + _t.lower() + '/' + str(_i + 1) for _i in range(len(_chs))]
     open(os.path.join(_pub, 'sitemap.xml'), 'w', encoding='utf-8', newline=NL).write(
@@ -652,5 +677,16 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
         'User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /auth/', 'Disallow: /admin', '', 'Sitemap: ' + SITE + '/sitemap.xml', '']))
     open(os.path.join(_pub, '_headers'), 'w', encoding='utf-8', newline=NL).write(NL.join([
         '# Files under /assets/ are named after their content, so they can be cached for good.',
-        '/assets/*', '  Cache-Control: public, max-age=31536000, immutable', '']))
+        '/assets/*', '  Cache-Control: public, max-age=31536000, immutable',
+        '# v182: browsers must always check for a new service worker and manifest.',
+        '/sw.js', '  Cache-Control: no-cache',
+        '/manifest.webmanifest', '  Cache-Control: no-cache', '  Content-Type: application/manifest+json', '']))
+    # v182: the service worker. Its version changes with the page, so each deploy installs a fresh one.
+    _sw_version = _hashlib.sha256((s + DOCS_ASSET).encode('utf-8')).hexdigest()[:12]
+    _precache = ['/', '/bookmarks.json', '/edits.json', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', DOCS_ASSET]
+    _sw = open(os.path.join(HERE, 'sw.js'), encoding='utf-8').read()
+    assert '__VERSION__' in _sw and '__PRECACHE__' in _sw
+    open(os.path.join(_pub, 'sw.js'), 'w', encoding='utf-8', newline=NL).write(
+        '// Built from dev/v2/sw.js by build_v2.py. Do not edit: rebuild instead.' + NL +
+        _sw.replace("'__VERSION__'", json.dumps(_sw_version)).replace('__PRECACHE__', json.dumps(_precache)))
     print('docs', DOCS_ASSET, len(_docs_json) // 1024, 'KB;', len(_urls), 'urls in sitemap.xml')

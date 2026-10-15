@@ -117,8 +117,8 @@
     var cs = dpCourseStats();
     if(stats){
       stats.innerHTML =
-        '<div class="stat-card"><div class="stat-label" style="color:var(--g1)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
-        '<div class="stat-card"><div class="stat-label" style="color:var(--flame)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label" style="color:var(--g1-text)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
+        '<div class="stat-card"><div class="stat-label" style="color:var(--flame-text)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.book + 'Docs</div><div class="stat-value">' + docs.read + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + docs.total + '</span></div><div class="stat-sub">chapters read</div><div class="bar"><i data-w="' + (docs.total ? Math.round(docs.read / docs.total * 100) : 0) + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + cs.done + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + cs.total + '</span></div><div class="stat-sub">YouTube &amp; Udemy courses finished</div><div class="bar"><i data-w="' + (cs.total ? Math.round(cs.done / cs.total * 100) : 0) + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">passed' + (vt.taken ? ' · ' + vt.taken + ' taken' : ' (80%+ to pass)') + '</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
@@ -247,7 +247,7 @@
     if(!track) return;
     dpSlideIdx = (i + DP_TOPICS.length) % DP_TOPICS.length;
     track.style.transform = 'translateX(' + (-100 * dpSlideIdx) + '%)';
-    track.querySelectorAll('.slide').forEach(function(s, k){ s.classList.toggle('current', k === dpSlideIdx); s.setAttribute('aria-hidden', k === dpSlideIdx ? 'false' : 'true'); });
+    track.querySelectorAll('.slide').forEach(function(s, k){ s.classList.toggle('current', k === dpSlideIdx); s.setAttribute('aria-hidden', k === dpSlideIdx ? 'false' : 'true'); if(k === dpSlideIdx) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
     document.querySelectorAll('#homeSlidesDots .slides-dot').forEach(function(d, k){ d.classList.toggle('on', k === dpSlideIdx); });
   }
   function dpSlideAuto(on){

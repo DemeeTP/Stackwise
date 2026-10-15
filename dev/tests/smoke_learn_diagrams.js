@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const browser = await chromium.launch(require('./_paths').LAUNCH);
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -31,8 +31,8 @@ const path = require('path');
     ['Linux', 2, 1],   // Processes and services - process tree
     ['Python', 3, 1],  // Data structures & comprehensions
     ['Python', 4, 1],  // OOP & error handling
-    ['Networking', 0, 1], // Models & addressing
-    ['Networking', 1, 1], // Protocols, ports & DNS
+    ['Networking', 0, 2], // Models & addressing (+ CIDR, v176)
+    ['Networking', 1, 2], // Protocols, ports & DNS (+ TCP handshake, v176)
     ['Git', 1, 1],     // Core workflow
     ['Git', 2, 1],     // Branching & merging
     ['DevOps', 0, 1],  // Core tools
@@ -55,15 +55,31 @@ const path = require('path');
     check(topic + ' chapter ' + chapterIdx + ' diagram has a non-empty figcaption', !!capText && capText.trim().length > 10);
   }
 
-  // Spot check that a chapter WITHOUT a diagram still renders fine (no accidental leakage)
+  // v176: Permissions and users got the ls -l diagram; the chmod calculator must still be there
   await page.evaluate((tp) => { const b = [...document.querySelectorAll('.learn-topic-btn')].find(x => x.textContent.trim() === tp); if(!b.classList.contains('active') || b.classList.contains('collapsed')) b.click(); }, 'Linux');
   await page.waitForTimeout(150);
-  await page.locator('.learn-chapter-item').nth(1).click(); // Permissions and users - no diagram added
+  await page.locator('.learn-chapter-item').nth(1).click();
   await page.waitForTimeout(150);
-  const noDiagram = await page.locator('#learnContent .learn-diagram').count();
-  check('chapter without a diagram (Permissions and users) has none', noDiagram === 0);
+  check('Permissions and users has the ls -l diagram', await page.locator('#learnContent figure.dg[data-dg="ls-l"]').count() === 1);
   const chmodCalc = await page.locator('#learnContent #chmodCalc').count();
   check('Permissions and users still has the chmod calculator', chmodCalc > 0);
+
+  // v176: every chapter has at least one diagram, each an svg with role=img, a label and a caption
+  const missing = await page.evaluate(() => {
+    const H = window.__LEARN_HTML || {}, out = [];
+    const keys = Object.keys(H);
+    if (keys.length < 60) return ['only ' + keys.length + ' chapters loaded'];
+    keys.forEach(id => {
+      const div = document.createElement('div'); div.innerHTML = H[id];
+      const figs = [...div.querySelectorAll('figure.learn-diagram')];
+      const bad = figs.filter(f => { const svg = f.querySelector('svg[role="img"]'); return !svg || (svg.getAttribute('aria-label') || '').length < 10 || (f.querySelector('figcaption') || {textContent: ''}).textContent.trim().length < 10; });
+      if ((!figs.length && !/\{\{DIAG:/.test(H[id])) || bad.length) out.push(id);
+    });
+    return out;
+  }).catch(e => ['error: ' + e.message]);
+  check('every chapter has a labelled diagram (' + (missing.join(', ') || 'all ok') + ')', missing.length === 0);
+  const ids = await page.evaluate(() => { const H = window.__LEARN_HTML || {}, all = []; Object.keys(H).forEach(k => { const d = document.createElement('div'); d.innerHTML = H[k]; d.querySelectorAll('marker[id]').forEach(e => all.push(e.id)); }); return all.length ? all.filter((x, i) => all.indexOf(x) !== i) : ['no markers found']; }).catch(e => ['error ' + e.message]);
+  check('diagram arrow markers have unique ids', ids.length === 0);
 
 
   // Dark mode: make sure nothing errors and diagrams still render

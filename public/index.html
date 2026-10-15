@@ -23,6 +23,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Stackwise">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -130,7 +132,7 @@
   .brand{display:inline-flex; align-items:center; gap:8px;}
   .brand-logo{width:30px; height:30px; flex:0 0 auto; display:block;}
   .brand-word{font-family:'Inter', -apple-system, 'Segoe UI', sans-serif; font-size:1.18rem; font-weight:800; letter-spacing:-.035em; color:var(--ink);}
-  .brand-word em{font-style:normal; font-weight:500; color:#6366F1;}
+  .brand-word em{font-style:normal; font-weight:500; color:#4F46E5;}
   :root[data-theme="dark"] .brand-word em{color:#5EEAD4;}
   .brand:hover .brand-word{color:var(--ink);} .brand:hover .brand-logo{transform:rotate(-6deg);} .brand-logo{transition:transform .2s ease;}
   .topbar-nav{display:flex; align-items:center; gap:4px; flex-wrap:wrap;}
@@ -1005,6 +1007,8 @@
      ===================================================================== */
   :root{
     --g1:#6366F1; --g2:#8B5CF6; --g3:#14B8A6; --flame:#F97316; --gold:#F59E0B;
+    /* v177: the same colours dark enough to be read as text (4.5:1 or better); dark mode gets light versions */
+    --g1-text:#4F46E5; --g2-text:#6D28D9; --g3-text:#0F766E; --gold-text:#B45309; --flame-text:#C2410C; --ok-text:#15803D;
     --grad:linear-gradient(120deg, var(--g1), var(--g2) 55%, var(--g3));
     --radius:14px; --ease:cubic-bezier(.2,.7,.2,1);
     --shadow-1:0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.06);
@@ -1305,7 +1309,7 @@
     text-align:left; cursor:pointer; color:inherit; font-family:inherit; box-shadow:var(--shadow-1); min-height:170px;
   }
   .continue-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-2); border-color:color-mix(in srgb, var(--g1) 40%, var(--line));}
-  .continue-kicker{font-size:0.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--g1);}
+  .continue-kicker{font-size:0.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--g1-text);}
   :root[data-theme="dark"] .continue-kicker{color:#A5B4FC;}
   .continue-card b{font-size:1.06rem; line-height:1.35;}
   .continue-card .muted{color:var(--ink-soft); font-size:0.86rem;}
@@ -1565,7 +1569,7 @@
   .code-note-row:hover{background:color-mix(in srgb, var(--g1) 5%, transparent);}
   .code-note-row code{display:block; background:none !important; padding:9px 12px !important; font-size:0.84rem; white-space:pre-wrap; word-break:break-word; color:var(--ink); border-right:1px solid var(--line);}
   .code-note-row .note{padding:9px 12px; font-size:0.86rem; color:var(--ink-soft); line-height:1.5;}
-  .code-note-row .note .res{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--correct); font-weight:600;}
+  .code-note-row .note .res{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--ok-text); font-weight:600;}
   .code-note-row.full{grid-template-columns:1fr;}
   .code-note-row.full .note{font-weight:600; color:var(--ink); background:var(--paper-raised);}
   .copy-btn{border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); border-radius:7px; padding:3px 9px; font-size:0.72rem; font-weight:700; cursor:pointer; font-family:var(--sans); text-transform:none; letter-spacing:0;}
@@ -1880,7 +1884,7 @@
   .exam-trend-empty{align-self:center; margin:auto; font-size:0.86rem; color:var(--ink-soft);}
   .exam-cat-bars{display:flex; flex-direction:column; gap:10px;}
   .exam-cat-row{display:grid; grid-template-columns:130px minmax(0,1fr) 48px; align-items:center; gap:10px; font-size:0.88rem;}
-  .exam-cat-row.empty{opacity:.55;}
+  .exam-cat-row.empty{opacity:.7;}
   .exam-cat-name{display:inline-flex; align-items:center; gap:8px; font-weight:600;}
   .exam-cat-name .cat-icon{width:18px; height:18px;}
   .exam-cat-dot{width:18px; height:18px; border-radius:6px; background:linear-gradient(135deg, #F472B6, #A855F7);}
@@ -2027,7 +2031,7 @@
      ===================================================================== */
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
   /* top bar: what you clicked stays lit */
-  .topbar .nav-link.active{background:color-mix(in srgb, var(--g1) 12%, transparent); color:var(--g1); border-color:color-mix(in srgb, var(--g1) 45%, transparent); font-weight:700;}
+  .topbar .nav-link.active{background:color-mix(in srgb, var(--g1) 12%, transparent); color:var(--g1-text); border-color:color-mix(in srgb, var(--g1) 45%, transparent); font-weight:700;}
   :root[data-theme="dark"] .topbar .nav-link.active{color:#A5B4FC; border-color:rgba(165,180,252,.45); background:rgba(99,102,241,.16);}
   .profile-btn.active{border-color:var(--g1); box-shadow:0 0 0 3px color-mix(in srgb, var(--g1) 18%, transparent);}
   .menu-item.current{color:var(--g1); background:color-mix(in srgb, var(--g1) 8%, transparent);}
@@ -2041,7 +2045,7 @@
   .mega-kinds.four{grid-template-columns:repeat(2, minmax(0,1fr));}
   .mega-kinds .mega-kind{animation:fadeUp .35s var(--ease) both;}
   .mega-kinds.four .mega-kind{padding:16px 18px;}
-  .mega-kinds.four .mega-kind:nth-child(5){grid-column:1 / -1;}
+  .mega-kinds.four .mega-kind:nth-child(odd):last-child{grid-column:1 / -1;}
   @media (max-width:760px){ .mega-kinds.four{grid-template-columns:1fr;} }
 
   /* ---------- banners ---------- */
@@ -2099,7 +2103,7 @@
   .profile-extra{display:inline-flex; gap:8px; align-items:center;}
   .pill-mini{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; background:var(--paper-raised); border:1px solid var(--line); color:var(--ink-soft); vertical-align:middle;}
   .pill-mini svg{width:12px; height:12px;}
-  .pill-mini.pub{color:var(--correct); border-color:color-mix(in srgb, var(--correct) 40%, var(--line));}
+  .pill-mini.pub{color:var(--ok-text); border-color:color-mix(in srgb, var(--correct) 40%, var(--line));}
   .profile-grid{grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));}
   .social-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:22px;}
   @media (max-width:900px){ .social-grid{grid-template-columns:1fr;} }
@@ -2259,8 +2263,8 @@
   .lvl-chip.lvl-beginner{--lc:#16A34A;} .lvl-chip.lvl-intermediate{--lc:#D97706;} .lvl-chip.lvl-advanced{--lc:#DC2626;}
   .lvl-chip.on.lvl-beginner, .lvl-chip.on.lvl-intermediate, .lvl-chip.on.lvl-advanced{background:var(--lc); border-color:var(--lc); color:#fff;}
   .lvl-pill{display:inline-flex; align-items:center; gap:5px; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; border-radius:999px;}
-  .lvl-pill.lvl-beginner{color:#15803D; background:rgba(22,163,74,.12);}
-  .lvl-pill.lvl-intermediate{color:#B45309; background:rgba(217,119,6,.13);}
+  .lvl-pill.lvl-beginner{color:#166534; background:rgba(22,163,74,.12);}
+  .lvl-pill.lvl-intermediate{color:#92400E; background:rgba(217,119,6,.13);}
   .lvl-pill.lvl-advanced{color:#B91C1C; background:rgba(220,38,38,.12);}
   :root[data-theme="dark"] .lvl-pill.lvl-beginner{color:#4ADE80;} :root[data-theme="dark"] .lvl-pill.lvl-intermediate{color:#FBBF24;} :root[data-theme="dark"] .lvl-pill.lvl-advanced{color:#F87171;}
   .src-toolbar-right{display:flex; gap:8px; align-items:center;}
@@ -2326,7 +2330,7 @@
   .jb-card:hover .mock-win{transform:translateY(2px) rotate(0);}
   .mock-bar{display:flex; align-items:center; gap:4px; padding:6px 8px; background:#E2E8F0;}
   .mock-bar i{width:6px; height:6px; border-radius:50%; background:#F87171;} .mock-bar i:nth-child(2){background:#FBBF24;} .mock-bar i:nth-child(3){background:#4ADE80;}
-  .mock-bar em{margin-left:6px; font-style:normal; font-size:0.6rem; font-weight:700; color:#64748B; font-family:ui-monospace,Menlo,monospace; display:inline-flex; gap:4px; align-items:center;}
+  .mock-bar em{margin-left:6px; font-style:normal; font-size:0.6rem; font-weight:700; color:#475569; font-family:ui-monospace,Menlo,monospace; display:inline-flex; gap:4px; align-items:center;}
   .mock-bar em svg{width:10px; height:10px;}
   .mock-doc-body{display:grid; grid-template-columns:28% 1fr; gap:8px; padding:8px;}
   .mock-doc-side{display:flex; flex-direction:column; gap:5px; padding-right:6px; border-right:1px solid #E2E8F0;}
@@ -2375,6 +2379,7 @@
   .mock-score b{font-size:0.66rem !important; color:#fff;}
   .mock-term{background:#0B1020; color:#E2E8F0;}
   .mock-term .mock-bar{background:#131a33;}
+  .mock-term .mock-bar em{color:#94A3B8;}   /* v181: readable on the dark bar (6.6:1) */
   .mock-term-body{display:flex; flex-direction:column; gap:3px; padding:8px 10px; font-family:ui-monospace,Menlo,monospace; font-size:0.62rem;}
   .mock-term-body em{color:#22D3EE; font-style:normal;} .mock-term-body .ok{color:#4ADE80;}
   .mock-term-body .caret{height:9px; width:5px;}
@@ -2465,7 +2470,7 @@
   .cs-term code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.8rem; padding:3px 7px; border-radius:6px; background:#0F172A; color:#E2E8F0; white-space:pre-wrap; word-break:break-word;}
   :root[data-theme="dark"] .cs-term code{background:#1E293B;}
   .cs-join{font-size:0.8rem; color:var(--ink-soft);}
-  .cs-term-word{font-size:0.88rem; color:color-mix(in srgb, var(--h, var(--g1)) 75%, var(--ink));}
+  .cs-term-word{font-size:0.88rem; color:color-mix(in srgb, var(--h, var(--g1)) 55%, var(--ink));}
   .cs-desc{font-size:0.86rem; color:var(--ink); line-height:1.4;}
   .cs-desc mark, .cs-term mark{background:color-mix(in srgb, var(--gold) 45%, transparent); color:inherit; border-radius:3px; padding:0 1px;}
   .cs-copy{width:28px; height:28px; border-radius:8px; border:1px solid transparent; background:none; color:var(--ink-soft); display:grid; place-items:center; cursor:pointer; opacity:0; padding:0;}
@@ -2566,7 +2571,7 @@
   .si-wrap::after{content:''; position:absolute; inset:auto 0 0 0; height:180px; z-index:-1; background:linear-gradient(transparent, var(--paper));}
   .si-grid{max-width:1240px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(360px, 440px); gap:56px; align-items:start; color:#fff;}
   .si-eyebrow{display:inline-flex; align-items:center; gap:8px; padding:6px 13px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); font-size:0.8rem; font-weight:700; color:#E0E7FF; backdrop-filter:blur(6px);}
-  .guest-cta .si-eyebrow{background:color-mix(in srgb, var(--g1) 10%, transparent); color:var(--g1); border-color:color-mix(in srgb, var(--g1) 25%, transparent);}
+  .guest-cta .si-eyebrow{background:color-mix(in srgb, var(--g1) 10%, transparent); color:var(--g1-text); border-color:color-mix(in srgb, var(--g1) 25%, transparent);}
   .si-eyebrow .dot{width:8px; height:8px; border-radius:50%; background:#34D399; box-shadow:0 0 0 0 rgba(52,211,153,.6); animation:pulse 2s infinite;}
   .si-pitch h1{font-size:clamp(2.4rem, 5.2vw, 4.2rem); line-height:1.02; letter-spacing:-0.04em; margin:22px 0 18px; font-weight:800; animation:fadeUp .7s var(--ease) both;}
   .si-pitch h1 .grad{background:linear-gradient(100deg, #A5B4FC, #C084FC 45%, #5EEAD4); -webkit-background-clip:text; background-clip:text; color:transparent;}
@@ -2901,7 +2906,7 @@
   .help-contact{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:22px; padding:18px 20px; border-radius:16px; border:1px solid var(--line); background:var(--paper-raised);}
   .help-contact b{display:block;} .help-contact span{color:var(--ink-soft); font-size:0.88rem;}
   .legal-toc{display:flex; flex-wrap:wrap; gap:6px 14px; margin:16px 0 8px; padding:12px 16px; border-radius:12px; border:1px solid var(--line); font-size:0.85rem;}
-  .legal-toc a{color:var(--g1); text-decoration:none; font-weight:600;}
+  .legal-toc a{color:var(--g1-text); text-decoration:none; font-weight:600;}
   .legal-toc a:hover{text-decoration:underline;}
   .legal h2[id]{scroll-margin-top:84px;}
   /* v131: grab-and-swipe topic slider */
@@ -3128,7 +3133,7 @@
   .adm-seg button{border:0; background:none; font:inherit; font-size:0.78rem; font-weight:700; color:var(--ink-soft); padding:5px 10px; border-radius:7px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;}
   .adm-seg button:hover{color:var(--ink);}
   .adm-seg button.on{background:var(--paper); color:var(--ink); box-shadow:var(--shadow-1);}
-  .adm-seg button i{font-style:normal; font-size:0.7rem; min-width:18px; padding:1px 5px; border-radius:99px; background:var(--g2); color:#fff;}
+  .adm-seg button i{font-style:normal; font-size:0.7rem; min-width:18px; padding:1px 5px; border-radius:99px; background:#6D28D9; color:#fff;}
 
   /* KPI cards */
   .adm-kpis{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:12px; margin-bottom:22px;}
@@ -3808,7 +3813,7 @@
   .gf-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.92); color:#111;}
   .gf-play svg{width:24px; height:24px; margin-left:3px;}
   .gf-body{display:flex; flex-direction:column; justify-content:center; gap:8px; padding:20px 22px;}
-  .gf-tag{align-self:flex-start; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:99px; color:var(--g3); background:color-mix(in srgb, var(--g3) 14%, transparent);}
+  .gf-tag{align-self:flex-start; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:99px; color:var(--g3-text); background:color-mix(in srgb, var(--g3) 14%, transparent);}
   .gf-body b{font-size:1.1rem; line-height:1.3;}
   .gf-by{color:var(--ink-soft); font-size:0.88rem;}
   .gf-more{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; padding:16px 18px; border-radius:14px; border:1px dashed var(--line); color:var(--ink-soft); font-size:0.9rem;}
@@ -3924,14 +3929,14 @@
   .iv-ring{position:absolute; inset:0; border-radius:50%; background:conic-gradient(var(--g2) calc(var(--p) * 1%), color-mix(in srgb, var(--ink) 10%, transparent) 0); -webkit-mask:radial-gradient(circle 40px, transparent 98%, #000); mask:radial-gradient(circle 40px, transparent 98%, #000);}
   .iv-bar{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin:0 0 16px;}
   .iv-topics{flex-wrap:wrap;}
-  .iv-topics button i{font-style:normal; opacity:.6; font-size:0.78em; margin-left:2px;}
+  .iv-topics button i{font-style:normal; font-size:0.78em; margin-left:2px;}
   .iv-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
   .iv-q{padding:16px 18px; border-radius:14px; border:1px solid var(--line); background:var(--paper);}
   .iv-q.got{border-left:3px solid var(--correct);}
   .iv-q-top{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
-  .iv-tag{font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:99px; color:var(--g2); background:color-mix(in srgb, var(--g2) 13%, transparent);}
+  .iv-tag{font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:99px; color:var(--g2-text); background:color-mix(in srgb, var(--g2) 13%, transparent);}
   .iv-lv{font-size:0.72rem; font-weight:700; color:var(--ink-soft);}
-  .iv-lv.lv-mid{color:var(--gold);}
+  .iv-lv.lv-mid{color:var(--gold-text);}
   .iv-ready{display:inline-flex; align-items:center; gap:4px; margin-left:auto; font-size:0.74rem; font-weight:700; color:var(--correct);}
   .iv-ready svg{width:13px; height:13px;}
   .iv-question{margin:0 0 10px; font-size:1.02rem; font-weight:650; line-height:1.45;}
@@ -3976,6 +3981,69 @@
   /* keyboard hints mean nothing on a touch screen */
   @media (hover:none) and (pointer:coarse){ .exam-keys, .sr-foot, .cs-search kbd{display:none;} }
 
+/* v176: Docs diagrams drawn at build time by learn/dg.py. Colours are theme tokens, so light and dark both work.
+   On a phone a diagram keeps a readable size and scrolls sideways inside its own box. */
+.learn-diagram.dg svg{max-width:min(100%, var(--dgw, 680px));}
+.learn-diagram.dg .dg-scroll{overflow-x:auto; overscroll-behavior-x:contain;}
+@media (max-width:640px){ .learn-diagram.dg svg{min-width:min(var(--dgw, 540px), 540px); max-width:none;} }
+@media (max-width:560px){ .learn-diagram.dg .dg-scroll::before{content:"Swipe sideways to see all of it"; display:block; position:sticky; left:0; font-family:var(--sans); font-size:0.72rem; color:var(--ink-soft); margin-bottom:6px;} }
+.dg .b{fill:var(--paper); stroke:var(--line); stroke-width:1.5;}
+.dg .b.hi{fill:var(--accent-soft); stroke:var(--accent);}
+.dg .b.ok{fill:var(--correct-soft); stroke:var(--correct);}
+.dg .b.bad{fill:var(--incorrect-soft); stroke:var(--incorrect);}
+.dg .b.warn{fill:var(--needs-soft); stroke:var(--needs);}
+.dg .b.mut{fill:none; stroke:var(--ink-soft); stroke-dasharray:4 3; opacity:.8;}
+.dg .g{fill:none; stroke:var(--ink-soft); stroke-width:1.2; stroke-dasharray:5 4; opacity:.7;}
+.dg .g.hi{stroke:var(--accent); opacity:1;} .dg .g.ok{stroke:var(--correct); opacity:1;} .dg .g.bad{stroke:var(--incorrect); opacity:1;} .dg .g.warn{stroke:var(--needs); opacity:1;}
+.dg text{fill:var(--ink); white-space:pre;}
+.dg .tm, .dg .tc{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+.dg .tb{font-weight:700;}
+.dg .t2, .dg .tl{fill:var(--ink-soft);}
+.dg .tc{fill:var(--ink);}
+.dg .ta{fill:var(--accent);}
+.dg .tg{fill:var(--ink-soft); font-weight:700; letter-spacing:.03em;}
+.dg .tg.hi{fill:var(--accent);} .dg .tg.ok, .dg text.ok{fill:var(--correct);} .dg .tg.bad, .dg text.bad{fill:var(--incorrect);} .dg .tg.warn, .dg text.warn{fill:var(--needs);}
+.dg .ln{fill:none; stroke:var(--ink-soft); stroke-width:1.6; stroke-linejoin:round;}
+.dg .ln.hi{stroke:var(--accent);} .dg .ln.ok{stroke:var(--correct);} .dg .ln.bad{stroke:var(--incorrect);} .dg .ln.warn{stroke:var(--needs);}
+.dg .ln.dash{stroke-dasharray:5 4;}
+.dg .mk{fill:var(--ink-soft);} .dg .mk.hi{fill:var(--accent);} .dg .mk.ok{fill:var(--correct);} .dg .mk.bad{fill:var(--incorrect);} .dg .mk.warn{fill:var(--needs);}
+.dg .c{fill:var(--paper); stroke:var(--ink-soft); stroke-width:1.6;}
+.dg .c.hi{fill:var(--accent); stroke:var(--accent);} .dg .c.ok{fill:var(--correct); stroke:var(--correct);} .dg .c.bad{fill:var(--incorrect); stroke:var(--incorrect);} .dg .c.warn{fill:var(--needs); stroke:var(--needs);}
+.dg .tw{fill:var(--paper);}
+
+/* v177: text-safe colour tokens in dark mode (light versions of the brand colours) */
+:root[data-theme="dark"]{--g1-text:#A5B4FC; --g2-text:#C4B5FD; --g3-text:#5EEAD4; --gold-text:#FCD34D; --flame-text:#FDBA74; --ok-text:var(--correct);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--g1-text:#A5B4FC; --g2-text:#C4B5FD; --g3-text:#5EEAD4; --gold-text:#FCD34D; --flame-text:#FDBA74; --ok-text:var(--correct);} }
+
+/* v183: certificates */
+.cert-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:14px;}
+.cert-card{border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:16px; display:flex; flex-direction:column; gap:10px;}
+.cert-card.is-earned{border-color:color-mix(in srgb, var(--correct) 45%, var(--line)); background:color-mix(in srgb, var(--correct) 5%, var(--paper));}
+.cert-card-top{display:flex; align-items:center; gap:10px; font-size:1.05rem;}
+.cert-status{margin:0; font-size:0.86rem; color:var(--ink-soft); flex:1;}
+.cert-earned{display:inline-flex; align-items:center; gap:6px; color:var(--ok-text); font-weight:700;}
+.cert-earned svg{width:15px; height:15px;}
+.cert-actions{display:flex; flex-wrap:wrap; gap:8px;}
+.cert-note{font-size:0.88rem; color:var(--ink-soft);}
+.cert-err{color:var(--incorrect);}
+.cert-result{border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:12px; padding:16px 18px; margin:0 0 18px; background:var(--paper);}
+.cert-result.ok{border-left-color:var(--correct);}
+.cert-result b{font-size:1.2rem;} .cert-result p{margin:6px 0 10px; color:var(--ink-soft);}
+.cert-review{margin:0; padding-left:20px;} .cert-review a{color:var(--g1-text); font-weight:600;}
+.cert-test{max-width:760px;}
+.cert-test-head{position:sticky; top:64px; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; margin-bottom:14px;
+  border:1px solid var(--line); border-radius:12px; background:var(--paper);}
+.cert-kicker{display:block; font-size:0.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+.cert-timer{font-variant-numeric:tabular-nums; font-weight:800; font-size:1.05rem;} .cert-timer.low{color:var(--incorrect);}
+.cert-qs{margin:0; padding:0; list-style:none; counter-reset:cq; display:flex; flex-direction:column; gap:14px;}
+.cert-q{counter-increment:cq; border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--paper);}
+.cert-q > p{margin:0 0 10px; font-weight:600;} .cert-q > p::before{content:counter(cq) ". "; color:var(--ink-soft);}
+.cert-opts{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+.cert-opt{text-align:left; font:inherit; font-size:0.92rem; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--paper-raised); color:var(--ink); cursor:pointer;}
+.cert-opt:hover{border-color:var(--g1);}
+.cert-opt.on{border-color:var(--g1); background:color-mix(in srgb, var(--g1) 12%, var(--paper)); color:var(--g1-text); font-weight:600;}
+.cert-submit{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px;}
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -4018,7 +4086,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
   });
 })();
 </script>
-<script>window.DP_CH_IDS = {"Linux:0": "linux/finding-your-way-around", "Linux:1": "linux/permissions-and-users", "Linux:2": "linux/processes-and-services", "Linux:3": "linux/packages-disks-and-archives", "Linux:4": "linux/text-tools-pipes-redirection", "Linux:5": "linux/remote-servers-ssh", "Linux:6": "linux/debugging-workflow-editing-files", "Linux:7": "linux/shell-scripting", "Linux:8": "linux/scheduling-jobs-reading-logs", "Linux:9": "linux/environment-shell-setup", "Linux:10": "linux/start-here-set-up-your-practice-machine", "Python:0": "python/syntax-types-variables", "Python:1": "python/operators-expressions", "Python:2": "python/control-flow-functions", "Python:3": "python/data-structures-comprehensions", "Python:4": "python/oop-error-handling", "Python:5": "python/modules-files-python-for-devops", "Python:6": "python/virtual-environments-packages", "Python:7": "python/json-yaml-calling-apis", "Python:8": "python/automating-the-system", "Networking:0": "networking/models-addressing", "Networking:1": "networking/protocols-ports-dns", "Networking:2": "networking/http-rest", "Networking:3": "networking/security-infrastructure", "Networking:4": "networking/docker-kubernetes-networking", "Networking:5": "networking/troubleshooting-the-network", "Networking:6": "networking/tls-https-certificates", "Networking:7": "networking/load-balancers-proxies-cdns", "Git:0": "git/basics-concepts", "Git:1": "git/core-workflow", "Git:2": "git/branching-merging", "Git:3": "git/undoing-inspecting", "Git:4": "git/remotes-collaboration", "Git:5": "git/automating-with-github-actions-gitlab-ci", "Git:6": "git/rebase-stash-cherry-pick", "Git:7": "git/ignoring-files-tags-releases", "Docker:0": "docker/containers-images", "Docker:1": "docker/working-with-docker", "Docker:2": "docker/writing-better-dockerfiles", "Docker:3": "docker/volumes-networks-compose-in-practice", "Docker:4": "docker/debugging-containers", "Kubernetes:0": "kubernetes/how-kubernetes-works", "Kubernetes:1": "kubernetes/objects-manifests-kubectl", "Kubernetes:2": "kubernetes/deployments-rollouts-scaling", "Kubernetes:3": "kubernetes/services-ingress-networking", "Kubernetes:4": "kubernetes/config-secrets-storage-debugging", "Kubernetes:5": "kubernetes/your-first-cluster-hands-on", "Kubernetes:6": "kubernetes/helm-jobs-cronjobs-daemonsets", "Cloud:0": "cloud/what-cloud-computing-is", "Cloud:1": "cloud/cloud-computing-aws", "Cloud:2": "cloud/compute-virtual-machines-containers-serverless", "Cloud:3": "cloud/cloud-networking-security", "Cloud:4": "cloud/storage-databases-in-the-cloud", "Cloud:5": "cloud/costs-the-free-tier-the-aws-cli", "DevOps:0": "devops/core-tools", "DevOps:1": "devops/ci-cd-deployment", "DevOps:2": "devops/concepts-practices", "DevOps:3": "devops/how-it-all-fits-together", "DevOps:4": "devops/infrastructure-as-code-with-terraform", "DevOps:5": "devops/configuration-management-with-ansible", "DevOps:6": "devops/monitoring-logging-alerting", "DevOps:7": "devops/yaml-in-15-minutes", "DevOps:8": "devops/a-complete-ci-cd-pipeline", "DevOps:9": "devops/capstone-ship-an-app-end-to-end"};</script>
+<script>window.DP_CH_IDS = {"Linux:0": "linux/finding-your-way-around", "Linux:1": "linux/permissions-and-users", "Linux:2": "linux/processes-and-services", "Linux:3": "linux/packages-disks-and-archives", "Linux:4": "linux/text-tools-pipes-redirection", "Linux:5": "linux/remote-servers-ssh", "Linux:6": "linux/debugging-workflow-editing-files", "Linux:7": "linux/shell-scripting", "Linux:8": "linux/scheduling-jobs-reading-logs", "Linux:9": "linux/environment-shell-setup", "Linux:10": "linux/start-here-set-up-your-practice-machine", "Python:0": "python/syntax-types-variables", "Python:1": "python/operators-expressions", "Python:2": "python/control-flow-functions", "Python:3": "python/data-structures-comprehensions", "Python:4": "python/oop-error-handling", "Python:5": "python/modules-files-python-for-devops", "Python:6": "python/virtual-environments-packages", "Python:7": "python/json-yaml-calling-apis", "Python:8": "python/automating-the-system", "Networking:0": "networking/models-addressing", "Networking:1": "networking/protocols-ports-dns", "Networking:2": "networking/http-rest", "Networking:3": "networking/security-infrastructure", "Networking:4": "networking/docker-kubernetes-networking", "Networking:5": "networking/troubleshooting-the-network", "Networking:6": "networking/tls-https-certificates", "Networking:7": "networking/load-balancers-proxies-cdns", "Git:0": "git/basics-concepts", "Git:1": "git/core-workflow", "Git:2": "git/branching-merging", "Git:3": "git/undoing-inspecting", "Git:4": "git/remotes-collaboration", "Git:5": "git/automating-with-github-actions-gitlab-ci", "Git:6": "git/rebase-stash-cherry-pick", "Git:7": "git/ignoring-files-tags-releases", "Docker:0": "docker/containers-images", "Docker:1": "docker/working-with-docker", "Docker:2": "docker/writing-better-dockerfiles", "Docker:3": "docker/volumes-networks-compose-in-practice", "Docker:4": "docker/debugging-containers", "Docker:5": "docker/registries-and-image-security", "Kubernetes:0": "kubernetes/how-kubernetes-works", "Kubernetes:1": "kubernetes/objects-manifests-kubectl", "Kubernetes:2": "kubernetes/deployments-rollouts-scaling", "Kubernetes:3": "kubernetes/services-ingress-networking", "Kubernetes:4": "kubernetes/config-secrets-storage-debugging", "Kubernetes:5": "kubernetes/your-first-cluster-hands-on", "Kubernetes:6": "kubernetes/helm-jobs-cronjobs-daemonsets", "Cloud:0": "cloud/what-cloud-computing-is", "Cloud:1": "cloud/cloud-computing-aws", "Cloud:2": "cloud/compute-virtual-machines-containers-serverless", "Cloud:3": "cloud/cloud-networking-security", "Cloud:4": "cloud/storage-databases-in-the-cloud", "Cloud:5": "cloud/costs-the-free-tier-the-aws-cli", "DevOps:0": "devops/core-tools", "DevOps:1": "devops/ci-cd-deployment", "DevOps:2": "devops/concepts-practices", "DevOps:3": "devops/how-it-all-fits-together", "DevOps:4": "devops/infrastructure-as-code-with-terraform", "DevOps:5": "devops/configuration-management-with-ansible", "DevOps:6": "devops/monitoring-logging-alerting", "DevOps:7": "devops/yaml-in-15-minutes", "DevOps:8": "devops/a-complete-ci-cd-pipeline", "DevOps:9": "devops/capstone-ship-an-app-end-to-end", "DevOps:10": "devops/security-in-the-pipeline-devsecops", "DevOps:11": "devops/gitops-with-argo-cd", "DevOps:12": "devops/terraform-in-practice-variables-modules-and-environments"};</script>
 <script>
   // ---------- Early sync (runs in <head>, before the app reads anything) ----------
   // The merge rules for this browser's progress vs the account's copy live here so they can run twice:
@@ -4253,8 +4321,8 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
     } catch(e){}
   })();
 </script>
-<link rel="preload" href="/assets/docs.f09a9f6edc3a.json" as="fetch" crossorigin="anonymous">
-<script>window.DP_DOCS_URL = "/assets/docs.f09a9f6edc3a.json";</script>
+<link rel="preload" href="/assets/docs.b9b2da1f7ab6.json" as="fetch" crossorigin="anonymous">
+<script>window.DP_DOCS_URL = "/assets/docs.b9b2da1f7ab6.json";</script>
 </head>
 <body>
 
@@ -4270,7 +4338,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       <a class="nav-link nav-extra" data-target="exam" data-nav="exam"><span>Exam</span></a>
       <a class="nav-link nav-extra" data-target="tools" data-nav="tools"><span>Challenges</span></a>
       <div class="nav-item" id="resourcesNavItem">
-        <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn practice cheatsheets essay tools resources exam watch interview" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn practice cheatsheets essay tools resources exam watch interview certs" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
       </div>
     </nav>
     <div class="topbar-right">
@@ -4292,7 +4360,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
       </div>
       <div class="profile-wrap">
-        <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-sm" id="topAvatar"></span><span class="profile-btn-name" id="topName"></span><svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="profile-menu" id="profileMenu" role="menu" hidden>
@@ -4323,7 +4391,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
     </div>
     <div class="mega-panel" id="megaPanel-practice" data-mega-panel="practice" role="tabpanel" hidden>
       <h3 class="mega-title">Practice tools</h3>
-      <p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and solve missions in a terminal.</p>
+      <p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, solve missions in a terminal, and earn certificates.</p>
       <div class="mega-cards" id="megaCards-practice">
         <button type="button" class="mega-card" data-open-page="exam">
           <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg></span><span class="mega-card-title">Exam</span></span>
@@ -4371,9 +4439,9 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
           </div>
           <div class="hero-mini" id="heroMini"></div>
         </div>
-        <div class="hero-art" aria-hidden="true">
+        <div class="hero-art">
           <div class="hero-badge" id="heroBadge"></div>
-          <svg class="loop" viewBox="60 80 440 240">
+          <svg class="loop" viewBox="60 80 440 240" role="group" aria-label="The DevOps loop: each stage opens its Docs chapter">
             <defs>
               <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#6366F1"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#14B8A6"/>
@@ -4395,7 +4463,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
             <circle id="loopGlow" r="14" fill="url(#packetGlow)" opacity=".8" pointer-events="none" cx="280" cy="200"/>
             <circle id="loopDot" r="5.5" fill="#fff" stroke="#6366F1" stroke-width="2.5" pointer-events="none" cx="280" cy="200"/>
           </svg>
-          <div class="hero-term">
+          <div class="hero-term" aria-hidden="true">
             <div class="hero-term-bar"><i></i><i></i><i></i></div>
             <div class="hero-term-body" id="heroTerm"></div>
           </div>
@@ -5551,7 +5619,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       </div>
       <div class="panel">
         <h3><span>Activity</span><small class="stat-sub" id="profileHeatLabel"></small></h3>
-        <div class="heatmap" id="profileHeatmap" aria-label="Days you studied"></div>
+        <div class="heatmap" id="profileHeatmap" role="region" tabindex="0" aria-label="Days you studied"></div>
       </div>
       <div class="panel">
         <h3><span>Achievements</span><small class="stat-sub" id="profileBadgeCount"></small></h3>
@@ -5570,6 +5638,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         <nav class="settings-nav" aria-label="Settings sections">
           <button type="button" class="on" data-jump="setProfile">Profile details</button>
           <button type="button" data-jump="setAccount">Account</button>
+          <button type="button" data-jump="setApp">App</button>
         </nav>
         <div>
           <div class="panel settings-section" id="setProfile">
@@ -5614,6 +5683,13 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
             <h2>Account</h2>
             <div id="accountBody"><p class="stat-sub">Checking…</p></div>
           </div>
+
+          <div class="panel settings-section" id="setApp">
+            <h2>App</h2>
+            <p class="stat-sub">Install Stackwise on your phone or computer. It opens in its own window from your home screen, and the Docs and cheat sheets you've opened keep working without internet.</p>
+            <div class="modal-actions" style="justify-content:flex-start"><button type="button" class="btn btn-grad" id="pwaInstallBtn" hidden>Install Stackwise</button></div>
+            <p class="hint" id="pwaHint"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -5636,6 +5712,8 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       <div class="help-list" id="helpList">
         <details data-cat="start"><summary>What is Stackwise?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and Challenges, missions you solve in a pretend Linux terminal.</p></details>
         <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
+        <details data-cat="start"><summary>Can I install it as an app, or use it offline?</summary><p>Yes. Settings → App has an Install button when your browser supports it; on iPhone or iPad, open the site in Safari, tap Share, then Add to Home Screen. Docs and cheat sheets you've opened work without internet. Progress you make offline is saved on the device and syncs the next time you're online.</p></details>
+        <details data-cat="progress"><summary>How do certificates work?</summary><p>Resources → Practice → Certificates. Each topic has a 10-question test drawn at random and graded on the server: you need 8 right, you have 15 minutes, and you get one try per topic a day (a test you start and leave counts as a try). Pass and you get a certificate with its own public page, plus buttons to copy the link or add it to LinkedIn. If you don't pass, you'll see which chapters to read before trying again.</p></details>
         <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
         <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
         <details data-cat="account"><summary>What's the difference between Sign up and Log in?</summary><p><b>Sign up</b> creates your account the first time: you pick a username and agree to the Terms. <b>Log in</b> is for coming back. If you try to log in with a Google or GitHub account that hasn't signed up yet, you'll be asked to sign up first.</p></details>
@@ -5701,6 +5779,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       <ul>
         <li><b>Written reviews and replies</b> are public, with your username and picture. Star-only ratings are only counted in a video's average score.</li>
         <li><b>Your profile</b> (username, picture, banner, bio, location, linked usernames and summary stats such as level, XP, streak and courses finished) is public unless you set it to Private in Settings.</li>
+        <li><b>Certificates</b> you earn each get a page at an unguessable address (/cert/&lt;id&gt;) showing your name, username, the topic, your score and the date. Anyone you give the link to can see it, even if your profile is Private. Deleting your account deletes them.</li>
         <li>Your email, notes, detailed progress and support messages are never shown to anyone.</li>
       </ul>
       <h2 id="pp-store">5. Where it's stored</h2>
@@ -5826,6 +5905,17 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       </div>
       <div id="admRoot" class="adm-root"></div>
     </section>
+    <section id="certs" class="page certs-page">
+      <div class="iv-head">
+        <div>
+          <span class="hero-eyebrow"><span class="dot"></span><span>Prove it</span></span>
+          <h1>Certificates</h1>
+          <p>Pass a topic's test and get a certificate with its own public page you can share or add to LinkedIn. Each test is 10 questions drawn at random and graded on the server; you need 8 right, you have 15 minutes, and you get one try per topic a day.</p>
+        </div>
+      </div>
+      <div id="certsBody"></div>
+    </section>
+
     <section id="interview" class="page interview-page">
       <div class="iv-head">
         <div>
@@ -6225,7 +6315,13 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
     }
   }
   function refreshEditableEls(){
+    if(!EDIT_MODE && !dpEditsExist()) return;
     document.querySelectorAll('[data-edit-id]').forEach(wireEditable);
+  }
+  function dpEditsExist(){
+    for(var k in contentOverrides) if(hasOwn(contentOverrides, k)) return true;
+    for(var j in siteEdits) if(hasOwn(siteEdits, j)) return true;
+    return false;
   }
   function setEditMode(on){
     EDIT_MODE = on;
@@ -7022,7 +7118,8 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         {id: "docker/working-with-docker", title: "Working with Docker", get html(){ return dpLearnHtml("docker/working-with-docker"); }},
         {id: "docker/writing-better-dockerfiles", title: "Writing better Dockerfiles", get html(){ return dpLearnHtml("docker/writing-better-dockerfiles"); }},
         {id: "docker/volumes-networks-compose-in-practice", title: "Volumes, networks & Compose in practice", get html(){ return dpLearnHtml("docker/volumes-networks-compose-in-practice"); }},
-        {id: "docker/debugging-containers", title: "Debugging containers", get html(){ return dpLearnHtml("docker/debugging-containers"); }}
+        {id: "docker/debugging-containers", title: "Debugging containers", get html(){ return dpLearnHtml("docker/debugging-containers"); }},
+        {id: "docker/registries-and-image-security", title: "Registries and image security", get html(){ return dpLearnHtml("docker/registries-and-image-security"); }}
       ]
     },
     Kubernetes: {
@@ -7057,7 +7154,10 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         {id: "devops/monitoring-logging-alerting", title: "Monitoring, logging & alerting", get html(){ return dpLearnHtml("devops/monitoring-logging-alerting"); }},
         {id: "devops/yaml-in-15-minutes", title: "YAML in 15 minutes", get html(){ return dpLearnHtml("devops/yaml-in-15-minutes"); }},
         {id: "devops/a-complete-ci-cd-pipeline", title: "A complete CI/CD pipeline", get html(){ return dpLearnHtml("devops/a-complete-ci-cd-pipeline"); }},
-        {id: "devops/capstone-ship-an-app-end-to-end", title: "Capstone: ship an app end to end", get html(){ return dpLearnHtml("devops/capstone-ship-an-app-end-to-end"); }}
+        {id: "devops/capstone-ship-an-app-end-to-end", title: "Capstone: ship an app end to end", get html(){ return dpLearnHtml("devops/capstone-ship-an-app-end-to-end"); }},
+        {id: "devops/security-in-the-pipeline-devsecops", title: "Security in the pipeline (DevSecOps)", get html(){ return dpLearnHtml("devops/security-in-the-pipeline-devsecops"); }},
+        {id: "devops/gitops-with-argo-cd", title: "GitOps with Argo CD", get html(){ return dpLearnHtml("devops/gitops-with-argo-cd"); }},
+        {id: "devops/terraform-in-practice-variables-modules-and-environments", title: "Terraform in practice: variables, modules and environments", get html(){ return dpLearnHtml("devops/terraform-in-practice-variables-modules-and-environments"); }}
       ]
     }
   };
@@ -15304,8 +15404,8 @@ function pyRunSource(source, globalsEnv, printFn){
     var cs = dpCourseStats();
     if(stats){
       stats.innerHTML =
-        '<div class="stat-card"><div class="stat-label" style="color:var(--g1)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
-        '<div class="stat-card"><div class="stat-label" style="color:var(--flame)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label" style="color:var(--g1-text)">' + DP_ICONS.bolt + 'Level ' + lv.level + '</div><div class="stat-value">' + dpProg.total + ' XP</div><div class="stat-sub">' + dpEsc(lv.name) + ' · ' + (lv.next - dpProg.total) + ' to go</div><div class="bar"><i data-w="' + lv.pct + '"></i></div></div>' +
+        '<div class="stat-card"><div class="stat-label" style="color:var(--flame-text)">' + DP_ICONS.flame + 'Streak</div><div class="stat-value">' + streak + (streak === 1 ? ' day' : ' days') + '</div><div class="week-dots">' + dots + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.book + 'Docs</div><div class="stat-value">' + docs.read + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + docs.total + '</span></div><div class="stat-sub">chapters read</div><div class="bar"><i data-w="' + (docs.total ? Math.round(docs.read / docs.total * 100) : 0) + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.course + 'Courses</div><div class="stat-value">' + cs.done + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + cs.total + '</span></div><div class="stat-sub">YouTube &amp; Udemy courses finished</div><div class="bar"><i data-w="' + (cs.total ? Math.round(cs.done / cs.total * 100) : 0) + '"></i></div></div>' +
         '<div class="stat-card"><div class="stat-label">' + DP_ICONS.test + 'Tests</div><div class="stat-value">' + vt.passed + '<span style="font-size:1rem;color:var(--ink-soft)"> / ' + vt.total + '</span></div><div class="stat-sub">passed' + (vt.taken ? ' · ' + vt.taken + ' taken' : ' (80%+ to pass)') + '</div><div class="bar"><i data-w="' + (vt.total ? Math.round(vt.passed / vt.total * 100) : 0) + '"></i></div></div>';
@@ -15434,7 +15534,7 @@ function pyRunSource(source, globalsEnv, printFn){
     if(!track) return;
     dpSlideIdx = (i + DP_TOPICS.length) % DP_TOPICS.length;
     track.style.transform = 'translateX(' + (-100 * dpSlideIdx) + '%)';
-    track.querySelectorAll('.slide').forEach(function(s, k){ s.classList.toggle('current', k === dpSlideIdx); s.setAttribute('aria-hidden', k === dpSlideIdx ? 'false' : 'true'); });
+    track.querySelectorAll('.slide').forEach(function(s, k){ s.classList.toggle('current', k === dpSlideIdx); s.setAttribute('aria-hidden', k === dpSlideIdx ? 'false' : 'true'); if(k === dpSlideIdx) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
     document.querySelectorAll('#homeSlidesDots .slides-dot').forEach(function(d, k){ d.classList.toggle('on', k === dpSlideIdx); });
   }
   function dpSlideAuto(on){
@@ -19446,7 +19546,7 @@ function pyRunSource(source, globalsEnv, printFn){
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview', certs: '/certificates'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';
@@ -21367,7 +21467,7 @@ function pyRunSource(source, globalsEnv, printFn){
   }
 
   // ---------- Top bar: highlight where you are; the menu opens on the matching tab ----------
-  var DP_PAGE_TAB = {learn: 'docs', cheatsheets: 'practice', exam: 'practice', essay: 'practice', tools: 'practice', interview: 'practice', resources: 'sources', watch: 'sources'};
+  var DP_PAGE_TAB = {learn: 'docs', cheatsheets: 'practice', exam: 'practice', essay: 'practice', tools: 'practice', interview: 'practice', certs: 'practice', resources: 'sources', watch: 'sources'};
   function dpMegaTabFor(){ return DP_PAGE_TAB[dpCurrentPage] || 'docs'; }
   function dpPaintNavActive(id){
     var pb = document.getElementById('profileBtn');
@@ -21389,7 +21489,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var page = dpCurrentPage, sel = [];
     if(page === 'learn' && megaHooks.docsState){ var d = megaHooks.docsState(); if(d && d.topic) sel.push('[data-mega-open="docs"][data-topic="' + d.topic + '"]'); }
     if(page === 'cheatsheets') sel.push('[data-mega-page="cheatsheets"]');
-    if(page === 'exam' || page === 'essay' || page === 'tools' || page === 'interview') sel.push('[data-mega-page="' + page + '"]');
+    if(page === 'exam' || page === 'essay' || page === 'tools' || page === 'interview' || page === 'certs') sel.push('[data-mega-page="' + page + '"]');
     if(page === 'resources' || page === 'watch') sel.push('[data-mega-kind="' + (page === 'watch' ? 'youtube' : dpSrcKind) + '"]');
     sel.forEach(function(q){ var el = mega.querySelector(q); if(el) el.classList.add('is-current'); });
     var tab = mega.querySelector('.mega-side-item[data-mega-tab="' + dpMegaTabFor() + '"]');
@@ -21416,7 +21516,9 @@ function pyRunSource(source, globalsEnv, printFn){
       {page: 'tools', color: '#22C55E', title: 'Challenges', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
         count: chDone ? chDone + ' solved' : DP_CH_TOPICS.length + ' topics', desc: 'Hands-on missions for every topic: fix crashing containers, broken pipelines, leaked secrets and more.'},
       {page: 'interview', color: '#3B82F6', title: 'Interview prep', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/>',
-        count: (DP.interview || []).length + ' questions', desc: 'Real interview questions for every topic, with answers that land and links to go deeper.'}
+        count: (DP.interview || []).length + ' questions', desc: 'Real interview questions for every topic, with answers that land and links to go deeper.'},
+      {page: 'certs', color: '#16A34A', title: 'Certificates', icon: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+        count: '8 topics', desc: 'Pass a topic\'s test and get a certificate with a public page you can share or add to LinkedIn.'}
     ];
     box.className = 'mega-kinds four';
     box.innerHTML = list.map(function(c, k){
@@ -21436,10 +21538,10 @@ function pyRunSource(source, globalsEnv, printFn){
 
   // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
-  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1, interview: 1};
-  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep'};
+  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1, interview: 1, certs: 1};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep', certs: 'certificates'};
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
-  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1};
+  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1, certs: 1};
   var DP_TOPBAR = '.topbar, #resourcesMega';
   // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
   var DP_FREE_VID = 'CLh2ACdXNbc';
@@ -23350,7 +23452,7 @@ function pyRunSource(source, globalsEnv, printFn){
       dpHitLast = path;
       var body = {path: path, ref: dpHitEntry ? document.referrer : '', entry: dpHitEntry};
       dpHitEntry = false;
-      try { fetch('/api/hit', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); } catch(e){} }, 400);
+      try { fetch('/api/hit', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(function(){}); } catch(e){} }, 400);   // v182: offline or a network blip is not an error
   }
   (function(){
     var onPage = dpOnPage;
@@ -23912,9 +24014,286 @@ function pyRunSource(source, globalsEnv, printFn){
     });
   }
   dpLoadDocs();
+  // ---------- v177: accessibility helpers ----------
+  // A box that scrolls sideways has to be reachable with the keyboard (Tab, then arrow keys), but only while
+  // it really scrolls: on a wide screen the Docs diagrams fit, and 65 extra tab stops would just be in the way.
+  function dpScrollFocus(root){
+    (root || document).querySelectorAll('.dg-scroll').forEach(function(el){
+      var scrolls = el.scrollWidth > el.clientWidth + 1;
+      if(scrolls && el.getAttribute('tabindex') !== '0'){
+        el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Diagram, scroll sideways to see all of it');
+      } else if(!scrolls && el.hasAttribute('tabindex')){
+        el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label');
+      }
+    });
+  }
+  var dpA11yLearnPrev = dpAfterLearnRender;
+  dpAfterLearnRender = function(contentEl){
+    var r = dpA11yLearnPrev.apply(this, arguments);
+    try { dpScrollFocus(contentEl); } catch(e){}
+    return r;
+  };
+  var dpA11yResizeT = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(dpA11yResizeT);
+    dpA11yResizeT = setTimeout(function(){ try { dpScrollFocus(document.getElementById('learnContent')); } catch(e){} }, 250);
+  });
+  // ---------- v182: installable app and offline use (the worker itself is v2/sw.js, built into public/sw.js) ----------
+  // Kill switch: set to false and deploy, and every browser drops the worker on its next visit. Pages always come
+  // from the network first, so that next visit always runs the new code.
+  var DP_SW_ON = true;
+  var dpPwaPrompt = null;
+  function dpPwaStandalone(){ return !!((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true); }
+  function dpPwaIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function dpPwaPaint(){
+    var btn = document.getElementById('pwaInstallBtn'), hint = document.getElementById('pwaHint');
+    if(!btn || !hint) return;
+    var installed = dpPwaStandalone();
+    btn.hidden = installed || !dpPwaPrompt;
+    hint.textContent = installed ? "You're using the installed app."
+      : dpPwaPrompt ? ''
+      : dpPwaIOS() ? 'On iPhone or iPad: open the site in Safari, tap Share, then Add to Home Screen.'
+      : 'If there is no button here, use your browser\'s menu: look for "Install Stackwise" or "Add to Home screen".';
+  }
+  (function(){
+    if(!('serviceWorker' in navigator)) return;
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if(!DP_SW_ON){
+      navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }).catch(function(){});
+      return;
+    }
+    // Test browsers (navigator.webdriver) skip it, so the suites always see the network; tests/smoke_pwa.js turns it on.
+    if((location.protocol !== 'https:' && !local) || navigator.webdriver) return;
+    var go = function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); };
+    if(document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  })();
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dpPwaPrompt = e; dpPwaPaint(); });
+  window.addEventListener('appinstalled', function(){ dpPwaPrompt = null; dpPwaPaint(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#pwaInstallBtn');
+    if(!b || b.disabled || !dpPwaPrompt) return;
+    b.disabled = true;
+    var p = dpPwaPrompt; dpPwaPrompt = null;
+    var done = function(){ b.disabled = false; dpPwaPaint(); };
+    try { p.prompt(); Promise.resolve(p.userChoice).then(done, done); } catch(err){ done(); }
+  });
+  var dpPwaPagePrev = dpOnPage;
+  dpOnPage = function(id){
+    var r = dpPwaPagePrev.apply(this, arguments);
+    if(id === 'settings') dpPwaPaint();
+    return r;
+  };
+  // Progress made offline is kept and timestamped on the device (17_sync) and merged on the next load anyway;
+  // this sends it as soon as the connection is back.
+  window.addEventListener('online', function(){
+    try { if(dpSyncActive && Object.keys(dpSyncDirty).length) dpSyncPush(); } catch(e){}
+  });
+  // ---------- Certificates (/certificates, v183) ----------
+  // The test is run by the server (lib/certs.js): it picks the questions, keeps the answers, grades the hand-in and
+  // issues the certificate. This page only shows questions and sends back which option was picked. Certificates live
+  // in the database, so they follow the account to every device. A draft of the current test's answers is kept in
+  // sessionStorage, so a reload in the middle of a test doesn't lose them.
+  var DP_CERT_TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps'];
+  var dpCerts = {data: null, err: '', busy: false, test: null, result: null, timer: null, confirm: false};
+
+  function dpCertWhen(ms){
+    var d = Math.max(0, ms - Date.now()), h = Math.floor(d / 3600000), m = Math.ceil((d % 3600000) / 60000);
+    if(m === 60){ h++; m = 0; }
+    return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+  }
+  function dpCertDay(ms){ return new Date(ms).toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'}); }
+  function dpCertUrl(id){ return location.origin + '/cert/' + id; }
+  function dpCertLinkedIn(c){
+    var d = new Date(c.issued_at);
+    return 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME' +
+      '&name=' + encodeURIComponent('Stackwise ' + c.topic + ' certificate') + '&organizationName=Stackwise' +
+      '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
+      '&certUrl=' + encodeURIComponent(dpCertUrl(c.id)) + '&certId=' + encodeURIComponent(c.id);
+  }
+  function dpCertChapterLink(docId){
+    var ids = window.DP_CH_IDS || {};
+    for(var k in ids){ if(ids[k] === docId){ var p = k.split(':'); var tp = p[0], n = parseInt(p[1], 10);
+      var ch = currentLearn()[tp] && currentLearn()[tp].chapters[n];
+      return '<a href="/docs/' + tp.toLowerCase() + '/' + (n + 1) + '" data-docs-topic="' + tp + '" data-docs-ch="' + n + '">' + dpEsc(tp + ' ' + (n + 1) + ': ' + (ch ? ch.title : '')) + '</a>'; } }
+    return '';
+  }
+  function dpCertSaveDraft(){ try { if(dpCerts.test) sessionStorage.setItem('dp-cert-draft', JSON.stringify({attempt: dpCerts.test.attempt, answers: dpCerts.test.answers})); else sessionStorage.removeItem('dp-cert-draft'); } catch(e){} }
+  function dpCertLoadDraft(attempt){ try { var d = JSON.parse(sessionStorage.getItem('dp-cert-draft') || 'null'); return d && d.attempt === attempt ? d.answers : null; } catch(e){ return null; } }
+
+  function dpCertsLoad(){
+    if(!dpMe || dpCerts.busy) return;
+    dpCerts.busy = true;
+    dpApi('GET', '/api/certs').then(function(r){
+      dpCerts.busy = false;
+      dpCerts.data = r.ok ? r.data : null;
+      dpCerts.err = r.ok ? '' : ((r.data && r.data.error) || 'Could not load your certificates.');
+      dpRenderCerts();
+    });
+  }
+
+  function dpRenderCerts(){
+    var box = document.getElementById('certsBody');
+    if(!box) return;
+    if(dpCerts.test){ dpCertRenderTest(box); return; }
+    dpCertStopTimer();
+    var res = '';
+    if(dpCerts.result) res = dpCertResultHtml(dpCerts.result);
+    if(!dpMe){
+      box.innerHTML = '<div class="cert-grid">' + DP_CERT_TOPICS.map(function(tp){
+        return '<div class="cert-card"><div class="cert-card-top">' + catIcon(tp, 'md') + '<b>' + tp + '</b></div><p class="cert-status">10 questions · 15 minutes</p>' +
+          '<button type="button" class="btn btn-sm" data-cert-start="' + tp + '">Take the test</button></div>';
+      }).join('') + '</div>';
+      return;
+    }
+    if(!dpCerts.data){
+      box.innerHTML = res + (dpCerts.err ? '<p class="cert-note cert-err">' + dpEsc(dpCerts.err) + '</p>' : '<p class="cert-note">Loading your certificates…</p>');
+      if(!dpCerts.err) dpCertsLoad();
+      return;
+    }
+    var have = {}; (dpCerts.data.certs || []).forEach(function(c){ have[c.topic] = c; });
+    var tops = dpCerts.data.topics || {};
+    box.innerHTML = res + '<div class="cert-grid">' + DP_CERT_TOPICS.map(function(tp){
+      var c = have[tp], t = tops[tp] || {};
+      var status, action;
+      if(c){
+        status = '<span class="cert-earned">' + DP_ICONS.check + 'Earned ' + dpEsc(dpCertDay(c.issued_at)) + ' · ' + c.score + '/' + c.total + '</span>';
+        action = '<a class="btn btn-sm btn-grad" href="/cert/' + c.id + '" target="_blank" rel="noopener">View</a>' +
+          '<a class="btn btn-sm" href="' + dpCertLinkedIn(c) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
+          '<button type="button" class="btn btn-sm" data-cert-copy="' + c.id + '">Copy link</button>';
+      } else if(t.open){
+        status = 'Test in progress: ' + dpCertWhen(t.endsAt) + ' left';
+        action = '<button type="button" class="btn btn-sm btn-grad" data-cert-start="' + tp + '">Continue</button>';
+      } else if(t.nextAt && t.nextAt > Date.now()){
+        status = 'Next try in ' + dpCertWhen(t.nextAt);
+        action = '<a class="btn btn-sm" href="/docs/' + tp.toLowerCase() + '/1" data-docs-topic="' + tp + '" data-docs-ch="0">Read the ' + tp + ' Docs</a>';
+      } else {
+        status = '10 questions · 15 minutes';
+        action = '<button type="button" class="btn btn-sm btn-grad" data-cert-start="' + tp + '">Take the test</button>';
+      }
+      return '<div class="cert-card' + (c ? ' is-earned' : '') + '"><div class="cert-card-top">' + catIcon(tp, 'md') + '<b>' + tp + '</b></div>' +
+        '<p class="cert-status">' + status + '</p><div class="cert-actions">' + action + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  function dpCertResultHtml(r){
+    if(r.passed){
+      return '<div class="cert-result ok" role="status"><b>Passed: ' + r.score + ' / ' + r.total + '</b><p>Your ' + dpEsc(r.topic) + ' certificate is ready. Its page is public, so anyone you send the link to can check it.</p>' +
+        (r.cert ? '<div class="cert-actions"><a class="btn btn-grad" href="/cert/' + r.cert.id + '" target="_blank" rel="noopener">View certificate</a>' +
+          '<a class="btn" href="' + dpCertLinkedIn(r.cert) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
+          '<button type="button" class="btn" data-cert-copy="' + r.cert.id + '">Copy link</button></div>' : '') + '</div>';
+    }
+    var seen = {}, links = [];
+    (r.review || []).forEach(function(q){ if(!q.ok && !seen[q.ch]){ seen[q.ch] = 1; var a = dpCertChapterLink(q.ch); if(a) links.push('<li>' + a + '</li>'); } });
+    return '<div class="cert-result" role="status"><b>' + (r.late ? 'Time ran out' : r.score + ' / ' + r.total + ', you need ' + r.pass) + '</b>' +
+      '<p>' + (r.late ? 'The test was handed in after the 15 minutes, so it didn\'t count.' : 'Close. Read these chapters, then try again') + (r.nextAt ? ' in ' + dpCertWhen(r.nextAt) + '.' : '.') + '</p>' +
+      (links.length ? '<ul class="cert-review">' + links.join('') + '</ul>' : '') + '</div>';
+  }
+
+  function dpCertRenderTest(box){
+    var t = dpCerts.test;
+    var answered = t.answers.filter(function(a){ return a !== null; }).length;
+    box.innerHTML = '<div class="cert-test">' +
+      '<div class="cert-test-head"><div><span class="cert-kicker">' + dpEsc(t.topic) + ' certificate test</span>' +
+        '<b class="cert-count" id="certCount">' + answered + ' of ' + t.questions.length + ' answered</b></div>' +
+        '<span class="cert-timer" id="certTimer" role="timer" aria-live="off"></span></div>' +
+      '<ol class="cert-qs">' + t.questions.map(function(q, i){
+        return '<li class="cert-q"><p>' + dpEsc(q.q) + '</p><div class="cert-opts" role="group" aria-label="Question ' + (i + 1) + '">' +
+          q.o.map(function(o, j){ return '<button type="button" class="cert-opt' + (t.answers[i] === j ? ' on' : '') + '" aria-pressed="' + (t.answers[i] === j) + '" data-cert-q="' + i + '" data-cert-o="' + j + '">' + dpEsc(o) + '</button>'; }).join('') +
+        '</div></li>';
+      }).join('') + '</ol>' +
+      '<div class="cert-submit"><button type="button" class="btn btn-grad" id="certSubmitBtn">' + (dpCerts.confirm ? 'Hand in anyway' : 'Hand in') + '</button>' +
+        '<span class="cert-note" id="certSubmitNote">' + (dpCerts.confirm ? (t.questions.length - answered) + ' unanswered. They count as wrong.' : 'You need ' + ((dpCerts.data && dpCerts.data.rules && dpCerts.data.rules.pass) || 8) + ' right to pass.') + '</span></div>' +
+    '</div>';
+    dpCertStartTimer();
+  }
+  function dpCertTick(){
+    var el = document.getElementById('certTimer');
+    if(!dpCerts.test || !el){ dpCertStopTimer(); return; }
+    var left = Math.max(0, dpCerts.test.endsAt - Date.now());
+    el.textContent = Math.floor(left / 60000) + ':' + ('0' + Math.floor(left % 60000 / 1000)).slice(-2) + ' left';
+    el.classList.toggle('low', left < 120000);
+    if(left <= 0) dpCertSubmit(true);
+  }
+  function dpCertStartTimer(){ dpCertStopTimer(); dpCertTick(); dpCerts.timer = setInterval(dpCertTick, 1000); }
+  function dpCertStopTimer(){ if(dpCerts.timer){ clearInterval(dpCerts.timer); dpCerts.timer = null; } }
+
+  function dpCertStart(topic){
+    if(dpCerts.busy) return;
+    dpCerts.busy = true; dpCerts.result = null;
+    dpApi('POST', '/api/certs/start', {topic: topic}).then(function(r){
+      dpCerts.busy = false;
+      if(!r.ok){
+        dpCerts.err = (r.data && r.data.error) || 'Could not start the test.';
+        dpCerts.data = null; dpCertsLoad(); return;
+      }
+      var draft = dpCertLoadDraft(r.data.attempt);
+      dpCerts.test = {attempt: r.data.attempt, topic: r.data.topic, endsAt: r.data.endsAt, questions: r.data.questions,
+        answers: draft && draft.length === r.data.questions.length ? draft : r.data.questions.map(function(){ return null; })};
+      dpCerts.confirm = false;
+      dpCertSaveDraft();
+      dpRenderCerts();
+      var top = document.getElementById('certs'); if(top) top.scrollIntoView({block: 'start'});
+    });
+  }
+  function dpCertSubmit(timeUp){
+    var t = dpCerts.test;
+    if(!t || dpCerts.busy) return;
+    var missing = t.answers.filter(function(a){ return a === null; }).length;
+    if(missing && !timeUp && !dpCerts.confirm){ dpCerts.confirm = true; dpRenderCerts(); return; }
+    dpCerts.busy = true;
+    var btn = document.getElementById('certSubmitBtn'); if(btn) btn.disabled = true;
+    dpCertStopTimer();
+    dpApi('POST', '/api/certs/submit', {attempt: t.attempt, answers: t.answers}).then(function(r){
+      dpCerts.busy = false;
+      if(!r.ok && r.status === 0){                 // offline: keep the test, try again from the button
+        if(btn) btn.disabled = false;
+        var note = document.getElementById('certSubmitNote'); if(note) note.textContent = 'No connection. Your answers are kept; hand in again when you\'re back online.';
+        dpCertStartTimer(); return;
+      }
+      dpCerts.test = null; dpCerts.confirm = false; dpCertSaveDraft();
+      dpCerts.result = r.ok ? r.data : {topic: t.topic, score: 0, total: t.questions.length, pass: 8, passed: false, review: [], late: false};
+      if(!r.ok) dpCerts.err = (r.data && r.data.error) || '';
+      if(r.ok && r.data.passed) dpAwardXp(50, 'Certificate: ' + t.topic, 'cert:' + t.topic);
+      dpCerts.data = null;
+      dpRenderCerts();
+      var top = document.getElementById('certs'); if(top) top.scrollIntoView({block: 'start'});
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#certs [data-cert-start], #certs [data-cert-q], #certs #certSubmitBtn, #certs [data-cert-copy]');
+    if(!b) return;
+    if(b.hasAttribute('data-cert-start')){ if(dpMe) dpCertStart(b.getAttribute('data-cert-start')); return; }
+    if(b.id === 'certSubmitBtn'){ dpCertSubmit(false); return; }
+    if(b.hasAttribute('data-cert-copy')){
+      var url = dpCertUrl(b.getAttribute('data-cert-copy'));
+      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy link'; }, 1600); };
+      try { navigator.clipboard.writeText(url).then(done, function(){ b.textContent = url; }); } catch(err){ b.textContent = url; }
+      return;
+    }
+    if(!dpCerts.test) return;
+    var qi = parseInt(b.getAttribute('data-cert-q'), 10), oi = parseInt(b.getAttribute('data-cert-o'), 10);
+    dpCerts.test.answers[qi] = dpCerts.test.answers[qi] === oi ? null : oi;
+    dpCerts.confirm = false;
+    dpCertSaveDraft();
+    b.parentNode.querySelectorAll('.cert-opt').forEach(function(x, j){ var on = dpCerts.test.answers[qi] === j; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var answered = dpCerts.test.answers.filter(function(a){ return a !== null; }).length;
+    var cnt = document.getElementById('certCount'); if(cnt) cnt.textContent = answered + ' of ' + dpCerts.test.questions.length + ' answered';
+    var sb = document.getElementById('certSubmitBtn'); if(sb) sb.textContent = 'Hand in';
+    var note = document.getElementById('certSubmitNote'); if(note) note.textContent = 'You need ' + ((dpCerts.data && dpCerts.data.rules && dpCerts.data.rules.pass) || 8) + ' right to pass.';
+  });
+
+  var dpCertsPagePrev = dpOnPage;
+  dpOnPage = function(id){
+    var r = dpCertsPagePrev.apply(this, arguments);
+    if(id === 'certs'){ if(!dpCerts.test) dpCerts.data = null; dpRenderCerts(); }
+    else dpCertStopTimer();
+    return r;
+  };
+  dpWhenMe(function(){ if(dpCurrentPage === 'certs') dpRenderCerts(); });
 
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise', interview: 'Interview prep · Stackwise'};
+  var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise', interview: 'Interview prep · Stackwise', certs: 'Certificates · Stackwise'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;

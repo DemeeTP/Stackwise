@@ -112,7 +112,7 @@ const { serve, checker, fresh } = require('./v2_helpers');
   await page.reload(); await page.waitForTimeout(700);
   check('picked avatar survives a reload', /^data:image\/svg\+xml/.test(await page.locator('#topAvatar img').getAttribute('src') || ''));
   check('no Appearance or Your data sections in Settings', await page.locator('#setAppearance, #setData, #resetProgressBtn, [data-theme-choice]').count() === 0);
-  check('settings nav: Profile details + Account', JSON.stringify(await page.$$eval('.settings-nav button', e => e.map(x => x.textContent.trim()))) === JSON.stringify(['Profile details', 'Account']));
+  check('settings nav: Profile details + Account + App (v182)', JSON.stringify(await page.$$eval('.settings-nav button', e => e.map(x => x.textContent.trim()))) === JSON.stringify(['Profile details', 'Account', 'App']));
   check('no page editing, export or import in Settings', await page.locator('#editModeToggle, #exportProgressBtn, #importProgressBtn, #setEditing').count() === 0);
 
   // ---- legal pages + footer ----

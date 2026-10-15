@@ -3,6 +3,7 @@
 import { json, error, now, publicUser, clampText, isAdmin } from "../../lib/util.js";
 import { libraryKeys } from "../../lib/items.js";
 import { countHit, clientInfo } from "../../lib/meta.js";
+import { certsOverview, certStart, certSubmit } from "../../lib/certs.js";
 
 const USERNAME_RE = /^[A-Za-z0-9._-]{2,30}$/;
 const BANNERS = ["pipeline", "terminal", "circuit", "constellation", "cloudstack", "gitgraph", "k8swheel", "matrix", "sunset", "aurora", "topo", "blueprint"];
@@ -344,7 +345,18 @@ export async function onRequest(context) {
       try { await db.prepare("DELETE FROM news_reads WHERE user_id = ?").bind(id).run(); } catch (e) {}
       try { await db.prepare("DELETE FROM user_meta WHERE user_id = ?").bind(id).run(); } catch (e) {}
       try { await db.prepare("DELETE FROM watch_progress WHERE user_id = ?").bind(id).run(); } catch (e) {}
+      try { await db.prepare("DELETE FROM certificates WHERE user_id = ?").bind(id).run(); } catch (e) {}
+      try { await db.prepare("DELETE FROM cert_attempts WHERE user_id = ?").bind(id).run(); } catch (e) {}
       return json({ ok: true }, 200, { "Set-Cookie": "sid=; Path=/; Secure; SameSite=Lax; HttpOnly; Max-Age=0" });
+    }
+
+    // ---------- certificate tests (v183): questions and grading stay on the server, see lib/certs.js ----------
+    if (seg[0] === "certs") {
+      if (!me) return error(401, "Sign in first");
+      if (seg.length === 1 && method === "GET") return certsOverview(db, me);
+      if (seg[1] === "start" && method === "POST") return certStart(db, me, body);
+      if (seg[1] === "submit" && method === "POST") return certSubmit(db, me, body);
+      return error(404, "Not found");
     }
 
     // ---------- watch tracking: the server decides when a video counts as watched ----------

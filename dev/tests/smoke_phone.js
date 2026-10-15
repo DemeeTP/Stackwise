@@ -5,9 +5,9 @@
 const { chromium } = require('playwright');
 const { BASE } = require('./_paths');
 
-const GUEST = ['/', '/docs/linux/1', '/cheat-sheets/linux', '/sources', '/exam', '/challenges', '/interview'];
+const GUEST = ['/', '/docs/linux/1', '/cheat-sheets/linux', '/sources', '/exam', '/challenges', '/interview', '/certificates'];
 const SIGNED = ['/', '/docs/linux/1', '/docs/python/2', '/docs/kubernetes/6', '/cheat-sheets/linux', '/sources', '/exam', '/essay',
-  '/challenges', '/challenges/linux', '/interview', '/profile', '/settings', '/notes', '/admin', '/help', '/privacy'];
+  '/challenges', '/challenges/linux', '/interview', '/certificates', '/profile', '/settings', '/notes', '/admin', '/help', '/privacy'];
 
 // The outermost visible elements whose right edge is past the screen and that no scrolling/clipping box contains.
 const sticksOut = () => {

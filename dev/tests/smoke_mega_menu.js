@@ -37,7 +37,8 @@ const path = require('path');
   check('8 Docs tiles in order', JSON.stringify(docTiles) === JSON.stringify(TOPICS));
   check('every Docs tile has a logo', await page.locator('#megaGrid-docs .mega-tile .cat-icon.cat-logo').count() === 8);
   const dockerMeta = (await page.locator('#megaGrid-docs .mega-tile[data-topic="Docker"] .mega-tile-meta').textContent()).trim();
-  check('Docker tile shows its chapter count', dockerMeta === '5 chapters');
+  const dockerN = await page.evaluate(() => Object.keys(window.DP_CH_IDS).filter(k => k.startsWith('Docker:')).length);
+  check('Docker tile shows its chapter count (' + dockerMeta + ')', dockerN >= 5 && dockerMeta === dockerN + ' chapters');
 
   // ---- switch tabs ----
   await page.click('.mega-side-item[data-mega-tab="practice"]');
@@ -56,8 +57,8 @@ const path = require('path');
   check('Practice tools panel shows', await page.locator('#megaPanel-practice').isVisible());
   check('Practice tools sits right under Docs', (await page.locator('.mega-side-item').nth(1).textContent()).trim() === 'Practice tools');
   const cardTitles = (await page.locator('#megaCards-practice .mega-kind-title').allTextContents()).map(t => t.trim());
-  check('cards are Exam, Cheat sheets, Essay, Challenges, Interview prep', JSON.stringify(cardTitles) === JSON.stringify(['Exam', 'Cheat sheets', 'Essay', 'Challenges', 'Interview prep']));
-  check('every card has an icon, a count and a description (styled like the Sources boxes)', await page.locator('#megaCards-practice .mega-kind-icon svg').count() === 5 && await page.locator('#megaCards-practice .mega-kind-count').count() === 5 && (await page.locator('#megaCards-practice .mega-kind-desc').allTextContents()).every(t => t.trim().length > 20));
+  check('cards are Exam, Cheat sheets, Essay, Challenges, Interview prep, Certificates', JSON.stringify(cardTitles) === JSON.stringify(['Exam', 'Cheat sheets', 'Essay', 'Challenges', 'Interview prep', 'Certificates']));
+  check('every card has an icon, a count and a description (styled like the Sources boxes)', await page.locator('#megaCards-practice .mega-kind-icon svg').count() === 6 && await page.locator('#megaCards-practice .mega-kind-count').count() === 6 && (await page.locator('#megaCards-practice .mega-kind-desc').allTextContents()).every(t => t.trim().length > 20));
   const c0 = await page.locator('#megaCards-practice .mega-kind').nth(0).boundingBox();
   const c1 = await page.locator('#megaCards-practice .mega-kind').nth(1).boundingBox();
   check('cards sit two per row', Math.abs(c0.y - c1.y) < 2 && c1.x > c0.x);
