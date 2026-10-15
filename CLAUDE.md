@@ -183,6 +183,7 @@ The local server must be running for most suites.
 - **v178 (not shipped yet):** link previews and search titles for every public page, not just /docs (`lib/page_meta.js`, `tests/smoke_meta.js`). Challenge topic pages added to the sitemap.
 - **v179 (not shipped yet):** GitHub Actions CI (see CI above). Four suites no longer hard-code the cloud container's browser path.
 - **v180 (not shipped yet):** four new chapters, 68 now. Docker 6 "Registries and image security" (`learn/more_docker.py`); DevOps 11 "Security in the pipeline (DevSecOps)", 12 "GitOps with Argo CD" and 13 "Terraform in practice" (`learn/devops_v180.py`, appended by `more_devops.py`), each with diagrams. No library video covers Argo CD yet, so DevOps 12 links none (`smoke_learn` knows).
+- **v181 (not shipped yet):** start-up about twice as fast on phones (2.9 s to 1.7 s first visit, 2.2 s to 1.1 s return visits, 4x slowed CPU). The old base page's edit mode re-wired every editable element after each practice card was drawn; edit mode has no button any more, so that pass now skips itself when there are no stored edits (`build_v2.py`). Splitting the page into separate cached files was measured too and gave nothing (return visits already get a 304), so it wasn't done. CI actions moved to Node 24 versions, with read-only permissions.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

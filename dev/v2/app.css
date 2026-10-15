@@ -1377,6 +1377,7 @@
   .mock-score b{font-size:0.66rem !important; color:#fff;}
   .mock-term{background:#0B1020; color:#E2E8F0;}
   .mock-term .mock-bar{background:#131a33;}
+  .mock-term .mock-bar em{color:#94A3B8;}   /* v181: readable on the dark bar (6.6:1) */
   .mock-term-body{display:flex; flex-direction:column; gap:3px; padding:8px 10px; font-family:ui-monospace,Menlo,monospace; font-size:0.62rem;}
   .mock-term-body em{color:#22D3EE; font-style:normal;} .mock-term-body .ok{color:#4ADE80;}
   .mock-term-body .caret{height:9px; width:5px;}

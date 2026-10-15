@@ -557,6 +557,21 @@ rep('<title>DevOps</title>', '<title>Stackwise: learn DevOps, one command at a t
     '<meta name="twitter:description" content="' + _desc + '">\n'
     '<meta name="twitter:image" content="https://study.demee.cc/og-v3.png">')
 
+# v181: edit mode has no button any more (removed above) and edits.json is empty, so with no stored edits the
+# editable-text pass has nothing to do. It ran after every practice card was drawn, walking every editable element
+# each time, and cost about a second of start-up on a phone.
+rep("""  function refreshEditableEls(){
+    document.querySelectorAll('[data-edit-id]').forEach(wireEditable);
+  }""", """  function refreshEditableEls(){
+    if(!EDIT_MODE && !dpEditsExist()) return;
+    document.querySelectorAll('[data-edit-id]').forEach(wireEditable);
+  }
+  function dpEditsExist(){
+    for(var k in contentOverrides) if(hasOwn(contentOverrides, k)) return true;
+    for(var j in siteEdits) if(hasOwn(siteEdits, j)) return true;
+    return false;
+  }""")
+
 # Docs chapters (topic_*.py + new_*.py)
 import sys as _sys
 _sys.path.insert(0, LEARN)

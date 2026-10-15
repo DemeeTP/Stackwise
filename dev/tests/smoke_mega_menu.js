@@ -37,7 +37,8 @@ const path = require('path');
   check('8 Docs tiles in order', JSON.stringify(docTiles) === JSON.stringify(TOPICS));
   check('every Docs tile has a logo', await page.locator('#megaGrid-docs .mega-tile .cat-icon.cat-logo').count() === 8);
   const dockerMeta = (await page.locator('#megaGrid-docs .mega-tile[data-topic="Docker"] .mega-tile-meta').textContent()).trim();
-  check('Docker tile shows its chapter count', dockerMeta === '5 chapters');
+  const dockerN = await page.evaluate(() => Object.keys(window.DP_CH_IDS).filter(k => k.startsWith('Docker:')).length);
+  check('Docker tile shows its chapter count (' + dockerMeta + ')', dockerN >= 5 && dockerMeta === dockerN + ' chapters');
 
   // ---- switch tabs ----
   await page.click('.mega-side-item[data-mega-tab="practice"]');
