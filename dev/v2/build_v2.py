@@ -88,7 +88,7 @@ rep("home_title: 'DevOps practice',", "home_title: 'Stackwise',", 2)
 rep('<h2 data-i18n="home_title">DevOps practice</h2>', '<h2 data-i18n="home_title">Stackwise</h2>')
 rep('.brand-logo{width:28px; height:28px; flex:0 0 auto; display:block;}', """.brand-logo{width:30px; height:30px; flex:0 0 auto; display:block;}
   .brand-word{font-family:'Inter', -apple-system, 'Segoe UI', sans-serif; font-size:1.18rem; font-weight:800; letter-spacing:-.035em; color:var(--ink);}
-  .brand-word em{font-style:normal; font-weight:500; color:#6366F1;}
+  .brand-word em{font-style:normal; font-weight:500; color:#4F46E5;}
   :root[data-theme="dark"] .brand-word em{color:#5EEAD4;}
   .brand:hover .brand-word{color:var(--ink);} .brand:hover .brand-logo{transform:rotate(-6deg);} .brand-logo{transition:transform .2s ease;}""")
 # v145: Python fixes: splitlines() drops the trailing empty line; len() works on range()
@@ -151,7 +151,7 @@ right = '''    <div class="topbar-right">
         <div class="signin-drop" id="signinDrop" hidden role="dialog" aria-label="Sign in"></div>
       </div>
       <div class="profile-wrap">
-        <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-sm" id="topAvatar"></span><span class="profile-btn-name" id="topName"></span>''' + CHEV + '''
         </button>
         <div class="profile-menu" id="profileMenu" role="menu" hidden>

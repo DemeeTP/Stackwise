@@ -90,6 +90,7 @@ Main modules:
 | `32_notes` | notes page |
 | `33_adpreview` | owner-only ad preview |
 | `34_tour` | guest tour |
+| `40_a11y` | keyboard access for sideways-scrolling diagram boxes |
 | `99_init` | page titles, init |
 
 ## Run locally
@@ -173,6 +174,7 @@ The local server must be running for most suites.
   - v174: chapter text moved out of the page (page about 2.1 MB instead of 2.5 MB; the text is a cached file); `/docs` pages filled in on the server for search engines; sitemap and robots.txt.
   - v175: phone width. Nothing sticks out of a 360px screen any more (Kubernetes 6, Courses header, Linux cheat sheet, badge tooltips); keyboard hints hidden on touch screens; `tests/smoke_phone.js` checks every page at 360px.
 - **v176 (not shipped yet):** 65 new diagrams, so every Docs chapter has at least one (`learn/figs_*.py`). On a phone a diagram keeps a readable size and scrolls sideways inside its box. `smoke_learn_diagrams` checks every chapter.
+- **v177 (not shipped yet):** accessibility. An axe-core scan of every main page (guest and signed in, light and dark, desktop and phone) went from 296 problems to 0. Text in brand colours uses the `--g1-text`, `--g2-text`, `--g3-text`, `--gold-text`, `--flame-text` and `--ok-text` tokens (4.5:1 or better in both themes); use them, not `--g1` etc., for any coloured text. The home loop's stages are real links (no longer inside aria-hidden), hidden home slides are `inert`, and diagram scroll boxes become keyboard-focusable only while they actually scroll (`40_a11y.js`). `tests/smoke_a11y.js` fails on any WCAG A/AA violation.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
