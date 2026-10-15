@@ -76,10 +76,27 @@ def lifecycle():
                     'The exit code in <code>Exited (1)</code> is your first clue. A container that keeps flipping between running and exited is crashing on start: read its logs.')
 
 
+def tag_digest():
+    d = Diagram('dk-digest', 680, 230)
+    parts = [('ghcr.io', 'registry', 10, 120), ('demee', 'owner', 140, 100), ('shop-api', 'repository', 250, 130), (':1.4.0', 'tag', 390, 100)]
+    for txt, what, x, w in parts:
+        d.box(x, 14, w, 52, txt, what, k='hi' if what == 'tag' else '', mono=True, fs=13, sfs=10)
+    d.text(560, 44, 'one image name', fs=12, k='t2')
+    t1 = d.box(10, 120, 170, 52, ':1.4.0', 'today', k='warn', mono=True, sfs=10)
+    t2 = d.box(10, 176, 170, 44, ':latest', k='warn', mono=True)
+    dg1 = d.box(330, 110, 340, 48, 'sha256:4ff1...c39e', 'fixed: computed from the contents', k='ok', mono=True, sfs=10)
+    dg2 = d.box(330, 170, 340, 48, 'sha256:9a07...51d2', 'next month\'s rebuild', mono=True, sfs=10)
+    d.arrow([(182, 146), (328, 134)], 'points at', k='warn', lx=255, ly=130)
+    d.arrow([(182, 198), (328, 194)], 'can move to', k='warn', dash=True, lx=255, ly=214)
+    return d.figure('An image name splits into registry ghcr.io, owner demee, repository shop-api and tag 1.4.0; tags like 1.4.0 and latest point at a digest and can be moved, while a digest is computed from the contents and never changes',
+                    'A tag is a sticky note you can move. A digest is the image\'s fingerprint. Deploy by SHA or version tag, and pin digests when you need the exact same bytes every time.')
+
+
 FIGS = [
     ('docker/working-with-docker', 'Building your own image: the Dockerfile', build_run(), 'end'),
     ('docker/writing-better-dockerfiles', 'Order layers for the cache', layer_cache()),
     ('docker/writing-better-dockerfiles', 'Multi-stage builds', multistage()),
     ('docker/volumes-networks-compose-in-practice', 'Three kinds of mounts', mounts(), 'h'),
     ('docker/debugging-containers', 'Step 1: what state is it in?', lifecycle(), 'end'),
+    ('docker/registries-and-image-security', "Tags move, digests don't", tag_digest()),
 ]

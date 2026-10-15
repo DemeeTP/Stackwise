@@ -48,6 +48,9 @@ VIDEOS = {
     'DQdB7wFEygo': 'The Coding Sloth · The Only Docker Tutorial You Need',
     'FhLu0ASUrzA': 'edureka! · AWS DevOps Tutorial For Beginners',
     'OGYEXGy8ca4': 'Be A Better Dev · AWS Explained',
+    # v180
+    '7xngnjfIlK4': 'DevOps Directive · Complete Terraform Course, beginner to pro',
+    'l5k1ai_GBDE': 'TechWorld with Nana · Terraform explained in 15 mins',
 }
 
 

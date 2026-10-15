@@ -182,6 +182,7 @@ The local server must be running for most suites.
 - **v177 (not shipped yet):** accessibility. An axe-core scan of every main page (guest and signed in, light and dark, desktop and phone) went from 296 problems to 0. Text in brand colours uses the `--g1-text`, `--g2-text`, `--g3-text`, `--gold-text`, `--flame-text` and `--ok-text` tokens (4.5:1 or better in both themes); use them, not `--g1` etc., for any coloured text. The home loop's stages are real links (no longer inside aria-hidden), hidden home slides are `inert`, and diagram scroll boxes become keyboard-focusable only while they actually scroll (`40_a11y.js`). `tests/smoke_a11y.js` fails on any WCAG A/AA violation.
 - **v178 (not shipped yet):** link previews and search titles for every public page, not just /docs (`lib/page_meta.js`, `tests/smoke_meta.js`). Challenge topic pages added to the sitemap.
 - **v179 (not shipped yet):** GitHub Actions CI (see CI above). Four suites no longer hard-code the cloud container's browser path.
+- **v180 (not shipped yet):** four new chapters, 68 now. Docker 6 "Registries and image security" (`learn/more_docker.py`); DevOps 11 "Security in the pipeline (DevSecOps)", 12 "GitOps with Argo CD" and 13 "Terraform in practice" (`learn/devops_v180.py`, appended by `more_devops.py`), each with diagrams. No library video covers Argo CD yet, so DevOps 12 links none (`smoke_learn` knows).
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.

@@ -160,6 +160,110 @@ def capstone():
                     'Every piece is something an earlier chapter taught. Build it once end to end and the whole Docs will click into place.')
 
 
+def shift_left():
+    d = Diagram('do-shiftleft', 680, 230)
+    stages = [('commit', 'your laptop', 'gitleaks', ''), ('pull request', 'CI', 'deps, SAST, IaC', 'hi'), ('image', 'CI', 'trivy image', 'hi'), ('production', 'running', 'patch, monitor', 'ok')]
+    prev = None
+    for i, (a, b, check, k) in enumerate(stages):
+        x = 10 + i * 170
+        bx = d.box(x, 30, 150, 56, a, b, k=k, sfs=10)
+        d.box(x + 10, 110, 130, 38, check, k='warn', fs=11, mono=(i < 3))
+        d.arrow([(x + 75, 88), (x + 75, 108)], k='warn')
+        if prev:
+            d.link(prev, bx)
+        prev = bx
+    d.arrow([(640, 190), (40, 190)], k='ok')
+    d.text(340, 182, 'the earlier a problem is caught, the cheaper it is to fix', fs=12, k='ok tb')
+    d.text(340, 214, 'a leaked key: one minute on a laptop, a rotation and an incident in production', fs=11)
+    return d.figure('Security checks at each stage: gitleaks before a commit, dependency, code and config scans on each pull request, an image scan in CI, and patching and monitoring in production',
+                    'Each check is small and automatic, and sits as early as it can. Most problems never get past the pull request.')
+
+
+def oidc():
+    d = Diagram('do-oidc', 680, 210)
+    j = d.box(10, 70, 160, 64, 'CI job', 'id-token: write', k='hi', sfs=10)
+    g = d.box(250, 10, 180, 56, 'GitHub OIDC', 'signed: repo + branch', sfs=10)
+    a = d.box(250, 140, 180, 56, 'AWS STS', 'checks the role trust', k='warn', sfs=10)
+    c = d.box(510, 70, 160, 64, 'AWS', 'short-lived keys', k='ok', sfs=10)
+    d.arrow([(172, 86), (248, 40)], '1 ask', lx=196, ly=52)
+    d.arrow([(248, 56), (172, 98)], '2 token', lx=212, ly=96)
+    d.arrow([(172, 120), (248, 166)], '3 swap it', lx=198, ly=158)
+    d.arrow([(432, 168), (508, 116)], '4 deploy', k='ok', lx=482, ly=152, lk='ok')
+    d.text(340, 104, 'no stored keys anywhere', fs=12, k='ok tb')
+    return d.figure('OIDC: the CI job asks GitHub for a signed token naming its repo and branch, swaps it with AWS STS for temporary credentials the role trusts, and deploys with them',
+                    'Nothing long-lived to leak. The IAM role\'s trust policy decides which repository and branch may assume it, and the credentials expire on their own.')
+
+
+def push_pull():
+    d = Diagram('do-gitops', 680, 250)
+    d.text(165, 20, 'push deploy', fs=13, k='tb')
+    c1 = d.box(10, 40, 130, 52, 'CI', 'has cluster admin', k='bad', sfs=10)
+    k1 = d.box(220, 40, 110, 52, 'cluster', sfs=10)
+    d.link(c1, k1)
+    d.text(175, 112, 'kubectl apply', fs=11, k='tc')
+    d.text(165, 150, 'hand edits go unnoticed', fs=11, k='bad')
+    d.text(520, 20, 'pull deploy (GitOps)', fs=13, k='tb')
+    c2 = d.box(370, 40, 110, 52, 'CI', 'commits a tag', sfs=10)
+    g2 = d.box(560, 40, 110, 52, 'config repo', 'the truth', k='hi', sfs=10)
+    d.link(c2, g2)
+    d.text(520, 112, 'git push', fs=11, k='tc')
+    d.group(370, 128, 300, 112, 'cluster', k='ok')
+    ar = d.box(386, 164, 110, 56, 'Argo CD', 'watches Git', k='ok', sfs=10)
+    ap = d.box(560, 164, 100, 56, 'your apps', sfs=10)
+    d.arrow([(441, 162), (441, 140), (600, 140), (600, 94)], k='ok')
+    d.text(612, 124, 'pulls', fs=11, k='ok', anchor='start')
+    d.link(ar, ap)
+    d.text(528, 184, 'applies', fs=10, k='tl')
+    return d.figure('Push deploy: CI with cluster admin runs kubectl apply. Pull deploy: CI only commits to a config repo, and Argo CD inside the cluster pulls and applies it',
+                    'With GitOps, CI never holds cluster credentials, and the cluster keeps matching Git: a change made by hand is noticed and undone.')
+
+
+def gitops_flow():
+    steps = [('merge', 'app repo', ''), ('CI', 'test, build', ''), ('registry', ':3f9c2a1', 'warn'), ('config repo', 'new tag', 'hi'), ('Argo CD', 'syncs', 'ok')]
+    d = Diagram('do-gitops-flow', 680, 160)
+    prev = None
+    for i, (a, b, k) in enumerate(steps):
+        bx = d.box(10 + i * 134, 30, 118, 56, a, b, k=k, sfs=10)
+        if prev:
+            d.link(prev, bx)
+        prev = bx
+    d.text(340, 130, 'roll back: git revert on the config repo', fs=12, k='ta tb')
+    return d.figure('A release under GitOps: merge, CI builds and pushes the image, the new tag is committed to the config repo, and Argo CD syncs it into the cluster',
+                    'Every deploy and every rollback is a commit, with a reviewer and a timestamp.')
+
+
+def tf_envs():
+    d = Diagram('do-tf-envs', 680, 250)
+    d.group(10, 10, 250, 230, 'modules/', k='hi')
+    d.box(26, 46, 218, 52, 'web_service', 'variables, main, outputs', mono=True, sfs=10, k='hi')
+    d.box(26, 110, 218, 52, 'network', 'VPC, subnets', mono=True, sfs=10)
+    d.box(26, 174, 218, 52, 'database', 'RDS, backups', mono=True, sfs=10)
+    for i, (env, size, k) in enumerate([('envs/dev', '1 x t3.micro', ''), ('envs/prod', '3 x t3.medium', 'ok')]):
+        y = 20 + i * 120
+        d.group(330, y, 340, 100, env, k=k)
+        d.box(346, y + 34, 150, 52, 'main.tf', size, mono=True, sfs=10)
+        d.box(510, y + 34, 144, 52, 'own state', 'own backend', k='warn', sfs=10)
+        d.arrow([(344, y + 60), (262, 72 if i == 0 else 140)], 'uses' if i == 0 else None, lx=300, ly=y + 30, k='hi')
+    return d.figure('Shared modules for web_service, network and database, used by envs/dev and envs/prod, which pass different sizes and each keep their own state',
+                    'One copy of the logic, one folder per environment. Dev and prod differ only in the values they pass in, and can never touch each other\'s state.')
+
+
+def count_foreach():
+    d = Diagram('do-tf-count', 680, 220)
+    d.text(160, 20, 'count: remove "backups"', fs=12, k='tb')
+    rows = [('[0] logs', 'kept', 'ok'), ('[1] uploads', 'was backups: replaced!', 'bad'), ('[2] uploads', 'destroyed', 'bad')]
+    for i, (a, b, k) in enumerate(rows):
+        d.box(10, 36 + i * 58, 150, 46, a, mono=True, k=k, fs=12)
+        d.text(170, 36 + i * 58 + 28, b, fs=11, k=k, anchor='start')
+    d.text(510, 20, 'for_each: remove "backups"', fs=12, k='tb')
+    rows = [('["logs"]', 'kept', 'ok'), ('["backups"]', 'destroyed, as asked', 'warn'), ('["uploads"]', 'kept', 'ok')]
+    for i, (a, b, k) in enumerate(rows):
+        d.box(360, 36 + i * 58, 150, 46, a, mono=True, k=k, fs=12)
+        d.text(520, 36 + i * 58 + 28, b, fs=11, k=k, anchor='start')
+    return d.figure('Removing the middle item: with count the later items are renumbered so uploads is replaced and destroyed; with for_each only backups is destroyed and the others are kept',
+                    'count tracks resources by position, for_each by name. Removing one name only ever touches that one resource.')
+
+
 FIGS = [
     ('devops/concepts-practices', 'Monoliths and microservices', mono_micro()),
     ('devops/how-it-all-fits-together', 'The journey of one change', journey(), 'h'),
@@ -171,4 +275,10 @@ FIGS = [
     ('devops/yaml-in-15-minutes', 'YAML and JSON', yaml_json()),
     ('devops/a-complete-ci-cd-pipeline', 'The plan', pipeline_plan(), 'end'),
     ('devops/capstone-ship-an-app-end-to-end', "What you'll build", capstone()),
+    ('devops/security-in-the-pipeline-devsecops', "Shift left: catch it where it's cheap", shift_left(), 'end'),
+    ('devops/security-in-the-pipeline-devsecops', 'Least privilege for the pipeline itself', oidc(), 'end'),
+    ('devops/gitops-with-argo-cd', 'Push versus pull deploys', push_pull(), 'end'),
+    ('devops/gitops-with-argo-cd', 'How a new version gets deployed', gitops_flow(), 'h'),
+    ('devops/terraform-in-practice-variables-modules-and-environments', 'Many of the same thing: count and for_each', count_foreach(), 'end'),
+    ('devops/terraform-in-practice-variables-modules-and-environments', 'Environments: one folder each', tf_envs(), 'h'),
 ]

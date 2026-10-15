@@ -400,3 +400,7 @@ $ curl https://app.example.com/health
 )
 },
 ]
+
+# v180: security, GitOps and Terraform in practice, after the capstone
+from devops_v180 import V180_CHAPTERS
+MORE_CHAPTERS += V180_CHAPTERS

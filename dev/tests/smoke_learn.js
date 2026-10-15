@@ -117,8 +117,8 @@ const { chromium } = require('playwright');
       const srcLinks = await page.locator('#learnContent .learn-sources a').count();
       check(topic + ' ch' + (i + 1) + ' has 300+ words (' + words + ')', words >= 300);
       check(topic + ' ch' + (i + 1) + ' has no cheat-grid items', gridItems === 0);
-      // no library video covers cron/journalctl or Ansible yet, so those two chapters honestly link none
-      const noVideo = (topic === 'Linux' && i === 8) || (topic === 'DevOps' && i === 5) || (topic === 'Cloud' && (i === 0 || i === 5));
+      // no library video covers cron/journalctl, Ansible or Argo CD yet, so those chapters honestly link none
+      const noVideo = (topic === 'Linux' && i === 8) || (topic === 'DevOps' && (i === 5 || i === 11)) || (topic === 'Cloud' && (i === 0 || i === 5));
       check(topic + ' ch' + (i + 1) + ' links at least one Resources video', noVideo ? srcLinks === 0 : srcLinks >= 1);
     }
   }
