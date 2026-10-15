@@ -11,6 +11,7 @@
 
 import { userFromRequest, now, cookie } from "../lib/util.js";
 import { touchUser } from "../lib/meta.js";
+import { pageMeta } from "../lib/page_meta.js";
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -38,7 +39,10 @@ export async function onRequest(context) {
     }
   }
 
-  const res = await context.next();
+  let res = await context.next();
+  // v178: the page's own title and description in the HTML, for link previews and search engines.
+  const pm = request.method === "GET" && (res.headers.get("Content-Type") || "").includes("text/html") ? pageMeta(url.pathname) : null;
+  if (pm) res = withPageMeta(res, pm, url);
   const out = new Response(res.body, res);
   out.headers.set("X-Content-Type-Options", "nosniff");
   out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -46,4 +50,24 @@ export async function onRequest(context) {
   out.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   if (url.protocol === "https:") out.headers.set("Strict-Transport-Security", "max-age=31536000");
   return out;
+}
+
+const escAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function withPageMeta(res, pm, url) {
+  if (pm.noindex) {
+    return new HTMLRewriter().on("head", { element(e) { e.append('<meta name="robots" content="noindex">', { html: true }); } }).transform(res);
+  }
+  const canonical = url.origin + pm.path;
+  const set = (v) => ({ element(e) { e.setAttribute("content", v); } });
+  return new HTMLRewriter()
+    .on("title", { element(e) { e.setInnerContent(pm.title); } })
+    .on('meta[name="description"]', set(pm.desc))
+    .on('meta[property="og:title"]', set(pm.title))
+    .on('meta[property="og:description"]', set(pm.desc))
+    .on('meta[property="og:url"]', set(canonical))
+    .on('meta[name="twitter:title"]', set(pm.title))
+    .on('meta[name="twitter:description"]', set(pm.desc))
+    .on("head", { element(e) { e.append('<link rel="canonical" href="' + escAttr(canonical) + '">', { html: true }); } })
+    .transform(res);
 }

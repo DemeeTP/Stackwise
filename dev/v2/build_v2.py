@@ -643,6 +643,7 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
     _today = _dt.date.today().isoformat()
     _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/cheat-sheets']
     _urls += ['/cheat-sheets/' + t.lower() for t in _learn.INDEX]
+    _urls += ['/challenges/' + t.lower() for t in _learn.INDEX]   # v178: each has its own title and preview
     for _t, _chs in _learn.INDEX.items():
         _urls += ['/docs/' + _t.lower() + '/' + str(_i + 1) for _i in range(len(_chs))]
     open(os.path.join(_pub, 'sitemap.xml'), 'w', encoding='utf-8', newline=NL).write(

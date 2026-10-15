@@ -10,6 +10,7 @@ A free site for learning DevOps: Docs, video courses with tests, an exam, essays
   - `functions/_middleware.js` loads the signed-in user, sets security headers and calls `touchUser`.
   - `functions/auth/[[path]].js` handles Google (PKCE) and GitHub OAuth, logout, and `/auth/dev` for local login.
   - `functions/docs/[[path]].js` serves `/docs/<topic>/<n>` with that chapter's title, description, canonical link, Article markup (non-free chapters marked as behind sign-up) and text in the HTML, for search engines and link previews.
+  - `lib/page_meta.js` (v178) holds the title and description of every other public page (`/interview`, `/cheat-sheets/<topic>`, `/challenges/<topic>`, `/exam`, ...); `_middleware.js` writes them into the HTML with og/twitter tags and a canonical link, and marks private pages (`/profile`, `/settings`, `/notes`, `/admin`) noindex. Add a new page there.
   - `functions/api/[[path]].js` covers progress sync, profiles, friends, reviews, notifications/news, feedback, admin endpoints, `/api/hit` analytics and `/api/watch` tracking.
   - Shared helpers: `lib/util.js`, `lib/items.js`, `lib/meta.js`.
 - **Database:** Cloudflare D1, binding `DB`, database `devops-study`. Tables are in `schema.sql`, all `CREATE ... IF NOT EXISTS`.
@@ -175,6 +176,7 @@ The local server must be running for most suites.
   - v175: phone width. Nothing sticks out of a 360px screen any more (Kubernetes 6, Courses header, Linux cheat sheet, badge tooltips); keyboard hints hidden on touch screens; `tests/smoke_phone.js` checks every page at 360px.
 - **v176 (not shipped yet):** 65 new diagrams, so every Docs chapter has at least one (`learn/figs_*.py`). On a phone a diagram keeps a readable size and scrolls sideways inside its box. `smoke_learn_diagrams` checks every chapter.
 - **v177 (not shipped yet):** accessibility. An axe-core scan of every main page (guest and signed in, light and dark, desktop and phone) went from 296 problems to 0. Text in brand colours uses the `--g1-text`, `--g2-text`, `--g3-text`, `--gold-text`, `--flame-text` and `--ok-text` tokens (4.5:1 or better in both themes); use them, not `--g1` etc., for any coloured text. The home loop's stages are real links (no longer inside aria-hidden), hidden home slides are `inert`, and diagram scroll boxes become keyboard-focusable only while they actually scroll (`40_a11y.js`). `tests/smoke_a11y.js` fails on any WCAG A/AA violation.
+- **v178 (not shipped yet):** link previews and search titles for every public page, not just /docs (`lib/page_meta.js`, `tests/smoke_meta.js`). Challenge topic pages added to the sitemap.
 - **Still pending (owner's dashboard steps):**
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
