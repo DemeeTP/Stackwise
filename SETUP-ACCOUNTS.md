@@ -119,3 +119,18 @@ CREATE INDEX IF NOT EXISTS idx_client_errors_last ON client_errors(last_seen);
 - Only errors from the site's own code are sent. Browser extensions, YouTube's player and network blips are ignored, and each page load sends at most 5.
 - No IP addresses or user ids are stored, just the browser, OS, device type and whether the person was signed in.
 - Click **Fixed** once you've shipped a fix. If it happens again, it comes back.
+
+## Certificates (v183)
+
+Each topic gets a 10-question certificate test, graded on the server. A pass issues a certificate with a public page at `/cert/<id>`. It needs two tables. In Cloudflare → D1 → `devops-study` → **Console**, paste this and run it once:
+
+```sql
+CREATE TABLE IF NOT EXISTS cert_attempts (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, topic TEXT NOT NULL, questions TEXT NOT NULL, started_at INTEGER NOT NULL, submitted_at INTEGER, score INTEGER);
+CREATE INDEX IF NOT EXISTS idx_cert_attempts_user ON cert_attempts(user_id, topic, started_at);
+CREATE TABLE IF NOT EXISTS certificates (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, topic TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL, issued_at INTEGER NOT NULL, UNIQUE (user_id, topic));
+```
+
+- **cert_attempts**: every test someone starts (which questions, in which order, when, and the score once handed in). It's how the once-a-day rule and the 15-minute limit are enforced.
+- **certificates**: one row per person per topic they passed. The public page reads it every time, so deleting an account removes its certificates.
+- Until the tables exist, the Certificates page says they aren't switched on yet. Nothing else is affected.
+- The questions live only on the server (`lib/cert_bank.js`, built from `dev/learn/cert_bank.py`). The build fails if any of them ever appears in the page.

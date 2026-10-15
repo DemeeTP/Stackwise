@@ -117,6 +117,7 @@
         <details data-cat="start"><summary>What is Stackwise?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and Challenges, missions you solve in a pretend Linux terminal.</p></details>
         <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
         <details data-cat="start"><summary>Can I install it as an app, or use it offline?</summary><p>Yes. Settings → App has an Install button when your browser supports it; on iPhone or iPad, open the site in Safari, tap Share, then Add to Home Screen. Docs and cheat sheets you've opened work without internet. Progress you make offline is saved on the device and syncs the next time you're online.</p></details>
+        <details data-cat="progress"><summary>How do certificates work?</summary><p>Resources → Practice → Certificates. Each topic has a 10-question test drawn at random and graded on the server: you need 8 right, you have 15 minutes, and you get one try per topic a day (a test you start and leave counts as a try). Pass and you get a certificate with its own public page, plus buttons to copy the link or add it to LinkedIn. If you don't pass, you'll see which chapters to read before trying again.</p></details>
         <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
         <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
         <details data-cat="account"><summary>What's the difference between Sign up and Log in?</summary><p><b>Sign up</b> creates your account the first time: you pick a username and agree to the Terms. <b>Log in</b> is for coming back. If you try to log in with a Google or GitHub account that hasn't signed up yet, you'll be asked to sign up first.</p></details>
@@ -182,6 +183,7 @@
       <ul>
         <li><b>Written reviews and replies</b> are public, with your username and picture. Star-only ratings are only counted in a video's average score.</li>
         <li><b>Your profile</b> (username, picture, banner, bio, location, linked usernames and summary stats such as level, XP, streak and courses finished) is public unless you set it to Private in Settings.</li>
+        <li><b>Certificates</b> you earn each get a page at an unguessable address (/cert/&lt;id&gt;) showing your name, username, the topic, your score and the date. Anyone you give the link to can see it, even if your profile is Private. Deleting your account deletes them.</li>
         <li>Your email, notes, detailed progress and support messages are never shown to anyone.</li>
       </ul>
       <h2 id="pp-store">5. Where it's stored</h2>
@@ -307,6 +309,17 @@
       </div>
       <div id="admRoot" class="adm-root"></div>
     </section>
+    <section id="certs" class="page certs-page">
+      <div class="iv-head">
+        <div>
+          <span class="hero-eyebrow"><span class="dot"></span><span>Prove it</span></span>
+          <h1>Certificates</h1>
+          <p>Pass a topic's test and get a certificate with its own public page you can share or add to LinkedIn. Each test is 10 questions drawn at random and graded on the server; you need 8 right, you have 15 minutes, and you get one try per topic a day.</p>
+        </div>
+      </div>
+      <div id="certsBody"></div>
+    </section>
+
     <section id="interview" class="page interview-page">
       <div class="iv-head">
         <div>

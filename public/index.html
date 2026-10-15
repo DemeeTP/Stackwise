@@ -2045,7 +2045,7 @@
   .mega-kinds.four{grid-template-columns:repeat(2, minmax(0,1fr));}
   .mega-kinds .mega-kind{animation:fadeUp .35s var(--ease) both;}
   .mega-kinds.four .mega-kind{padding:16px 18px;}
-  .mega-kinds.four .mega-kind:nth-child(5){grid-column:1 / -1;}
+  .mega-kinds.four .mega-kind:nth-child(odd):last-child{grid-column:1 / -1;}
   @media (max-width:760px){ .mega-kinds.four{grid-template-columns:1fr;} }
 
   /* ---------- banners ---------- */
@@ -4015,6 +4015,35 @@
 :root[data-theme="dark"]{--g1-text:#A5B4FC; --g2-text:#C4B5FD; --g3-text:#5EEAD4; --gold-text:#FCD34D; --flame-text:#FDBA74; --ok-text:var(--correct);}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--g1-text:#A5B4FC; --g2-text:#C4B5FD; --g3-text:#5EEAD4; --gold-text:#FCD34D; --flame-text:#FDBA74; --ok-text:var(--correct);} }
 
+/* v183: certificates */
+.cert-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:14px;}
+.cert-card{border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:16px; display:flex; flex-direction:column; gap:10px;}
+.cert-card.is-earned{border-color:color-mix(in srgb, var(--correct) 45%, var(--line)); background:color-mix(in srgb, var(--correct) 5%, var(--paper));}
+.cert-card-top{display:flex; align-items:center; gap:10px; font-size:1.05rem;}
+.cert-status{margin:0; font-size:0.86rem; color:var(--ink-soft); flex:1;}
+.cert-earned{display:inline-flex; align-items:center; gap:6px; color:var(--ok-text); font-weight:700;}
+.cert-earned svg{width:15px; height:15px;}
+.cert-actions{display:flex; flex-wrap:wrap; gap:8px;}
+.cert-note{font-size:0.88rem; color:var(--ink-soft);}
+.cert-err{color:var(--incorrect);}
+.cert-result{border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:12px; padding:16px 18px; margin:0 0 18px; background:var(--paper);}
+.cert-result.ok{border-left-color:var(--correct);}
+.cert-result b{font-size:1.2rem;} .cert-result p{margin:6px 0 10px; color:var(--ink-soft);}
+.cert-review{margin:0; padding-left:20px;} .cert-review a{color:var(--g1-text); font-weight:600;}
+.cert-test{max-width:760px;}
+.cert-test-head{position:sticky; top:64px; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; margin-bottom:14px;
+  border:1px solid var(--line); border-radius:12px; background:var(--paper);}
+.cert-kicker{display:block; font-size:0.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+.cert-timer{font-variant-numeric:tabular-nums; font-weight:800; font-size:1.05rem;} .cert-timer.low{color:var(--incorrect);}
+.cert-qs{margin:0; padding:0; list-style:none; counter-reset:cq; display:flex; flex-direction:column; gap:14px;}
+.cert-q{counter-increment:cq; border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--paper);}
+.cert-q > p{margin:0 0 10px; font-weight:600;} .cert-q > p::before{content:counter(cq) ". "; color:var(--ink-soft);}
+.cert-opts{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+.cert-opt{text-align:left; font:inherit; font-size:0.92rem; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--paper-raised); color:var(--ink); cursor:pointer;}
+.cert-opt:hover{border-color:var(--g1);}
+.cert-opt.on{border-color:var(--g1); background:color-mix(in srgb, var(--g1) 12%, var(--paper)); color:var(--g1-text); font-weight:600;}
+.cert-submit{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px;}
+
   .linkish{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
   .loop-node{transition:none;}
 </style>
@@ -4309,7 +4338,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       <a class="nav-link nav-extra" data-target="exam" data-nav="exam"><span>Exam</span></a>
       <a class="nav-link nav-extra" data-target="tools" data-nav="tools"><span>Challenges</span></a>
       <div class="nav-item" id="resourcesNavItem">
-        <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn practice cheatsheets essay tools resources exam watch interview" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <a class="nav-link" id="resourcesNavLink" data-target="resources-menu" data-dropdown="true" data-active-for="learn practice cheatsheets essay tools resources exam watch interview certs" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega"><span data-i18n="nav_bookmarks">Resources</span> <svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
       </div>
     </nav>
     <div class="topbar-right">
@@ -4362,7 +4391,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
     </div>
     <div class="mega-panel" id="megaPanel-practice" data-mega-panel="practice" role="tabpanel" hidden>
       <h3 class="mega-title">Practice tools</h3>
-      <p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and solve missions in a terminal.</p>
+      <p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, solve missions in a terminal, and earn certificates.</p>
       <div class="mega-cards" id="megaCards-practice">
         <button type="button" class="mega-card" data-open-page="exam">
           <span class="mega-card-head"><span class="mega-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg></span><span class="mega-card-title">Exam</span></span>
@@ -5684,6 +5713,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
         <details data-cat="start"><summary>What is Stackwise?</summary><p>A free study site for Linux, Python, Networking, Git, Docker, Kubernetes, Cloud and DevOps. It has Docs chapters that explain how things really work, curated YouTube and Udemy courses with a test for each video, cheat sheets, a practice exam, essay practice and Challenges, missions you solve in a pretend Linux terminal.</p></details>
         <details data-cat="start"><summary>Where should I start?</summary><p>If you're new, start with the Linux Docs (chapter 1), then Git, then Docker. Watch the video for each topic in Sources and take its test. Come back a little every day: your streak and XP keep track.</p></details>
         <details data-cat="start"><summary>Can I install it as an app, or use it offline?</summary><p>Yes. Settings → App has an Install button when your browser supports it; on iPhone or iPad, open the site in Safari, tap Share, then Add to Home Screen. Docs and cheat sheets you've opened work without internet. Progress you make offline is saved on the device and syncs the next time you're online.</p></details>
+        <details data-cat="progress"><summary>How do certificates work?</summary><p>Resources → Practice → Certificates. Each topic has a 10-question test drawn at random and graded on the server: you need 8 right, you have 15 minutes, and you get one try per topic a day (a test you start and leave counts as a try). Pass and you get a certificate with its own public page, plus buttons to copy the link or add it to LinkedIn. If you don't pass, you'll see which chapters to read before trying again.</p></details>
         <details data-cat="start"><summary>Is it really free?</summary><p>Yes. There are no paid plans, ads or trials. Udemy courses listed in Sources are on Udemy's own site, and some of them cost money there.</p></details>
         <details data-cat="account"><summary>Why do I need an account?</summary><p>The learning pages need one so your progress is saved to your account and follows you to any device. Signing up takes one click with Google or GitHub; there's no password to remember.</p></details>
         <details data-cat="account"><summary>What's the difference between Sign up and Log in?</summary><p><b>Sign up</b> creates your account the first time: you pick a username and agree to the Terms. <b>Log in</b> is for coming back. If you try to log in with a Google or GitHub account that hasn't signed up yet, you'll be asked to sign up first.</p></details>
@@ -5749,6 +5779,7 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       <ul>
         <li><b>Written reviews and replies</b> are public, with your username and picture. Star-only ratings are only counted in a video's average score.</li>
         <li><b>Your profile</b> (username, picture, banner, bio, location, linked usernames and summary stats such as level, XP, streak and courses finished) is public unless you set it to Private in Settings.</li>
+        <li><b>Certificates</b> you earn each get a page at an unguessable address (/cert/&lt;id&gt;) showing your name, username, the topic, your score and the date. Anyone you give the link to can see it, even if your profile is Private. Deleting your account deletes them.</li>
         <li>Your email, notes, detailed progress and support messages are never shown to anyone.</li>
       </ul>
       <h2 id="pp-store">5. Where it's stored</h2>
@@ -5874,6 +5905,17 @@ html.dp-sync-cover body::after{content:"Loading your progress"; position:fixed; 
       </div>
       <div id="admRoot" class="adm-root"></div>
     </section>
+    <section id="certs" class="page certs-page">
+      <div class="iv-head">
+        <div>
+          <span class="hero-eyebrow"><span class="dot"></span><span>Prove it</span></span>
+          <h1>Certificates</h1>
+          <p>Pass a topic's test and get a certificate with its own public page you can share or add to LinkedIn. Each test is 10 questions drawn at random and graded on the server; you need 8 right, you have 15 minutes, and you get one try per topic a day.</p>
+        </div>
+      </div>
+      <div id="certsBody"></div>
+    </section>
+
     <section id="interview" class="page interview-page">
       <div class="iv-head">
         <div>
@@ -19504,7 +19546,7 @@ function pyRunSource(source, globalsEnv, printFn){
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview', certs: '/certificates'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';
@@ -21425,7 +21467,7 @@ function pyRunSource(source, globalsEnv, printFn){
   }
 
   // ---------- Top bar: highlight where you are; the menu opens on the matching tab ----------
-  var DP_PAGE_TAB = {learn: 'docs', cheatsheets: 'practice', exam: 'practice', essay: 'practice', tools: 'practice', interview: 'practice', resources: 'sources', watch: 'sources'};
+  var DP_PAGE_TAB = {learn: 'docs', cheatsheets: 'practice', exam: 'practice', essay: 'practice', tools: 'practice', interview: 'practice', certs: 'practice', resources: 'sources', watch: 'sources'};
   function dpMegaTabFor(){ return DP_PAGE_TAB[dpCurrentPage] || 'docs'; }
   function dpPaintNavActive(id){
     var pb = document.getElementById('profileBtn');
@@ -21447,7 +21489,7 @@ function pyRunSource(source, globalsEnv, printFn){
     var page = dpCurrentPage, sel = [];
     if(page === 'learn' && megaHooks.docsState){ var d = megaHooks.docsState(); if(d && d.topic) sel.push('[data-mega-open="docs"][data-topic="' + d.topic + '"]'); }
     if(page === 'cheatsheets') sel.push('[data-mega-page="cheatsheets"]');
-    if(page === 'exam' || page === 'essay' || page === 'tools' || page === 'interview') sel.push('[data-mega-page="' + page + '"]');
+    if(page === 'exam' || page === 'essay' || page === 'tools' || page === 'interview' || page === 'certs') sel.push('[data-mega-page="' + page + '"]');
     if(page === 'resources' || page === 'watch') sel.push('[data-mega-kind="' + (page === 'watch' ? 'youtube' : dpSrcKind) + '"]');
     sel.forEach(function(q){ var el = mega.querySelector(q); if(el) el.classList.add('is-current'); });
     var tab = mega.querySelector('.mega-side-item[data-mega-tab="' + dpMegaTabFor() + '"]');
@@ -21474,7 +21516,9 @@ function pyRunSource(source, globalsEnv, printFn){
       {page: 'tools', color: '#22C55E', title: 'Challenges', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
         count: chDone ? chDone + ' solved' : DP_CH_TOPICS.length + ' topics', desc: 'Hands-on missions for every topic: fix crashing containers, broken pipelines, leaked secrets and more.'},
       {page: 'interview', color: '#3B82F6', title: 'Interview prep', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/>',
-        count: (DP.interview || []).length + ' questions', desc: 'Real interview questions for every topic, with answers that land and links to go deeper.'}
+        count: (DP.interview || []).length + ' questions', desc: 'Real interview questions for every topic, with answers that land and links to go deeper.'},
+      {page: 'certs', color: '#16A34A', title: 'Certificates', icon: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+        count: '8 topics', desc: 'Pass a topic\'s test and get a certificate with a public page you can share or add to LinkedIn.'}
     ];
     box.className = 'mega-kinds four';
     box.innerHTML = list.map(function(c, k){
@@ -21494,10 +21538,10 @@ function pyRunSource(source, globalsEnv, printFn){
 
   // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
-  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1, interview: 1};
-  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep'};
+  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1, interview: 1, certs: 1};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep', certs: 'certificates'};
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
-  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1};
+  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1, certs: 1};
   var DP_TOPBAR = '.topbar, #resourcesMega';
   // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
   var DP_FREE_VID = 'CLh2ACdXNbc';
@@ -24044,9 +24088,212 @@ function pyRunSource(source, globalsEnv, printFn){
   window.addEventListener('online', function(){
     try { if(dpSyncActive && Object.keys(dpSyncDirty).length) dpSyncPush(); } catch(e){}
   });
+  // ---------- Certificates (/certificates, v183) ----------
+  // The test is run by the server (lib/certs.js): it picks the questions, keeps the answers, grades the hand-in and
+  // issues the certificate. This page only shows questions and sends back which option was picked. Certificates live
+  // in the database, so they follow the account to every device. A draft of the current test's answers is kept in
+  // sessionStorage, so a reload in the middle of a test doesn't lose them.
+  var DP_CERT_TOPICS = ['Linux', 'Python', 'Networking', 'Git', 'Docker', 'Kubernetes', 'Cloud', 'DevOps'];
+  var dpCerts = {data: null, err: '', busy: false, test: null, result: null, timer: null, confirm: false};
+
+  function dpCertWhen(ms){
+    var d = Math.max(0, ms - Date.now()), h = Math.floor(d / 3600000), m = Math.ceil((d % 3600000) / 60000);
+    if(m === 60){ h++; m = 0; }
+    return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+  }
+  function dpCertDay(ms){ return new Date(ms).toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'}); }
+  function dpCertUrl(id){ return location.origin + '/cert/' + id; }
+  function dpCertLinkedIn(c){
+    var d = new Date(c.issued_at);
+    return 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME' +
+      '&name=' + encodeURIComponent('Stackwise ' + c.topic + ' certificate') + '&organizationName=Stackwise' +
+      '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
+      '&certUrl=' + encodeURIComponent(dpCertUrl(c.id)) + '&certId=' + encodeURIComponent(c.id);
+  }
+  function dpCertChapterLink(docId){
+    var ids = window.DP_CH_IDS || {};
+    for(var k in ids){ if(ids[k] === docId){ var p = k.split(':'); var tp = p[0], n = parseInt(p[1], 10);
+      var ch = currentLearn()[tp] && currentLearn()[tp].chapters[n];
+      return '<a href="/docs/' + tp.toLowerCase() + '/' + (n + 1) + '" data-docs-topic="' + tp + '" data-docs-ch="' + n + '">' + dpEsc(tp + ' ' + (n + 1) + ': ' + (ch ? ch.title : '')) + '</a>'; } }
+    return '';
+  }
+  function dpCertSaveDraft(){ try { if(dpCerts.test) sessionStorage.setItem('dp-cert-draft', JSON.stringify({attempt: dpCerts.test.attempt, answers: dpCerts.test.answers})); else sessionStorage.removeItem('dp-cert-draft'); } catch(e){} }
+  function dpCertLoadDraft(attempt){ try { var d = JSON.parse(sessionStorage.getItem('dp-cert-draft') || 'null'); return d && d.attempt === attempt ? d.answers : null; } catch(e){ return null; } }
+
+  function dpCertsLoad(){
+    if(!dpMe || dpCerts.busy) return;
+    dpCerts.busy = true;
+    dpApi('GET', '/api/certs').then(function(r){
+      dpCerts.busy = false;
+      dpCerts.data = r.ok ? r.data : null;
+      dpCerts.err = r.ok ? '' : ((r.data && r.data.error) || 'Could not load your certificates.');
+      dpRenderCerts();
+    });
+  }
+
+  function dpRenderCerts(){
+    var box = document.getElementById('certsBody');
+    if(!box) return;
+    if(dpCerts.test){ dpCertRenderTest(box); return; }
+    dpCertStopTimer();
+    var res = '';
+    if(dpCerts.result) res = dpCertResultHtml(dpCerts.result);
+    if(!dpMe){
+      box.innerHTML = '<div class="cert-grid">' + DP_CERT_TOPICS.map(function(tp){
+        return '<div class="cert-card"><div class="cert-card-top">' + catIcon(tp, 'md') + '<b>' + tp + '</b></div><p class="cert-status">10 questions · 15 minutes</p>' +
+          '<button type="button" class="btn btn-sm" data-cert-start="' + tp + '">Take the test</button></div>';
+      }).join('') + '</div>';
+      return;
+    }
+    if(!dpCerts.data){
+      box.innerHTML = res + (dpCerts.err ? '<p class="cert-note cert-err">' + dpEsc(dpCerts.err) + '</p>' : '<p class="cert-note">Loading your certificates…</p>');
+      if(!dpCerts.err) dpCertsLoad();
+      return;
+    }
+    var have = {}; (dpCerts.data.certs || []).forEach(function(c){ have[c.topic] = c; });
+    var tops = dpCerts.data.topics || {};
+    box.innerHTML = res + '<div class="cert-grid">' + DP_CERT_TOPICS.map(function(tp){
+      var c = have[tp], t = tops[tp] || {};
+      var status, action;
+      if(c){
+        status = '<span class="cert-earned">' + DP_ICONS.check + 'Earned ' + dpEsc(dpCertDay(c.issued_at)) + ' · ' + c.score + '/' + c.total + '</span>';
+        action = '<a class="btn btn-sm btn-grad" href="/cert/' + c.id + '" target="_blank" rel="noopener">View</a>' +
+          '<a class="btn btn-sm" href="' + dpCertLinkedIn(c) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
+          '<button type="button" class="btn btn-sm" data-cert-copy="' + c.id + '">Copy link</button>';
+      } else if(t.open){
+        status = 'Test in progress: ' + dpCertWhen(t.endsAt) + ' left';
+        action = '<button type="button" class="btn btn-sm btn-grad" data-cert-start="' + tp + '">Continue</button>';
+      } else if(t.nextAt && t.nextAt > Date.now()){
+        status = 'Next try in ' + dpCertWhen(t.nextAt);
+        action = '<a class="btn btn-sm" href="/docs/' + tp.toLowerCase() + '/1" data-docs-topic="' + tp + '" data-docs-ch="0">Read the ' + tp + ' Docs</a>';
+      } else {
+        status = '10 questions · 15 minutes';
+        action = '<button type="button" class="btn btn-sm btn-grad" data-cert-start="' + tp + '">Take the test</button>';
+      }
+      return '<div class="cert-card' + (c ? ' is-earned' : '') + '"><div class="cert-card-top">' + catIcon(tp, 'md') + '<b>' + tp + '</b></div>' +
+        '<p class="cert-status">' + status + '</p><div class="cert-actions">' + action + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  function dpCertResultHtml(r){
+    if(r.passed){
+      return '<div class="cert-result ok" role="status"><b>Passed: ' + r.score + ' / ' + r.total + '</b><p>Your ' + dpEsc(r.topic) + ' certificate is ready. Its page is public, so anyone you send the link to can check it.</p>' +
+        (r.cert ? '<div class="cert-actions"><a class="btn btn-grad" href="/cert/' + r.cert.id + '" target="_blank" rel="noopener">View certificate</a>' +
+          '<a class="btn" href="' + dpCertLinkedIn(r.cert) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
+          '<button type="button" class="btn" data-cert-copy="' + r.cert.id + '">Copy link</button></div>' : '') + '</div>';
+    }
+    var seen = {}, links = [];
+    (r.review || []).forEach(function(q){ if(!q.ok && !seen[q.ch]){ seen[q.ch] = 1; var a = dpCertChapterLink(q.ch); if(a) links.push('<li>' + a + '</li>'); } });
+    return '<div class="cert-result" role="status"><b>' + (r.late ? 'Time ran out' : r.score + ' / ' + r.total + ', you need ' + r.pass) + '</b>' +
+      '<p>' + (r.late ? 'The test was handed in after the 15 minutes, so it didn\'t count.' : 'Close. Read these chapters, then try again') + (r.nextAt ? ' in ' + dpCertWhen(r.nextAt) + '.' : '.') + '</p>' +
+      (links.length ? '<ul class="cert-review">' + links.join('') + '</ul>' : '') + '</div>';
+  }
+
+  function dpCertRenderTest(box){
+    var t = dpCerts.test;
+    var answered = t.answers.filter(function(a){ return a !== null; }).length;
+    box.innerHTML = '<div class="cert-test">' +
+      '<div class="cert-test-head"><div><span class="cert-kicker">' + dpEsc(t.topic) + ' certificate test</span>' +
+        '<b class="cert-count" id="certCount">' + answered + ' of ' + t.questions.length + ' answered</b></div>' +
+        '<span class="cert-timer" id="certTimer" role="timer" aria-live="off"></span></div>' +
+      '<ol class="cert-qs">' + t.questions.map(function(q, i){
+        return '<li class="cert-q"><p>' + dpEsc(q.q) + '</p><div class="cert-opts" role="group" aria-label="Question ' + (i + 1) + '">' +
+          q.o.map(function(o, j){ return '<button type="button" class="cert-opt' + (t.answers[i] === j ? ' on' : '') + '" aria-pressed="' + (t.answers[i] === j) + '" data-cert-q="' + i + '" data-cert-o="' + j + '">' + dpEsc(o) + '</button>'; }).join('') +
+        '</div></li>';
+      }).join('') + '</ol>' +
+      '<div class="cert-submit"><button type="button" class="btn btn-grad" id="certSubmitBtn">' + (dpCerts.confirm ? 'Hand in anyway' : 'Hand in') + '</button>' +
+        '<span class="cert-note" id="certSubmitNote">' + (dpCerts.confirm ? (t.questions.length - answered) + ' unanswered. They count as wrong.' : 'You need ' + ((dpCerts.data && dpCerts.data.rules && dpCerts.data.rules.pass) || 8) + ' right to pass.') + '</span></div>' +
+    '</div>';
+    dpCertStartTimer();
+  }
+  function dpCertTick(){
+    var el = document.getElementById('certTimer');
+    if(!dpCerts.test || !el){ dpCertStopTimer(); return; }
+    var left = Math.max(0, dpCerts.test.endsAt - Date.now());
+    el.textContent = Math.floor(left / 60000) + ':' + ('0' + Math.floor(left % 60000 / 1000)).slice(-2) + ' left';
+    el.classList.toggle('low', left < 120000);
+    if(left <= 0) dpCertSubmit(true);
+  }
+  function dpCertStartTimer(){ dpCertStopTimer(); dpCertTick(); dpCerts.timer = setInterval(dpCertTick, 1000); }
+  function dpCertStopTimer(){ if(dpCerts.timer){ clearInterval(dpCerts.timer); dpCerts.timer = null; } }
+
+  function dpCertStart(topic){
+    if(dpCerts.busy) return;
+    dpCerts.busy = true; dpCerts.result = null;
+    dpApi('POST', '/api/certs/start', {topic: topic}).then(function(r){
+      dpCerts.busy = false;
+      if(!r.ok){
+        dpCerts.err = (r.data && r.data.error) || 'Could not start the test.';
+        dpCerts.data = null; dpCertsLoad(); return;
+      }
+      var draft = dpCertLoadDraft(r.data.attempt);
+      dpCerts.test = {attempt: r.data.attempt, topic: r.data.topic, endsAt: r.data.endsAt, questions: r.data.questions,
+        answers: draft && draft.length === r.data.questions.length ? draft : r.data.questions.map(function(){ return null; })};
+      dpCerts.confirm = false;
+      dpCertSaveDraft();
+      dpRenderCerts();
+      var top = document.getElementById('certs'); if(top) top.scrollIntoView({block: 'start'});
+    });
+  }
+  function dpCertSubmit(timeUp){
+    var t = dpCerts.test;
+    if(!t || dpCerts.busy) return;
+    var missing = t.answers.filter(function(a){ return a === null; }).length;
+    if(missing && !timeUp && !dpCerts.confirm){ dpCerts.confirm = true; dpRenderCerts(); return; }
+    dpCerts.busy = true;
+    var btn = document.getElementById('certSubmitBtn'); if(btn) btn.disabled = true;
+    dpCertStopTimer();
+    dpApi('POST', '/api/certs/submit', {attempt: t.attempt, answers: t.answers}).then(function(r){
+      dpCerts.busy = false;
+      if(!r.ok && r.status === 0){                 // offline: keep the test, try again from the button
+        if(btn) btn.disabled = false;
+        var note = document.getElementById('certSubmitNote'); if(note) note.textContent = 'No connection. Your answers are kept; hand in again when you\'re back online.';
+        dpCertStartTimer(); return;
+      }
+      dpCerts.test = null; dpCerts.confirm = false; dpCertSaveDraft();
+      dpCerts.result = r.ok ? r.data : {topic: t.topic, score: 0, total: t.questions.length, pass: 8, passed: false, review: [], late: false};
+      if(!r.ok) dpCerts.err = (r.data && r.data.error) || '';
+      if(r.ok && r.data.passed) dpAwardXp(50, 'Certificate: ' + t.topic, 'cert:' + t.topic);
+      dpCerts.data = null;
+      dpRenderCerts();
+      var top = document.getElementById('certs'); if(top) top.scrollIntoView({block: 'start'});
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#certs [data-cert-start], #certs [data-cert-q], #certs #certSubmitBtn, #certs [data-cert-copy]');
+    if(!b) return;
+    if(b.hasAttribute('data-cert-start')){ if(dpMe) dpCertStart(b.getAttribute('data-cert-start')); return; }
+    if(b.id === 'certSubmitBtn'){ dpCertSubmit(false); return; }
+    if(b.hasAttribute('data-cert-copy')){
+      var url = dpCertUrl(b.getAttribute('data-cert-copy'));
+      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy link'; }, 1600); };
+      try { navigator.clipboard.writeText(url).then(done, function(){ b.textContent = url; }); } catch(err){ b.textContent = url; }
+      return;
+    }
+    if(!dpCerts.test) return;
+    var qi = parseInt(b.getAttribute('data-cert-q'), 10), oi = parseInt(b.getAttribute('data-cert-o'), 10);
+    dpCerts.test.answers[qi] = dpCerts.test.answers[qi] === oi ? null : oi;
+    dpCerts.confirm = false;
+    dpCertSaveDraft();
+    b.parentNode.querySelectorAll('.cert-opt').forEach(function(x, j){ var on = dpCerts.test.answers[qi] === j; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var answered = dpCerts.test.answers.filter(function(a){ return a !== null; }).length;
+    var cnt = document.getElementById('certCount'); if(cnt) cnt.textContent = answered + ' of ' + dpCerts.test.questions.length + ' answered';
+    var sb = document.getElementById('certSubmitBtn'); if(sb) sb.textContent = 'Hand in';
+    var note = document.getElementById('certSubmitNote'); if(note) note.textContent = 'You need ' + ((dpCerts.data && dpCerts.data.rules && dpCerts.data.rules.pass) || 8) + ' right to pass.';
+  });
+
+  var dpCertsPagePrev = dpOnPage;
+  dpOnPage = function(id){
+    var r = dpCertsPagePrev.apply(this, arguments);
+    if(id === 'certs'){ if(!dpCerts.test) dpCerts.data = null; dpRenderCerts(); }
+    else dpCertStopTimer();
+    return r;
+  };
+  dpWhenMe(function(){ if(dpCurrentPage === 'certs') dpRenderCerts(); });
 
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise', interview: 'Interview prep · Stackwise'};
+  var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise', interview: 'Interview prep · Stackwise', certs: 'Certificates · Stackwise'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;

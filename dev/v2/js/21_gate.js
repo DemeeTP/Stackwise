@@ -1,10 +1,10 @@
 
   // ---------- Login wall: the learning pages need an account (only where accounts exist) ----------
   // Home, the legal pages, the sign-in page and public profiles stay open to everyone.
-  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1, interview: 1};
-  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep'};
+  var DP_GATED = {learn: 1, cheatsheets: 1, resources: 1, watch: 1, exam: 1, essay: 1, tools: 1, profile: 1, settings: 1, admin: 1, notes: 1, interview: 1, certs: 1};
+  var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep', certs: 'certificates'};
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
-  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1};
+  var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1, certs: 1};
   var DP_TOPBAR = '.topbar, #resourcesMega';
   // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
   var DP_FREE_VID = 'CLh2ACdXNbc';

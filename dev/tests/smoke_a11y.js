@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const { BASE } = require('./_paths');
 const AXE = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const PAGES = ['/', '/docs/linux/2', '/docs/kubernetes/1', '/cheat-sheets', '/sources', '/exam', '/challenges', '/interview',
+const PAGES = ['/', '/docs/linux/2', '/docs/kubernetes/1', '/cheat-sheets', '/sources', '/exam', '/challenges', '/interview', '/certificates',
   '/notes', '/profile', '/settings', '/essay', '/tools', '/privacy'];
 const RUNS = [
   { who: 'guest', theme: 'light', w: 1366 },

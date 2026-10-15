@@ -124,7 +124,7 @@ rep('''      <div class="nav-item" id="resourcesNavItem">''',
       <div class="nav-item" id="resourcesNavItem">''')
 exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
 rep(exam_link, '')
-rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview"')
+rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview certs"')
 CHEV = '<svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
 ICON = lambda name: {
     'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
@@ -194,7 +194,7 @@ cards_new = ('      <div class="mega-cards" id="megaCards-practice">\n' +
          'Missions on a pretend Linux server: dig through logs, fix permissions, clean up. Three levels.'))
 s = s[:a] + cards_new + s[b:]
 rep('<p class="mega-desc">Build confidence and lock in what you read in the Docs: drill questions, skim the one-liners, explain a topic in your own words, and sort the tools.</p>',
-    '<p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, and solve missions in a terminal.</p>')
+    '<p class="mega-desc">Build confidence and lock in what you read in the Docs: sit the exam, skim the one-liners, write an essay, solve missions in a terminal, and earn certificates.</p>')
 
 # ---------------- pages ----------------
 cut_section('home', read('home.html'))
@@ -652,6 +652,12 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
             os.remove(os.path.join(_assets, _f))
     open(os.path.join(_pub, DOCS_ASSET.lstrip('/')), 'w', encoding='utf-8').write(_docs_json)
     NL = chr(10)
+    # v183: certificate questions go to the server only, never into the page.
+    import cert_bank as _cert_bank
+    open(os.path.join(WORK, '..', 'lib', 'cert_bank.js'), 'w', encoding='utf-8', newline=NL).write(_cert_bank.build(set(_learn.DOCS)))
+    for _t, _qs in _cert_bank.BANK.items():
+        for _q in _qs:
+            assert _q[0] not in s and json.dumps(_q[0])[1:-1] not in s and _q[0] not in _docs_json, 'certificate question leaked into the page: ' + _q[0]
     open(os.path.join(WORK, '..', 'lib', 'docs_asset.js'), 'w', encoding='utf-8', newline=NL).write(
         '// Written by dev/v2/build_v2.py. Do not edit: rebuild instead.' + NL +
         'export const DOCS_ASSET = ' + json.dumps(DOCS_ASSET) + ';' + NL +
@@ -659,7 +665,7 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
     SITE = 'https://study.demee.cc'
     import datetime as _dt
     _today = _dt.date.today().isoformat()
-    _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/cheat-sheets']
+    _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/certificates', '/cheat-sheets']
     _urls += ['/cheat-sheets/' + t.lower() for t in _learn.INDEX]
     _urls += ['/challenges/' + t.lower() for t in _learn.INDEX]   # v178: each has its own title and preview
     for _t, _chs in _learn.INDEX.items():

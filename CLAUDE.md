@@ -11,6 +11,7 @@ A free site for learning DevOps: Docs, video courses with tests, an exam, essays
   - `functions/auth/[[path]].js` handles Google (PKCE) and GitHub OAuth, logout, and `/auth/dev` for local login.
   - `functions/docs/[[path]].js` serves `/docs/<topic>/<n>` with that chapter's title, description, canonical link, Article markup (non-free chapters marked as behind sign-up) and text in the HTML, for search engines and link previews.
   - `lib/page_meta.js` (v178) holds the title and description of every other public page (`/interview`, `/cheat-sheets/<topic>`, `/challenges/<topic>`, `/exam`, ...); `_middleware.js` writes them into the HTML with og/twitter tags and a canonical link, and marks private pages (`/profile`, `/settings`, `/notes`, `/admin`) noindex. Add a new page there.
+  - `functions/cert/[[path]].js` (v183) serves `/cert/<id>`, a standalone public certificate page read from the database. The tests themselves are in `lib/certs.js` (routed from `/api/certs`, `/api/certs/start`, `/api/certs/submit`); the questions are in `lib/cert_bank.js`, built from `dev/learn/cert_bank.py` and never sent to the page (the build fails if one leaks into it).
   - `functions/api/[[path]].js` covers progress sync, profiles, friends, reviews, notifications/news, feedback, admin endpoints, `/api/hit` analytics and `/api/watch` tracking.
   - Shared helpers: `lib/util.js`, `lib/items.js`, `lib/meta.js`.
 - **Database:** Cloudflare D1, binding `DB`, database `devops-study`. Tables are in `schema.sql`, all `CREATE ... IF NOT EXISTS`.
@@ -92,6 +93,7 @@ Main modules:
 | `33_adpreview` | owner-only ad preview |
 | `34_tour` | guest tour |
 | `40_a11y` | keyboard access for sideways-scrolling diagram boxes |
+| `42_certs` | Certificates page (`/certificates`): topic cards, the timed test, results, LinkedIn/copy links |
 | `41_pwa` | service worker registration, kill switch, Settings → App install button |
 | `99_init` | page titles, init |
 
@@ -186,7 +188,9 @@ The local server must be running for most suites.
 - **v180 (not shipped yet):** four new chapters, 68 now. Docker 6 "Registries and image security" (`learn/more_docker.py`); DevOps 11 "Security in the pipeline (DevSecOps)", 12 "GitOps with Argo CD" and 13 "Terraform in practice" (`learn/devops_v180.py`, appended by `more_devops.py`), each with diagrams. No library video covers Argo CD yet, so DevOps 12 links none (`smoke_learn` knows).
 - **v181 (not shipped yet):** start-up about twice as fast on phones (2.9 s to 1.7 s first visit, 2.2 s to 1.1 s return visits, 4x slowed CPU). The old base page's edit mode re-wired every editable element after each practice card was drawn; edit mode has no button any more, so that pass now skips itself when there are no stored edits (`build_v2.py`). Splitting the page into separate cached files was measured too and gave nothing (return visits already get a 304), so it wasn't done. CI actions moved to Node 24 versions, with read-only permissions.
 - **v182 (not shipped yet):** installable app and offline use. `public/manifest.webmanifest` and `public/icons/` (owl, plus a full-bleed maskable icon). The service worker is built from `v2/sw.js` into `public/sw.js` with a new version per build: pages always come from the network first (offline: the saved app shell), `/assets/*` cache-first (content-named), never `/api` or `/auth`. Kill switch: `DP_SW_ON = false` in `41_pwa.js`, then deploy. Test browsers skip the worker (`navigator.webdriver`); `tests/smoke_pwa.js` turns it on and checks offline Docs and cheat sheets for a signed-in user. Settings has an App section with an Install button when the browser offers one. The page-view ping no longer throws when offline.
+- **v183 (not shipped yet):** certificates. A 10-question test per topic drawn from a server-only bank of 16 (`dev/learn/cert_bank.py`), options shuffled, 8 to pass, 15 minutes, one try per topic a day (an abandoned test counts). A pass issues a certificate (+50 XP) with a public page `/cert/<id>` and an "Add to LinkedIn" link; a fail lists the chapters to read. Needs the v183 SQL in SETUP-ACCOUNTS.md; until then the page says it isn't switched on. Tests: `api/certs_test.mjs` (in `npm run test:api`) and `tests/smoke_certs.js`. Privacy policy and help center mention it. To change the rules (questions per test, pass mark, minutes, retry hours), edit the constants at the bottom of `cert_bank.py`.
 - **Still pending (owner's dashboard steps):**
+  - Run the v169 and v183 SQL in the D1 console (SETUP-ACCOUNTS.md) if not done yet.
   - Google Auth Platform → Branding: app name "Stackwise" plus the icon from `dev/brand`.
   - GitHub OAuth app: same name and icon.
 - **Ideas on the table:** side ads that don't get in the way of studying (preview only, owner-only toggle), growing beyond DevOps under the Stackwise name.
