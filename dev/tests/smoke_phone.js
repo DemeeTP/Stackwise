@@ -5,9 +5,11 @@
 const { chromium } = require('playwright');
 const { BASE } = require('./_paths');
 
-const GUEST = ['/', '/docs/linux/1', '/cheat-sheets/linux', '/sources', '/exam', '/challenges', '/interview', '/certificates'];
+const GUEST = ['/', '/docs/linux/1', '/cheat-sheets/linux', '/sources', '/exam', '/challenges', '/interview', '/certificates', '/linux'];
 const SIGNED = ['/', '/docs/linux/1', '/docs/python/2', '/docs/kubernetes/6', '/cheat-sheets/linux', '/sources', '/exam', '/essay',
-  '/challenges', '/challenges/linux', '/interview', '/certificates', '/profile', '/settings', '/notes', '/admin', '/help', '/privacy'];
+  '/challenges', '/challenges/linux', '/interview', '/certificates', '/profile', '/settings', '/notes', '/admin', '/help', '/privacy',
+  // v184: the Linux path (its widest pages: long commands, tables, comparisons)
+  '/linux', '/linux/stage/5', '/linux/commands', '/linux/commands/find', '/linux/commands/awk', '/linux/combos/failed-requests', '/linux/combos/safe-config-change', '/linux/scenarios/service-connectivity', '/linux/compare'];
 
 // The outermost visible elements whose right edge is past the screen and that no scrolling/clipping box contains.
 const sticksOut = () => {

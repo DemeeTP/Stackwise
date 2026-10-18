@@ -6,6 +6,7 @@ CHAPTERS = [
 'html': '''
 <p class="learn-lead">Linux is the operating system almost every server, container and cloud machine runs on. When you do DevOps work you are mostly typing commands into a Linux shell, often on a machine with no screen at all, so being comfortable here is the foundation for everything else.</p>
 <div class="learn-callout"><b>Brand new to all of this?</b> Set up a terminal, Git, Python and Docker on your computer first: <button type="button" class="linkish" data-docs-topic="Linux" data-docs-ch="10">Start here: set up your practice machine</button>. It takes about an hour, then come back to this chapter.</div>
+<div class="learn-callout"><b>Want the whole picture?</b> The <a href="/linux" data-go="linux">Linux path</a> takes you from here to production troubleshooting in ten stages, with a lesson for every command, the combinations engineers use every day, incident walkthroughs and a safe practice lab.</div>
 
 <h4>What "Linux" actually means</h4>
 <p>Strictly, Linux is the <b>kernel</b>: the core program that talks to the hardware, shares out CPU time and memory, and manages files and networking. What you install is a <b>distribution</b> (distro) such as Ubuntu, Debian, Fedora or Rocky Linux, which bundles that kernel with tools, a package manager and default settings. You interact with it through a <b>shell</b> (usually <code>bash</code>), a program that reads the commands you type and runs them.</p>

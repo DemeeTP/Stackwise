@@ -8,7 +8,7 @@
       return /(^|\.)demee\.cc$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     } catch(e){ return false; }
   })();
-  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview', certs: '/certificates'};
+  var DP_PAGE_PATH = {home: '/', learn: '/docs', cheatsheets: '/cheat-sheets', resources: '/sources', watch: '/watch', exam: '/exam', essay: '/essay', tools: '/challenges', profile: '/profile', settings: '/settings', signin: '/signin', privacy: '/privacy', cookies: '/cookies', terms: '/terms', help: '/help', admin: '/admin', notes: '/notes', interview: '/interview', certs: '/certificates', linux: '/linux'};
   var DP_PATH_PAGE = {};
   Object.keys(DP_PAGE_PATH).forEach(function(k){ DP_PATH_PAGE[DP_PAGE_PATH[k].slice(1)] = k; });
   DP_PATH_PAGE['u'] = 'user';
@@ -36,6 +36,7 @@
     if(page === 'watch' && dpWatchVid) return base + '/' + dpWatchVid;
     if(page === 'tools' && dpChState.topic) return base + '/' + dpChState.topic + (dpChState.mission ? '/' + dpChState.mission.id : '');
     if(page === 'user') return '/u/' + encodeURIComponent(dpViewUser || '');
+    if(page === 'linux') return dpLxPath();
     return base;
   }
   // Called whenever the page or its inner state changes; batches into one history entry.
@@ -79,6 +80,9 @@
         if(cm){ if(!dpChState.mission || dpChState.mission.tid !== cm.tid) dpChStart(cm.tid); }
         else dpChState = {mission: null, topic: ctp, lines: [], hist: []};
         goToPage('tools');
+      } else if(page === 'linux'){
+        dpLxApply(parts.slice(1));
+        goToPage('linux');
       } else if(page === 'signin'){
         var nq = (location.search.match(/[?&]next=([^&]+)/) || [])[1];
         if(nq){ try { nq = decodeURIComponent(nq); } catch(e){} if(/^\/[^\/\\]/.test(nq)) dpSignInNext = nq; }

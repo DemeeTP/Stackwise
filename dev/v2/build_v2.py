@@ -61,6 +61,12 @@ import cheats as _cheats
 data['cheats'] = {tp: [[title, [[a, b] for a, b in items]] for title, items in blocks] for tp, blocks in _cheats.C.items()}
 import interview as _interview
 data['interview'] = _interview.build()
+# v184: the Linux command path (/linux). The full lessons are a cached file loaded on demand (like the Docs);
+# the page only carries a small index for search, the menus and the command reference grid.
+import linux_path as _lx
+import build as _lxb
+_lx_missions = set(re.findall(r"\{id: '([a-z0-9-]+)', title:", open(os.path.join(HERE, 'js', '10c_linux.js'), encoding='utf-8').read()))
+LX_FULL, data['linux'] = _lx.build(set(_lxb.chapter_ids().values()), _lx_missions)
 data_js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 # ---------------- CSS ----------------
@@ -124,7 +130,7 @@ rep('''      <div class="nav-item" id="resourcesNavItem">''',
       <div class="nav-item" id="resourcesNavItem">''')
 exam_link = re.search(r'      <a class="nav-link" data-target="exam">.*?</a>\n', s).group(0)
 rep(exam_link, '')
-rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview certs"')
+rep('data-active-for="learn practice cheatsheets essay tools resources"', 'data-active-for="learn practice cheatsheets essay tools resources exam watch interview certs linux"')
 CHEV = '<svg class="nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
 ICON = lambda name: {
     'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
@@ -586,6 +592,9 @@ import hashlib as _hashlib
 _docs_json = json.dumps(_learn.DOCS, ensure_ascii=False, separators=(',', ':'))
 DOCS_ASSET = '/assets/docs.' + _hashlib.sha256(_docs_json.encode('utf-8')).hexdigest()[:12] + '.json'
 rep('</head>', '<link rel="preload" href="' + DOCS_ASSET + '" as="fetch" crossorigin="anonymous">\n<script>window.DP_DOCS_URL = "' + DOCS_ASSET + '";</script>\n</head>')
+_lx_json = json.dumps(LX_FULL, ensure_ascii=False, separators=(',', ':'))
+LX_ASSET = '/assets/linux.' + _hashlib.sha256(_lx_json.encode('utf-8')).hexdigest()[:12] + '.json'
+rep('</head>', '<script>window.DP_LX_URL = "' + LX_ASSET + '";</script>\n</head>')
 
 # Drop the old Georgian translation (UI strings, cheat sheets, Docs chapters, questions,
 # tool blurbs, AI prompt lines). The site is English only. LANG stays 'en' so saved keys
@@ -636,7 +645,8 @@ assert "'ka'" not in s and '_KA' not in s, 'Georgian code path left'
 
 # The local copy (dev/devops-practice-site.html, opened straight from disk by some tests) has the Docs text
 # inline, since there's no server to fetch /assets/ from. The published page stays lean.
-open(OUT, 'w', encoding='utf-8').write(s.replace('</head>', '<script>window.__LEARN_HTML = ' + _docs_json.replace('</', '<' + chr(92) + '/') + ';</script>' + chr(10) + '</head>', 1))
+open(OUT, 'w', encoding='utf-8').write(s.replace('</head>', '<script>window.__LEARN_HTML = ' + _docs_json.replace('</', '<' + chr(92) + '/') + ';</script>' + chr(10) +
+    '<script>window.__LX_DATA = ' + _lx_json.replace('</', '<' + chr(92) + '/') + ';</script>' + chr(10) + '</head>', 1))
 print('built', OUT, len(s), 'bytes; tests', len(tests), 'drills', len(data['drills']), 'essays', len(data['essays']))
 # In the repo (dev/ next to public/), also publish it as public/index.html.
 _pub = os.path.join(WORK, '..', 'public')
@@ -648,9 +658,10 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
     _assets = os.path.join(_pub, 'assets')
     os.makedirs(_assets, exist_ok=True)
     for _f in os.listdir(_assets):
-        if _f.startswith('docs.') and _f.endswith('.json') and '/assets/' + _f != DOCS_ASSET:
+        if (_f.startswith('docs.') and _f.endswith('.json') and '/assets/' + _f != DOCS_ASSET) or (_f.startswith('linux.') and _f.endswith('.json') and '/assets/' + _f != LX_ASSET):
             os.remove(os.path.join(_assets, _f))
     open(os.path.join(_pub, DOCS_ASSET.lstrip('/')), 'w', encoding='utf-8').write(_docs_json)
+    open(os.path.join(_pub, LX_ASSET.lstrip('/')), 'w', encoding='utf-8').write(_lx_json)
     NL = chr(10)
     # v183: certificate questions go to the server only, never into the page.
     import cert_bank as _cert_bank
@@ -666,6 +677,15 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
     import datetime as _dt
     _today = _dt.date.today().isoformat()
     _urls = ['/', '/sources', '/exam', '/challenges', '/interview', '/certificates', '/cheat-sheets']
+    # v184: the Linux path: roadmap, stages, the command reference and every lesson page
+    _urls += ['/linux', '/linux/commands', '/linux/combos', '/linux/scenarios', '/linux/compare']
+    _urls += ['/linux/stage/' + str(st[0]) for st in data['linux']['stages']]
+    _urls += ['/linux/commands/' + c[0] for c in data['linux']['cmds']]
+    _urls += ['/linux/combos/' + k[0] for k in data['linux']['combos']] + ['/linux/scenarios/' + k[0] for k in data['linux']['scenarios']]
+    open(os.path.join(WORK, '..', 'lib', 'linux_index.js'), 'w', encoding='utf-8', newline=NL).write(
+        '// Written by dev/v2/build_v2.py from dev/learn/lx_*.py. Do not edit: rebuild instead.' + NL +
+        'export const LINUX_INDEX = ' + json.dumps({'stages': data['linux']['stages'], 'cmds': [c[:2] for c in data['linux']['cmds']],
+                                                    'combos': data['linux']['combos'], 'scenarios': data['linux']['scenarios']}, ensure_ascii=False) + ';' + NL)
     _urls += ['/cheat-sheets/' + t.lower() for t in _learn.INDEX]
     _urls += ['/challenges/' + t.lower() for t in _learn.INDEX]   # v178: each has its own title and preview
     for _t, _chs in _learn.INDEX.items():
@@ -682,11 +702,11 @@ if os.path.isdir(_pub) and os.path.isfile(os.path.join(WORK, '..', 'schema.sql')
         '/sw.js', '  Cache-Control: no-cache',
         '/manifest.webmanifest', '  Cache-Control: no-cache', '  Content-Type: application/manifest+json', '']))
     # v182: the service worker. Its version changes with the page, so each deploy installs a fresh one.
-    _sw_version = _hashlib.sha256((s + DOCS_ASSET).encode('utf-8')).hexdigest()[:12]
-    _precache = ['/', '/bookmarks.json', '/edits.json', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', DOCS_ASSET]
+    _sw_version = _hashlib.sha256((s + DOCS_ASSET + LX_ASSET).encode('utf-8')).hexdigest()[:12]
+    _precache = ['/', '/bookmarks.json', '/edits.json', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', DOCS_ASSET, LX_ASSET]
     _sw = open(os.path.join(HERE, 'sw.js'), encoding='utf-8').read()
     assert '__VERSION__' in _sw and '__PRECACHE__' in _sw
     open(os.path.join(_pub, 'sw.js'), 'w', encoding='utf-8', newline=NL).write(
         '// Built from dev/v2/sw.js by build_v2.py. Do not edit: rebuild instead.' + NL +
         _sw.replace("'__VERSION__'", json.dumps(_sw_version)).replace('__PRECACHE__', json.dumps(_precache)))
-    print('docs', DOCS_ASSET, len(_docs_json) // 1024, 'KB;', len(_urls), 'urls in sitemap.xml')
+    print('docs', DOCS_ASSET, len(_docs_json) // 1024, 'KB; linux', LX_ASSET, len(_lx_json) // 1024, 'KB;', len(_urls), 'urls in sitemap.xml')

@@ -6,8 +6,8 @@
 //  3. Offline, fall back to the copy saved at install time, so the app, its cheat sheets and the Docs still open.
 // Files under /assets/ are named after their content, so a saved copy of one can never be out of date.
 // To switch the worker off for everyone, set DP_SW_ON = false in v2/js/41_pwa.js and deploy.
-const VERSION = "84bfb1fa15bb";
-const PRECACHE = ["/", "/bookmarks.json", "/edits.json", "/favicon.svg", "/manifest.webmanifest", "/icons/icon-192.png", "/assets/docs.b9b2da1f7ab6.json"];
+const VERSION = "409b56b658ec";
+const PRECACHE = ["/", "/bookmarks.json", "/edits.json", "/favicon.svg", "/manifest.webmanifest", "/icons/icon-192.png", "/assets/docs.ce9af84ebc76.json", "/assets/linux.3a56c116107f.json"];
 const SHELL = 'sw-shell-' + VERSION;
 const ASSETS = 'sw-assets';
 

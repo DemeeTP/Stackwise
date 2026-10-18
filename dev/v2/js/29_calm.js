@@ -111,6 +111,7 @@
       ['[data-cs-filter]', '#csBlocks'],
       ['[data-nt-tab]', '#notesGrid'],
       ['[data-iv-topic], [data-iv-level]', '#ivList'],
+      ['[data-lx-tab], #linux [data-lx-open]', '#lxBody'],
       ['[data-ch-topic], [data-ch-open], [data-ch-back], [data-ch-home]', null],
       ['[data-drill-topic], [data-drill-level], [data-help-cat], [data-sp-topic], [data-nt-open]', null]
     ];
