@@ -1,6 +1,6 @@
 
   // ---------- Page hooks + init ----------
-  var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise', interview: 'Interview prep · Stackwise', certs: 'Certificates · Stackwise'};
+  var DP_PAGE_TITLES = {watch: 'Watch · Stackwise', home: 'Stackwise: learn DevOps, one command at a time', learn: 'Docs · Stackwise', cheatsheets: 'Cheat sheets · Stackwise', resources: 'Sources · Stackwise', exam: 'Exam · Stackwise', essay: 'Essay · Stackwise', tools: 'Challenges · Stackwise', profile: 'Profile · Stackwise', settings: 'Settings · Stackwise', privacy: 'Privacy Policy · Stackwise', cookies: 'Cookie Policy · Stackwise', terms: 'Terms of Use · Stackwise', help: 'Help center · Stackwise', admin: 'Dashboard · Stackwise', notes: 'My notes · Stackwise', interview: 'Interview prep · Stackwise', certs: 'Certificates · Stackwise', linux: 'Linux path · Stackwise'};
   function dpOnPage(id){
     if(!dpReady) return;
     if(dpGate(id)) return;

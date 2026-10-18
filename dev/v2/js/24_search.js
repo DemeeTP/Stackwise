@@ -6,7 +6,7 @@
   var dpSearchIdx = null, dpSearchSel = -1, dpSearchHits = [];
   var DP_SEARCH_PAGES = [
     ['learn', 'Docs', 'Read the chapters'], ['cheatsheets', 'Cheat sheets', 'Commands on one page'], ['resources', 'Sources', 'YouTube, Udemy and GitHub'],
-    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Challenges', 'Solve missions in a Linux terminal'], ['notes', 'My notes', 'Everything you wrote down'],
+    ['exam', 'Exam', 'Timed practice exam'], ['essay', 'Essay practice', 'Written answers'], ['tools', 'Challenges', 'Solve missions in a Linux terminal'], ['linux', 'Linux path', 'Roadmap, command lessons, combinations, scenarios'], ['notes', 'My notes', 'Everything you wrote down'],
     ['profile', 'Profile', 'Your stats and badges'], ['settings', 'Settings', 'Profile, appearance, account'],
     ['privacy', 'Privacy Policy', ''], ['terms', 'Terms of Use', ''], ['cookies', 'Cookie Policy', '']
   ];
@@ -31,6 +31,12 @@
         });
       });
     });
+    // v184: Linux path lessons. Commands rank just below pages, so "grep" finds its full lesson first.
+    var lx = DP.linux || {};
+    (lx.cmds || []).forEach(function(c){ idx.push({kind: 'lxcmd', tp: 'Linux', title: c[0], sub: 'Linux command lesson · ' + c[1], attrs: 'data-lx-open="cmd:' + c[0] + '" data-gated="linux"', w: 7, code: true}); });
+    (lx.combos || []).forEach(function(k){ idx.push({kind: 'lxlesson', tp: 'Linux', title: k[1], sub: 'Linux path · combination', attrs: 'data-lx-open="combo:' + k[0] + '" data-gated="linux"', w: 4}); });
+    (lx.scenarios || []).forEach(function(k){ idx.push({kind: 'lxlesson', tp: 'Linux', title: k[1], sub: 'Linux path · troubleshooting scenario', attrs: 'data-lx-open="scenario:' + k[0] + '" data-gated="linux"', w: 4}); });
+    (lx.stages || []).forEach(function(st){ idx.push({kind: 'lxlesson', tp: 'Linux', title: 'Stage ' + st[0] + ': ' + st[1], sub: 'Linux path · stage', attrs: 'data-lx-open="stage:' + st[0] + '" data-gated="linux"', w: 4}); });
     var cheats = (window.__DP_DATA && window.__DP_DATA.cheats) || {};
     Object.keys(cheats).forEach(function(tp){
       (cheats[tp] || []).forEach(function(sec){
@@ -68,8 +74,8 @@
     else if(it.body && toks.every(function(w){ return dpTokIn(it.body, w); })) sc = 9;
     return sc ? sc + it.w - Math.min(t.length, 80) / 40 : 0;
   }
-  var DP_SEARCH_KIND = {page: ['Page', 'grid'], doc: ['Chapter', 'book'], section: ['Section', 'book'], cheat: ['Command', 'cards'], video: ['Video', 'play'], course: ['Udemy', 'course'], repo: ['GitHub', 'repo']};
-  var DP_SEARCH_GROUP = {page: 'Pages', doc: 'Docs', section: 'Docs', cheat: 'Cheat sheets', video: 'Videos', course: 'Courses & projects', repo: 'Courses & projects'};
+  var DP_SEARCH_KIND = {lxcmd: ['Lesson', 'terminal'], lxlesson: ['Lesson', 'terminal'], page: ['Page', 'grid'], doc: ['Chapter', 'book'], section: ['Section', 'book'], cheat: ['Command', 'cards'], video: ['Video', 'play'], course: ['Udemy', 'course'], repo: ['GitHub', 'repo']};
+  var DP_SEARCH_GROUP = {lxcmd: 'Linux path', lxlesson: 'Linux path', page: 'Pages', doc: 'Docs', section: 'Docs', cheat: 'Cheat sheets', video: 'Videos', course: 'Courses & projects', repo: 'Courses & projects'};
   function dpSearchHl(text, toks){
     var out = dpEsc(text);
     toks.forEach(function(w){

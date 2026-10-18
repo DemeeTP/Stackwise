@@ -7,7 +7,8 @@ const { BASE } = require('./_paths');
 const AXE = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const PAGES = ['/', '/docs/linux/2', '/docs/kubernetes/1', '/cheat-sheets', '/sources', '/exam', '/challenges', '/interview', '/certificates',
-  '/notes', '/profile', '/settings', '/essay', '/tools', '/privacy'];
+  '/notes', '/profile', '/settings', '/essay', '/tools', '/privacy',
+  '/linux', '/linux/stage/3', '/linux/commands', '/linux/commands/grep', '/linux/combos/redirection', '/linux/scenarios/ssh-fails', '/linux/compare'];
 const RUNS = [
   { who: 'guest', theme: 'light', w: 1366 },
   { who: 'guest', theme: 'dark', w: 375 },

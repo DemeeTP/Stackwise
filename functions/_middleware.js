@@ -61,7 +61,7 @@ function withPageMeta(res, pm, url) {
   const canonical = url.origin + pm.path;
   const set = (v) => ({ element(e) { e.setAttribute("content", v); } });
   return new HTMLRewriter()
-    .on("title", { element(e) { e.setInnerContent(pm.title); } })
+    .on("head > title", { element(e) { e.setInnerContent(pm.title); } })   // only the page title, not SVG <title>s
     .on('meta[name="description"]', set(pm.desc))
     .on('meta[property="og:title"]', set(pm.title))
     .on('meta[property="og:description"]', set(pm.desc))
