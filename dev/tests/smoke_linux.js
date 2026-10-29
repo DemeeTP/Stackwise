@@ -1,4 +1,4 @@
-// Linux path (v184): /linux in the browser. Guest preview, the roadmap and a stage, the command reference
+// Linux path (v184): /linux in the browser. Guest access (open to all since v185), the roadmap and a stage, the command reference
 // (search, filters, toggles), a full command lesson with all 13 parts, a combination with lab output, a scenario
 // with its 9 steps, comparisons, site search, real URLs and the back button, progress with XP (spam-clicked),
 // a whole checklist completing a stage, progress surviving a sign-in on another device, the Resources menu tile
@@ -18,9 +18,9 @@ const { BASE, LAUNCH } = require('./_paths');
   const g = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   g.on('pageerror', e => errors.push('guest: ' + e.message));
   await g.goto(BASE + '/linux'); await g.waitForTimeout(2200);
-  check('guest: /linux shows the roadmap as a preview', await g.locator('section#linux.active').count() === 1 && await g.locator('.lx-stage-card').count() === 10);
-  await g.locator('.lx-stage-card a').first().click(); await g.waitForTimeout(400);
-  check('guest: opening a stage asks to sign up', await g.isVisible('#signinDrop') && path(g) === '/linux');
+  check('guest: /linux shows the roadmap', await g.locator('section#linux.active').count() === 1 && await g.locator('.lx-stage-card').count() === 10);
+  await g.locator('.lx-stage-card a').first().click(); await g.waitForTimeout(600);
+  check('guest: a stage opens without signing up (site open to all, v185)', !(await g.isVisible('#signinDrop')) && path(g) === '/linux/stage/1');
   await g.close();
 
   // ---- signed in ----

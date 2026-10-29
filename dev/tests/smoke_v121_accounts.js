@@ -35,42 +35,38 @@ const fails = []; const check = (n, c) => { if (!c) fails.push(n); console.log((
   await a.click('.guest-cta [data-action="signin"]'); await a.waitForTimeout(500);
   check('"Start learning free" drops it down and highlights Google', await a.isVisible('#signinDrop') && await a.locator('#signinDrop .oauth-google.pulse').count() === 1);
   await a.keyboard.press('Escape');
-  // the learning pages are behind the sign-in: a Docs link shows a read-only preview (v150), any click opens sign up
+  // v185: the site is open to everyone for now (DP_OPEN_TO_ALL): guests read any chapter, no preview, no sign-up wall
   await a.goto(B + '/docs/linux/1'); await a.waitForTimeout(1500);
-  check('a Docs link shows the guest preview of the Docs', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')));
+  check('a Docs link opens the chapter for guests, not a preview', await a.locator('section.page.active').getAttribute('id') === 'learn' && !(await a.evaluate(() => document.body.classList.contains('guest-preview'))));
   await a.locator('#learn p').first().click({ force: true }); await a.waitForTimeout(500);
-  check('a click in the preview opens the sign-in dropdown', await a.isVisible('#signinDrop') && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
-  check('the sign-in buttons carry the page to come back to', /next=%2Fdocs%2Flinux%2F1/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
+  check('a click in the chapter does not ask to sign up', !(await a.isVisible('#signinDrop')));
+  await a.goto(B + '/docs/git/3'); await a.waitForTimeout(1500);
+  check('any other chapter address opens that chapter', new URL(a.url()).pathname === '/docs/git/3' && !(await a.isVisible('#signinDrop')));
   await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
   check('guests can open the Resources menu', await a.isVisible('#resourcesMega'));
-  // guests get one free chapter (Linux 1): any other topic asks them to sign up first
   await a.click('#megaGrid-docs .mega-tile[data-topic="Git"]'); await a.waitForTimeout(500);
-  check('...another topic in it asks to sign up, no chapter shown', await a.isVisible('#signinDrop') && await a.locator('section.page.active').getAttribute('id') !== 'learn');
-  await a.keyboard.press('Escape'); await a.waitForTimeout(200);
-  await a.click('#resourcesNavLink'); await a.waitForTimeout(300);
-  await a.click('#megaGrid-docs .mega-tile[data-topic="Linux"]'); await a.waitForTimeout(500);
-  check('...and Linux opens the free first chapter as a read-only preview', await a.locator('section.page.active').getAttribute('id') === 'learn' && await a.evaluate(() => document.body.classList.contains('guest-preview')) && new URL(a.url()).pathname === '/docs/linux/1');
-  await a.goto(B + '/docs/git/3'); await a.waitForTimeout(1500);
-  check('typing another chapter address lands on the free chapter with sign up open', new URL(a.url()).pathname === '/docs/linux/1' && await a.isVisible('#signinDrop'));
+  check('...and open any topic from it', await a.locator('section.page.active').getAttribute('id') === 'learn' && !(await a.isVisible('#signinDrop')));
+  // pages about an account still need one
+  await a.goto(B + '/profile'); await a.waitForTimeout(1500);
+  check('your profile still asks to sign in, and comes back there after', await a.isVisible('#signinDrop') && /next=%2Fprofile/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
+  await a.keyboard.press('Escape');
   await a.goto(B + '/'); await a.waitForTimeout(1200);
   await a.click('#heroContinueBtn'); await a.waitForTimeout(400);
   check('the home hero button starts the guest tour (v152)', await a.locator('.tour-card').isVisible() && !(await a.isVisible('#signinDrop')));
   await a.click('.tour-card [data-tour="end"]'); await a.waitForTimeout(300);
   check('the tour closes with its X', await a.locator('.tour-card').count() === 0);
-  // no refresh: page stays put (same scroll, hero not restarted), only the dropdown comes down
-  await a.evaluate(() => { window.scrollTo(0, 600); window.__stay = 1; }); await a.waitForTimeout(300);
-  const heroBefore = await a.locator('#heroType').innerText();
+  // v185: open to all, so a loop stage on home opens its chapter for guests too
   await a.locator('#loopNodes .loop-node[aria-label^="Deploy:"]').scrollIntoViewIfNeeded().catch(() => {});
-  const y0 = await a.evaluate(() => window.scrollY);
-  await a.locator('#loopNodes .loop-node[aria-label^="Deploy:"]').click(); await a.waitForTimeout(500);
-  check('guest click on a loop stage: dropdown only, no scroll jump or page change', await a.isVisible('#signinDrop') && await a.evaluate(() => window.scrollY) === y0 && new URL(a.url()).pathname === '/' && await a.evaluate(() => window.__stay) === 1 && /open the Docs/.test(await a.locator('#signinDrop .si-for').innerText()));
-  check('...and it remembers where you were headed', /next=%2Fdocs%2Fkubernetes%2F3/.test(await a.getAttribute('#signinDrop .oauth-google', 'href')));
+  await a.locator('#loopNodes .loop-node[aria-label^="Deploy:"]').click(); await a.waitForTimeout(800);
+  check('guest click on a loop stage opens that chapter, no sign-up', new URL(a.url()).pathname === '/docs/kubernetes/3' && !(await a.isVisible('#signinDrop')));
+  // the sign-in dropdown from further down the page is still on screen (sticky top bar)
+  await a.goto(B + '/'); await a.waitForTimeout(1200);
+  await a.evaluate(() => window.scrollTo(0, 600)); await a.waitForTimeout(300);
+  await a.click('#signInBtn'); await a.waitForTimeout(400);
   const box = await a.locator('#signinDrop').boundingBox();
   check('the dropdown is on screen (sticky top bar)', box && box.y >= 0 && box.y < 200);
-  await a.keyboard.press('Escape');
-  await a.click('#signInBtn'); await a.waitForTimeout(300);
-  check('opening Sign in yourself afterwards has no stale "open the Docs" line', await a.locator('#signinDrop .si-for').count() === 0);
+  check('opening Sign in yourself has no "open the ..." line', await a.locator('#signinDrop .si-for').count() === 0);
   await a.keyboard.press('Escape');
   // middle click on the logo opens a new tab
   await a.goto(B + '/privacy'); await a.waitForTimeout(1000);
