@@ -148,17 +148,17 @@
     var wrap = document.getElementById('siteSearch'), inp = document.getElementById('siteSearchInput'), box = document.getElementById('searchResults');
     if(!wrap || !inp || !box) return;
     var t = null;
-    // Guests can't search (every result needs an account): the box just opens Sign up.
+    // Guests can't search (every result needs an account): the box just opens Sign up. Not while the site is open to all (v185).
     var guestBlock = function(e){
-      if(!dpIsGuestWalled()) return false;
+      if(!dpIsGuestWalled() || DP_OPEN_TO_ALL) return false;
       if(e) e.preventDefault();
       inp.blur(); dpCloseSearch(true);
       dpSignInMode = 'signup'; dpSignInNotice = ''; dpSignInFor = '';
       dpOpenSignIn('', true);
       return true;
     };
-    wrap.addEventListener('mousedown', function(e){ if(dpIsGuestWalled()){ guestBlock(e); e.stopImmediatePropagation(); } }, true);
-    inp.addEventListener('focus', function(){ if(dpIsGuestWalled()) guestBlock(); });
+    wrap.addEventListener('mousedown', function(e){ if(guestBlock(e)) e.stopImmediatePropagation(); }, true);
+    inp.addEventListener('focus', function(){ guestBlock(); });
     inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(dpRunSearch, 60); });
     inp.addEventListener('focus', function(){ wrap.classList.add('focus'); if(inp.value.trim()) dpRunSearch(); });
     inp.addEventListener('blur', function(){ wrap.classList.remove('focus'); });
@@ -203,7 +203,7 @@
       if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
       if((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
         if(dpCurrentPage === 'watch' && e.key === '/') return;
-        e.preventDefault(); if(dpIsGuestWalled()){ guestBlock(); return; } inp.focus(); inp.select();
+        e.preventDefault(); if(guestBlock()) return; inp.focus(); inp.select();
       }
     });
   })();

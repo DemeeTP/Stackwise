@@ -4,6 +4,8 @@
 // Chapters other than the free one are behind sign-up for people, so they're marked up the way Google
 // documents for content behind a registration wall (isAccessibleForFree + cssSelector).
 import { DOCS_ASSET, DOCS_INDEX } from "../../lib/docs_asset.js";
+// v185: the whole site is open to everyone for now (DP_OPEN_TO_ALL in dev/v2/js/21_gate.js). Keep the two in step.
+const OPEN_TO_ALL = true;
 
 const SITE_NAME = "Stackwise";
 const TOPICS = {};
@@ -37,7 +39,7 @@ export async function onRequest(context) {
   if (desc.length > 158) desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "...";
   const canonical = url.origin + "/docs/" + topic.toLowerCase() + "/" + (idx + 1);
   const title = ch.title + " · " + topic + " Docs · " + SITE_NAME;
-  const free = topic === "Linux" && idx === 0;
+  const free = OPEN_TO_ALL || (topic === "Linux" && idx === 0);
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: ch.title, description: desc, url: canonical,
     isAccessibleForFree: free, publisher: { "@type": "Organization", name: SITE_NAME },

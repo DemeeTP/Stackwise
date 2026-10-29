@@ -21761,6 +21761,11 @@ function pyRunSource(source, globalsEnv, printFn){
   var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep', certs: 'certificates', linux: 'the Linux path'};
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
   var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1, certs: 1, linux: 1};
+  // v185: open to everyone for now. While true, guests can use every learning page without an account; only
+  // the pages that are about an account (profile, settings, notes, dashboard) still ask them to sign in, and a
+  // certificate test still needs one. Set to false (and OPEN_TO_ALL in functions/docs too) to bring the wall back.
+  var DP_OPEN_TO_ALL = true;
+  if(DP_OPEN_TO_ALL) Object.keys(DP_PREVIEW).concat(['watch']).forEach(function(k){ delete DP_GATED[k]; });
   var DP_TOPBAR = '.topbar, #resourcesMega';
   // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
   var DP_FREE_VID = 'CLh2ACdXNbc';
@@ -22374,17 +22379,17 @@ function pyRunSource(source, globalsEnv, printFn){
     var wrap = document.getElementById('siteSearch'), inp = document.getElementById('siteSearchInput'), box = document.getElementById('searchResults');
     if(!wrap || !inp || !box) return;
     var t = null;
-    // Guests can't search (every result needs an account): the box just opens Sign up.
+    // Guests can't search (every result needs an account): the box just opens Sign up. Not while the site is open to all (v185).
     var guestBlock = function(e){
-      if(!dpIsGuestWalled()) return false;
+      if(!dpIsGuestWalled() || DP_OPEN_TO_ALL) return false;
       if(e) e.preventDefault();
       inp.blur(); dpCloseSearch(true);
       dpSignInMode = 'signup'; dpSignInNotice = ''; dpSignInFor = '';
       dpOpenSignIn('', true);
       return true;
     };
-    wrap.addEventListener('mousedown', function(e){ if(dpIsGuestWalled()){ guestBlock(e); e.stopImmediatePropagation(); } }, true);
-    inp.addEventListener('focus', function(){ if(dpIsGuestWalled()) guestBlock(); });
+    wrap.addEventListener('mousedown', function(e){ if(guestBlock(e)) e.stopImmediatePropagation(); }, true);
+    inp.addEventListener('focus', function(){ guestBlock(); });
     inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(dpRunSearch, 60); });
     inp.addEventListener('focus', function(){ wrap.classList.add('focus'); if(inp.value.trim()) dpRunSearch(); });
     inp.addEventListener('blur', function(){ wrap.classList.remove('focus'); });
@@ -22429,7 +22434,7 @@ function pyRunSource(source, globalsEnv, printFn){
       if(/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
       if((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
         if(dpCurrentPage === 'watch' && e.key === '/') return;
-        e.preventDefault(); if(dpIsGuestWalled()){ guestBlock(); return; } inp.focus(); inp.select();
+        e.preventDefault(); if(guestBlock()) return; inp.focus(); inp.select();
       }
     });
   })();
@@ -23840,8 +23845,9 @@ function pyRunSource(source, globalsEnv, printFn){
     {sel: '.topbar .nav-link[data-target="resources"]|#resourcesNavLink', title: 'All the courses live here', text: 'Every course is one click away in the top bar, any time. They are sorted by topic, from Linux to Kubernetes.'},
     {sel: '#homeSlides', title: 'Or start from a topic', text: 'Each of the 8 topics has its own videos, plus docs and a cheat sheet to go with them.'},
     {sel: '.home-block .path', title: 'Watch, then test yourself', text: 'After a video, take its 5-question test. Miss one and it jumps you to the moment it was explained. Everything earns XP.'},
-    {sel: '#signInBtn', title: 'Unlock every course', text: 'Sign up free with Google or GitHub. Your XP and progress are saved to your account.'},
-    {sel: null, title: 'Try one now', text: 'One course is open to everyone. Watch it here, no account needed.', last: true}
+    DP_OPEN_TO_ALL ? {sel: '#signInBtn', title: 'Keep your progress', text: 'Everything is open, no account needed. Sign up free with Google or GitHub to keep your XP and progress on every device.'}
+      : {sel: '#signInBtn', title: 'Unlock every course', text: 'Sign up free with Google or GitHub. Your XP and progress are saved to your account.'},
+    {sel: null, title: 'Try one now', text: DP_OPEN_TO_ALL ? 'Start with this one. Every course works the same way.' : 'One course is open to everyone. Watch it here, no account needed.', last: true}
   ];
   var dpTourIdx = -1, dpTourEl = null, dpTourSpot = null, dpTourBusy = false;
   function dpTourTarget(){
@@ -24490,7 +24496,11 @@ function pyRunSource(source, globalsEnv, printFn){
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('#certs [data-cert-start], #certs [data-cert-q], #certs #certSubmitBtn, #certs [data-cert-copy]');
     if(!b) return;
-    if(b.hasAttribute('data-cert-start')){ if(dpMe) dpCertStart(b.getAttribute('data-cert-start')); return; }
+    if(b.hasAttribute('data-cert-start')){
+      if(dpMe) dpCertStart(b.getAttribute('data-cert-start'));
+      else { dpSignInFor = 'certs'; dpSignInNext = DP_ROUTING ? '/certificates' : ''; dpOpenSignIn('', true); }   // a certificate is issued to an account
+      return;
+    }
     if(b.id === 'certSubmitBtn'){ dpCertSubmit(false); return; }
     if(b.hasAttribute('data-cert-copy')){
       var url = dpCertUrl(b.getAttribute('data-cert-copy'));

@@ -5,6 +5,11 @@
   var DP_PAGE_LABEL = {learn: 'the Docs', cheatsheets: 'the cheat sheets', resources: 'Sources', watch: 'this video', exam: 'the exam', essay: 'Essay practice', tools: 'Challenges', profile: 'your profile', settings: 'Settings', admin: 'the dashboard', notes: 'your notes', interview: 'Interview prep', certs: 'certificates', linux: 'the Linux path'};
   // Guests may open these from the top bar and look at the first screen; clicking anything inside asks them to sign up.
   var DP_PREVIEW = {learn: 1, cheatsheets: 1, resources: 1, exam: 1, essay: 1, tools: 1, interview: 1, certs: 1, linux: 1};
+  // v185: open to everyone for now. While true, guests can use every learning page without an account; only
+  // the pages that are about an account (profile, settings, notes, dashboard) still ask them to sign in, and a
+  // certificate test still needs one. Set to false (and OPEN_TO_ALL in functions/docs too) to bring the wall back.
+  var DP_OPEN_TO_ALL = true;
+  if(DP_OPEN_TO_ALL) Object.keys(DP_PREVIEW).concat(['watch']).forEach(function(k){ delete DP_GATED[k]; });
   var DP_TOPBAR = '.topbar, #resourcesMega';
   // The one video guests can watch on the site (the tour ends on it). Everything else needs an account.
   var DP_FREE_VID = 'CLh2ACdXNbc';

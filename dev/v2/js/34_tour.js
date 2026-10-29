@@ -7,8 +7,9 @@
     {sel: '.topbar .nav-link[data-target="resources"]|#resourcesNavLink', title: 'All the courses live here', text: 'Every course is one click away in the top bar, any time. They are sorted by topic, from Linux to Kubernetes.'},
     {sel: '#homeSlides', title: 'Or start from a topic', text: 'Each of the 8 topics has its own videos, plus docs and a cheat sheet to go with them.'},
     {sel: '.home-block .path', title: 'Watch, then test yourself', text: 'After a video, take its 5-question test. Miss one and it jumps you to the moment it was explained. Everything earns XP.'},
-    {sel: '#signInBtn', title: 'Unlock every course', text: 'Sign up free with Google or GitHub. Your XP and progress are saved to your account.'},
-    {sel: null, title: 'Try one now', text: 'One course is open to everyone. Watch it here, no account needed.', last: true}
+    DP_OPEN_TO_ALL ? {sel: '#signInBtn', title: 'Keep your progress', text: 'Everything is open, no account needed. Sign up free with Google or GitHub to keep your XP and progress on every device.'}
+      : {sel: '#signInBtn', title: 'Unlock every course', text: 'Sign up free with Google or GitHub. Your XP and progress are saved to your account.'},
+    {sel: null, title: 'Try one now', text: DP_OPEN_TO_ALL ? 'Start with this one. Every course works the same way.' : 'One course is open to everyone. Watch it here, no account needed.', last: true}
   ];
   var dpTourIdx = -1, dpTourEl = null, dpTourSpot = null, dpTourBusy = false;
   function dpTourTarget(){

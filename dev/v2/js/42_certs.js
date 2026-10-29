@@ -173,7 +173,11 @@
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('#certs [data-cert-start], #certs [data-cert-q], #certs #certSubmitBtn, #certs [data-cert-copy]');
     if(!b) return;
-    if(b.hasAttribute('data-cert-start')){ if(dpMe) dpCertStart(b.getAttribute('data-cert-start')); return; }
+    if(b.hasAttribute('data-cert-start')){
+      if(dpMe) dpCertStart(b.getAttribute('data-cert-start'));
+      else { dpSignInFor = 'certs'; dpSignInNext = DP_ROUTING ? '/certificates' : ''; dpOpenSignIn('', true); }   // a certificate is issued to an account
+      return;
+    }
     if(b.id === 'certSubmitBtn'){ dpCertSubmit(false); return; }
     if(b.hasAttribute('data-cert-copy')){
       var url = dpCertUrl(b.getAttribute('data-cert-copy'));
