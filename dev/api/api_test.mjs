@@ -206,8 +206,9 @@ check('page views accepted for guests', r.status === 200);
 {
   const t = await (await fetch(BASE + '/docs/kubernetes/3')).text();
   check('docs page has the chapter title', /<title>Deployments, rollouts &amp; scaling · Kubernetes Docs · Stackwise<\/title>/.test(t));
-  check('docs page has a canonical link and Article markup marked as sign-up only', /<link rel="canonical" href="[^"]*\/docs\/kubernetes\/3">/.test(t) && /"isAccessibleForFree":false/.test(t) && /"cssSelector":".learn-gated"/.test(t));
-  check('docs page has the chapter text in the HTML', /class="learn-prerender learn-gated"><h1>Deployments/.test(t) && /ReplicaSet/.test(t));
+  // v185: the site is open to everyone (OPEN_TO_ALL in functions/docs), so every chapter is marked as free
+  check('docs page has a canonical link and Article markup marked as free', /<link rel="canonical" href="[^"]*\/docs\/kubernetes\/3">/.test(t) && /"isAccessibleForFree":true/.test(t) && !/learn-gated/.test(t));
+  check('docs page has the chapter text in the HTML', /class="learn-prerender"><h1>Deployments/.test(t) && /ReplicaSet/.test(t));
   const free = await (await fetch(BASE + '/docs/linux/1')).text();
   check('the free chapter is marked free', /"isAccessibleForFree":true/.test(free) && !/learn-gated/.test(free));
   const sm = await fetch(BASE + '/sitemap.xml'), rb = await fetch(BASE + '/robots.txt');
